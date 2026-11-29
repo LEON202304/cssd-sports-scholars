@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-11-30",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
@@ -21,11 +21,35 @@
     },
     {
       "cat": "院校",
+      "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "2026户外运动攀岩教学器材采购项目询价公告",
+      "date": "2026-11-29",
+      "link": "https://www.nsi.edu.cn/70/91/c2349a94353/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "我校举行学科走进竞技体育主题研讨活动",
+      "date": "2026-11-29",
+      "link": "https://www.nsi.edu.cn/70/a0/c2344a94368/page.htm"
+    },
+    {
+      "cat": "院校",
       "source": "广州体育学院",
       "section": "广体要闻",
       "title": "▸ 喜讯｜广体女足斩获全国高校足球运动专业足球联赛季军",
       "date": "2026-11-29",
       "link": "http://news.gzsport.edu.cn:80/info/18399"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "体育产业与休闲学院党总支理论学习中心组召开 2026 年第九次学习会议暨列席旁听会",
+      "date": "2026-11-28",
+      "link": "https://www.nsi.edu.cn/70/9d/c2342a94365/page.htm"
     },
     {
       "cat": "院校",
@@ -50,30 +74,6 @@
       "title": "定制训练器材架一批采购项目流标公告",
       "date": "2026-11-27",
       "link": "https://www.nsi.edu.cn/70/8d/c2349a94349/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "红双喜胶皮采购项目成交公告",
-      "date": "2026-11-27",
-      "link": "https://www.nsi.edu.cn/70/87/c2349a94343/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "南京体育学院仙林校区公益性理发店公开遴选服务商项目成交公告",
-      "date": "2026-11-27",
-      "link": "https://www.nsi.edu.cn/70/89/c2349a94345/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "计算机采购项目成交公告",
-      "date": "2026-11-27",
-      "link": "https://www.nsi.edu.cn/70/88/c2349a94344/page.htm"
     },
     {
       "cat": "院校",
@@ -159,9 +159,9 @@
       "cat": "院校",
       "source": "南京体育学院",
       "section": "通知公告",
-      "title": "乒乓球采购项目成交公告",
+      "title": "红双喜胶皮采购项目成交公告",
       "date": "2026-11-27",
-      "link": "https://www.nsi.edu.cn/70/8a/c2349a94346/page.htm"
+      "link": "https://www.nsi.edu.cn/70/87/c2349a94343/page.htm"
     },
     {
       "cat": "院校",

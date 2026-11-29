@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29",
-  "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
+  "generatedAt": "2026-11-30",
+  "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
     {
@@ -29,6 +29,24 @@
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+    },
+    {
+      "journal": "Sports Medicine",
+      "title": "Prevalence of Risk for Exercise Dependence: An Updated Systematic Review with Meta-Analysis",
+      "authors": "Adilson Marques, Tiago D. Ribeiro, Miguel Peralta, João Magalhães, Beatriz Iglésias, Diogo Veiga",
+      "link": "https://doi.org/10.1007/s40279-026-02588-0",
+      "date": "2026-11-29",
+      "journalZh": "《运动医学》",
+      "titleZh": "运动成瘾风险的流行率：一项包含荟萃分析的最新系统综述"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Biomechanical components associated with ball speed in the golf swing: A principal component analysis and regression approach",
+      "authors": "Shuyuan Wu, Xiangyu Wang, Genghao Zhan, Guojie Zhang, Hao Wu",
+      "link": "https://doi.org/10.1080/02640414.2026.2770345",
+      "date": "2026-11-29",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "与高尔夫挥杆球速相关的生物力学因素：主成分分析和回归方法"
     },
     {
       "journal": "British Journal of Sports Medicine",
@@ -94,15 +112,6 @@
       "titleZh": "不同运动和缺血预适应策略对低负荷血流限制运动后肌肉损伤的影响：一项随机对照试验"
     },
     {
-      "journal": "Journal of Sports Sciences",
-      "title": "Sex-specific associations between physical abilities, lower limb kinematics, and acceleration performance in highly trained sprinters",
-      "authors": "Tom Oeppert, Jonas Klein, Tobias Alt, Thomas Abel, Marlen Schapschröer",
-      "link": "https://doi.org/10.1080/02640414.2026.2768692",
-      "date": "2026-11-24",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "高水平训练短跑运动员的身体能力、下肢运动学和加速表现之间的性别特异性关联"
-    },
-    {
       "journal": "Medicine & Science in Sports & Exercise",
       "title": "Moderate-Intensity Interval Training Is Sufficient to Increase Muscle Mitochondrial Respiratory Capacity and Exercise Tolerance in Young Untrained Men",
       "authors": "Jerzy A. Zoladz, Marcin Grandys, Barbara Pakula, Joanna Majerczak, Katarzyna Kolczyńska-Matysiak, Piotr Kuczek, Lucyna Widacha, Leszek Kołodziejski, Magdalena Lebiedzinska-Arciszewska, Grzegorz Sumara, Mariusz R. Wieckowski",
@@ -128,15 +137,6 @@
       "date": "2026-11-21",
       "journalZh": "《运动医学》",
       "titleZh": "前交叉韧带重建文献中的力量和强度测试：范围综述"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "How Effective is Stretching for Injury Prevention? A Large-Scale Systematic Review with Meta-analysis",
-      "authors": "José Afonso, Ricardo Martins, Rohit K. Thapa, Lars Hubertus Lohmann, Renato Andrade, David George Behm, Markus Tilp, Anthony J. Blazevich, Konstantin Warneke, Tania Pizzari, Andreia Pizarro, Rodrigo Ramirez-Campillo",
-      "link": "https://doi.org/10.1007/s40279-026-02559-5",
-      "date": "2026-11-21",
-      "journalZh": "《运动医学》",
-      "titleZh": "拉伸对于预防损伤的效果如何？一项包含荟萃分析的大规模系统性综述"
     },
     {
       "journal": "上海体育大学学报",
