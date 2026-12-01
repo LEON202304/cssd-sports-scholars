@@ -10,21 +10,21 @@
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
-    "date": "2026-12",
-    "journalZh": "《运动与健康科学》",
-    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
-  },
-  {
-    "journal": "Journal of Sport and Health Science",
     "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
     "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
     "link": "https://doi.org/10.1016/j.jshs.2026.101136",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
     "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+  },
+  {
+    "journal": "Journal of Sport and Health Science",
+    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
+    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+    "date": "2026-12",
+    "journalZh": "《运动与健康科学》",
+    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
   },
   {
     "journal": "体育学刊",
@@ -309,6 +309,27 @@
     "date": "2026-09-15"
   },
   {
+    "journal": "西安体育学院学报",
+    "title": "从数据变革到知识增益:智能时代的体育社会科学自主知识体系建构",
+    "authors": "边燕杰",
+    "link": "https://xaty.cbpt.cnki.net/portal/journal/portal/client/paper/854946c550265930109c179c1fc56d7f",
+    "date": "2026-09-10"
+  },
+  {
+    "journal": "西安体育学院学报",
+    "title": "嵌入、联动与增值:群众性体育赛事驱动文体旅融合的路径探赜",
+    "authors": "李在军, 宋业猛, 孟关良",
+    "link": "https://xaty.cbpt.cnki.net/portal/journal/portal/client/paper/d9dca9f2207553179d6a04b0fa15f9d3",
+    "date": "2026-09-10"
+  },
+  {
+    "journal": "西安体育学院学报",
+    "title": "体育场馆高质量发展的标准化体系构建研究",
+    "authors": "由文华, 吴子鹏, 仇筱丹",
+    "link": "https://xaty.cbpt.cnki.net/portal/journal/portal/client/paper/64345ca4b75803f53091d53cca0dac0e",
+    "date": "2026-09-10"
+  },
+  {
     "journal": "武汉体育学院学报",
     "title": "体育传播研究的新进路：以体育为媒介的传播",
     "authors": "曹苏方, 张业安",
@@ -328,26 +349,5 @@
     "authors": "王文龙, 刘波, 郭振, 曹宇",
     "link": "https://wtxb.cbpt.cnki.net/WKD/WebPublication/paperDigest.aspx?paperID=9497c0ee-93fa-42c3-b85c-dbd752177e3a",
     "date": "2026-09"
-  },
-  {
-    "journal": "体育学研究",
-    "title": "中国体育口述史知识生产的再语境化逻辑与实...",
-    "authors": "",
-    "link": "http://ntxb.nsi.edu.cn/tyxyj/njtyxyxbsk/article/abstract/202608210000001",
-    "date": "2026-08-21"
-  },
-  {
-    "journal": "体育学研究",
-    "title": "全球体育治理变革下中国体育文化国际传播的...",
-    "authors": "",
-    "link": "http://ntxb.nsi.edu.cn/tyxyj/njtyxyxbsk/article/abstract/202607250000002",
-    "date": "2026-07-25"
-  },
-  {
-    "journal": "西安体育学院学报",
-    "title": "典籍骊珠，文中武脉——明清少林武术文献的文化阐述",
-    "authors": "周伟良",
-    "link": "https://xaty.cbpt.cnki.net/portal/journal/portal/client/paper/e41abb4c0e7edf4d1b74201cf7ea55d5",
-    "date": "2026-07-10"
   }
 ]
