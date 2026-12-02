@@ -1,5 +1,23 @@
 [
   {
+    "journal": "Sports Medicine",
+    "title": "Optimization of Health, Performance, and Resilience Across High-Performance Populations: A Cross-Domain Synthesis from the Courtside, Warside, Spaceside Symposium",
+    "authors": "Emily K. Woolf, Hannah E. Cabre, Adam C. Lowe, Lawrence G. Appelbaum, Shawn M. Arent, Louise M. Burke, Christopher Connaboy, Michael S. Goodson, Anthony C. Hackney, Vladimir Ivkovic, Stuart M. C. Lee, Brandon R. Macias, James P. McClung, Stefan M. Pasiakos, Kristin L. Popp, Lori L. Ploutz-Snyder, Susan E. Rapley, Scott Trappe, Heather C. M. Allaway, Alannah McKay, Neil Johannsen, Brian A. Irving, Felicia Chaisson, Kelsey A. Varzeas, Nicole Y. Wesley, Guillaume Spielmann, Tiffany M. Stewart",
+    "link": "https://doi.org/10.1007/s40279-026-02576-4",
+    "date": "2026-12-02",
+    "journalZh": "《运动医学》",
+    "titleZh": "高绩效人群的健康、表现和韧性优化：来自“球场、战场、太空”研讨会的跨领域综述"
+  },
+  {
+    "journal": "Journal of Sports Sciences",
+    "title": "Effects of warm-up on golf performance: A systematic review and meta-analysis",
+    "authors": "Qi Yang, Xianfei Wang, Guowen Ai, Xiaoyang Pan, Mengjiao Wang",
+    "link": "https://doi.org/10.1080/02640414.2026.2771679",
+    "date": "2026-12-02",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "热身对高尔夫球表现的影响：系统综述和荟萃分析"
+  },
+  {
     "journal": "Medicine & Science in Sports & Exercise",
     "title": "Effects of Low-Load Blood-Flow Restriction and High-Load Resistance Training on Neuromuscular Function and Muscle Geometry",
     "authors": "Paul Ritsche, Romina Ledergerber, Eric Lichtenstein, Oliver Faude, Martin Keller",
@@ -102,15 +120,6 @@
     "titleZh": "<i>竞轮赛</i>的胜利之路：抽签和定位轨迹如何影响结果"
   },
   {
-    "journal": "Journal of Sports Sciences",
-    "title": "Biomechanical components associated with ball speed in the golf swing: A principal component analysis and regression approach",
-    "authors": "Shuyuan Wu, Xiangyu Wang, Genghao Zhan, Guojie Zhang, Hao Wu",
-    "link": "https://doi.org/10.1080/02640414.2026.2770345",
-    "date": "2026-11-29",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "与高尔夫挥杆球速相关的生物力学因素：主成分分析和回归方法"
-  },
-  {
     "journal": "British Journal of Sports Medicine",
     "title": "Effects of a 24-week resistance exercise programme on brain amyloid and Alzheimer’s disease blood-based biomarkers: the AGUEDA randomised controlled trial",
     "authors": "Patricio Solis-Urra, Marcos Olvera-Rojas, Yolanda García-Rivero, Xuemei Zeng, Yijun Chen, Anuradha Sehrawat, Mahnaz Shekari, Lauren E Oberlin, Kirk I Erickson, Thomas K Karikari, Manuel Gómez-Río, Francisco B Ortega, Irene Esteban-Cornejo",
@@ -145,15 +154,6 @@
     "date": "2026-11-25",
     "journalZh": "《运动医学》",
     "titleZh": "缺血预适应对运动后损伤生物标志物、延迟性肌肉酸痛和内皮功能的影响：系统综述和荟萃分析"
-  },
-  {
-    "journal": "Sports Medicine",
-    "title": "Force and Power Testing in Anterior Cruciate Ligament Reconstruction Literature: A Scoping Review",
-    "authors": "Alessandro Compagnin, Francesco Della Villa, Stefano Di Paolo, Eric Hamrin Senorski, Giorgio Olivari, Paul Read, Stephen Patterson, Giovanni La Rosa, Alberto Scavone, Matthew Buckthorpe",
-    "link": "https://doi.org/10.1007/s40279-026-02571-9",
-    "date": "2026-11-21",
-    "journalZh": "《运动医学》",
-    "titleZh": "前交叉韧带重建文献中的力量和强度测试：范围综述"
   },
   {
     "journal": "上海体育大学学报",
