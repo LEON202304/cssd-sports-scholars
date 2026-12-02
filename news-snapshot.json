@@ -1,8 +1,44 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "Effects of Low-Load Blood-Flow Restriction and High-Load Resistance Training on Neuromuscular Function and Muscle Geometry",
+      "authors": "Paul Ritsche, Romina Ledergerber, Eric Lichtenstein, Oliver Faude, Martin Keller",
+      "link": "https://doi.org/10.1249/mss.0000000000004218",
+      "date": "2026-12-01",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "低负荷血流受限和高负荷阻力训练对神经肌肉功能和肌肉几何形状的影响"
+    },
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "How Does an Increase in Breast Mass Affect Running Economy, Exercise Induced Breast Pain and Running Biomechanics?",
+      "authors": "Celeste E. Coltman, Nicholas A. Brown, Cody Lindsay, Jocelyn Mara, Madeline J. Bennett, Brad Clark, Wayne A. Spratford, Isabel S. Moore",
+      "link": "https://doi.org/10.1249/mss.0000000000004223",
+      "date": "2026-12-01",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "乳房体积增大如何影响跑步经济性、运动性乳房疼痛和跑步生物力学？"
+    },
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "Quadriceps Strength Testing Is Not the Most Critical Component in Return to Play Decision Making in Athletes Recovering from ACL Reconstruction: Response to Kelly et al",
+      "authors": "Vaibhavi Rathod, Robin M. Queen",
+      "link": "https://doi.org/10.1249/mss.0000000000004222",
+      "date": "2026-12-01",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "对于正在从前交叉韧带重建术中康复的运动员，股四头肌力量测试并不是重返赛场决策中最关键的因素：对Kelly等人文章的回应"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Predicting physical inactivity risk in middle-aged and older adults: A machine learning approach using longitudinal data",
+      "authors": "Jing Guan, Nanyu Shi",
+      "link": "https://doi.org/10.1080/02640414.2026.2765978",
+      "date": "2026-12-01",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "预测中老年人缺乏体育锻炼的风险：一种使用纵向数据的机器学习方法"
+    },
     {
       "journal": "Journal of Sport and Health Science",
       "title": "Physical activity influences immunity with an assist from the gut microbiome",
@@ -14,21 +50,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
-      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
-      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
       "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
       "link": "https://doi.org/10.1016/j.jshs.2025.101098",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
+      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
+      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
     },
     {
       "journal": "体育学刊",
@@ -50,15 +86,6 @@
       "authors": "沈苗, 管一世, 王思航, 邱林, 李培",
       "link": "https://tyxk.scnu.edu.cn/a/20261130/1049.html",
       "date": "2026-11-30"
-    },
-    {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Quadriceps Strength Testing Is the Most Critical Component in Return-to-Play Decision-Making in Athletes Recovering from ACL Reconstruction",
-      "authors": "Devin K. Kelly, Vaishnavi Vivek Chiddarwar, Joe M. Hart",
-      "link": "https://doi.org/10.1249/mss.0000000000004219",
-      "date": "2026-11-30",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "股四头肌力量测试是运动员从前交叉韧带重建术中康复后重返赛场决策中至关重要的组成部分"
     },
     {
       "journal": "Sports Medicine",
@@ -115,15 +142,6 @@
       "titleZh": "对三届夏季残奥会上视障运动员所受损伤的洞察：一项对30 093个运动员-日期间354例损伤的观察性研究"
     },
     {
-      "journal": "Journal of Sports Sciences",
-      "title": "Variations in world record marathon meteorological conditions",
-      "authors": "Zachary Suriano, Michael Quire, Joshua Durkee, George Chiampas",
-      "link": "https://doi.org/10.1080/02640414.2026.2768686",
-      "date": "2026-11-26",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "世界马拉松纪录气象条件的变化"
-    },
-    {
       "journal": "Sports Medicine",
       "title": "Effects of Ischemic Preconditioning on Post-exercise Injury Biomarkers, DOMS, and Endothelial Function: A Systematic Review and Meta-analysis",
       "authors": "Yilin Zhang, Kai Xu, Hengzhi Deng, Hao Kong, Mingyue Yin, Yun Xie, Zhide Liang, Yuhang Liu, Shengji Deng, Olivier Girard",
@@ -131,24 +149,6 @@
       "date": "2026-11-25",
       "journalZh": "《运动医学》",
       "titleZh": "缺血预适应对运动后损伤生物标志物、延迟性肌肉酸痛和内皮功能的影响：系统综述和荟萃分析"
-    },
-    {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Endurance Exercise Training Before Myocardial Infarction Reduces Decline of Myocardial Function in Old Mice",
-      "authors": "Cajetan Immanuel Lang, Robert Schenke, Sinan Schlüter, Ralf Gäbel, Praveen Vasudevan, Moritz Schweins, Matti Raitza, Tobias Lindner, Heiko Lemcke, Markus Joksch, Jens Kurth, Hüseyin Ince, Felix G. Meinel, Martin Halle, Christoph Lutter, Bernd Joachim Krause, Brigitte Vollmar, Robert David",
-      "link": "https://doi.org/10.1249/mss.0000000000004217",
-      "date": "2026-11-24",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "心肌梗死前进行耐力运动训练可减轻老年小鼠心肌功能下降"
-    },
-    {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Moderate-Intensity Interval Training Is Sufficient to Increase Muscle Mitochondrial Respiratory Capacity and Exercise Tolerance in Young Untrained Men",
-      "authors": "Jerzy A. Zoladz, Marcin Grandys, Barbara Pakula, Joanna Majerczak, Katarzyna Kolczyńska-Matysiak, Piotr Kuczek, Lucyna Widacha, Leszek Kołodziejski, Magdalena Lebiedzinska-Arciszewska, Grzegorz Sumara, Mariusz R. Wieckowski",
-      "link": "https://doi.org/10.1249/mss.0000000000004203",
-      "date": "2026-11-23",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "中等强度间歇训练足以提高未训练的年轻男性的肌肉线粒体呼吸能力和运动耐受力"
     },
     {
       "journal": "Sports Medicine",
