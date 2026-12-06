@@ -1,5 +1,14 @@
 [
   {
+    "journal": "Journal of Sports Sciences",
+    "title": "Effect of different clubs on the hip kinetics of skilled golfers using a simulation approach on both the lead and trail hips",
+    "authors": "Chioma M. Ezeajughi, Evan Semonis, Karan Rai, Michael R. Torry",
+    "link": "https://doi.org/10.1080/02640414.2026.2773883",
+    "date": "2026-12-06",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "使用模拟方法研究不同球杆对熟练高尔夫球手前髋和后髋动力学的影响"
+  },
+  {
     "journal": "体育与科学",
     "title": "从分段配置到标准引领:我国学校体育资源跨学段衔接的范式转换研究",
     "authors": "张瑞林, 牛群",
@@ -70,15 +79,6 @@
     "titleZh": "对于正在从前交叉韧带重建术中康复的运动员，股四头肌力量测试并不是重返赛场决策中最关键的因素：对Kelly等人文章的回应"
   },
   {
-    "journal": "Journal of Sports Sciences",
-    "title": "Predicting physical inactivity risk in middle-aged and older adults: A machine learning approach using longitudinal data",
-    "authors": "Jing Guan, Nanyu Shi",
-    "link": "https://doi.org/10.1080/02640414.2026.2765978",
-    "date": "2026-12-01",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "预测中老年人缺乏体育锻炼的风险：一种使用纵向数据的机器学习方法"
-  },
-  {
     "journal": "Journal of Sport and Health Science",
     "title": "Physical activity influences immunity with an assist from the gut microbiome",
     "authors": "David C. Nieman",
@@ -89,21 +89,21 @@
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
-    "date": "2026-12",
-    "journalZh": "《运动与健康科学》",
-    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
-  },
-  {
-    "journal": "Journal of Sport and Health Science",
     "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
     "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
     "link": "https://doi.org/10.1016/j.jshs.2026.101136",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
     "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+  },
+  {
+    "journal": "Journal of Sport and Health Science",
+    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
+    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+    "date": "2026-12",
+    "journalZh": "《运动与健康科学》",
+    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
   },
   {
     "journal": "体育学刊",
