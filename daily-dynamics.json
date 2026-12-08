@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
@@ -22,10 +22,26 @@
     {
       "cat": "院校",
       "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "蒸箱及蒸汽发生器采购项目流标公告",
+      "date": "2026-12-08",
+      "link": "https://www.nsi.edu.cn/71/9d/c2349a94621/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
       "section": "学校主页",
       "title": "运动健康学院开展“国家宪法日”主题教育活动",
       "date": "2026-12-08",
       "link": "https://www.nsi.edu.cn/71/8a/c2342a94602/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "激发创新活力 赋能高质量发展——我校召开青年科研工作者座谈会",
+      "date": "2026-12-08",
+      "link": "https://www.nsi.edu.cn/71/a2/c2344a94626/page.htm"
     },
     {
       "cat": "院校",
@@ -63,9 +79,41 @@
       "cat": "院校",
       "source": "广州体育学院",
       "section": "公告栏",
+      "title": "清远校区办公楼台式电脑采购项目验收公示",
+      "date": "2026-12-08",
+      "link": "http://www.gzsport.edu.cn:80/info/18506"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "学校机动车道闸系统升级改造采购项目验收公示",
+      "date": "2026-12-08",
+      "link": "http://www.gzsport.edu.cn:80/info/18505"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "学校停车管理系统（含北门机动车道闸建设）项目验收公示",
+      "date": "2026-12-08",
+      "link": "http://www.gzsport.edu.cn:80/info/18504"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
       "title": "图书馆2026年度中文纸质图书采购项目验收公示",
       "date": "2026-12-08",
       "link": "http://www.gzsport.edu.cn:80/info/18496"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "我校接受本科教育教学审核评估整改验收专家组进校考查 本网讯 12月7日至8日，我校接受本科教育教学审核评估整改验收专家组进校考查。此次考查由西安石油大学原党委书记惠泱河担任专家组组长，延安大学原党委书记张金锁、西安财经大学原校长方明、陕西理工大学原校长何宁、陕西中医药大学原党委副书记于远望、西北农林科技大学教务处原处长陈遇春、西安电子科技大学教务处原处长郭宝龙为专家组成员。中国西部高等教育评估中心原主任陆根书，项目管理员、中国西部高等教育评估中心副研究员李珍艳参加此次考查。...",
+      "date": "2026-12-08",
+      "link": "https://www.xaipe.edu.cn/info/1081/136724.htm"
     },
     {
       "cat": "院校",
@@ -84,20 +132,12 @@
       "link": "https://www.sdpei.edu.cn/2026/1208/c593a101393/page.htm"
     },
     {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "击剑队塑胶场地采购项目成交公告",
+      "cat": "期刊",
+      "source": "体育与科学",
+      "section": "网络首发",
+      "title": "运动健身类网络直播“观望”群体知行悖离的主要表征与形成逻辑",
       "date": "2026-12-07",
-      "link": "https://www.nsi.edu.cn/71/72/c2349a94578/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "团拜会活动物资采购项目流标公告",
-      "date": "2026-12-07",
-      "link": "https://www.nsi.edu.cn/71/74/c2349a94580/page.htm"
+      "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/4ed17da28c00f553a62f9a24f06a924d"
     },
     {
       "cat": "院校",
@@ -106,22 +146,6 @@
       "title": "喜报|我校4门课程获批2026年黑龙江省优质本科课程",
       "date": "2026-12-07",
       "link": "https://www.hrbipe.edu.cn/info/1048/8803.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "公告栏",
-      "title": "宣传部广州体育学院70周年校庆宣传服务项目验收公示",
-      "date": "2026-12-07",
-      "link": "http://www.gzsport.edu.cn:80/info/18498"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "公告栏",
-      "title": "宣传部广州体育学院70周年校庆宣传片制作服务项目验收公示",
-      "date": "2026-12-07",
-      "link": "http://www.gzsport.edu.cn:80/info/18497"
     },
     {
       "cat": "院校",
@@ -149,35 +173,27 @@
     },
     {
       "cat": "院校",
+      "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "击剑队塑胶场地采购项目成交公告",
+      "date": "2026-12-07",
+      "link": "https://www.nsi.edu.cn/71/72/c2349a94578/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "宣传部广州体育学院70周年校庆宣传服务项目验收公示",
+      "date": "2026-12-07",
+      "link": "http://www.gzsport.edu.cn:80/info/18498"
+    },
+    {
+      "cat": "院校",
       "source": "西安体育学院",
       "section": "学校主页",
       "title": "12.07 劳动实践筑基 协同育人铸魂 | 艺术传媒学院赴南沙河寨村开展劳动实践专项活动",
       "date": "2026-12-07",
       "link": "https://www.xaipe.edu.cn/info/1125/136654.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "击剑馆改造弱电设备采购项目流标公告",
-      "date": "2026-12-07",
-      "link": "https://www.nsi.edu.cn/71/73/c2349a94579/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "12.07 温暖护航逐梦研路 暖心助力学子前行——图书馆开展考研送温暖慰问活动",
-      "date": "2026-12-07",
-      "link": "https://www.xaipe.edu.cn/info/1125/136644.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 广州体育学院与澳门羽毛球总会联合主办2026年澳门羽毛球教练员（初级）培训班",
-      "date": "2026-12-06",
-      "link": "http://news.gzsport.edu.cn:80/info/18477"
     },
     {
       "cat": "期刊",
@@ -223,6 +239,14 @@
       "cat": "院校",
       "source": "沈阳体育学院",
       "section": "学校主页",
+      "title": "武术与舞蹈学院联合沈体公寓举办趣味体能挑战赛",
+      "date": "2026-12-04",
+      "link": "https://www.syty.edu.cn/info/1036/20353.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "沈阳体育学院",
+      "section": "学校主页",
       "title": "体育教育学院赴中国安能一局（辽宁）开展访企拓岗专项调研",
       "date": "2026-12-04",
       "link": "https://www.syty.edu.cn/info/1036/20313.htm"
@@ -253,14 +277,6 @@
     },
     {
       "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 副校长侯晓晖率团赴澳大利亚、新西兰开展交流访问 拓展大洋洲国际合作新布局",
-      "date": "2026-12-04",
-      "link": "http://news.gzsport.edu.cn:80/info/18472"
-    },
-    {
-      "cat": "院校",
       "source": "天津体育学院",
       "section": "学校要闻",
       "title": "2026-2027全国青少年排球联赛暨中学生排球区域联赛第二阶段区域决赛（华北区）圆满落幕",
@@ -282,14 +298,6 @@
       "title": "社会体育学院开展“研途相伴 温暖护航”2023级考研学子慰问活动",
       "date": "2026-12-03",
       "link": "https://www.syty.edu.cn/info/1036/20283.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "沈阳体育学院",
-      "section": "学校主页",
-      "title": "运动训练学院召开2027届毕业生就业工作启动会",
-      "date": "2026-12-03",
-      "link": "https://www.syty.edu.cn/info/1036/20273.htm"
     },
     {
       "cat": "院校",
@@ -610,14 +618,6 @@
       "title": "“造梗—融梗—避梗”:体育赛事传播中主流媒体舆论引导的适应性转型——以“苏超”为分析对象",
       "date": "",
       "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/8fa53ab70398f2fe2aaef4d0dcfc084a"
-    },
-    {
-      "cat": "期刊",
-      "source": "体育与科学",
-      "section": "当期目录",
-      "title": "“文明的进程”中体育赛场文明的失序表征与培育路径",
-      "date": "",
-      "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/74203b548de5290982bcbacf95a1044e"
     },
     {
       "cat": "期刊",

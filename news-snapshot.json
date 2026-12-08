@@ -1,8 +1,33 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Sports Medicine",
+      "title": "Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review",
+      "authors": "Jacob F. Remmert, Joshua C. Pelland, Zac P. Robinson, Seth R. Hinson, Michael C. Zourdos",
+      "link": "https://doi.org/10.1007/s40279-026-02590-6",
+      "date": "2026-12-08",
+      "journalZh": "《运动医学》",
+      "titleZh": "好事会不会太多？每次训练的训练量对肌肉肥大和力量影响的元回归分析：一项系统综述"
+    },
+    {
+      "journal": "Sports Medicine",
+      "title": "The Effect of Training and Nutritional Interventions on Critical Speed and D′ and Their Associated Characteristics in Running: Systematic Review and Meta-analysis",
+      "authors": "Mitchell Anderson, Surendran Sabapathy, Blayne Arnold, Clint Bellenger, Joel Garrett, Phillip Bellinger",
+      "link": "https://doi.org/10.1007/s40279-026-02601-6",
+      "date": "2026-12-08",
+      "journalZh": "《运动医学》",
+      "titleZh": "训练和营养干预对临界速度和D′及其相关跑步特征的影响：系统综述和荟萃分析"
+    },
+    {
+      "journal": "体育与科学",
+      "title": "运动健身类网络直播“观望”群体知行悖离的主要表征与形成逻辑",
+      "authors": "陈欣悦, 王相飞, 康益豪, 周榕, 付晓静",
+      "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/4ed17da28c00f553a62f9a24f06a924d",
+      "date": "2026-12-07"
+    },
     {
       "journal": "Journal of Sports Sciences",
       "title": "A perceptual-motor signature of anticipation in expert relay runners: Insights from virtual reality",
@@ -93,21 +118,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
-      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
-      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
       "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
       "link": "https://doi.org/10.1016/j.jshs.2025.101098",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
+      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
+      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
     },
     {
       "journal": "体育学刊",
@@ -131,15 +156,6 @@
       "date": "2026-11-30"
     },
     {
-      "journal": "Sports Medicine",
-      "title": "Prevalence of Risk for Exercise Dependence: An Updated Systematic Review with Meta-Analysis",
-      "authors": "Adilson Marques, Tiago D. Ribeiro, Miguel Peralta, João Magalhães, Beatriz Iglésias, Diogo Veiga",
-      "link": "https://doi.org/10.1007/s40279-026-02588-0",
-      "date": "2026-11-29",
-      "journalZh": "《运动医学》",
-      "titleZh": "运动成瘾风险的流行率：一项包含荟萃分析的最新系统综述"
-    },
-    {
       "journal": "British Journal of Sports Medicine",
       "title": "Effects of a 24-week resistance exercise programme on brain amyloid and Alzheimer’s disease blood-based biomarkers: the AGUEDA randomised controlled trial",
       "authors": "Patricio Solis-Urra, Marcos Olvera-Rojas, Yolanda García-Rivero, Xuemei Zeng, Yijun Chen, Anuradha Sehrawat, Mahnaz Shekari, Lauren E Oberlin, Kirk I Erickson, Thomas K Karikari, Manuel Gómez-Río, Francisco B Ortega, Irene Esteban-Cornejo",
@@ -156,15 +172,6 @@
       "date": "2026-11-27",
       "journalZh": "《英国运动医学杂志》",
       "titleZh": "英国田径运动肌肉损伤分类系统最新情况第1部分：一般考虑因素和股直肌损伤"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "Effects of Ischemic Preconditioning on Post-exercise Injury Biomarkers, DOMS, and Endothelial Function: A Systematic Review and Meta-analysis",
-      "authors": "Yilin Zhang, Kai Xu, Hengzhi Deng, Hao Kong, Mingyue Yin, Yun Xie, Zhide Liang, Yuhang Liu, Shengji Deng, Olivier Girard",
-      "link": "https://doi.org/10.1007/s40279-026-02554-w",
-      "date": "2026-11-25",
-      "journalZh": "《运动医学》",
-      "titleZh": "缺血预适应对运动后损伤生物标志物、延迟性肌肉酸痛和内皮功能的影响：系统综述和荟萃分析"
     },
     {
       "journal": "上海体育大学学报",
@@ -290,13 +297,6 @@
       "authors": "籍婷暄, 马艳红",
       "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/9e236d6e6242f52ab142611824236e83",
       "date": "2026-10-10"
-    },
-    {
-      "journal": "体育与科学",
-      "title": "迈向体育强国的文化自觉：中国特色体育文化建设的四重审视",
-      "authors": "彭国强",
-      "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/a438a4eeac960b6241fbe48f5cd30a26",
-      "date": "2026-09-25"
     },
     {
       "journal": "中国体育科技",
