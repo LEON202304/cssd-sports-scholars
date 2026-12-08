@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "source": "cssd-xuejie-scraper",
   "statusHint": "live",
   "items": [
@@ -16,6 +16,20 @@
       "org": "山东体育学院",
       "date": "2026-12-18",
       "link": "https://www.sdpei.edu.cn/2026/1023/c1393a87390/page.htm"
+    },
+    {
+      "type": "event",
+      "title": "数智赋能科学运动 巾帼科创共筑健康未来——第二届中国体育科学学会女科技工作者工作委员会学术交流会在山东体育学院举行",
+      "org": "山东体育学院",
+      "date": "2026-12-06",
+      "link": "https://www.sdpei.edu.cn/2026/1207/c592a101369/page.htm"
+    },
+    {
+      "type": "meet",
+      "title": "中国法学会体育法学研究会2026年学术年会在南京体育学院举办",
+      "org": "南京体育学院",
+      "date": "2026-12-05",
+      "link": "https://www.nsi.edu.cn/71/6a/c2348a94570/page.htm"
     },
     {
       "type": "event",
@@ -51,6 +65,13 @@
       "org": "中国体育科学学会",
       "date": "2026-12-01",
       "link": "https://www.csss.cn/a2435.html"
+    },
+    {
+      "type": "meet",
+      "title": "07 中奥携手 共育英才——山东体育学院与奥地利西伯格堡大学举行休闲体育专业中外合作办学专题研讨会",
+      "org": "山东体育学院",
+      "date": "2026-12",
+      "link": "https://www.sdpei.edu.cn/2026/1207/c592a101372/page.htm"
     },
     {
       "type": "event",
@@ -117,13 +138,6 @@
     },
     {
       "type": "event",
-      "title": "【新华网客户端】2026年山东省第三届休闲体育与体育旅游学术论坛在烟台举办",
-      "org": "山东体育学院",
-      "date": "2026-11-19",
-      "link": "https://www.sdpei.edu.cn/2026/1119/c593a98898/page.htm"
-    },
-    {
-      "type": "event",
       "title": "关于参加2026年武汉体育学院学生田径运动会开幕式的通知",
       "org": "武汉体育学院",
       "date": "2026-11-19",
@@ -142,13 +156,6 @@
       "org": "中国体育科学学会",
       "date": "2026-11-16",
       "link": "https://www.csss.cn/a2427.html"
-    },
-    {
-      "type": "event",
-      "title": "2026年山东省第三届休闲体育与体育旅游学术论坛在烟台举办",
-      "org": "山东体育学院",
-      "date": "2026-11-16",
-      "link": "https://www.sdpei.edu.cn/2026/1117/c435a98849/page.htm"
     },
     {
       "type": "meet",
@@ -170,13 +177,6 @@
       "org": "中国体育科学学会",
       "date": "2026-11-10",
       "link": "https://www.csss.cn/a2425.html"
-    },
-    {
-      "type": "meet",
-      "title": "南京体育学院游泳学院举办游泳项目校友座谈会暨后备人才培养与项目发展研讨会",
-      "org": "南京体育学院",
-      "date": "2026-11-10",
-      "link": "https://www.nsi.edu.cn/6e/7c/c2343a93820/page.htm"
     },
     {
       "type": "meet",
