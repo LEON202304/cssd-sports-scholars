@@ -1,5 +1,14 @@
 [
   {
+    "journal": "British Journal of Sports Medicine",
+    "title": "Device-measured vigorous intermittent lifestyle physical activity and its association with dementia risk among non-exercising adults",
+    "authors": "Chenlu Hong, Collin Sakal, Xinyue Li, Yanan Luo",
+    "link": "https://doi.org/10.1136/bjsports-2026-111776",
+    "date": "2026-12-08",
+    "journalZh": "《英国运动医学杂志》",
+    "titleZh": "通过设备测量的间歇性剧烈生活方式体力活动及其与不运动成年人失智症风险的相关性"
+  },
+  {
     "journal": "Sports Medicine",
     "title": "Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review",
     "authors": "Jacob F. Remmert, Joshua C. Pelland, Zac P. Robinson, Seth R. Hinson, Michael C. Zourdos",
@@ -18,29 +27,38 @@
     "titleZh": "训练和营养干预对临界速度和D′及其相关跑步特征的影响：系统综述和荟萃分析"
   },
   {
+    "journal": "Journal of Sports Sciences",
+    "title": "Same skills, different stories: Product and process motor competence scores differentially relate to health-related outcomes in children",
+    "authors": "Ryan M. Hulteen, Larissa True, Rick Ferkel, Samuel W. Logan, Ryan S. Sacko, Ali Brian, Jacqueline D. Goodway, David F. Stodden",
+    "link": "https://doi.org/10.1080/02640414.2026.2774568",
+    "date": "2026-12-08",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "相同的技能，不同的故事：产品和过程运动能力得分与儿童健康相关结果存在差异性关联"
+  },
+  {
+    "journal": "Journal of Sports Sciences",
+    "title": "Effects of ChatGPT generated resistance training on physical fitness in 11–12-year-old children: A randomized controlled trial",
+    "authors": "Serdar Tuncal, Volkan Sert, Ertuğrul Gelen, Suat Yildiz",
+    "link": "https://doi.org/10.1080/02640414.2026.2775744",
+    "date": "2026-12-08",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "ChatGPT生成的阻力训练对11–12岁儿童体能的影响：一项随机对照试验"
+  },
+  {
+    "journal": "Journal of Sports Sciences",
+    "title": "Cognitive engagement, learning outcomes, and health promotion in AI-driven university sports environments: A mixed-methods study",
+    "authors": "Huei-Wen Pan, Cheng-En Wu",
+    "link": "https://doi.org/10.1080/02640414.2026.2773911",
+    "date": "2026-12-08",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "人工智能驱动的大学体育环境中认知参与、学习成果和健康促进：一项混合方法研究"
+  },
+  {
     "journal": "体育与科学",
     "title": "运动健身类网络直播“观望”群体知行悖离的主要表征与形成逻辑",
     "authors": "陈欣悦, 王相飞, 康益豪, 周榕, 付晓静",
     "link": "https://tyyk.cbpt.cnki.net/portal/journal/portal/client/paper/4ed17da28c00f553a62f9a24f06a924d",
     "date": "2026-12-07"
-  },
-  {
-    "journal": "Journal of Sports Sciences",
-    "title": "A perceptual-motor signature of anticipation in expert relay runners: Insights from virtual reality",
-    "authors": "Martin Egiziano, Valentin Hervet, Nicolas Mascret, Richard Kulpa, Gilles Montagne",
-    "link": "https://doi.org/10.1080/02640414.2026.2773895",
-    "date": "2026-12-07",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "精英接力赛跑运动员的预期感知-运动特征：虚拟现实的启示"
-  },
-  {
-    "journal": "Journal of Sports Sciences",
-    "title": "Effect of different clubs on the hip kinetics of skilled golfers using a simulation approach on both the lead and trail hips",
-    "authors": "Chioma M. Ezeajughi, Evan Semonis, Karan Rai, Michael R. Torry",
-    "link": "https://doi.org/10.1080/02640414.2026.2773883",
-    "date": "2026-12-06",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "使用模拟方法研究不同球杆对熟练高尔夫球手前髋和后髋动力学的影响"
   },
   {
     "journal": "体育与科学",
@@ -66,15 +84,6 @@
     "date": "2026-12-02",
     "journalZh": "《运动医学》",
     "titleZh": "高绩效人群的健康、表现和韧性优化：来自“球场、战场、太空”研讨会的跨领域综述"
-  },
-  {
-    "journal": "Journal of Sports Sciences",
-    "title": "Effects of warm-up on golf performance: A systematic review and meta-analysis",
-    "authors": "Qi Yang, Xianfei Wang, Guowen Ai, Xiaoyang Pan, Mengjiao Wang",
-    "link": "https://doi.org/10.1080/02640414.2026.2771679",
-    "date": "2026-12-02",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "热身对高尔夫球表现的影响：系统综述和荟萃分析"
   },
   {
     "journal": "Medicine & Science in Sports & Exercise",
@@ -159,15 +168,6 @@
     "date": "2026-11-27",
     "journalZh": "《英国运动医学杂志》",
     "titleZh": "24周抗阻运动方案对脑淀粉样蛋白和阿尔茨海默病血液生物标志物的影响：AGUEDA随机对照试验"
-  },
-  {
-    "journal": "British Journal of Sports Medicine",
-    "title": "An update on the British athletics muscle injury classification system part 1: general considerations and rectus femoris injury",
-    "authors": "Noel Pollock, Justin Lee, Steven L J James, Robin Chakraverty",
-    "link": "https://doi.org/10.1136/bjsports-2025-111293",
-    "date": "2026-11-27",
-    "journalZh": "《英国运动医学杂志》",
-    "titleZh": "英国田径运动肌肉损伤分类系统最新情况第1部分：一般考虑因素和股直肌损伤"
   },
   {
     "journal": "上海体育大学学报",
