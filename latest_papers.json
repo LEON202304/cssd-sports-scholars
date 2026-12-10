@@ -1,5 +1,14 @@
 [
   {
+    "journal": "Journal of Sports Sciences",
+    "title": "Incidence of injuries in professional cycling: A systematic review and meta-analysis",
+    "authors": "Yiping Zhao, Shuyi Nie, Peng Zhao, Jialin Wang, Zhoupeng Lu, Xinwen Cui, Hui Zou, Yuwei He, Meng Li",
+    "link": "https://doi.org/10.1080/02640414.2026.2773935",
+    "date": "2026-12-09",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "职业自行车运动中的损伤发生率：系统综述和荟萃分析"
+  },
+  {
     "journal": "British Journal of Sports Medicine",
     "title": "Device-measured vigorous intermittent lifestyle physical activity and its association with dementia risk among non-exercising adults",
     "authors": "Chenlu Hong, Collin Sakal, Xinyue Li, Yanan Luo",
@@ -27,6 +36,33 @@
     "titleZh": "训练和营养干预对临界速度和D′及其相关跑步特征的影响：系统综述和荟萃分析"
   },
   {
+    "journal": "Medicine & Science in Sports & Exercise",
+    "title": "Molecules, Medals, and Medicine: Maximizing Human Potential Through Exercise and Technology. The Joseph B. Wolffe Memorial Lecture",
+    "authors": "John A. Hawley",
+    "link": "https://doi.org/10.1249/mss.0000000000004225",
+    "date": "2026-12-08",
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "分子、奖牌和医学：通过运动和技术最大限度地发挥人类潜力。约瑟夫·B·沃尔夫纪念讲座"
+  },
+  {
+    "journal": "Medicine & Science in Sports & Exercise",
+    "title": "Effects of Endurance Interval Duration on Strength and Endurance Adaptations During Concurrent Training",
+    "authors": "Rafael Tundidor-Duque, Irineu Loturco, Jose Antonio Paéz-Maldonado, Iván Asín-Izquierdo, Carmen Marquez-Gonzalez, Juan Sánchez-Valdepeñas, Pedro J Cornejo-Daza, Lucas A Pereira, Eduardo Sáez de Villarreal, Francisco Bandera-Campos, Jesús G. Pallarés, Fernando Pareja-Blanco",
+    "link": "https://doi.org/10.1249/mss.0000000000004228",
+    "date": "2026-12-08",
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "耐力间歇时长对力量和耐力适应性的影响（在混合训练中）"
+  },
+  {
+    "journal": "Medicine & Science in Sports & Exercise",
+    "title": "The Effects of High- vs Low-Intensity Exercise Training on Serum IGF-1 in Adults with Major Depressive Disorder",
+    "authors": "Shania Kelly, Christiane Stielow, Stephan Heinzel, Jacob Meyer, Andreas Heissel",
+    "link": "https://doi.org/10.1249/mss.0000000000004226",
+    "date": "2026-12-08",
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "高强度与低强度运动训练对患有重度抑郁症的成年人血清IGF-1的影响"
+  },
+  {
     "journal": "Journal of Sports Sciences",
     "title": "Same skills, different stories: Product and process motor competence scores differentially relate to health-related outcomes in children",
     "authors": "Ryan M. Hulteen, Larissa True, Rick Ferkel, Samuel W. Logan, Ryan S. Sacko, Ali Brian, Jacqueline D. Goodway, David F. Stodden",
@@ -43,15 +79,6 @@
     "date": "2026-12-08",
     "journalZh": "《体育科学杂志》",
     "titleZh": "ChatGPT生成的阻力训练对11–12岁儿童体能的影响：一项随机对照试验"
-  },
-  {
-    "journal": "Journal of Sports Sciences",
-    "title": "Cognitive engagement, learning outcomes, and health promotion in AI-driven university sports environments: A mixed-methods study",
-    "authors": "Huei-Wen Pan, Cheng-En Wu",
-    "link": "https://doi.org/10.1080/02640414.2026.2773911",
-    "date": "2026-12-08",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "人工智能驱动的大学体育环境中认知参与、学习成果和健康促进：一项混合方法研究"
   },
   {
     "journal": "体育与科学",
@@ -84,33 +111,6 @@
     "date": "2026-12-02",
     "journalZh": "《运动医学》",
     "titleZh": "高绩效人群的健康、表现和韧性优化：来自“球场、战场、太空”研讨会的跨领域综述"
-  },
-  {
-    "journal": "Medicine & Science in Sports & Exercise",
-    "title": "Effects of Low-Load Blood-Flow Restriction and High-Load Resistance Training on Neuromuscular Function and Muscle Geometry",
-    "authors": "Paul Ritsche, Romina Ledergerber, Eric Lichtenstein, Oliver Faude, Martin Keller",
-    "link": "https://doi.org/10.1249/mss.0000000000004218",
-    "date": "2026-12-01",
-    "journalZh": "《运动医学与科学》",
-    "titleZh": "低负荷血流受限和高负荷阻力训练对神经肌肉功能和肌肉几何形状的影响"
-  },
-  {
-    "journal": "Medicine & Science in Sports & Exercise",
-    "title": "How Does an Increase in Breast Mass Affect Running Economy, Exercise Induced Breast Pain and Running Biomechanics?",
-    "authors": "Celeste E. Coltman, Nicholas A. Brown, Cody Lindsay, Jocelyn Mara, Madeline J. Bennett, Brad Clark, Wayne A. Spratford, Isabel S. Moore",
-    "link": "https://doi.org/10.1249/mss.0000000000004223",
-    "date": "2026-12-01",
-    "journalZh": "《运动医学与科学》",
-    "titleZh": "乳房体积增大如何影响跑步经济性、运动性乳房疼痛和跑步生物力学？"
-  },
-  {
-    "journal": "Medicine & Science in Sports & Exercise",
-    "title": "Quadriceps Strength Testing Is Not the Most Critical Component in Return to Play Decision Making in Athletes Recovering from ACL Reconstruction: Response to Kelly et al",
-    "authors": "Vaibhavi Rathod, Robin M. Queen",
-    "link": "https://doi.org/10.1249/mss.0000000000004222",
-    "date": "2026-12-01",
-    "journalZh": "《运动医学与科学》",
-    "titleZh": "对于正在从前交叉韧带重建术中康复的运动员，股四头肌力量测试并不是重返赛场决策中最关键的因素：对Kelly等人文章的回应"
   },
   {
     "journal": "Journal of Sport and Health Science",
