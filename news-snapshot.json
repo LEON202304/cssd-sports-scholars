@@ -4,6 +4,33 @@
   "statusHint": "live",
   "items": [
     {
+      "journal": "Sports Medicine",
+      "title": "Comment on “Effects of Complex Training Versus Ballistic Training on Physical Fitness Abilities of Athletes and Healthy Individuals: A Systematic Review with Meta-analysis”",
+      "authors": "Gang Xu, Hongli Yu",
+      "link": "https://doi.org/10.1007/s40279-026-02595-1",
+      "date": "2026-12-10",
+      "journalZh": "《运动医学》",
+      "titleZh": "对“复合训练与弹振训练对运动员和健康个体体能能力的影响：一项系统综述与荟萃分析”的评论"
+    },
+    {
+      "journal": "Sports Medicine",
+      "title": "Response of Cell-Free miRNAs to Acute Exercise: A Systematic Review and Meta-Analysis",
+      "authors": "Kirstin MacGregor, Colin N. Moran, Sophie Broome, Patrick J. Owen, Séverine Lamon, Danielle Hiam",
+      "link": "https://doi.org/10.1007/s40279-026-02591-5",
+      "date": "2026-12-10",
+      "journalZh": "《运动医学》",
+      "titleZh": "无细胞miRNA对急性运动的反应：系统综述和荟萃分析"
+    },
+    {
+      "journal": "Sports Medicine",
+      "title": "Comment on: “A Systematic Review with Meta-analysis of the Association Between Changes in Muscle Strength and Clinical Outcome Changes in Patellofemoral Pain”: Trial-Arm Associations Are Not Participant-Level Associations",
+      "authors": "Jin Yan, Xixin Wang, Huishen Wu, Boyan Su",
+      "link": "https://doi.org/10.1007/s40279-026-02596-0",
+      "date": "2026-12-10",
+      "journalZh": "《运动医学》",
+      "titleZh": "对“关于肌肉力量变化与髌股疼痛临床结局变化之间关联的系统综述与荟萃分析”的评论：试验组关联并非参与者水平的关联"
+    },
+    {
       "journal": "Journal of Sports Sciences",
       "title": "Incidence of injuries in professional cycling: A systematic review and meta-analysis",
       "authors": "Yiping Zhao, Shuyi Nie, Peng Zhao, Jialin Wang, Zhoupeng Lu, Xinwen Cui, Hui Zou, Yuwei He, Meng Li",
@@ -20,24 +47,6 @@
       "date": "2026-12-08",
       "journalZh": "《英国运动医学杂志》",
       "titleZh": "通过设备测量的间歇性剧烈生活方式体力活动及其与不运动成年人失智症风险的相关性"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review",
-      "authors": "Jacob F. Remmert, Joshua C. Pelland, Zac P. Robinson, Seth R. Hinson, Michael C. Zourdos",
-      "link": "https://doi.org/10.1007/s40279-026-02590-6",
-      "date": "2026-12-08",
-      "journalZh": "《运动医学》",
-      "titleZh": "好事会不会太多？每次训练的训练量对肌肉肥大和力量影响的元回归分析：一项系统综述"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "The Effect of Training and Nutritional Interventions on Critical Speed and D′ and Their Associated Characteristics in Running: Systematic Review and Meta-analysis",
-      "authors": "Mitchell Anderson, Surendran Sabapathy, Blayne Arnold, Clint Bellenger, Joel Garrett, Phillip Bellinger",
-      "link": "https://doi.org/10.1007/s40279-026-02601-6",
-      "date": "2026-12-08",
-      "journalZh": "《运动医学》",
-      "titleZh": "训练和营养干预对临界速度和D′及其相关跑步特征的影响：系统综述和荟萃分析"
     },
     {
       "journal": "Medicine & Science in Sports & Exercise",
@@ -106,15 +115,6 @@
       "date": "2026-12-03",
       "journalZh": "《英国运动医学杂志》",
       "titleZh": "前一级男子橄榄球运动员的全因死亡率和特定疾病死亡率较低，但晚年神经退行性疾病死亡率较高：一项来自新西兰的全国性回顾性队列研究"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "Optimization of Health, Performance, and Resilience Across High-Performance Populations: A Cross-Domain Synthesis from the Courtside, Warside, Spaceside Symposium",
-      "authors": "Emily K. Woolf, Hannah E. Cabre, Adam C. Lowe, Lawrence G. Appelbaum, Shawn M. Arent, Louise M. Burke, Christopher Connaboy, Michael S. Goodson, Anthony C. Hackney, Vladimir Ivkovic, Stuart M. C. Lee, Brandon R. Macias, James P. McClung, Stefan M. Pasiakos, Kristin L. Popp, Lori L. Ploutz-Snyder, Susan E. Rapley, Scott Trappe, Heather C. M. Allaway, Alannah McKay, Neil Johannsen, Brian A. Irving, Felicia Chaisson, Kelsey A. Varzeas, Nicole Y. Wesley, Guillaume Spielmann, Tiffany M. Stewart",
-      "link": "https://doi.org/10.1007/s40279-026-02576-4",
-      "date": "2026-12-02",
-      "journalZh": "《运动医学》",
-      "titleZh": "高绩效人群的健康、表现和韧性优化：来自“球场、战场、太空”研讨会的跨领域综述"
     },
     {
       "journal": "Journal of Sport and Health Science",
