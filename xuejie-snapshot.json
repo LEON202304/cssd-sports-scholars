@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-11",
   "source": "cssd-xuejie-scraper",
   "statusHint": "live",
   "items": [
@@ -16,6 +16,13 @@
       "org": "山东体育学院",
       "date": "2026-12-18",
       "link": "https://www.sdpei.edu.cn/2026/1023/c1393a87390/page.htm"
+    },
+    {
+      "type": "event",
+      "title": "聆听榜样之声，解锁成长“参考答案”！——运动健康学院开展“一站式”学生社区榜样领航讲堂系列活动",
+      "org": "南京体育学院",
+      "date": "2026-12-11",
+      "link": "https://www.nsi.edu.cn/71/de/c2342a94686/page.htm"
     },
     {
       "type": "event",
@@ -177,13 +184,6 @@
       "org": "南京体育学院",
       "date": "2026-11-13",
       "link": "https://www.nsi.edu.cn/6e/c4/c2342a93892/page.htm"
-    },
-    {
-      "type": "meet",
-      "title": "我院教师参加中国世界近代现代史研究会世界近代史专业委员会2026年学术年会",
-      "org": "南京体育学院",
-      "date": "2026-11-12",
-      "link": "https://www.nsi.edu.cn/6e/a6/c2342a93862/page.htm"
     },
     {
       "type": "meet",
