@@ -32,7 +32,8 @@
     "authors": "Mascha Lenk, Selma Ben Gara, Birgit Wallmann-Sperlich, Claudia Löffler, Billy Sperlich",
     "link": "https://doi.org/10.1249/mss.0000000000004237",
     "date": "2026-12-10",
-    "journalZh": "《运动医学与科学》"
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "在业余健身的男性中，日常步数的变化调节了短期高强度间歇训练期间的心肺健康反应"
   },
   {
     "journal": "Journal of Sports Sciences",
@@ -40,7 +41,17 @@
     "authors": "Raki Kawama, Satoshi Mikata, Yuki Okuda, Kippei Sato, Katsuki Takahashi, Kojiro Ishii, Taku Wakahara",
     "link": "https://doi.org/10.1080/02640414.2026.2774432",
     "date": "2026-12-10",
-    "journalZh": "《体育科学杂志》"
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "股外侧肌的肌纤维类型和区域性肌大小在停止训练后的变化"
+  },
+  {
+    "journal": "Journal of Sports Sciences",
+    "title": "Inter-individual variability in local muscular endurance adaptations: Distinguishing training and cross-education effects from background variability",
+    "authors": "William B. Hammert, Jun Seob Song, Yujiro Yamada, Ryo Kataoka, Robert W. Sallberg, Enrique N. Moreno, Jeremy P. Loenneke",
+    "link": "https://doi.org/10.1080/02640414.2026.2773879",
+    "date": "2026-12-10",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "局部肌肉耐力适应的个体间差异：区分训练和交叉效应与背景差异"
   },
   {
     "journal": "Journal of Sports Sciences",
@@ -77,15 +88,6 @@
     "date": "2026-12-08",
     "journalZh": "《运动医学与科学》",
     "titleZh": "耐力间歇时长对力量和耐力适应性的影响（在混合训练中）"
-  },
-  {
-    "journal": "Journal of Sports Sciences",
-    "title": "Same skills, different stories: Product and process motor competence scores differentially relate to health-related outcomes in children",
-    "authors": "Ryan M. Hulteen, Larissa True, Rick Ferkel, Samuel W. Logan, Ryan S. Sacko, Ali Brian, Jacqueline D. Goodway, David F. Stodden",
-    "link": "https://doi.org/10.1080/02640414.2026.2774568",
-    "date": "2026-12-08",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "相同的技能，不同的故事：产品和过程运动能力得分与儿童健康相关结果存在差异性关联"
   },
   {
     "journal": "体育与科学",
@@ -143,7 +145,8 @@
     "authors": "",
     "link": "https://doi.org/10.1111/sms.70310",
     "date": "2026-12",
-    "journalZh": "《斯堪的纳维亚运动医学与科学杂志》"
+    "journalZh": "《斯堪的纳维亚运动医学与科学杂志》",
+    "titleZh": "问题信息"
   },
   {
     "journal": "Scandinavian Journal of Medicine & Science in Sports",
@@ -151,7 +154,8 @@
     "authors": "Simon Woergoetter, Julia Scharbert, Soran AminiAghdam, Christian Fink, Philipp Baumert, Maurice Mohr",
     "link": "https://doi.org/10.1111/sms.70413",
     "date": "2026-12",
-    "journalZh": "《斯堪的纳维亚运动医学与科学杂志》"
+    "journalZh": "《斯堪的纳维亚运动医学与科学杂志》",
+    "titleZh": "男性前交叉韧带重建和未受伤足球运动员生态增强单腿跳跃<scp>头球</scp>落地早期阶段的生物力学"
   },
   {
     "journal": "体育学刊",
