@@ -1,5 +1,23 @@
 [
   {
+    "journal": "Sports Medicine",
+    "title": "Children’s Rights, Safeguarding and Brain Health in Youth Sport: A Comment on ‘The Contact Conundrum’ by West et al.",
+    "authors": "Jack Hardwicke, Matthew P. Shaw",
+    "link": "https://doi.org/10.1007/s40279-026-02599-x",
+    "date": "2026-12-12",
+    "journalZh": "《运动医学》",
+    "titleZh": "青少年体育中的儿童权利、保障和大脑健康：对West等人撰写的《接触难题》的评论"
+  },
+  {
+    "journal": "Sports Medicine",
+    "title": "Beverage Composition and Post-exercise Fluid Retention: Evidence from a Rapid Review, Meta-analysis, and Meta-regression of Randomized Controlled Trials",
+    "authors": "Sajjad Rezaei, Holly Emmanuel, Habte Tadesse Likassa, Ding-Geng Chen, Lawrence E. Armstrong, Stavros A. Kavouras",
+    "link": "https://doi.org/10.1007/s40279-026-02581-7",
+    "date": "2026-12-12",
+    "journalZh": "《运动医学》",
+    "titleZh": "饮料成分与运动后体液潴留：来自随机对照试验的快速综述、荟萃分析和荟萃回归的证据"
+  },
+  {
     "journal": "Medicine & Science in Sports & Exercise",
     "title": "Corticospinal Tract Microstructure and 100-m Sprint Performance",
     "authors": "Koyo Mizuta, Nobuaki Mizuguchi, Takuya Ozawa, Ryota Hisai, Naohisa Hara, Yuika Tsukamoto, Ryunosuke Okanou, Takafumi Kitagawa, Rui Zou, Kaito Takabayashi, Wataru Uchida, Junko Kikuta, Akifumi Hagiwara, Shuhei Shibukawa, Jimmy Kim, Ko Yamanaka, Kotaro Muratomi, Kazuhiko Yamazaki, Hidefumi Waki, Koji Kamagata",
@@ -16,24 +34,6 @@
     "date": "2026-12-10",
     "journalZh": "《运动医学》",
     "titleZh": "对“复合训练与弹振训练对运动员和健康个体体能能力的影响：一项系统综述与荟萃分析”的评论"
-  },
-  {
-    "journal": "Sports Medicine",
-    "title": "Response of Cell-Free miRNAs to Acute Exercise: A Systematic Review and Meta-Analysis",
-    "authors": "Kirstin MacGregor, Colin N. Moran, Sophie Broome, Patrick J. Owen, Séverine Lamon, Danielle Hiam",
-    "link": "https://doi.org/10.1007/s40279-026-02591-5",
-    "date": "2026-12-10",
-    "journalZh": "《运动医学》",
-    "titleZh": "无细胞miRNA对急性运动的反应：系统综述和荟萃分析"
-  },
-  {
-    "journal": "Sports Medicine",
-    "title": "Comment on: “A Systematic Review with Meta-analysis of the Association Between Changes in Muscle Strength and Clinical Outcome Changes in Patellofemoral Pain”: Trial-Arm Associations Are Not Participant-Level Associations",
-    "authors": "Jin Yan, Xixin Wang, Huishen Wu, Boyan Su",
-    "link": "https://doi.org/10.1007/s40279-026-02596-0",
-    "date": "2026-12-10",
-    "journalZh": "《运动医学》",
-    "titleZh": "对“关于肌肉力量变化与髌股疼痛临床结局变化之间关联的系统综述与荟萃分析”的评论：试验组关联并非参与者水平的关联"
   },
   {
     "journal": "Medicine & Science in Sports & Exercise",
@@ -123,21 +123,21 @@
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
-    "date": "2026-12",
-    "journalZh": "《运动与健康科学》",
-    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
-  },
-  {
-    "journal": "Journal of Sport and Health Science",
     "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
     "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
     "link": "https://doi.org/10.1016/j.jshs.2026.101136",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
     "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+  },
+  {
+    "journal": "Journal of Sport and Health Science",
+    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
+    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+    "date": "2026-12",
+    "journalZh": "《运动与健康科学》",
+    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
   },
   {
     "journal": "Scandinavian Journal of Medicine & Science in Sports",
