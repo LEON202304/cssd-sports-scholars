@@ -1,8 +1,17 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "Corticospinal Tract Microstructure and 100-m Sprint Performance",
+      "authors": "Koyo Mizuta, Nobuaki Mizuguchi, Takuya Ozawa, Ryota Hisai, Naohisa Hara, Yuika Tsukamoto, Ryunosuke Okanou, Takafumi Kitagawa, Rui Zou, Kaito Takabayashi, Wataru Uchida, Junko Kikuta, Akifumi Hagiwara, Shuhei Shibukawa, Jimmy Kim, Ko Yamanaka, Kotaro Muratomi, Kazuhiko Yamazaki, Hidefumi Waki, Koji Kamagata",
+      "link": "https://doi.org/10.1249/mss.0000000000004227",
+      "date": "2026-12-11",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "皮质脊髓束微观结构与100米短跑成绩"
+    },
     {
       "journal": "Sports Medicine",
       "title": "Comment on “Effects of Complex Training Versus Ballistic Training on Physical Fitness Abilities of Athletes and Healthy Individuals: A Systematic Review with Meta-analysis”",
@@ -83,15 +92,6 @@
       "date": "2026-12-08",
       "journalZh": "《运动医学与科学》",
       "titleZh": "分子、奖牌和医学：通过运动和技术最大限度地发挥人类潜力。约瑟夫·B·沃尔夫纪念讲座"
-    },
-    {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Effects of Endurance Interval Duration on Strength and Endurance Adaptations During Concurrent Training",
-      "authors": "Rafael Tundidor-Duque, Irineu Loturco, Jose Antonio Paéz-Maldonado, Iván Asín-Izquierdo, Carmen Marquez-Gonzalez, Juan Sánchez-Valdepeñas, Pedro J Cornejo-Daza, Lucas A Pereira, Eduardo Sáez de Villarreal, Francisco Bandera-Campos, Jesús G. Pallarés, Fernando Pareja-Blanco",
-      "link": "https://doi.org/10.1249/mss.0000000000004228",
-      "date": "2026-12-08",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "耐力间歇时长对力量和耐力适应性的影响（在混合训练中）"
     },
     {
       "journal": "体育与科学",
