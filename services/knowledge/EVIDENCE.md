@@ -1,0 +1,2 @@
+# Evidence retrieval V0.4 foundation
+The local catalog is restricted to reviewed, licensed metadata. The evidencePage function returns deterministic paginated metadata, not full-text findings. No IMA search response is published directly. No model-generated claims, effect sizes or citations to unread full text. Integration with an authenticated analysis service requires explicit analysis rights and verified passages. The public site remains unchanged. The live inventory and content-search probe are independent of this catalog and must be validated before further integration.
