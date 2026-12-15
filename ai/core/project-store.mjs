@@ -1,0 +1,4 @@
+export const KEY='sportmind.projects.v1';
+export function validate(rows){if(!Array.isArray(rows)||rows.length>1000)throw Error('Invalid project list');const ids=new Set();for(const p of rows){if(!p||typeof p.id!=='string'||ids.has(p.id)||typeof p.title!=='string'||!p.title.trim()||p.title.length>200||typeof p.question!=='string'||p.question.length>4000||!['planned','active','done'].includes(p.status)||typeof p.notes!=='string'||p.notes.length>20000)throw Error('Invalid project record');ids.add(p.id)}return rows.map(({id,title,question,status,notes})=>({id,title,question,status,notes}));}
+export function store(storage){return {load(){return validate(JSON.parse(storage.getItem(KEY)||'[]'))},save(rows){const clean=validate(rows);storage.setItem(KEY,JSON.stringify(clean));return clean}}}
+export function createProject(title,question,id){return validate([{id,title:title.trim(),question,status:'planned',notes:''}])[0]}
