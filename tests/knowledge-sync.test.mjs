@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {walk,buildCatalog} from '../services/knowledge/sync.mjs';
+test('empty paginated directory and nested folder traversal',async()=>{const calls=[];const s=await walk({listItems:async(c,f)=>{calls.push([c,f]);return f?{knowledge_list:[],is_end:true}:c?{knowledge_list:[],is_end:true}:{knowledge_list:[{media_id:'folder-test',media_type:99}],is_end:false,next_cursor:'next'}}});assert.equal(s.items.length,0);assert.equal(s.audit.pages,3);assert.deepEqual(calls,[['',''],['next',''],['','folder-test']])});
+test('cursor loop fails closed',async()=>{await assert.rejects(walk({listItems:async()=>({knowledge_list:[],is_end:false,next_cursor:'repeat'})}),/CURSOR_LOOP/)});
+test('empty review registry publishes nothing',()=>{assert.deepEqual(buildCatalog({items:[],audit:{}},[]).catalog,[]);assert.throws(()=>buildCatalog({items:[],audit:{}},[{},{}]))});
+test('unreviewed directory item cannot publish',()=>{const s={items:[{id:'test-only',title:null}],audit:{}};assert.deepEqual(buildCatalog(s,[{id:'test-only'}]).catalog,[])});
