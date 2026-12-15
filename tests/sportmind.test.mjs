@@ -5,3 +5,6 @@ test('audit detects observed error patterns',()=>{const r=audit([{id:1,n:'A',fun
 
 import {summarize,filterProjects} from '../ai/core/project-view.mjs';
 test('workspace summary and combined filters preserve records',()=>{const rows=[createProject('Ａ','运动','1'),{...createProject('B','健康','2'),status:'active',notes:'证据'}];assert.deepEqual(summarize(rows),{total:2,planned:1,active:1,done:0});assert.deepEqual(filterProjects(rows,'a','planned'),[rows[0]]);assert.deepEqual(filterProjects(rows,'证据','active'),[rows[1]]);assert.equal(filterProjects(rows,'证据','done').length,0);assert.equal(rows.length,2)});
+
+import {searchScholars,scholarCSV} from '../ai/core/scholar-search.mjs';
+test('scholar filters, pagination and safe CSV',()=>{const rows=[{n:'TEST A',institution:'U',r:'运动健康'},{n:'TEST B',institution:'V',r:'运动健康'}];assert.equal(searchScholars(rows,{q:'运动 健康',institution:'U'}).total,1);assert.equal(searchScholars(rows,{limit:1}).next,1);assert.throws(()=>searchScholars(rows,{limit:0}));assert.ok(scholarCSV([{n:'=1+1'}]).includes(`"'=1+1"`));assert.equal(rows.length,2)});
