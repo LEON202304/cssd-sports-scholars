@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node --test tests/knowledge.test.mjs tests/knowledge-sync.test.mjs
+      - run: node --test tests/knowledge.test.mjs tests/knowledge-sync.test.mjs tests/knowledge-evidence.test.mjs
       - run: node --check knowledge/search.mjs
       - run: node --check services/knowledge/server.mjs
       - run: node --check services/knowledge/sync-cli.mjs
