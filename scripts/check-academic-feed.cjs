@@ -41,9 +41,15 @@ assert.equal(feed.homeLimit, 8, 'Homepage shows eight rows');
 const seminarTitle = '体育标准化发展研讨会将于11月27日至29日在成都举行，报名截止11月24日';
 const standardsTitle = '学会与中国通信标准化协会联合立项运动健康数据三项团体标准';
 const officialTitle = '中国体育科学学会标准化工作委员会关于举办2026年体育标准化发展研讨会的通知';
-const autoOnly = feed.normalize(autoSources);
-assert.equal(autoOnly.filter(r => r.url === 'https://www.csss.cn/a2423.html').length, 1, 'Automatic source still contains a2423');
-assert.equal(autoOnly.find(r => r.url === 'https://www.csss.cn/a2423.html').title, officialTitle);
+// Rolling snapshots may legitimately expire historical records. Exercise the
+// collision deterministically using the historical official title fixture.
+const collision = {kind:'daily',data:{items:[{title:officialTitle,link:'https://www.csss.cn/a2423.html',date:'2026-11-09'}]}};
+const autoOnly = feed.normalize([collision]);
+assert.equal(autoOnly.filter(r => r.url === 'https://www.csss.cn/a2423.html').length, 1);
+assert.equal(autoOnly[0].title, officialTitle);
+const collisionMerged = feed.normalize([curated,collision]).filter(r=>r.url==='https://www.csss.cn/a2423.html');
+assert.equal(collisionMerged.length,1);
+assert.equal(collisionMerged[0].title,seminarTitle);
 const byLink = (url) => curated.data.items.find(i => i.link === url);
 const seminar = actual.filter(r => r.url === 'https://www.csss.cn/a2423.html');
 assert.equal(seminar.length, 1, 'Merged feed keeps a single a2423');

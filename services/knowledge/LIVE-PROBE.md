@@ -1,0 +1,2 @@
+# Private IMA connection
+The first live probe authenticated and returned 16 addable bases. No target inventory was read. Set repository secret IMA_KNOWLEDGE_BASE_ID to the exact ID of the intended base, obtained from its official IMA share or management interface. Do not publish names, IDs or contents. The probe requires explicit selection, checks membership in the returned list, and emits aggregate counts only. If the base is not listed, verify permissions privately. No public full-text service is enabled.
