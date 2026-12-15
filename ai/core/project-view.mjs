@@ -1,0 +1,2 @@
+export function summarize(rows){const out={total:rows.length,planned:0,active:0,done:0};for(const p of rows)if(['planned','active','done'].includes(p.status))out[p.status]++;return out}
+export function filterProjects(rows,query='',status='all'){const norm=s=>String(s??'').normalize('NFKC').toLowerCase();const q=norm(query).trim();return rows.filter(p=>(status==='all'||p.status===status)&&[p.title,p.question,p.notes].some(s=>norm(s).includes(q)))}
