@@ -1,8 +1,44 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "For Resistance Training-Induced “Whole” Muscle Growth Ultrasound Muscle Thickness Is a Poor Index of Criterion Magnetic Resonance Imaging Measures",
+      "authors": "Thomas G. Balshaw, Mark P. Funnell, Emmet J. McDermott, Thomas M. Maden-Wilkinson, Lewis J. James, Jonathan P. Folland",
+      "link": "https://doi.org/10.1249/mss.0000000000004239",
+      "date": "2026-12-14",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "对于阻力训练诱导的“整体”肌肉生长，超声肌肉厚度是磁共振成像测量标准的较差指标"
+    },
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "Ultrasound Muscle Thickness and MRI Derived Measures of Muscle Growth: Different Dimensions, Different Inferences",
+      "authors": "Eduardo O. De Souza, Alysson Enes, Witalo Kassiano, Ronei S. Pinto, Cleiton A. Libardi, Carlos Ugrinowitsch",
+      "link": "https://doi.org/10.1249/mss.0000000000004240",
+      "date": "2026-12-14",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "超声肌肉厚度和 MRI 得出的肌肉生长测量值：不同的维度，不同的推论"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Is baseball pitch recognition the same in virtual reality as the real-world?",
+      "authors": "Lachlan Winter, David P. Broadbent, Aaron Fox, Danielle Trowell, Robert G. Crowther, Lyndell Bruce",
+      "link": "https://doi.org/10.1080/02640414.2026.2775736",
+      "date": "2026-12-14",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "虚拟现实中的棒球投球识别与现实世界中的是否相同？"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "An investigation of a self-determination theory based model of life skills development in youth sports",
+      "authors": "Gabriel Lucas Morais Freire, Lenamar Fiorese, Lorcan Donal Cronin, José Roberto Andrade Do Nascimento Junior",
+      "link": "https://doi.org/10.1080/02640414.2026.2775095",
+      "date": "2026-12-14",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "对基于自我决定理论的青少年体育生活技能发展模型的调查"
+    },
     {
       "journal": "Journal of Sports Sciences",
       "title": "Dietary supplement use, beliefs and doping: The moderating role of moral disengagement",
@@ -11,15 +47,6 @@
       "date": "2026-12-13",
       "journalZh": "《体育科学杂志》",
       "titleZh": "膳食补充剂的使用、信念与兴奋剂：道德脱离的中介作用"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Effects of cognitive-motor training in virtual reality on anticipatory brain functions and balance of professional dancers",
-      "authors": "Andrea Casella, Cora Gasparotti, Camilla Panacci, Luca Boccacci, Margherita Filosa, Merve Aydin, Suomi Sciaretta, Natalie Ferrulli, Pietrobruno Fierli, Francesco Di Russo",
-      "link": "https://doi.org/10.1080/02640414.2026.2773888",
-      "date": "2026-12-13",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "虚拟现实认知-运动训练对专业舞者预期性脑功能和平衡能力的影响"
     },
     {
       "journal": "Sports Medicine",
@@ -58,24 +85,6 @@
       "titleZh": "对“复合训练与弹振训练对运动员和健康个体体能能力的影响：一项系统综述与荟萃分析”的评论"
     },
     {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Changes in Daily Steps Modulate Cardiorespiratory Fitness Responses During Short-Term High-Intensity Interval Training in Recreationally Trained Men",
-      "authors": "Mascha Lenk, Selma Ben Gara, Birgit Wallmann-Sperlich, Claudia Löffler, Billy Sperlich",
-      "link": "https://doi.org/10.1249/mss.0000000000004237",
-      "date": "2026-12-10",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "在业余健身的男性中，日常步数的变化调节了短期高强度间歇训练期间的心肺健康反应"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Muscle fiber typology and regional muscle size change of the vastus lateralis to detraining",
-      "authors": "Raki Kawama, Satoshi Mikata, Yuki Okuda, Kippei Sato, Katsuki Takahashi, Kojiro Ishii, Taku Wakahara",
-      "link": "https://doi.org/10.1080/02640414.2026.2774432",
-      "date": "2026-12-10",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "股外侧肌的肌纤维类型和区域性肌大小在停止训练后的变化"
-    },
-    {
       "journal": "British Journal of Sports Medicine",
       "title": "Device-measured vigorous intermittent lifestyle physical activity and its association with dementia risk among non-exercising adults",
       "authors": "Chenlu Hong, Collin Sakal, Xinyue Li, Yanan Luo",
@@ -83,15 +92,6 @@
       "date": "2026-12-08",
       "journalZh": "《英国运动医学杂志》",
       "titleZh": "通过设备测量的间歇性剧烈生活方式体力活动及其与不运动成年人失智症风险的相关性"
-    },
-    {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Molecules, Medals, and Medicine: Maximizing Human Potential Through Exercise and Technology. The Joseph B. Wolffe Memorial Lecture",
-      "authors": "John A. Hawley",
-      "link": "https://doi.org/10.1249/mss.0000000000004225",
-      "date": "2026-12-08",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "分子、奖牌和医学：通过运动和技术最大限度地发挥人类潜力。约瑟夫·B·沃尔夫纪念讲座"
     },
     {
       "journal": "体育与科学",
@@ -127,21 +127,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-      "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-      "link": "https://doi.org/10.1016/j.jshs.2025.101098",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
       "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
       "link": "https://doi.org/10.1016/j.jshs.2026.101136",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+      "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
+      "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
