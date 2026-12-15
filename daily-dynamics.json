@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
@@ -18,6 +18,14 @@
       "title": "2026年体育文化与社会学学术研讨会征文通知 时间：—20日 地点：泰山学院",
       "date": "2026-12-18",
       "link": "https://www.sdpei.edu.cn/2026/1023/c1393a87390/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "北京体育大学",
+      "section": "通知公告",
+      "title": "北京体育大学校园自行车修理场地招租公告",
+      "date": "2026-12-15",
+      "link": "https://www.bsu.edu.cn/tzgg/ba8e923b81e94632ab575c3db0ad7810.htm"
     },
     {
       "cat": "院校",
@@ -474,14 +482,6 @@
       "title": "北京体育大学学生公寓用电智能管理系统维保服务项目比选公告",
       "date": "2026-10-26",
       "link": "https://www.bsu.edu.cn/tzgg/3a9a3972b29f4c14b6a7f70c3f6f2902.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "北京体育大学",
-      "section": "通知公告",
-      "title": "北京体育大学后勤管理处扫路车采购项目​询价公告",
-      "date": "2026-10-09",
-      "link": "https://www.bsu.edu.cn/tzgg/ea12d312ceba4fa487ab993f481b2fcd.htm"
     },
     {
       "cat": "期刊",

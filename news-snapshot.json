@@ -1,8 +1,26 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Acute effects of a 30-second maximal sit-to-stand task on postural control across postural conditions in older adults: An exploratory randomized controlled trial",
+      "authors": "Shuqi Jia, Giuseppe De Vito, Roberta Forte, Feng Ding, Xiaochen Ma, Chen Wei, Xing Wang, Yanjun Wu",
+      "link": "https://doi.org/10.1080/02640414.2026.2777959",
+      "date": "2026-12-15",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "30秒最大强度坐姿到站姿动作对老年人不同姿势条件下姿势控制的急性影响：一项探索性随机对照试验"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Behavioral and electromyographic evidence of force priming through task-congruent motor imagery",
+      "authors": "Éric Piveteau, Aymeric Guillot, Robin Souron, Mathilde Clabaut, Pascal Chabaud, Franck Di Rienzo",
+      "link": "https://doi.org/10.1080/02640414.2026.2775124",
+      "date": "2026-12-15",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "通过任务一致性运动想象实现力量启动的行为和肌电图证据"
+    },
     {
       "journal": "Medicine & Science in Sports & Exercise",
       "title": "For Resistance Training-Induced “Whole” Muscle Growth Ultrasound Muscle Thickness Is a Poor Index of Criterion Magnetic Resonance Imaging Measures",
@@ -29,24 +47,6 @@
       "date": "2026-12-14",
       "journalZh": "《体育科学杂志》",
       "titleZh": "虚拟现实中的棒球投球识别与现实世界中的是否相同？"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "An investigation of a self-determination theory based model of life skills development in youth sports",
-      "authors": "Gabriel Lucas Morais Freire, Lenamar Fiorese, Lorcan Donal Cronin, José Roberto Andrade Do Nascimento Junior",
-      "link": "https://doi.org/10.1080/02640414.2026.2775095",
-      "date": "2026-12-14",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "对基于自我决定理论的青少年体育生活技能发展模型的调查"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Dietary supplement use, beliefs and doping: The moderating role of moral disengagement",
-      "authors": "Yuka Murofushi, Philip Hurst",
-      "link": "https://doi.org/10.1080/02640414.2026.2774616",
-      "date": "2026-12-13",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "膳食补充剂的使用、信念与兴奋剂：道德脱离的中介作用"
     },
     {
       "journal": "Sports Medicine",
@@ -127,21 +127,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
-      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
-      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
       "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
       "link": "https://doi.org/10.1016/j.jshs.2025.101098",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
+      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
+      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
