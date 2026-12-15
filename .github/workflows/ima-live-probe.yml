@@ -1,0 +1,26 @@
+name: IMA private read-only probe
+on:
+  push:
+    branches: ['feature/sportmind-ai-v2']
+    paths: ['services/knowledge/live-probe.mjs', '.github/workflows/ima-live-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/feature/sportmind-ai-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Read-only IMA aggregate probe
+        env:
+          IMA_OPENAPI_CLIENTID: ${{ secrets.IMA_OPENAPI_CLIENTID }}
+          IMA_OPENAPI_APIKEY: ${{ secrets.IMA_OPENAPI_APIKEY }}
+          IMA_KNOWLEDGE_BASE_ID: ${{ secrets.IMA_KNOWLEDGE_BASE_ID }}
+        run: node services/knowledge/live-probe.mjs
