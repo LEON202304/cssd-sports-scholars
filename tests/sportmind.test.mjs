@@ -8,3 +8,6 @@ test('workspace summary and combined filters preserve records',()=>{const rows=[
 
 import {searchScholars,scholarCSV} from '../ai/core/scholar-search.mjs';
 test('scholar filters, pagination and safe CSV',()=>{const rows=[{n:'TEST A',institution:'U',r:'运动健康'},{n:'TEST B',institution:'V',r:'运动健康'}];assert.equal(searchScholars(rows,{q:'运动 健康',institution:'U'}).total,1);assert.equal(searchScholars(rows,{limit:1}).next,1);assert.throws(()=>searchScholars(rows,{limit:0}));assert.ok(scholarCSV([{n:'=1+1'}]).includes(`"'=1+1"`));assert.equal(rows.length,2)});
+
+import {readFileSync} from 'node:fs';import {parseGrants,filterGrants,counts,grantsCSV} from '../ai/core/grants.mjs';
+test('grant source parsing and filtered totals',()=>{const a=parseGrants(readFileSync(new URL('../nssf2026.html',import.meta.url),'utf8'),'国家社科基金');const b=parseGrants(readFileSync(new URL('../nse2026.html',import.meta.url),'utf8'),'全国教育科学规划');assert.ok(a.length>0&&b.length>0);assert.equal(filterGrants([...a,...b],{source:'全国教育科学规划'}).length,b.length);assert.equal(counts(a,'cat').reduce((s,x)=>s+x[1],0),a.length);assert.throws(()=>parseGrants('','x'));assert.ok(grantsCSV(b).includes('公示序号'))});
