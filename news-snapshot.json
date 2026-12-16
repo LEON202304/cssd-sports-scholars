@@ -4,6 +4,15 @@
   "statusHint": "live",
   "items": [
     {
+      "journal": "Sports Medicine",
+      "title": "An Evolutionary Perspective on Relative Energy Deficiency in Sport (REDs)",
+      "authors": "Alexandra R. Harris, Trent Stellingwerff, Kathryn E. Ackerman, Louise M. Burke, Daniel E. Lieberman",
+      "link": "https://doi.org/10.1007/s40279-026-02602-5",
+      "date": "2026-12-15",
+      "journalZh": "《运动医学》",
+      "titleZh": "从进化角度看待运动性相对能量不足（REDs）"
+    },
+    {
       "journal": "Journal of Sports Sciences",
       "title": "Acute effects of a 30-second maximal sit-to-stand task on postural control across postural conditions in older adults: An exploratory randomized controlled trial",
       "authors": "Shuqi Jia, Giuseppe De Vito, Roberta Forte, Feng Ding, Xiaochen Ma, Chen Wei, Xing Wang, Yanjun Wu",
@@ -76,15 +85,6 @@
       "titleZh": "皮质脊髓束微观结构与100米短跑成绩"
     },
     {
-      "journal": "Sports Medicine",
-      "title": "Comment on “Effects of Complex Training Versus Ballistic Training on Physical Fitness Abilities of Athletes and Healthy Individuals: A Systematic Review with Meta-analysis”",
-      "authors": "Gang Xu, Hongli Yu",
-      "link": "https://doi.org/10.1007/s40279-026-02595-1",
-      "date": "2026-12-10",
-      "journalZh": "《运动医学》",
-      "titleZh": "对“复合训练与弹振训练对运动员和健康个体体能能力的影响：一项系统综述与荟萃分析”的评论"
-    },
-    {
       "journal": "British Journal of Sports Medicine",
       "title": "Device-measured vigorous intermittent lifestyle physical activity and its association with dementia risk among non-exercising adults",
       "authors": "Chenlu Hong, Collin Sakal, Xinyue Li, Yanan Luo",
@@ -127,21 +127,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-      "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-      "link": "https://doi.org/10.1016/j.jshs.2025.101098",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
       "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
       "link": "https://doi.org/10.1016/j.jshs.2026.101136",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+      "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
+      "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
