@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
@@ -26,6 +26,14 @@
       "title": "哈尔滨体育学院尚志校区劳动派遣人员公开招聘面试成绩公示",
       "date": "2026-12-16",
       "link": "https://www.hrbipe.edu.cn/info/1046/8823.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "工程验收公示（清远校区（筹）教学训练场馆防水补漏修缮工程）",
+      "date": "2026-12-16",
+      "link": "http://www.gzsport.edu.cn:80/info/18539"
     },
     {
       "cat": "院校",
@@ -229,14 +237,6 @@
     },
     {
       "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 冠军！广体男足八战全胜问鼎第二届全国高校足球运动专业联赛",
-      "date": "2026-12-12",
-      "link": "https://mp.weixin.qq.com/s/zFaHObnkQMcJCycU4zGc9Q"
-    },
-    {
-      "cat": "院校",
       "source": "沈阳体育学院",
       "section": "学校主页",
       "title": "研途送暖 为梦护航——武术与舞蹈学院召开2023级考研学生慰问会议",
@@ -255,9 +255,9 @@
       "cat": "院校",
       "source": "广州体育学院",
       "section": "广体要闻",
-      "title": "▸ 广州体育学院连续承办三期梅州市中小学 体育教师中国足协教练员培训班",
-      "date": "2026-12-11",
-      "link": "http://news.gzsport.edu.cn:80/info/18529"
+      "title": "▸ 冠军！广体男足八战全胜问鼎第二届全国高校足球运动专业联赛",
+      "date": "2026-12-12",
+      "link": "https://mp.weixin.qq.com/s/zFaHObnkQMcJCycU4zGc9Q"
     },
     {
       "cat": "院校",
