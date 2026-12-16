@@ -5,6 +5,24 @@
   "items": [
     {
       "journal": "Sports Medicine",
+      "title": "State of the Science on Elite Women Athletes: A Scoping Review",
+      "authors": "Christy Glass, Niki Konstantinides, Sean Watford, Catherine Creager, Kendra R. Becker, Sade Iriah, Alicia Whittington, Jo Trigilio, Anne Blashke, Jesse Shircliff, Dana Golden, Cindy J. Chang, Kristin L. Popp, Kristy B. Arbogast, Kay Crossley, Fiona Wilson, Kathryn E. Ackerman, Aaron L. Baggish, Rachel Grashow",
+      "link": "https://doi.org/10.1007/s40279-026-02567-5",
+      "date": "2026-12-16",
+      "journalZh": "《运动医学》",
+      "titleZh": "精英女运动员的科学现状：范围综述"
+    },
+    {
+      "journal": "Sports Medicine",
+      "title": "Mental Health in Distance Runners: A Systematic Review",
+      "authors": "Mabliny Thuany, Mayara Silva, Kayo Carvalho, Beat Knechtle, Claudio Andre Barbora de Lira, Miguel Ángel Rosety Rodríguez, Gabriela Souza de Vasconcelos, Volker Scheer",
+      "link": "https://doi.org/10.1007/s40279-026-02603-4",
+      "date": "2026-12-16",
+      "journalZh": "《运动医学》",
+      "titleZh": "长跑运动员的心理健康：系统综述"
+    },
+    {
+      "journal": "Sports Medicine",
       "title": "An Evolutionary Perspective on Relative Energy Deficiency in Sport (REDs)",
       "authors": "Alexandra R. Harris, Trent Stellingwerff, Kathryn E. Ackerman, Louise M. Burke, Daniel E. Lieberman",
       "link": "https://doi.org/10.1007/s40279-026-02602-5",
@@ -31,6 +49,15 @@
       "titleZh": "通过任务一致性运动想象实现力量启动的行为和肌电图证据"
     },
     {
+      "journal": "Journal of Sports Sciences",
+      "title": "Improved post-exercise recovery/performance following whole-body heat exposure compared to cryotherapy in trained endurance athletes",
+      "authors": "Yohan Rousse, Francis Degache, Sebastien Racinais, Thomas Rupp",
+      "link": "https://doi.org/10.1080/02640414.2026.2773926",
+      "date": "2026-12-15",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "与冷疗相比，经过训练的耐力运动员在全身热暴露后，运动后的恢复/表现得到改善"
+    },
+    {
       "journal": "Medicine & Science in Sports & Exercise",
       "title": "For Resistance Training-Induced “Whole” Muscle Growth Ultrasound Muscle Thickness Is a Poor Index of Criterion Magnetic Resonance Imaging Measures",
       "authors": "Thomas G. Balshaw, Mark P. Funnell, Emmet J. McDermott, Thomas M. Maden-Wilkinson, Lewis J. James, Jonathan P. Folland",
@@ -47,33 +74,6 @@
       "date": "2026-12-14",
       "journalZh": "《运动医学与科学》",
       "titleZh": "超声肌肉厚度和 MRI 得出的肌肉生长测量值：不同的维度，不同的推论"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Is baseball pitch recognition the same in virtual reality as the real-world?",
-      "authors": "Lachlan Winter, David P. Broadbent, Aaron Fox, Danielle Trowell, Robert G. Crowther, Lyndell Bruce",
-      "link": "https://doi.org/10.1080/02640414.2026.2775736",
-      "date": "2026-12-14",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "虚拟现实中的棒球投球识别与现实世界中的是否相同？"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "Children’s Rights, Safeguarding and Brain Health in Youth Sport: A Comment on ‘The Contact Conundrum’ by West et al.",
-      "authors": "Jack Hardwicke, Matthew P. Shaw",
-      "link": "https://doi.org/10.1007/s40279-026-02599-x",
-      "date": "2026-12-12",
-      "journalZh": "《运动医学》",
-      "titleZh": "青少年体育中的儿童权利、保障和大脑健康：对West等人撰写的《接触难题》的评论"
-    },
-    {
-      "journal": "Sports Medicine",
-      "title": "Beverage Composition and Post-exercise Fluid Retention: Evidence from a Rapid Review, Meta-analysis, and Meta-regression of Randomized Controlled Trials",
-      "authors": "Sajjad Rezaei, Holly Emmanuel, Habte Tadesse Likassa, Ding-Geng Chen, Lawrence E. Armstrong, Stavros A. Kavouras",
-      "link": "https://doi.org/10.1007/s40279-026-02581-7",
-      "date": "2026-12-12",
-      "journalZh": "《运动医学》",
-      "titleZh": "饮料成分与运动后体液潴留：来自随机对照试验的快速综述、荟萃分析和荟萃回归的证据"
     },
     {
       "journal": "Medicine & Science in Sports & Exercise",
