@@ -21,6 +21,54 @@
     },
     {
       "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "《中华民族共同体概论》课程开展VR实践教学活动",
+      "date": "2026-12-17",
+      "link": "https://www.nsi.edu.cn/72/3a/c2342a94778/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "关于公示我校交流团赴澳门交流访问相关情况的通知",
+      "date": "2026-12-17",
+      "link": "http://www.gzsport.edu.cn:80/info/18541"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "工程验收公示(清远校区（筹）9号学生宿舍修缮工程)",
+      "date": "2026-12-17",
+      "link": "http://www.gzsport.edu.cn:80/info/18540"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "大型图文工作站采购项目成交公告",
+      "date": "2026-12-16",
+      "link": "https://www.nsi.edu.cn/72/2f/c2349a94767/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "综四教室信息化设备改造采购项目流标公告",
+      "date": "2026-12-16",
+      "link": "https://www.nsi.edu.cn/72/32/c2349a94770/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "乒乓球队按摩仪采购项目成交公告",
+      "date": "2026-12-16",
+      "link": "https://www.nsi.edu.cn/72/30/c2349a94768/page.htm"
+    },
+    {
+      "cat": "院校",
       "source": "哈尔滨体育学院",
       "section": "通知公告",
       "title": "哈尔滨体育学院尚志校区劳动派遣人员公开招聘面试成绩公示",
@@ -93,35 +141,19 @@
     },
     {
       "cat": "院校",
+      "source": "南京体育学院",
+      "section": "通知公告",
+      "title": "南京体育学院智慧校友综合服务平台功能升级拓展采购项目流标公告",
+      "date": "2026-12-16",
+      "link": "https://www.nsi.edu.cn/72/31/c2349a94769/page.htm"
+    },
+    {
+      "cat": "院校",
       "source": "北京体育大学",
       "section": "通知公告",
       "title": "北京体育大学校园自行车修理场地招租公告",
       "date": "2026-12-15",
       "link": "https://www.bsu.edu.cn/tzgg/ba8e923b81e94632ab575c3db0ad7810.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "运动训练学院组织教师收看“教育家精神在江苏”暨省教育厅“青年学堂”全省巡讲活动",
-      "date": "2026-12-15",
-      "link": "https://www.nsi.edu.cn/72/1c/c2342a94748/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "马克思主义学院教师参加运动训练学院课程思政教学沙龙",
-      "date": "2026-12-15",
-      "link": "https://www.nsi.edu.cn/72/14/c2342a94740/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "乒羽学院党总支召开巡察反馈会",
-      "date": "2026-12-15",
-      "link": "https://www.nsi.edu.cn/72/12/c2347a94738/page.htm"
     },
     {
       "cat": "院校",
@@ -181,27 +213,11 @@
     },
     {
       "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "“勿忘历史 强体报国” 击剑学院开展国家公祭日主题微党课学习活动",
-      "date": "2026-12-14",
-      "link": "https://www.nsi.edu.cn/72/11/c2343a94737/page.htm"
-    },
-    {
-      "cat": "院校",
       "source": "哈尔滨体育学院",
       "section": "学校主页",
       "title": "廉韵随歌舞 清风育青年——体育艺术学院关工委廉洁红歌主题文艺活动顺利举办",
       "date": "2026-12-14",
       "link": "https://www.hrbipe.edu.cn/info/1050/8818.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "公告栏",
-      "title": "宣传部岭南博物馆非遗数字化展示系统项目验收公示",
-      "date": "2026-12-14",
-      "link": "http://www.gzsport.edu.cn:80/info/18532"
     },
     {
       "cat": "院校",
@@ -221,6 +237,14 @@
     },
     {
       "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "宣传部岭南博物馆非遗数字化展示系统项目验收公示",
+      "date": "2026-12-14",
+      "link": "http://www.gzsport.edu.cn:80/info/18532"
+    },
+    {
+      "cat": "院校",
       "source": "西安体育学院",
       "section": "学校主页",
       "title": "我校获批2026批西安市科技创新智库 本网讯 近日，2026批西安市科技创新智库认定工作公示结束。依据《西安市科技计划项目管理办法》和《西安市科技创新智库管理办法》等相关规定，经公开征集、专家论证、会议研究和公示等环节（公示于12月13日结束），西安市科技局认定2026批西安市科技创新智库共37个。西安体育学院运动休闲与管理学院申报的智库获批立项，这是我校首次获批西安市科技创新智库平台。此次获批的智库由张恩利教授担任负责人，杨涛教授担任首席专家，依托西安体育学院运动休闲与管理学院建设，...",
@@ -229,35 +253,11 @@
     },
     {
       "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 学校举行学习贯彻党的二十届五中全会精神宣讲报告会 校长胡敏作专题宣讲",
-      "date": "2026-12-12",
-      "link": "http://news.gzsport.edu.cn:80/info/18528"
-    },
-    {
-      "cat": "院校",
       "source": "沈阳体育学院",
       "section": "学校主页",
       "title": "研途送暖 为梦护航——武术与舞蹈学院召开2023级考研学生慰问会议",
       "date": "2026-12-12",
       "link": "https://www.syty.edu.cn/info/1036/20563.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "校领导刘健赴湖州看望慰问我校体操队转训运动员、教练员",
-      "date": "2026-12-12",
-      "link": "https://www.nsi.edu.cn/71/f3/c2343a94707/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 冠军！广体男足八战全胜问鼎第二届全国高校足球运动专业联赛",
-      "date": "2026-12-12",
-      "link": "https://mp.weixin.qq.com/s/zFaHObnkQMcJCycU4zGc9Q"
     },
     {
       "cat": "院校",
@@ -469,19 +469,19 @@
     },
     {
       "cat": "期刊",
-      "source": "体育学研究",
-      "section": "当期目录",
-      "title": "中国式现代化进程中民族传统体育的文化身份...",
-      "date": "2026-11-01",
-      "link": "https://ntxb.nipes.cn/xb/njtyxyxbzk/article/abstract/202611010000001"
-    },
-    {
-      "cat": "期刊",
       "source": "中国体育科技",
       "section": "网络首发",
       "title": "孤独症伴运动功能障碍儿童静息态fNIRS脑功能连接特征分析",
       "date": "2026-10-30",
       "link": "https://zgty.cbpt.cnki.net/portal/journal/portal/client/paper/4d22f5e294895c5c033d3933bed056f6"
+    },
+    {
+      "cat": "期刊",
+      "source": "体育学研究",
+      "section": "当期目录",
+      "title": "从观赛到消费：票根经济驱动体育消费新场景...",
+      "date": "2026-10-28",
+      "link": "https://ntxb.nipes.cn/xb/njtyxyxbzk/article/abstract/202610280000001"
     },
     {
       "cat": "院校",
@@ -775,17 +775,17 @@
       "cat": "院校",
       "source": "北京体育大学",
       "section": "校园要闻",
-      "title": "徐翔鸿同志任北京体育大学校长",
+      "title": "共青团北京体育大学第十六次代表大会胜利召开",
       "date": "",
-      "link": "https://www.bsu.edu.cn/xyyw/79efc4544c1440678885c04458055204.htm"
+      "link": "https://www.bsu.edu.cn/xyyw/5321c4b969e1400fb890dcb1c0c2a718.htm"
     },
     {
       "cat": "院校",
       "source": "北京体育大学",
       "section": "校园要闻",
-      "title": "中国奥林匹克学院与克罗地亚奥林匹克学院签署合作谅解备忘录",
+      "title": "徐翔鸿同志任北京体育大学校长",
       "date": "",
-      "link": "https://www.bsu.edu.cn/xyyw/f6b8148ab1bd448a97c95d56baadcead.htm"
+      "link": "https://www.bsu.edu.cn/xyyw/79efc4544c1440678885c04458055204.htm"
     }
   ]
 }
