@@ -2,3 +2,24 @@ import test from 'node:test';import assert from 'node:assert/strict';import {evi
 test('empty catalog does not invent evidence',()=>{const r=evidencePage([],{q:'体育'});assert.equal(r.total,0);assert.equal(r.conclusions_supported,false);assert.deepEqual(r.items,[])});
 test('unreviewed records are denied',()=>{assert.equal(evidencePage([{title:'TEST ONLY'}],{q:'test'}).total,0)});
 test('invalid pagination fails closed',()=>{for(const offset of [-1,NaN,1.5])assert.throws(()=>evidencePage([],{q:'test',offset}));assert.throws(()=>evidencePage([],{q:'test',limit:101}))});
+
+const fixture={title:'TEST synthetic evidence',authors:'TEST author',journal:'TEST journal',year:2020,license:{reviewed:true,evidence:'synthetic',actions:['metadata'],expiresAt:'2099-01-01'}};
+test('P0 direct evidence search rejects malformed filters and unsafe paging',()=>{
+ for(const options of [null,undefined,[],{q:'test',year:'abcd'},{q:'test',year:2020},{q:'test',journal:{}},{q:'test',journal:'x'.repeat(201)},{q:'test\u0000'},{q:'test',offset:Number.MAX_SAFE_INTEGER+1},{q:'test',limit:'1'}]){
+  assert.throws(()=>evidencePage([fixture],options),/INVALID_QUERY/);
+ }
+});
+test('P0 response is an explicit allowlist and refuses research conclusions even with matches',()=>{
+ const sensitive={...fixture,id:'SYNTHETIC_PRIVATE',sourceTitle:'SYNTHETIC_PRIVATE',url:'SYNTHETIC_PRIVATE',fulltext:'SYNTHETIC_PRIVATE',abstract:'SYNTHETIC_PRIVATE',license:{...fixture.license,evidence:'SYNTHETIC_PRIVATE'},extra:{token:'SYNTHETIC_PRIVATE'}};
+ const result=evidencePage([sensitive],{q:'test'});
+ assert.equal(result.total,1);
+ assert.deepEqual(Object.keys(result.items[0]).sort(),['authors','journal','title','year']);
+ assert.equal(JSON.stringify(result).includes('SYNTHETIC_PRIVATE'),false);
+ assert.equal(result.evidence_level,'bibliographic_metadata_only');
+ assert.equal(result.conclusions_supported,false);
+});
+test('P0 no authorization is inferred from analysis-only rights or malformed clocks',()=>{
+ const analysisOnly={...fixture,license:{...fixture.license,actions:['analysis'],commercial:true}};
+ assert.equal(evidencePage([analysisOnly],{q:'test'}).total,0);
+ assert.equal(evidencePage([fixture],{q:'test'},NaN).total,0);
+});
