@@ -13,13 +13,15 @@ export async function collectSearchCandidates(client, query, {
   }
   if (!client || typeof client.search !== 'function') throw Error('IMA_SEARCH_NOT_CONFIGURED');
   const candidates = new Map(), seen = new Set(['']);
-  let cursor = '', pages = 0, hits = 0, folderHits = 0, duplicates = 0;
+  let cursor = '', pages = 0, hits = 0, folderHits = 0, duplicates = 0, pagination = 'complete';
   while (true) {
     signal.throwIfAborted();
     if (++pages > maxPages) throw Error('IMA_SEARCH_PAGE_LIMIT');
     const p = await client.search(q, cursor, signal);
     signal.throwIfAborted();
-    if (!p || !Array.isArray(p.info_list) || typeof p.is_end !== 'boolean') throw Error('IMA_SEARCH_INVALID_PAGE');
+    if (!p || !Array.isArray(p.info_list)
+      || (p.is_end != null && typeof p.is_end !== 'boolean')
+      || (p.next_cursor != null && typeof p.next_cursor !== 'string')) throw Error('IMA_SEARCH_INVALID_PAGE');
     for (const h of p.info_list) {
       if (++hits > maxHits) throw Error('IMA_SEARCH_HIT_LIMIT');
       if (h && (h.media_type === 99 || (typeof h.media_id === 'string' && h.media_id.startsWith('folder_')))) {
@@ -35,12 +37,19 @@ export async function collectSearchCandidates(client, query, {
       }
       candidates.set(h.media_id, h.title);
     }
-    if (p.is_end) break;
-    if (typeof p.next_cursor !== 'string' || !p.next_cursor.trim() || seen.has(p.next_cursor)) throw Error('IMA_SEARCH_CURSOR');
+    if (p.is_end === true) break;
+    if (typeof p.next_cursor !== 'string' || !p.next_cursor.trim()) {
+      // A response without either pagination signal is a verified returned batch,
+      // not evidence that the entire search ended. Never invent a complete total.
+      if (p.is_end === false) throw Error('IMA_SEARCH_CURSOR');
+      pagination = 'unverified';
+      break;
+    }
+    if (seen.has(p.next_cursor)) throw Error('IMA_SEARCH_CURSOR');
     seen.add(p.next_cursor);
     cursor = p.next_cursor;
   }
-  return {candidates,pages,hits,folderHits,duplicates};
+  return {candidates,pages,hits,folderHits,duplicates,pagination};
 }
 
 // Two gates: metadata rights and local metadata match, then exact live IMA
@@ -55,8 +64,9 @@ export async function liveEvidencePage(records, options, {client, clock = Date.n
       || ids.has(r.id)) throw Error('IMA_CATALOG_REFRESH_REQUIRED');
     ids.add(r.id);
   }
-  const {candidates} = await collectSearchCandidates(client, validated.q);
+  const {candidates,pagination} = await collectSearchCandidates(client, validated.q);
   const matching = eligible.filter(r => candidates.get(r.id) === r.sourceTitle);
   // The authorization can expire while remote search is in flight.
-  return evidencePage(matching, validated, clock());
+  const result = evidencePage(matching, validated, clock());
+  return pagination === 'complete' ? result : {...result,status:'partial',pagination_complete:false};
 }
