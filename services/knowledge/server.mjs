@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {evidencePage} from './evidence.mjs';
 import {validateQuery} from './policy.mjs';
-import {imaClient} from './ima.mjs';
+import {resolveScopedImaClient} from './ima.mjs';
 import {liveEvidencePage} from './ima-search.mjs';
 
 const allowedParams = new Set(['q', 'year', 'journal', 'offset', 'limit']);
@@ -57,6 +57,6 @@ export function createServer({catalogPath, loadCatalog = async () => JSON.parse(
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const mode = process.env.SCHOLAR_SEARCH_MODE ?? 'catalog';
   if (mode !== 'catalog' && mode !== 'ima-live') throw Error('INVALID_SEARCH_MODE');
-  createServer({catalogPath: process.env.SCHOLAR_CATALOG_PATH, imaSearchClient: mode === 'ima-live' ? imaClient() : null})
+  createServer({catalogPath: process.env.SCHOLAR_CATALOG_PATH, imaSearchClient: mode === 'ima-live' ? await resolveScopedImaClient() : null})
     .listen(Number(process.env.PORT || 8787), '127.0.0.1');
 }

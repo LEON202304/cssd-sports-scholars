@@ -2,12 +2,12 @@
 // No inventory traversal, document download, logging of IDs/titles/snippets, or
 // publication of real records. The synthetic allowlist cannot authorize actual IMA data.
 import {randomUUID} from 'node:crypto';
-import {imaClient} from './ima.mjs';
+import {resolveScopedImaClient} from './ima.mjs';
 import {liveEvidencePage} from './ima-search.mjs';
 
 const stats = {pages:0, rawHits:0, identityHits:0, folderHits:0, invalidPages:0};
 const query = '运动干预';
-const upstream = imaClient();
+let upstream;
 const client = {
   async search(q, cursor, signal) {
     const p = await upstream.search(q, cursor, signal);
@@ -27,7 +27,9 @@ const client = {
   }
 };
 try {
-  if (!process.env.IMA_KNOWLEDGE_BASE_ID) throw Error('IMA_BASE_NOT_CONFIGURED');
+  // Same exact target name already used by the existing read-only inventory probe.
+  // If no private ID is set, uniquely resolve that name without traversing its resources.
+  upstream = await resolveScopedImaClient(process.env,fetch,{expectedName:process.env.IMA_KNOWLEDGE_BASE_NAME || '体育学人论文知识库'});
   const id = 'synthetic-probe-' + randomUUID();
   const synthetic = {
     id, sourceTitle:id, title:'TEST ONLY '+query, authors:'TEST ONLY',
@@ -39,7 +41,7 @@ try {
     || result.conclusions_supported !== false) throw Error('IMA_SEARCH_PROBE_UNSAFE');
   console.log('IMA_LIVE_SEARCH_RESULT '+JSON.stringify({status:'verified',...stats,publicRows:0,evidenceLevel:'metadata_only',syntheticAuthorizationOnly:true}));
 } catch (e) {
-  const allowed = /^(IMA_NOT_CONFIGURED|IMA_BASE_NOT_CONFIGURED|IMA_UNAVAILABLE|IMA_HTTP_[0-9]{3}|IMA_BUSINESS_ERROR|IMA_SEARCH_[A-Z_]+)$/;
+  const allowed = /^(IMA_NOT_CONFIGURED|IMA_BASE_NOT_CONFIGURED|IMA_UNAVAILABLE|IMA_HTTP_[0-9]{3}|IMA_BUSINESS_ERROR|IMA_SEARCH_[A-Z_]+|IMA_SCOPE_[A-Z_]+)$/;
   console.log('IMA_LIVE_SEARCH_RESULT '+JSON.stringify({status:'failed',...stats,reason:allowed.test(e?.message)?e.message:'UNEXPECTED_OR_TIMEOUT'}));
   process.exitCode = 1;
 }
