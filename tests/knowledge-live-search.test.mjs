@@ -107,3 +107,37 @@ test('HTTP live mode calls IMA and does not fall back on upstream failure',async
   const empty=await fetch(base+'no-match');assert.equal(empty.status,200);assert.equal((await empty.json()).total,0);assert.equal(reads,2);
  }finally{await new Promise(resolve=>server.close(resolve))}
 });
+
+import {resolveScopedImaClient} from '../services/knowledge/ima.mjs';
+test('IMA scope fallback selects exactly one uniquely named base across pages',async()=>{
+ const calls=[];
+ const env={IMA_OPENAPI_CLIENTID:'synthetic',IMA_OPENAPI_APIKEY:'synthetic'};
+ const fetcher=async(url,opt)=>{
+  const action=new URL(url).pathname.split('/').at(-1), body=JSON.parse(opt.body);
+  calls.push({action,body});
+  const data=action==='get_addable_knowledge_base_list'?(body.cursor?{addable_knowledge_base_list:[{id:'synthetic-target',name:'Test Base'}],is_end:true}:{addable_knowledge_base_list:[{id:'other',name:'Other'}],is_end:false,next_cursor:'next'}):page([]);
+  return {ok:true,json:async()=>({code:0,data})};
+ };
+ const c=await resolveScopedImaClient(env,fetcher,{expectedName:'Test Base'});
+ await c.search('synthetic');
+ assert.equal(calls.length,3);
+ assert.deepEqual(calls[2],{action:'search_knowledge',body:{query:'synthetic',cursor:'',knowledge_base_id:'synthetic-target'}});
+});
+test('IMA scope fallback denies missing names, ambiguity, and cursor loops',async()=>{
+ const env={IMA_OPENAPI_CLIENTID:'synthetic',IMA_OPENAPI_APIKEY:'synthetic'};
+ let reads=0;
+ const transport=data=>async()=>{reads++;return {ok:true,json:async()=>({code:0,data})}};
+ await assert.rejects(resolveScopedImaClient(env,transport({})),/IMA_BASE_NOT_CONFIGURED/);
+ assert.equal(reads,0);
+ await assert.rejects(resolveScopedImaClient(env,transport({addable_knowledge_base_list:[{id:'a',name:'Match'},{id:'b',name:'Match'}],is_end:true}),{expectedName:'Match'}),/IMA_SCOPE_AMBIGUOUS/);
+ await assert.rejects(resolveScopedImaClient(env,transport({addable_knowledge_base_list:[{id:'a',name:'Other'}],is_end:true}),{expectedName:'Match'}),/IMA_SCOPE_NOT_FOUND/);
+ await assert.rejects(resolveScopedImaClient(env,transport({addable_knowledge_base_list:[],is_end:false,next_cursor:'loop'}),{expectedName:'Match'}),/IMA_SCOPE_CURSOR/);
+});
+test('explicit configured knowledge base bypasses scope discovery',async()=>{
+ const calls=[];
+ const c=await resolveScopedImaClient({IMA_OPENAPI_CLIENTID:'synthetic',IMA_OPENAPI_APIKEY:'synthetic',IMA_KNOWLEDGE_BASE_ID:'configured'},async(url,opt)=>{
+  calls.push(JSON.parse(opt.body));return {ok:true,json:async()=>({code:0,data:page([])})};
+ },{expectedName:'unused'});
+ await c.search('synthetic');
+ assert.deepEqual(calls,[{query:'synthetic',cursor:'',knowledge_base_id:'configured'}]);
+});
