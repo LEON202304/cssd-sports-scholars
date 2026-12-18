@@ -5,14 +5,16 @@ import {randomUUID} from 'node:crypto';
 import {resolveScopedImaClient} from './ima.mjs';
 import {liveEvidencePage} from './ima-search.mjs';
 
-const stats = {pages:0, rawHits:0, identityHits:0, folderHits:0, invalidPages:0};
+const stats = {pages:0, rawHits:0, identityHits:0, folderHits:0, invalidPages:0, missingPaginationMarker:0, continuationCursorPages:0};
 const query = '运动干预';
 let upstream;
 const client = {
   async search(q, cursor, signal) {
     const p = await upstream.search(q, cursor, signal);
     stats.pages++;
-    if (!p || !Array.isArray(p.info_list) || typeof p.is_end !== 'boolean') {
+    if (p?.is_end == null) stats.missingPaginationMarker++;
+    if (typeof p?.next_cursor === 'string' && p.next_cursor.trim()) stats.continuationCursorPages++;
+    if (!p || !Array.isArray(p.info_list) || (p.is_end != null && typeof p.is_end !== 'boolean') || (p.next_cursor != null && typeof p.next_cursor !== 'string')) {
       stats.invalidPages++;
     }
     if (Array.isArray(p?.info_list)) {
@@ -39,7 +41,7 @@ try {
   const result = await liveEvidencePage([synthetic], {q:query}, {client});
   if (stats.pages < 1 || result.total !== 0 || result.items.length !== 0
     || result.conclusions_supported !== false) throw Error('IMA_SEARCH_PROBE_UNSAFE');
-  console.log('IMA_LIVE_SEARCH_RESULT '+JSON.stringify({status:'verified',...stats,publicRows:0,evidenceLevel:'metadata_only',syntheticAuthorizationOnly:true}));
+  console.log('IMA_LIVE_SEARCH_RESULT '+JSON.stringify({status:result.status==='partial'?'verified_partial':'verified_complete',...stats,publicRows:0,evidenceLevel:'metadata_only',syntheticAuthorizationOnly:true}));
 } catch (e) {
   const allowed = /^(IMA_NOT_CONFIGURED|IMA_BASE_NOT_CONFIGURED|IMA_UNAVAILABLE|IMA_HTTP_[0-9]{3}|IMA_BUSINESS_ERROR|IMA_SEARCH_[A-Z_]+|IMA_SCOPE_[A-Z_]+)$/;
   console.log('IMA_LIVE_SEARCH_RESULT '+JSON.stringify({status:'failed',...stats,reason:allowed.test(e?.message)?e.message:'UNEXPECTED_OR_TIMEOUT'}));

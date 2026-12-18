@@ -141,3 +141,24 @@ test('explicit configured knowledge base bypasses scope discovery',async()=>{
  await c.search('synthetic');
  assert.deepEqual(calls,[{query:'synthetic',cursor:'',knowledge_base_id:'configured'}]);
 });
+
+test('IMA omitted end marker with continuation follows cursor until explicit completion',async()=>{
+ const response=await collectSearchCandidates({search:async(q,c)=>c?page([hit(second)]):{info_list:[hit(first)],next_cursor:'next'}},'synthetic');
+ assert.equal(response.pages,2);assert.equal(response.candidates.size,2);assert.equal(response.pagination,'complete');
+});
+test('IMA missing both pagination signals never claims completeness',async()=>{
+ const response=await liveEvidencePage([first],q,{clock:()=>now,client:{search:async()=>({info_list:[hit(first),{media_id:'other',title:'SYNTHETIC_PRIVATE'}]})}});
+ assert.equal(response.status,'partial');assert.equal(response.pagination_complete,false);assert.equal(response.total,1);
+ assert.equal(response.conclusions_supported,false);assert.equal(JSON.stringify(response).includes('SYNTHETIC_PRIVATE'),false);
+});
+test('HTTP live mode explicitly reports partial verified results without implying full search coverage',async()=>{
+ const server=createServer({catalogPath:'synthetic',loadCatalog:async()=>[first],imaSearchClient:{search:async()=>({info_list:[hit(first)]})}});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+  const response=await fetch('http://127.0.0.1:'+server.address().port+'/api/knowledge/search?q=synthetic');
+  assert.equal(response.status,200);
+  const result=await response.json();
+  assert.equal(result.status,'partial');assert.equal(result.pagination_complete,false);assert.equal(result.total,1);
+  assert.equal(result.conclusions_supported,false);
+ }finally{await new Promise(resolve=>server.close(resolve))}
+});
