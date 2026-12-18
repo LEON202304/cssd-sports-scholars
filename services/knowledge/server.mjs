@@ -5,6 +5,8 @@ import {evidencePage} from './evidence.mjs';
 import {validateQuery} from './policy.mjs';
 import {resolveScopedImaClient} from './ima.mjs';
 import {liveEvidencePage} from './ima-search.mjs';
+import {reviewedCatalogIntersection} from './reviewed-sync.mjs';
+import {createPrivateReviewLoaders} from './reviewed-sync-cli.mjs';
 
 const allowedParams = new Set(['q', 'year', 'journal', 'offset', 'limit']);
 
@@ -29,7 +31,7 @@ function parseQuery(u) {
   });
 }
 
-export function createServer({catalogPath, loadCatalog = async () => JSON.parse(await fs.readFile(catalogPath, 'utf8')), imaSearchClient = null} = {}) {
+export function createServer({catalogPath, loadCatalog = async () => JSON.parse(await fs.readFile(catalogPath, 'utf8')), imaSearchClient = null, loadReviewRegistry = null} = {}) {
   return http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
@@ -47,7 +49,13 @@ export function createServer({catalogPath, loadCatalog = async () => JSON.parse(
       if (!catalogPath) return send(503, {status: 'not_configured'});
       const rows = await loadCatalog();
       if (!Array.isArray(rows)) throw Error('INVALID_CATALOG');
-      const result = imaSearchClient ? await liveEvidencePage(rows, options, {client: imaSearchClient}) : evidencePage(rows, options);
+      let approved = rows, revalidate = null;
+      if (loadReviewRegistry) {
+        if (!imaSearchClient) throw Error('REVIEW_LIVE_MODE_REQUIRED');
+        revalidate = async candidates => reviewedCatalogIntersection(candidates, await loadReviewRegistry());
+        approved = await revalidate(rows);
+      }
+      const result = imaSearchClient ? await liveEvidencePage(approved, options, {client: imaSearchClient,revalidate}) : evidencePage(rows, options);
       return send(200, result);
     } catch {
       return send(503, {status: 'unavailable'});
@@ -56,7 +64,9 @@ export function createServer({catalogPath, loadCatalog = async () => JSON.parse(
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const mode = process.env.SCHOLAR_SEARCH_MODE ?? 'catalog';
-  if (mode !== 'catalog' && mode !== 'ima-live') throw Error('INVALID_SEARCH_MODE');
-  createServer({catalogPath: process.env.SCHOLAR_CATALOG_PATH, imaSearchClient: mode === 'ima-live' ? await resolveScopedImaClient() : null})
+  if (!['catalog','ima-live','ima-reviewed'].includes(mode)) throw Error('INVALID_SEARCH_MODE');
+  const catalogPath = process.env.SCHOLAR_CATALOG_PATH;
+  const loaders = mode === 'ima-reviewed' ? await createPrivateReviewLoaders(process.env.SCHOLAR_REVIEW_PATH,catalogPath) : {};
+  createServer({catalogPath,...loaders,imaSearchClient: mode === 'catalog' ? null : await resolveScopedImaClient()})
     .listen(Number(process.env.PORT || 8787), '127.0.0.1');
 }
