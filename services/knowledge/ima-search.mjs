@@ -54,7 +54,7 @@ export async function collectSearchCandidates(client, query, {
 
 // Two gates: metadata rights and local metadata match, then exact live IMA
 // identity match. Never treat private IMA snippet matches as public evidence.
-export async function liveEvidencePage(records, options, {client, clock = Date.now} = {}) {
+export async function liveEvidencePage(records, options, {client, clock = Date.now, revalidate = null} = {}) {
   const validated = validateQuery(options);
   const eligible = metadataCandidates(records, validated, clock());
   if (!eligible.length) return evidencePage([], validated, clock());
@@ -67,6 +67,7 @@ export async function liveEvidencePage(records, options, {client, clock = Date.n
   const {candidates,pagination} = await collectSearchCandidates(client, validated.q);
   const matching = eligible.filter(r => candidates.get(r.id) === r.sourceTitle);
   // The authorization can expire while remote search is in flight.
-  const result = evidencePage(matching, validated, clock());
+  const rechecked = revalidate ? await revalidate(matching) : matching;
+  const result = evidencePage(rechecked, validated, clock());
   return pagination === 'complete' ? result : {...result,status:'partial',pagination_complete:false};
 }
