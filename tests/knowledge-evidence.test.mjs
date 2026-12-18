@@ -49,3 +49,11 @@ test('P1 ranking never promotes unauthorized exact matches or changes evidence l
  const result=evidencePage([{...fixture,title:'target',license:null},{...fixture,title:'Target permitted'}],{q:'target'});
  assert.equal(result.total,1);assert.equal(result.items[0].title,'Target permitted');assert.equal(result.conclusions_supported,false);
 });
+
+test('P1 evidence scope is explicit even for empty results and never implies fulltext verification',()=>{
+ for(const rows of [[],[fixture]]){
+  const result=evidencePage(rows,{q:'test'});
+  assert.deepEqual(result.evidence_scope,{source:'authorized_catalog',verification:'metadata_only',fulltext_reviewed:false,conclusion_status:'insufficient_evidence',result_count_scope:'matched_authorized_metadata'});
+  assert.equal(result.conclusions_supported,false);
+ }
+});

@@ -39,6 +39,8 @@ export function evidencePage(records, options, now = Date.now()) {
     status: 'ready', evidence_level: 'bibliographic_metadata_only',
     total: matches.length, offset, limit, items: matches.slice(offset, offset + limit),
     next_offset: offset + limit < matches.length ? offset + limit : null,
-    conclusions_supported: false
+    conclusions_supported: false,
+    evidence_scope: {source: 'authorized_catalog', verification: 'metadata_only', fulltext_reviewed: false,
+      conclusion_status: 'insufficient_evidence', result_count_scope: 'matched_authorized_metadata'}
   };
 }
