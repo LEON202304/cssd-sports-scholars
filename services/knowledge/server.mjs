@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {evidencePage} from './evidence.mjs';
 import {validateQuery} from './policy.mjs';
+import {imaClient} from './ima.mjs';
+import {liveEvidencePage} from './ima-search.mjs';
 
 const allowedParams = new Set(['q', 'year', 'journal', 'offset', 'limit']);
 
@@ -27,7 +29,7 @@ function parseQuery(u) {
   });
 }
 
-export function createServer({catalogPath, loadCatalog = async () => JSON.parse(await fs.readFile(catalogPath, 'utf8'))} = {}) {
+export function createServer({catalogPath, loadCatalog = async () => JSON.parse(await fs.readFile(catalogPath, 'utf8')), imaSearchClient = null} = {}) {
   return http.createServer(async (req, res) => {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
@@ -45,12 +47,16 @@ export function createServer({catalogPath, loadCatalog = async () => JSON.parse(
       if (!catalogPath) return send(503, {status: 'not_configured'});
       const rows = await loadCatalog();
       if (!Array.isArray(rows)) throw Error('INVALID_CATALOG');
-      return send(200, evidencePage(rows, options));
+      const result = imaSearchClient ? await liveEvidencePage(rows, options, {client: imaSearchClient}) : evidencePage(rows, options);
+      return send(200, result);
     } catch {
       return send(503, {status: 'unavailable'});
     }
   });
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  createServer({catalogPath: process.env.SCHOLAR_CATALOG_PATH}).listen(Number(process.env.PORT || 8787), '127.0.0.1');
+  const mode = process.env.SCHOLAR_SEARCH_MODE ?? 'catalog';
+  if (mode !== 'catalog' && mode !== 'ima-live') throw Error('INVALID_SEARCH_MODE');
+  createServer({catalogPath: process.env.SCHOLAR_CATALOG_PATH, imaSearchClient: mode === 'ima-live' ? imaClient() : null})
+    .listen(Number(process.env.PORT || 8787), '127.0.0.1');
 }
