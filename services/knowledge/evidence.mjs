@@ -16,9 +16,21 @@ export function metadataCandidates(records, options, now = Date.now()) {
 export function evidencePage(records, options, now = Date.now()) {
   const {offset, limit} = validateQuery(options);
   const seen = new Set(), matches = [];
-  for (const r of metadataCandidates(records, options, now)) {
-    const item = publicMetadata(r);
-    const key = JSON.stringify(Object.values(item).map(x => typeof x === 'string' ? norm(x) : x));
+  const term = norm(options.q);
+  const score = item => {
+    const title = norm(item.title);
+    if (title === term) return 4;
+    if (title.startsWith(term)) return 3;
+    if (title.includes(term)) return 2;
+    if (typeof item.authors === 'string' && norm(item.authors).includes(term)) return 1;
+    return 0;
+  };
+  const keyOf = item => JSON.stringify(Object.values(item).map(x => typeof x === 'string' ? norm(x) : x));
+  const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+  const ordered = metadataCandidates(records, options, now).map(publicMetadata).sort((a,b) =>
+    score(b)-score(a) || (b.year ?? -1)-(a.year ?? -1) || cmp(keyOf(a),keyOf(b)) || cmp(JSON.stringify(a),JSON.stringify(b)));
+  for (const item of ordered) {
+    const key = keyOf(item);
     if (seen.has(key)) continue;
     seen.add(key);
     matches.push(item);

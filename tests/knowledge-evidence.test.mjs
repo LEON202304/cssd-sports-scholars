@@ -23,3 +23,29 @@ test('P0 no authorization is inferred from analysis-only rights or malformed clo
  assert.equal(evidencePage([analysisOnly],{q:'test'}).total,0);
  assert.equal(evidencePage([fixture],{q:'test'},NaN).total,0);
 });
+
+
+test('P1 exact title outranks prefix, substring, author and journal matches before paging',()=>{
+ const rows=[
+ {...fixture,title:'Other journal',journal:'target'},
+ {...fixture,title:'Other author',authors:'target'},
+ {...fixture,title:'A target study'},
+ {...fixture,title:'Target study'},
+ {...fixture,title:'ＴＡＲＧＥＴ'}
+ ];
+ const result=evidencePage(rows,{q:'target',limit:2});
+ assert.deepEqual(result.items.map(x=>x.title),['ＴＡＲＧＥＴ','Target study']);
+ assert.equal(result.total,5);assert.equal(result.next_offset,2);
+ assert.deepEqual(evidencePage(rows,{q:'target',offset:2}).items.map(x=>x.title),['A target study','Other author','Other journal']);
+});
+test('P1 deterministic ranking and duplicate representative independent of input order',()=>{
+ const rows=[{...fixture,title:'Target B',year:2021},{...fixture,title:'Target A',year:2021},{...fixture,title:'target a',year:2021},{...fixture,title:'Target Z',year:2022}];
+ const result=evidencePage(rows,{q:'target'});
+ assert.deepEqual(result,evidencePage([...rows].reverse(),{q:'target'}));
+ assert.deepEqual(result.items.map(x=>x.title),['Target Z','Target A','Target B']);
+ assert.equal(result.total,3);
+});
+test('P1 ranking never promotes unauthorized exact matches or changes evidence level',()=>{
+ const result=evidencePage([{...fixture,title:'target',license:null},{...fixture,title:'Target permitted'}],{q:'target'});
+ assert.equal(result.total,1);assert.equal(result.items[0].title,'Target permitted');assert.equal(result.conclusions_supported,false);
+});
