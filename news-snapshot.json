@@ -1,8 +1,17 @@
 {
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-24",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Lower extremity kinetics during baseball pitching: A scoping review of measurement approaches, variables and applications",
+      "authors": "Ronald Shamus, Jason Konrath, Daryl C. Osbahr, George J. Richard, Kassem Ghayyad, Christine D. Walck, Sean M. Kennedy",
+      "link": "https://doi.org/10.1080/02640414.2026.2782224",
+      "date": "2026-12-23",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "棒球投球过程中的下肢动力学：对测量方法、变量和应用的范围综述"
+    },
     {
       "journal": "British Journal of Sports Medicine",
       "title": "How exertional heat stroke from marathon running led to a critical illness and a life-changing diagnosis",
@@ -14,6 +23,33 @@
     },
     {
       "journal": "Medicine & Science in Sports & Exercise",
+      "title": "Physical Activity and Cause Specific Mortality in Breast, Colon, and Prostate Cancer: A Pooled Analysis of Six Cohorts",
+      "authors": "Lauren C. Bates-Fraser, Charles E. Matthews, I-Min Lee, Christina C. Newton, Steven C. Moore, Kathryn E. Chiang, Lauren R. Teras, Den E Bloodworth, A. Heather Eliassen, Lorelei Mucci, Brigid M. Lynch, Meir Stampfer, Mingyang Song, Kristen D. Brantley, Konrad H. Stopsack, Alpa V. Patel, Erika Rees-Punia",
+      "link": "https://doi.org/10.1249/mss.0000000000004241",
+      "date": "2026-12-22",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "体育活动与乳腺癌、结肠癌和前列腺癌的特定病因死亡率：六个队列的汇总分析"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "The influence of physical activity descriptor resolution on associations with outcomes using multivariate pattern analysis",
+      "authors": "Eivind Aadland, Olav Martin Kvalheim",
+      "link": "https://doi.org/10.1080/02640414.2026.2782293",
+      "date": "2026-12-22",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "使用多变量模式分析，研究体育活动描述符分辨率对与结果关联的影响"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "The state of youth sport research: A scoping review of reviews of research themes, trends, gaps, and future directions",
+      "authors": "Sam Elliott, Sarah Crossman, James Kay, Stuart Wilson, Haley Smith, Luc Martin, Jean Côté",
+      "link": "https://doi.org/10.1080/02640414.2026.2782263",
+      "date": "2026-12-22",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "青少年体育研究现状：对研究主题、趋势、差距和未来方向的综述进行范围综述"
+    },
+    {
+      "journal": "Medicine & Science in Sports & Exercise",
       "title": "Head Impact Frequency and Magnitude Are Associated with Corticospinal Inhibition after Combat Sports Sparring",
       "authors": "Nasir Uddin, Patrick Schoenmakers, Thomas Adams, Leeza Voyevoda, Ben Jones, Stephen Patterson, Dawson Kidgell, Alan J. Pearce, Mark Waldron, Jamie Tallent",
       "link": "https://doi.org/10.1249/mss.0000000000004244",
@@ -22,45 +58,11 @@
       "titleZh": "头部撞击的频率和强度与对抗性运动对抗训练后的皮质脊髓抑制相关"
     },
     {
-      "journal": "Journal of Sports Sciences",
-      "title": "Changes in running biomechanics during a 20-km run and their association with hydration status in recreational runners",
-      "authors": "Marni G. Wasserman, Adam P. Audet, Amanda C. Melvin, Adam S. Lepley, Katherine, C. Soldes, Sneh B. Shah, Ella Heithoff, Kenneth M. Kozloff, Alexandra F. DeJong Lempke",
-      "link": "https://doi.org/10.1080/02640414.2026.2782371",
-      "date": "2026-12-21",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "20公里跑步过程中跑步生物力学的变化及其与业余跑步者水合状态的关联"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Effect of unilateral upper limb amputation on body roll in female backstroke swimmers: Implications for performance and classification",
-      "authors": "Stelios G. Psycharakis, Margarida Dias-Scoon, Caitlin Smith, Peter Clarke, Ross H. Sanders, Dawn N. O’Dowd, Carl Payton",
-      "link": "https://doi.org/10.1080/02640414.2026.2782227",
-      "date": "2026-12-21",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "单侧上肢截肢对女性仰泳运动员身体侧倾的影响：对成绩和分级的影响"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "How to manage the impact of heat and altitude on the sleep of elite athletes?",
-      "authors": "Mathieu Nedelec",
-      "link": "https://doi.org/10.1080/02640414.2026.2773893",
-      "date": "2026-12-20",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "如何应对高温和高海拔对精英运动员睡眠的影响？"
-    },
-    {
       "journal": "天津体育学院学报",
       "title": "我国公共体育场馆服务效能提升的行动逻辑与实践路径——基于全国46个优秀案例的分析",
       "authors": "刘思思, 陈元欣",
       "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/ab543da288219a8ca3116e5d12666c8f",
       "date": "2026-12-19"
-    },
-    {
-      "journal": "天津体育学院学报",
-      "title": "数智驱动户外运动产业链升级的作用机制与实践进路",
-      "authors": "张文贤, 严鑫",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/7f05aba31f56ae7af3060dbed11152f5",
-      "date": "2026-12-18"
     },
     {
       "journal": "Sports Medicine",
@@ -81,19 +83,17 @@
       "titleZh": "间歇性运动期间吸入冷空气可降低核心体温升高：一种创新的降温策略"
     },
     {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Effects of Eccentric versus Concentric Cycling Training on Peripheral Microvascular Adaptation in Heart Failure with Reduced Ejection Fraction (Hfref)",
-      "authors": "Kristanti W. Wigati, Lucy M. Stauborg, Robert A. McLaughlin, Andrew Haynes, Kazunori Nosaka, Andrew Maiorana, Graham S. Hillis, David Lloyd, Louise H. Naylor, Daniel J. Green",
-      "link": "https://doi.org/10.1249/mss.0000000000004243",
-      "date": "2026-12-18",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "离心与向心自行车训练对射血分数降低的心力衰竭（HFrEF）患者外周微血管适应性的影响"
+      "journal": "天津体育学院学报",
+      "title": "“十五五”时期群众体育赛事消费潜力释放的机遇、挑战与路径研究",
+      "authors": "杜江, 夏雪",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/e0064d170914519fdb87beec83d66616",
+      "date": "2026-12-17"
     },
     {
       "journal": "天津体育学院学报",
-      "title": "国际体育组织人才培养的国际经验与中国实践路径",
-      "authors": "徐泽涵, 宋广庆, 邰峰",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/08aed8e4532fecb805c9cabf151261ee",
+      "title": "深化治理背景下我国体育监管改革的逻辑转向与优化路径",
+      "authors": "袁钢, 王子晟",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/1853949ceb181a197d386edc097f0d16",
       "date": "2026-12-17"
     },
     {
@@ -157,21 +157,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
-      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
-      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
       "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
       "link": "https://doi.org/10.1016/j.jshs.2025.101098",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
+      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
+      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
@@ -184,21 +184,21 @@
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
-      "title": "Issue Information",
-      "authors": "",
-      "link": "https://doi.org/10.1111/sms.70310",
+      "title": "Emerging Constructs in Endurance Sport Physiology: When Do Sport‐Specific Findings Generalize?",
+      "authors": "Billy Sperlich, Benedikt Meixner, Michael J. Joyner",
+      "link": "https://doi.org/10.1111/sms.70416",
       "date": "2026-12",
       "journalZh": "《斯堪的纳维亚运动医学与科学杂志》",
-      "titleZh": "问题信息"
+      "titleZh": "耐力运动生理学的新概念：运动特异性研究结果何时具有普遍性？"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
-      "title": "#ReadyToPlay: The Effect of Implementing Risk Management on the Incidence and Burden of Health Problems in the Norwegian Women's Premier League—A Two‐Season Intervention Study",
-      "authors": "Ingvild G. Kåshagen, Roar Amundsen, Håvard Moksnes, Raju Rimal, Merete Møller, Roald Bahr",
-      "link": "https://doi.org/10.1111/sms.70418",
+      "title": "Hamstring T‐Junction Reinjury Rates—A Retrospective Cohort Analysis of 333 Injuries in 308 Competitive Male Athletes",
+      "authors": "Rod Whiteley, Marcelo Bordalo, Paulo Helito, Natalia Magero, David Power, Evan Jeanguyot, Roula Kotsifaki",
+      "link": "https://doi.org/10.1111/sms.70415",
       "date": "2026-12",
       "journalZh": "《斯堪的纳维亚运动医学与科学杂志》",
-      "titleZh": "#ReadyToPlay：实施风险管理对挪威女子超级联赛健康问题发生率和负担的影响——一项为期两个赛季的干预研究"
+      "titleZh": "腘绳肌肌腱-骨交界处再损伤率—对308名竞技性男性运动员的333例损伤进行的回顾性队列分析"
     },
     {
       "journal": "体育学刊",
