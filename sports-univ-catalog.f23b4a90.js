@@ -357,6 +357,52 @@ const UNIV_CATALOG=[
 ,{rk:1,n:"澳门理工大学",tp:"",iu:"https://www.mpu.edu.mo/",dept:"健康科学及体育学院",url:"https://info.mpu.edu.mo/teldir2005/contact_list-ac.asp?dept_id=fcsd&lang=chi",prov:"澳门",grp:"hmt"}
 ,{rk:2,n:"澳门大学",tp:"",iu:"https://www.um.edu.mo/",dept:"教育学院",url:"https://fed.um.edu.mo/",prov:"澳门",grp:"hmt"}];
 
+/* ── 省份→机构集合（原声明位于已下线的单体数据文件，此处随本文件自包含初始化） ── */
+var _PROV_INST_SET=(typeof _PROV_INST_SET!=='undefined'&&_PROV_INST_SET)?_PROV_INST_SET:{};
+
+/* 读取当前学者数组：兼容 S 尚未定义 / 晚到两种时序，不抛错 */
+function _cssdCatalogS(){
+  try{ if(typeof S!=='undefined'&&Array.isArray(S))return S; }catch(e){}
+  return Array.isArray(window.S)?window.S:[];
+}
+/* 由 UNIV_CATALOG 构建 省份 → 机构名集合（幂等，可重复执行） */
+function _cssdBuildProvInstSet(){
+  UNIV_CATALOG.forEach(function(u){
+    if(u.prov&&u.n){
+      if(!_PROV_INST_SET[u.prov])_PROV_INST_SET[u.prov]=new Set();
+      _PROV_INST_SET[u.prov].add(u.n);
+    }
+  });
+}
+/* 重填 #fprov：仅保留当前已有学者的省份；保留用户已选且仍有效的省份 */
+function _cssdFillProvinceOptions(){
+  var fpEl=document.getElementById('fprov');
+  if(!fpEl)return;
+  _cssdBuildProvInstSet();
+  var list=_cssdCatalogS();
+  var provs=Object.keys(_PROV_INST_SET).filter(function(p){
+    var set=_PROV_INST_SET[p];
+    return list.some(function(s){return s.institution&&set.has(s.institution);});
+  }).sort();
+  var keep=fpEl.value||'';
+  var opts='<option value="">全部省份</option>';
+  provs.forEach(function(p){opts+='<option value="'+p+'">'+p+'</option>';});
+  fpEl.innerHTML=opts;
+  if(keep&&provs.indexOf(keep)>=0)fpEl.value=keep;
+}
+/* 数据就绪后补填：监听既有事件；并对晚到数据做有限轮询兜底，首次拿到非空数组后停止 */
+(function cssdProvFilterInit(){
+  function refill(){ _cssdFillProvinceOptions(); }
+  refill();
+  window.addEventListener('cssd:data-updated',refill);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refill);
+  window.addEventListener('load',refill);
+  var tries=0,timer=setInterval(function(){
+    refill();
+    if(_cssdCatalogS().length||++tries>=30)clearInterval(timer);
+  },300);
+})();
+
 /* ===== 视图切换 ===== */
 function switchInstView(v){
 var showS=v==='scholars';
@@ -681,25 +727,13 @@ window._ucTp='all';
     return list;
   };
 
-  /* ── Province init (runs here, UNIV_CATALOG is guaranteed defined) ── */
-  (function(){
-    UNIV_CATALOG.forEach(function(u){
-      if(u.prov&&u.n){
-        if(!_PROV_INST_SET[u.prov])_PROV_INST_SET[u.prov]=new Set();
-        _PROV_INST_SET[u.prov].add(u.n);
-      }
-    });
-    var fpEl=document.getElementById('fprov');
-    if(!fpEl)return;
-    var provs=Object.keys(_PROV_INST_SET).filter(function(p){var set=_PROV_INST_SET[p];return S.some(function(s){return s.institution&&set.has(s.institution);});}).sort();
-    var opts='<option value="">全部省份</option>';
-    provs.forEach(function(p){opts+='<option value="'+p+'">'+p+'</option>';});
-    fpEl.innerHTML=opts;
-  })();
+  /* ── Province init (UNIV_CATALOG 已在文件顶层定义；填充逻辑见文件顶部 _cssdFillProvinceOptions) ── */
+  _cssdFillProvinceOptions();
 
-  var oldRenderSc=renderSc;
+  var oldRenderSc=typeof renderSc==='function'?renderSc:null;
   renderSc=function(){
-    oldRenderSc();
+    if(oldRenderSc)oldRenderSc();
+    _cssdFillProvinceOptions();
     var inf=document.getElementById("rinfo");
     if(inf&&q){
       var presets=["运动训练学 北体大","长江学者 上海体育大学","青年 华东师大","运动康复 博士点"];
@@ -842,11 +876,11 @@ window._ucTp='all';
     ov.classList.add('on');
     document.body.style.overflow='hidden';
   };
-  var oldCloseMod=closeMod;
+  var oldCloseMod=typeof closeMod==='function'?closeMod:null;
   closeMod=function(){
     var ov=document.getElementById('ov'), mo=ov?ov.querySelector('.mo'):null;
     if(mo)mo.classList.remove('scholar-dossier');
-    oldCloseMod();
+    if(oldCloseMod)oldCloseMod();
   };
 })();
 

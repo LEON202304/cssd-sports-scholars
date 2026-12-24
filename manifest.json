@@ -1,7 +1,7 @@
 {
   "name": "体育学人 - 中国体育学者综合数据库",
   "short_name": "体育学人",
-  "description": "收录全国5,800+位体育学学者、560所高校及科研机构、国家社科基金项目与前沿学术动态。",
+  "description": "收录 6,273 位体育学领域学者与运动医学专家、595 家高校医院与科研机构、3,164 项国家社科基金项目记录及前沿学术动态。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",
@@ -9,8 +9,27 @@
   "icons": [
     {
       "src": "/favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "sizes": "64x64 48x48 32x32 16x16",
+      "type": "image/x-icon",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

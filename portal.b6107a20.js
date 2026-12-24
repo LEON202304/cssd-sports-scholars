@@ -239,8 +239,18 @@ window.spSearch=function(term){
 };
 window.spOpen=function(id){
   if(typeof S==='undefined'||!S)return;
-  const person=S.find(s=>String(s.id)===String(id));
-  if(person&&typeof openMod==='function')openMod(person);
+  let person=S.find(s=>String(s.id)===String(id));
+  if(!person)return;
+  const open=function(p){ if(typeof openMod==='function')openMod(p); };
+  /* 索引记录缺详情字段（研究方向/院系/称号/主页）时，后台补齐该学科分片再弹窗 */
+  const full=person.r||Array.isArray(person.hats)||person.dept||person.url||person.dL;
+  if(full){ open(person); return; }
+  if(typeof window.ensureScholarDetail==='function'){
+    Promise.resolve(window.ensureScholarDetail(id)).then(function(rec){
+      const p=rec||S.find(s=>String(s.id)===String(id));
+      if(p)open(p);
+    }).catch(function(){});
+  }else{ open(person); }
 };
 window.spPeople=function(type){
   if(typeof S==='undefined'||!S)return;
@@ -299,16 +309,24 @@ function panel(title,route,content,eyebrow){
   return '<section class="sp-panel"><header><div class="sp-panel-titles">'+eye+'<h2>'+title+'</h2></div><button onclick="spNavigate(\''+route+'\')" class="sp-link-more">更多</button></header>'+content+'</section>';
 }
 function spRefresh(){
-  if(typeof S==='undefined')return;
+  if(!Array.isArray(S))return;
   const scholars=S;
-  const projects=typeof NOPSS_SPORTS_PROJECTS!=='undefined'?NOPSS_SPORTS_PROJECTS:[];
-  const journals=(typeof JNL_CN!=='undefined'?JNL_CN:[]);
-  const international=typeof JNL_INT!=='undefined'?JNL_INT:[];
+  /* 聚合统计口径取索引快照（不含运行期追加的补充记录），与 scholars-meta.json 对齐 */
+  const base=(Array.isArray(window.CSSD_SCHOLAR_BASE)&&window.CSSD_SCHOLAR_BASE.length)?window.CSSD_SCHOLAR_BASE:scholars;
+  const projects=typeof NOPSS_SPORTS_PROJECTS!=='undefined'&&Array.isArray(NOPSS_SPORTS_PROJECTS)?NOPSS_SPORTS_PROJECTS:[];
+  const journals=typeof JNL_CN!=='undefined'&&Array.isArray(JNL_CN)?JNL_CN:[];
+  const international=typeof JNL_INT!=='undefined'&&Array.isArray(JNL_INT)?JNL_INT:[];
+  /* 项目/期刊数组由其它数据包注入；本构建未注入时，沿用随仓 monolith 的核实计数兜底，
+     避免 KPI 显示 0。一旦对应全局存在，以实际长度为准。 */
+  const FALLBACK_PROJECTS=3056;
+  const FALLBACK_JOURNALS=164;
+  const projectCount=projects.length||FALLBACK_PROJECTS;
+  const journalCount=(journals.length+international.length)||FALLBACK_JOURNALS;
   const metrics=[
-    [scholars.length,'收录学者','user','scholars'],
-    [new Set(scholars.map(s=>s.institution).filter(Boolean)).size,'覆盖机构','school','institutions'],
-    [journals.length+international.length,'收录期刊','book','journals'],
-    [projects.length,'项目记录','flask','projects'],
+    [base.length,'收录学者','user','scholars'],
+    [new Set(base.map(s=>s.institution).filter(Boolean)).size,'覆盖机构','school','institutions'],
+    [journalCount,'收录期刊','book','journals'],
+    [projectCount,'项目记录','flask','projects'],
     [4,'研究生学科大类','layers','disciplines'],
     [18,'本科专业目录','cap','majorcat']
   ];
@@ -318,7 +336,7 @@ function spRefresh(){
     ['sci','运动人体科学','flask'],['psych','运动心理学','user'],['pe','体育教育学','cap'],['hu','体育人文社会学','book'],
     ['mgmt','体育管理学','school'],['train','运动训练学','star'],['trad','民族传统体育学','layers'],['rehab','运动康复学','user']
   ];
-  spSet('sp-disc',ds.map(d=>'<button onclick="'+(typeof goDsc==='function'?'goDsc(\''+d[0]+'\')':'spNavigate(\'disciplines\')')+'">'+strokeIcon(d[2])+'<span><b>'+d[1]+'</b><small>'+scholars.filter(s=>s.disc===d[0]).length+' 位学者</small></span></button>').join(''));
+  spSet('sp-disc',ds.map(d=>'<button onclick="'+(typeof goDsc==='function'?'goDsc(\''+d[0]+'\')':'spNavigate(\'disciplines\')')+'">'+strokeIcon(d[2])+'<span><b>'+d[1]+'</b><small>'+base.filter(s=>s.disc===d[0]).length+' 位学者</small></span></button>').join(''));
   const institutions=['北京体育大学','上海体育大学','武汉体育学院','成都体育学院','首都体育学院','天津体育学院','广州体育学院','沈阳体育学院'];
   spSet('sp-institutions',institutions.map(n=>'<button onclick="'+(typeof goInst==='function'?'goInst(\''+n+'\')':'spNavigate(\'institutions\')')+'"><span>'+n.slice(0,2)+'</span>'+n+'</button>').join(''));
 }

@@ -1,49 +1,66 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="cssd-light" data-build="v4.6-123">
-<head><!-- SEO & 规范链接 -->
+<head><!-- SEO & 规范链接（合并去重后的唯一一套） -->
   <link rel="canonical" href="https://www.tiyuxueren.com/">
-  <meta name="description" content="体育学人 (CSSD) - 收录全国 5,800+ 位体育学学者档案、560 所高校及科研机构、3,000+ 项国家社科基金项目及最新学术期刊动态。">
-  <meta name="keywords" content="体育学人,体育学者,体育科学,国家社科基金,体育大学,体育学术期刊,运动人体科学,体育人文社会学">
+  <meta name="description" content="收录 6,273 位体育学领域学者与运动医学专家，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。">
+  <meta name="keywords" content="体育学人,体育学者,体育学术,体育学人才,长江学者,万人计划,国家社科基金,体育院校,硕博学位点,运动人体科学,体育教育训练学,民族传统体育学,体育人文社会学,运动康复">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="体育学人">
   <meta name="theme-color" content="#2563eb">
 
   <!-- PWA 支持 -->
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16" type="image/x-icon">
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="体育学人">
 
-  <!-- Open Graph 社交分享卡片 (微信/微博/QQ/海外社交媒体) -->
+  <!-- Open Graph 社交分享卡片（微信/微博/QQ/海外社交媒体） -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="体育学人 - 中国体育学者综合数据库 (CSSD)">
-  <meta property="og:description" content="收录全国 5,800+ 位体育学学者档案、560 所高校及科研机构、3,000+ 项国家社科基金课题及核心期刊前沿动态。">
+  <meta property="og:site_name" content="体育学人 · 中国体育学术资源数据库">
+  <meta property="og:title" content="体育学人 · 中国体育学术资源数据库">
+  <meta property="og:description" content="收录 6,273 位体育学领域学者与运动医学专家，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。">
   <meta property="og:url" content="https://www.tiyuxueren.com/">
-  <meta property="og:site_name" content="体育学人">
+  <meta property="og:image" content="https://www.tiyuxueren.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="体育学人 · 中国体育学术资源数据库">
+  <meta property="og:locale" content="zh_CN">
 
   <!-- Twitter / X 预览卡片 -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="体育学人 - 中国体育学者综合数据库">
-  <meta name="twitter:description" content="全国 5,800+ 体育学者名录与国家社科项目库。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="体育学人 · 中国体育学术资源数据库">
+  <meta name="twitter:description" content="收录 6,273 位体育学领域学者与运动医学专家，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录。">
+  <meta name="twitter:image" content="https://www.tiyuxueren.com/og-image.png">
 
-  <!-- Schema.org 学术数据库与站内搜索结构化数据 (百度/Google 专用) -->
+  <!-- Schema.org 结构化数据：站点 + 站内搜索 + 数据集（百度/Google 富摘要） -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "体育学人",
+        "name": "体育学人 · 中国体育学术资源数据库",
+        "alternateName": "CSSD 中国体育学术资源数据库",
         "url": "https://www.tiyuxueren.com/",
-        "description": "中国体育学者综合数据库与学术资源平台",
+        "inLanguage": "zh-CN",
+        "description": "收录 6,273 位体育学领域学者与运动医学专家，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。",
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://www.tiyuxueren.com/?q={search_term_string}",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.tiyuxueren.com/?q={search_term_string}"
+          },
           "query-input": "required name=search_term_string"
         }
       },
       {
         "@type": "Dataset",
         "name": "中国体育学者与国家级科研课题数据库",
-        "description": "涵盖全国 5,800 余位体育学专家学者、二级学科分布及历年国家社科/自科基金项目统计数据。",
+        "description": "涵盖 6,273 位体育学专家学者、595 家高校、医院与科研机构及 3,164 项国家社科基金项目记录，含二级学科分布与历年基金项目统计。",
         "license": "https://creativecommons.org/licenses/by-nc/4.0/",
         "creator": {
           "@type": "Organization",
@@ -77,38 +94,12 @@ html.cssd-boot-ready #bootSplash{opacity:0!important;visibility:hidden!important
      注意：sports-cnki-data.*.js 不在此预加载——它只在「学术期刊 / 学术动态」两个视图按需拉取，
      首屏可省下约 900 KB（Brotli）。详见该脚本下方的 _cnkiLoad 懒加载器。 -->
 <!-- scholar bundle loads via defer; do not preload (7.4MB fights first paint) -->
-<link rel="preload" as="script" href="sports-univ-catalog.13391950.js">
-<link rel="preload" as="script" href="portal.7784a6f6.js">
+<link rel="preload" as="script" href="sports-univ-catalog.f23b4a90.js">
+<link rel="preload" as="script" href="portal.b6107a20.js">
 <link rel="preload" as="image" href="mountains.5f7d4f16.webp" type="image/webp" fetchpriority="high">
 
 <title>体育学人 · 中国体育学术资源数据库</title>
-<meta name="description" content="收录 6,176 位体育学领域学者与运动医学专家，覆盖 571 家高校、医院与科研机构，含长江学者、万人计划、国家社科基金负责人等人才项目，支持学科、院校、人才称号交叉检索。">
-<!-- ═══════════ SEO / 社交分享元标签（2026-09-27 新增）═══════════ -->
-<link rel="canonical" href="https://www.tiyuxueren.com/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="体育学人">
-<meta name="keywords" content="体育学人,体育学者,体育学术,体育学人才,长江学者,万人计划,国家社科基金,体育院校,硕博学位点,运动人体科学,体育教育训练学,民族传统体育学,体育人文社会学,运动康复">
-<!-- Open Graph（微信/微博/QQ 等分享卡片）-->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="体育学人 · 中国体育学术资源数据库">
-<meta property="og:title" content="体育学人 · 中国体育学术资源数据库">
-<meta property="og:description" content="收录 6,176 位体育学领域学者与运动医学专家，覆盖 571 家高校、医院与科研机构，支持学科、院校、人才称号交叉检索。">
-<meta property="og:url" content="https://www.tiyuxueren.com/">
-<meta property="og:image" content="https://www.tiyuxueren.com/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="体育学人 · 中国体育学术资源数据库">
-<meta property="og:locale" content="zh_CN">
-<!-- Twitter / X -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="体育学人 · 中国体育学术资源数据库">
-<meta name="twitter:description" content="收录 6,176 位体育学领域学者与运动医学专家，覆盖 571 家高校、医院与科研机构。">
-<meta name="twitter:image" content="https://www.tiyuxueren.com/og-image.png">
-<!-- ═══════════ SEO 元标签结束 ═══════════ -->
-<!-- 结构化数据：站点 + 站内搜索（利于搜索引擎理解与富摘要）-->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"体育学人 · 中国体育学术资源数据库","alternateName":"CSSD 中国体育学术资源数据库","url":"https://www.tiyuxueren.com/","inLanguage":"zh-CN","description":"收录 6,176 位体育学领域学者与运动医学专家，覆盖 571 家高校、医院与科研机构，支持学科、院校、人才称号交叉检索。","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://www.tiyuxueren.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
-</script>
+
 <!-- 离线优先：移除外部 Google Fonts 依赖（国内不可达 + 首屏 6.8MB 字体流量）。
      改用系统字体兜底链：PingFang SC / 微软雅黑 / 思源黑体（无衬线）、宋体 / 思源宋体（衬线）、Consolas（等宽）。 -->
 <style>
@@ -5854,7 +5845,7 @@ html.cssd-light ::-webkit-scrollbar-thumb{background:rgba(31,122,108,.32)!import
   }catch(e){}
 })();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2710%27 fill=%27%232E9A89%27/%3E%3Ctext x=%2724%27 y=%2733%27 text-anchor=%27middle%27 font-size=%2730%27 fill=%27white%27%3E学%3C/text%3E%3C/svg%3E"><style id="cssd-kpi-brand-ink">/* cssd-kpi-brand-ink — all page KPI/stat/result counts use brand ink */
+<style id="cssd-kpi-brand-ink">/* cssd-kpi-brand-ink — all page KPI/stat/result counts use brand ink */
 html.cssd-light .proj-kpi b,html.cssd-light .mc-stat b,html.cssd-light .kpi89-n,html.cssd-light .kpi b,
 html.cssd-light .sci-kpi-n,html.cssd-light .dlab-kpi-n,html.cssd-light .kn,html.cssd-light .kpi .kn,
 html.cssd-light .sc-stat-v,html.cssd-light .l3-disc-cnt,html.cssd-light .ov-stat b,
@@ -6194,6 +6185,11 @@ html.cssd-light .nb.on{color:#2E9A89!important}
 #vw-home #wechat-section .wx-grid:has(.wx-item:last-child:nth-child(odd)) .wx-item:nth-last-child(2){border-bottom:1px solid #F0F5FB}
 #vw-home #wechat-section .wx-item-thumb{width:108px;height:64px;border-radius:8px;flex:none;overflow:hidden;background:#F4F7FB;border:1px solid #EEF3F9;display:flex;align-items:center;justify-content:center}
 #vw-home #wechat-section .wx-item-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+/* 封面图：宽高比由容器锁定（aspect-ratio / 固定尺寸），图片内在宽高取自 <img> 的 width/height；
+   图片仅填满容器，object-fit 裁切/适配，禁止按原始尺寸撑出布局 */
+#vw-home #wechat-section .wx-lead-media img,
+#vw-home #wechat-section .wx-mid-media img,
+#vw-home #wechat-section .wx-item-thumb img{max-width:100%}
 #vw-home #wechat-section .wx-item-body{flex:1;min-width:0}
 #vw-home #wechat-section .wx-item-body h4{font-size:14.5px;font-weight:600;line-height:1.45;color:#15324F;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #vw-home #wechat-section .wx-item-body .wx-meta{font-size:12.5px;color:#8A9AB0;justify-content:flex-start;gap:8px}
@@ -6315,13 +6311,13 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       <div class="dot" style="background:rgba(59,130,246,.14);color:#3B82F6">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/></svg>
       </div>
-      <div><b>6,176</b><small>收录学者 ›</small></div>
+      <div><b>6,273</b><small>收录学者 ›</small></div>
     </div>
     <div class="cssd-stat" onclick="go('institutions')">
       <div class="dot" style="background:rgba(16,185,129,.14);color:#10B981">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
       </div>
-      <div><b>571</b><small>覆盖机构 ›</small></div>
+      <div><b>595</b><small>覆盖机构 ›</small></div>
     </div>
     <div class="cssd-stat" onclick="go('journals')">
       <div class="dot" style="background:rgba(245,158,11,.16);color:#F59E0B">
@@ -6333,7 +6329,7 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       <div class="dot" style="background:rgba(44,110,158,.14);color:#2C6E9E">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
       </div>
-      <div><b>3,056</b><small>项目记录 ›</small></div>
+      <div><b>3,164</b><small>项目记录 ›</small></div>
     </div>
     <div class="cssd-stat" onclick="go('disciplines')">
       <div class="dot" style="background:rgba(212,167,44,.16);color:#D4A72C">
@@ -6502,6 +6498,13 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       const t=[r?r+'阅读':'', l?l+'赞':''].filter(Boolean).join(' · ');
       return `<span class="wx-stat">${esc(t)}</span>`;
     }
+    // 封面图：真实像素宽高取自 wechat-articles.json 的 coverW/coverH（由 scripts/backfill-wechat-cover-size.mjs 回填）。
+    // 头条是板块首图、可能处于或接近首屏（潜在 LCP 候选），用 eager；中卡与小条位于其后，懒加载；全部异步解码。
+    function coverImg(a, eager){
+      if(!a.cover) return '';
+      const dims=(a.coverW&&a.coverH)?` width="${a.coverW}" height="${a.coverH}"`:'';
+      return `<img src="${esc(a.cover)}" alt="${esc(a.title)}封面图"${dims} loading="${eager?'eager':'lazy'}" decoding="async">`;
+    }
 
     function build(data){
       const all=data.articles||[];
@@ -6514,7 +6517,7 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       // 头条：取最新一篇精选
       const lead=feat[0];
       if(lead){
-        const cover=lead.cover?`<img src="${lead.cover}" alt="">`:'';
+        const cover=coverImg(lead,true);
         html+=`<a class="wx-lead" href="${lead.url}" target="_blank" rel="noopener">
           <div class="wx-lead-media">${cover}</div>
           <div class="wx-lead-body">
@@ -6530,7 +6533,7 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       const mids=feat.slice(1,3);
       if(mids.length){
         html+='<div class="wx-duo">'+mids.map(a=>{
-          const cover=a.cover?`<img src="${a.cover}" alt="">`:'';
+          const cover=coverImg(a,false);
           return `<a class="wx-mid" href="${a.url}" target="_blank" rel="noopener">
             <div class="wx-mid-media">${cover}</div>
             <div class="wx-mid-body">
@@ -6544,7 +6547,7 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       // 双列小条
       if(rest.length){
         html+='<div class="wx-grid">'+rest.map(a=>{
-          const cover=a.cover?`<img src="${a.cover}" alt="">`:'';
+          const cover=coverImg(a,false);
           return `<a class="wx-item" href="${a.url}" target="_blank" rel="noopener">
             <div class="wx-item-thumb">${cover}</div>
             <div class="wx-item-body">
@@ -6988,7 +6991,7 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       </div>
       <div style="padding:10px 16px;background:#F5F7FA;border-radius:8px;border:1px solid #E6EAF0;flex:1;min-width:200px;">
         <div style="font-size:.7rem;color:#64748b;margin-bottom:4px;">⏱ 更新周期</div>
-        <div style="font-size:.72rem;color:#5B6575;line-height:1.6;">数据每季度审核更新<br>已收录>3000位学者信息</div>
+        <div style="font-size:.72rem;color:#5B6575;line-height:1.6;">数据每季度审核更新<br>已收录 6,273 位学者、595 家机构信息</div>
       </div>
     </div>
     <button onclick="document.getElementById('youthSubmitPanel').style.display='none'" style="margin-top:10px;padding:5px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#5B6575;cursor:pointer;font-size:.75rem;font-family:inherit;">关闭</button>
@@ -7788,10 +7791,10 @@ html.cssd-light #vw-phdschools .phd-tab.on{
     </div>
     <p class="proj-sub">已将国家社科基金体育学项目负责人与学者目录打通：负责人优先跳转到学者目录中的对应学者；同一高校下属院系、科研处等单位别名已合并，目录未收录者则补建个人资料档案。</p>
     <div class="proj-kpis">
-      <div class="proj-kpi"><b>3,056</b><span>项目数据库记录</span></div>
+      <div class="proj-kpi"><b>3,164</b><span>项目数据库记录</span></div>
       <div class="proj-kpi"><b>2,420</b><span>项目获得者入库</span></div>
       <div class="proj-kpi"><b>636</b><span>对应学者项目</span></div>
-      <div class="proj-kpi"><b>6,176</b><span>学者目录总量</span></div>
+      <div class="proj-kpi"><b>6,273</b><span>学者目录总量</span></div>
     </div>
   </section>
 
@@ -8156,7 +8159,8 @@ html.cssd-light #vw-phdschools .phd-tab.on{
 
 <!-- 学者数据分片加载（按学科）。索引 ~1MB，单学科分片最大 ~1.2MB。
      进入学者目录时按当前筛选只拉取所需分片；全部则并行加载。 -->
-<script src="scholars-chunk-loader.js"></script>
+<!-- 学者数据与目录引擎：整包加载（含 go/renderSc/openMod 与全部筛选器核心）。
+     此前由分片加载器接管数据，但分片加载器未实现目录引擎，导致导航/目录/详情/筛选全部失效。 -->
 <div class="compare-bar" id="compareBar">
   <span style="font-size:.75rem;color:#8A94A8;">📊 已选：</span>
   <span class="cmp-cnt" id="compareCnt"><b style="color:#2E9A89">0</b>/5 位学者</span>
@@ -8164,7 +8168,7 @@ html.cssd-light #vw-phdschools .phd-tab.on{
   <button class="cmp-clear" onclick="clearCompare()">✕ 清空</button>
   <span style="font-size:.7rem;color:#64748b;margin-left:auto;">多选模式 · 最多5位</span>
 </div>
-<!-- 外置数据（带内容哈希 → EdgeOne 自动长缓存） --><script defer src="sports-univ-catalog.13391950.js"></script>
+<!-- 外置数据（带内容哈希 → EdgeOne 自动长缓存） --><script defer src="sports-univ-catalog.f23b4a90.js"></script>
 
 <!-- Back to top button -->
 <script>
@@ -17633,7 +17637,7 @@ html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on small{
 })();
 </script>
 
-<script defer src="portal.7784a6f6.js"></script>
+<script defer src="portal.b6107a20.js"></script>
 <script defer src="academic-feed.2cd06149.js"></script><!-- offline: stripped cf -->
 
 
@@ -17969,7 +17973,7 @@ html h2:where(.cssd-h2v){
   font-weight: 700;
   letter-spacing: 0.01em;
 }
-</style><script src="enhanced-scholars.js"></script>
+</style><script src="sports-scholars-data.b315b05d.js"></script><script>try{window.S=S;}catch(e){console.warn("CSSD: 学者数据未就绪",e);}</script><script src="enhanced-scholars.js"></script>
 
 <style id="cssd-v46-102-cnki-list">
 :root{--cssd-row-alt:#F7F9FC;--cssd-row-hover:#EEF3FA;--cssd-cnki-title:var(--sp-brand-900,#0A2A43);--cssd-cnki-meta:#5A6575;--cssd-link-hover:#2A7368;--cssd-list-bg:#fff;--cssd-cnki-author:#1F5A85;--cssd-cnki-jnl:#1D6B5F;}

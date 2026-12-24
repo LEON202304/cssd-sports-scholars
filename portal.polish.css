@@ -4823,3 +4823,64 @@ html.cssd-light body #homeNews#homeNews{
     overflow-wrap:break-word;
   }
 }
+
+/* ============================================================
+   P5 移动端窄屏修复（320 / 375 / 414 / 768）
+   仅窄屏媒体查询与窄屏限定选择器，不改桌面布局；
+   不使用 overflow-x:hidden / clip 等掩盖式裁剪，溢出均在容器内消化。
+   ============================================================ */
+
+/* 1) 科研项目动态板块：窄屏下列表随视口收缩、自然折成单栏。
+      - 内联 grid 轨道 minmax(440px,1fr) 的 440px 最小列宽被放到 0；
+      - 搜索行/输入框的固定 min-width（260px/200px）放开，允许收缩；
+      - 卡片、条目与内部长按钮允许收缩，长标题仍走既有省略号，长按钮允许折行。 */
+@media (max-width:767px){
+  #cssd-home-projects-showcase div[style*="minmax(440px"]{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  #cssd-home-projects-showcase .c-col,
+  #cssd-home-projects-showcase .c-col > div,
+  #cssd-home-projects-showcase .c-it,
+  #cssd-home-projects-showcase .c-fxb,
+  #cssd-home-projects-showcase .c-fx,
+  #cssd-home-projects-showcase .c-inp{
+    min-width:0 !important;
+    max-width:100%;
+  }
+  #cssd-home-projects-showcase .c-inp{
+    width:100%;
+  }
+  #cssd-home-projects-showcase .cssd-tb-btn{
+    white-space:normal !important;
+    line-height:1.5;
+    text-align:left;
+  }
+}
+
+/* 2) 首页检索条：≤420px 上下堆叠，输入框整行保留可用宽度，按钮整行；
+      占位文案 12px 排版以在窄框内完整显示，不靠把输入框压到不可输入。 */
+@media (max-width:420px){
+  html.cssd-light body #sportsPortal .sp-search{
+    flex-direction:column;
+    align-items:stretch;
+    height:auto;
+    gap:10px;
+    padding:10px !important;
+  }
+  html.cssd-light body #sportsPortal .sp-search input{
+    width:100%;
+    flex:1 1 auto;
+    min-width:0;
+    height:44px;
+    font-size:14px;
+    padding:0 10px;
+  }
+  html.cssd-light body #sportsPortal .sp-search input::placeholder{
+    font-size:12px;
+  }
+  html.cssd-light body #sportsPortal .sp-search button{
+    width:100%;
+    height:44px;
+    flex:0 0 auto;
+  }
+}
