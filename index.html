@@ -18993,5 +18993,45 @@ html.cssd-light .sc2 .tag.t-srcrole{font-size:.72rem!important;font-weight:500!i
 
 <script src="scholars-chunk-loader.js"></script>
 <script src="scholar-key-diff.js"></script>
+<script src="scholar-card.js"></script>
+
+<!-- Scholar Card Shadow DOM demo -->
+<div id="scholar-card-demo" style="max-width:1100px;margin:20px auto;padding:0 20px;display:none;">
+  <h3 style="font-size:1rem;margin-bottom:10px;">Shadow DOM 卡片示例</h3>
+  <div id="scholar-card-demo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;"></div>
+</div>
+<style>
+scholar-card::part(card) { transition: box-shadow .15s; }
+scholar-card::part(card):hover { box-shadow: 0 6px 16px rgba(10,42,67,.08); }
+html.cssd-light scholar-card::part(card) { background:#fff; border-color:rgba(10,42,67,.08); }
+html.cssd-light scholar-card::part(name) { color:#0A2A43; }
+html.cssd-light scholar-card::part(title),
+html.cssd-light scholar-card::part(inst) { color:#5A6575; }
+</style>
+<script>
+(function(){
+  function demo(){
+    var host = document.getElementById('scholar-card-demo');
+    var grid = document.getElementById('scholar-card-demo-grid');
+    if (!host || !grid || !window.S || !window.S.length) return;
+    host.style.display = 'block';
+    var sample = window.S.slice(0, 4);
+    grid.innerHTML = '';
+    sample.forEach(function(s){
+      var el = document.createElement('scholar-card');
+      el.scholar = s;
+      grid.appendChild(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(demo, 800); });
+  else setTimeout(demo, 800);
+  // also try after data loads
+  var tries = 0;
+  var t = setInterval(function(){
+    if (window.S && window.S.length) { demo(); clearInterval(t); }
+    if (++tries > 30) clearInterval(t);
+  }, 500);
+})();
+</script>
 </body>
 </html>
