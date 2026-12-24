@@ -244,8 +244,11 @@ header.sp-header nav.sp-links{
 .sp-banner{
   position:relative;isolation:isolate;
   min-height:250px;overflow:hidden;
-  background-color:#d9e4f0;background-image:url('mountains.5f7d4f16.webp');background-position:center 42%;background-size:cover;background-repeat:no-repeat;
+  background-color:#d9e4f0;background-image:url('mountains-1600.2395febe.webp');background-position:center 42%;background-size:cover;background-repeat:no-repeat;
   margin-bottom:24px;
+}
+@media(max-width:768px){
+  .sp-banner{background-image:url('mountains-800.01e13e1c.webp');}
 }
 .sp-banner:before{
   content:'';position:absolute;inset:0;z-index:0;pointer-events:none;

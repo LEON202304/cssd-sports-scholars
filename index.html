@@ -85,7 +85,7 @@ html.cssd-portal-ready #navEl{opacity:0!important;} /* portal hides it anyway */
 html:not(.cssd-boot-ready) body>*:not(#bootSplash){visibility:hidden!important;}
 html.cssd-boot-ready #bootSplash{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
 </style>
-<link rel="stylesheet" href="portal.3d4d3a97.css">
+<link rel="stylesheet" href="portal.8e9b0107.css">
 <style id="cssd-v46-95-type">body,button,input,select,textarea{line-height:1.6}</style>
 <link rel="stylesheet" href="portal.polish.css">
 <link rel="stylesheet" href="portal.premium.c672284e.css">
@@ -96,7 +96,7 @@ html.cssd-boot-ready #bootSplash{opacity:0!important;visibility:hidden!important
 <!-- scholar bundle loads via defer; do not preload (7.4MB fights first paint) -->
 <link rel="preload" as="script" href="sports-univ-catalog.f23b4a90.js">
 <link rel="preload" as="script" href="portal.b6107a20.js">
-<link rel="preload" as="image" href="mountains.5f7d4f16.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="mountains-1600.2395febe.webp" type="image/webp" fetchpriority="high">
 
 <title>体育学人 · 中国体育学术资源数据库</title>
 
@@ -6503,7 +6503,11 @@ html.cssd-light .nb.on{color:#2E9A89!important}
     function coverImg(a, eager){
       if(!a.cover) return '';
       const dims=(a.coverW&&a.coverH)?` width="${a.coverW}" height="${a.coverH}"`:'';
-      return `<img src="${esc(a.cover)}" alt="${esc(a.title)}封面图"${dims} loading="${eager?'eager':'lazy'}" decoding="async">`;
+      const alt=esc(a.title)+'封面图';
+      // 同目录派生 AVIF / WebP 候选，浏览器按支持度从 <source> 选择，JPG 保留为兜底 <img>。
+      const base=a.cover.replace(/\.jpe?g$/i,'');
+      const avif=esc(base+'.avif'), webp=esc(base+'.webp');
+      return `<picture><source type="image/avif" srcset="${avif}"><source type="image/webp" srcset="${webp}"><img src="${esc(a.cover)}" alt="${alt}"${dims} loading="${eager?'eager':'lazy'}" decoding="async"></picture>`;
     }
 
     function build(data){
