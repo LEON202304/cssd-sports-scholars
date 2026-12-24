@@ -19010,6 +19010,8 @@ html.cssd-light scholar-card::part(inst) { color:#5A6575; }
 </style>
 <script>
 (function(){
+  // 研发示例默认不渲染：仅当显式带 ?demo=card 时展示，避免示例板块出现在生产首页
+  if (new URLSearchParams(location.search).get('demo') !== 'card') return;
   function demo(){
     var host = document.getElementById('scholar-card-demo');
     var grid = document.getElementById('scholar-card-demo-grid');
