@@ -6557,15 +6557,18 @@ html.cssd-light .nb.on{color:#2E9A89!important}
       return html;
     }
 
-    // 线上首页由 portal 渲染，静态 .cssd-newhome 被隐藏；
-    // 把本栏目挪到 #sportsPortal .sp-grid 之前（学术动态之后、学者发现之前）
+    // 首页板块顺序：科研项目动态（#cssd-home-projects-showcase）→ 学术动态（#homeNews）→ 公众号精选 → 学者发现（.sp-grid）
+    // 本栏目固定排在学术动态之后、.sp-grid 之前；学术动态尚未挂载时先占位在 .sp-grid 前，待其出现后跟着后移
     function mount(){
       const sec=document.getElementById('wechat-section');
       if(!sec) return false;
       const grid=document.querySelector('#sportsPortal .sp-grid');
       if(!grid||!grid.parentNode) return false;
-      if(sec.parentNode===grid.parentNode) return true;
-      grid.parentNode.insertBefore(sec,grid);
+      if(sec.parentNode!==grid.parentNode) grid.parentNode.insertBefore(sec,grid);
+      const news=document.getElementById('homeNews');
+      if(news && news.parentNode===grid.parentNode && news.nextElementSibling!==sec){
+        grid.parentNode.insertBefore(sec,news.nextSibling);
+      }
       return true;
     }
 
