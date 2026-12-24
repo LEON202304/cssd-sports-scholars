@@ -747,6 +747,20 @@
 
   // 5. 后台合入 108 项教育部项目 & 注入拼音首字母索引
   var _merged = false;
+  // 分片详情到达后调用：失效 nssfc 缓存并用最新学者/课题数据刷新首页计数与列表
+  function refreshNssfcPanel() {
+    _nssfcCache = null;
+    try {
+      var nssfc = getNSSFC2026Data();
+      document.querySelectorAll('.cssd-nssfc-cnt').forEach(function(el) { if (nssfc.total > 0) setTxt(el, '(' + nssfc.total + '项)'); });
+      var hn = document.getElementById('cssd-hm-nssfc-num'), hs = document.getElementById('cssd-hm-nssfc-sub');
+      if (hn) setTxt(hn, nssfc.total + ' 项');
+      if (hs) setTxt(hs, '重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校');
+      if (typeof window._cssdRenderHomeShowcase === 'function') window._cssdRenderHomeShowcase();
+    } catch (e) {}
+  }
+  window._cssdRefreshNssfc = refreshNssfcPanel;
+
   function tryEnrichDatasets() {
     if (_merged) return true;
     var scholars = getS();
@@ -785,15 +799,7 @@
         projects.push({ year: 2026, y: 2026, code: pCode, category: pType.indexOf('青年') >= 0 ? '青年项目' : '规划基金项目', type: catFull, subject: '体育学', title: title, leader: name, pi: name, name: name, unit: unit, institution: unit, approvedDate: '2026', province: prov, outcome: subCat, unitSystem: '教育部人文社科项目', source: '教育部社科司', sourceUrl: '' });
       }
     }
-    _nssfcCache = null;
-    try {
-      var nssfc = getNSSFC2026Data();
-      document.querySelectorAll('.cssd-nssfc-cnt').forEach(function(el) { if (nssfc.total > 0) setTxt(el, '(' + nssfc.total + '项)'); });
-      var hn = document.getElementById('cssd-hm-nssfc-num'), hs = document.getElementById('cssd-hm-nssfc-sub');
-      if (hn) setTxt(hn, nssfc.total + ' 项');
-      if (hs) setTxt(hs, '重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校');
-      if (typeof window._cssdRenderHomeShowcase === 'function') window._cssdRenderHomeShowcase();
-    } catch (e) {}
+    refreshNssfcPanel();
     window.dispatchEvent(new Event('cssd:data-updated'));
     return true;
   }

@@ -1,6 +1,8 @@
-/* CSSD 学者数据分片加载器 v4
+/* CSSD 学者数据分片加载器 v5
  * - 请求世代号（generation）防竞态
  * - 增量渲染 + 防抖（80ms），避免多分片同时到达时连续重绘
+ * - 索引可在本加载器之前由 HTML 同步加载；分片按 id 原地补全合并到 window.S
+ * - 提供 window.ensureScholarDetail(id)：按 id 定位记录，缺详情字段时补加载对应分片
  */
 (function(){
   var INDEX_SRC = 'scholars-index.js';
@@ -13,11 +15,16 @@
   var currentGen = 0;
   var renderTimer = null;
 
-  function loadScript(src){
+  function loadScript(src, readyTest){
     return new Promise(function(resolve, reject){
       var existing = document.querySelector('script[src="'+src+'"]');
       if (existing) {
         if (existing.getAttribute('data-loaded') === '1') return resolve();
+        // 脚本此前已由 HTML 同步加载并执行：就绪全局已存在则直接放行
+        if (typeof readyTest === 'function' && readyTest()) {
+          existing.setAttribute('data-loaded','1');
+          return resolve();
+        }
         existing.addEventListener('load', function(){ resolve(); }, {once:true});
         existing.addEventListener('error', function(){ reject(new Error('load fail: '+src)); }, {once:true});
         return;
@@ -44,14 +51,35 @@
     return map;
   }
 
+  function indexReady(){ return !!window.CSSD_SCHOLAR_INDEX; }
+
+  // 空值判定：undefined / null / 空串 / 空数组 视为未提供
+  function _isEmpty(v){
+    return v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length);
+  }
+
+  // 按 id 原地补全（非空补丁合并）：
+  // 分片的非空字段覆盖索引/兜底/手工 FILL 记录；分片空字段不得回写覆盖已有值；
+  // 未命中的记录（含 MOE 补充）原样保留。
   function assembleS(keys){
-    var all = [];
+    var existing = Array.isArray(window.S) ? window.S : [];
+    var byId = new Map(existing.map(function(x){ return [x.id, x]; }));
     (keys || Object.keys(loadedChunks)).forEach(function(k){
       var chunk = loadedChunks[k];
-      if (chunk && chunk.length) all = all.concat(chunk);
+      if (!chunk || !chunk.length) return;
+      chunk.forEach(function(c){
+        var old = byId.get(c.id);
+        if (old) {
+          for (var f in c) {
+            if (!c.hasOwnProperty(f)) continue;
+            if (_isEmpty(c[f])) continue;   // 分片空值不覆盖已填字段
+            old[f] = c[f];
+          }
+        } else { byId.set(c.id, c); existing.push(c); }
+      });
     });
-    window.S = all;
-    return all;
+    window.S = existing;
+    return existing;
   }
 
   function isScholarsViewActive(){
@@ -91,7 +119,10 @@
     }))
     .then(function(){
       if (gen !== currentGen) return;
-      if (!indexLoaded) return loadScript(INDEX_SRC).then(function(){ indexLoaded = true; });
+      if (!indexLoaded) {
+        if (indexReady()) { indexLoaded = true; return; }
+        return loadScript(INDEX_SRC, indexReady).then(function(){ indexLoaded = true; });
+      }
     })
     .then(function(){
       if (gen !== currentGen) return;
@@ -102,12 +133,12 @@
         loading[k] = true;
         var file = manifest.chunks[k] && manifest.chunks[k].file;
         if (!file) { delete loading[k]; return Promise.resolve(); }
-        return loadScript(file).then(function(){
+        var varName = 'CSSD_SCHOLAR_CHUNK_' + k.toUpperCase().replace(/-/g,'_');
+        return loadScript(file, function(){ return !!window[varName]; }).then(function(){
           if (gen !== currentGen) { delete loading[k]; return; }
-          var varName = 'CSSD_SCHOLAR_CHUNK_' + k.toUpperCase().replace(/-/g,'_');
           loadedChunks[k] = window[varName] || [];
           delete loading[k];
-          // 增量：分片到达即组装，并防抖触发渲染
+          // 增量：分片到达即按 id 合并，并防抖触发渲染
           assembleS(keys);
           scheduleRender(gen);
         }).catch(function(e){
@@ -125,10 +156,23 @@
       if (gen !== currentGen || !keys) return;
       assembleS(keys);
       scheduleRender(gen);
+      // 分片详情到达后刷新首页 2026 课题面板计数/列表（若增强套件已暴露该钩子）
+      if (typeof window._cssdRefreshNssfc === 'function') { try { window._cssdRefreshNssfc(); } catch(e){} }
       return window.S;
     })
     .catch(function(e){
       if (gen === currentGen) console.warn('[CSSD] ensureScholarsData error', e);
+    });
+  };
+
+  // 按 id 取详情：记录已含详情字段则直接返回；否则补加载其学科分片后返回
+  window.ensureScholarDetail = function(id){
+    var rec = (window.S || []).find(function(x){ return String(x.id) === String(id); });
+    var hasDetail = rec && (rec.r || (Array.isArray(rec.hats) && rec.hats.length) || rec.dept || rec.url || rec.dL);
+    if (hasDetail) return Promise.resolve(rec);
+    var disc = rec && rec.disc;
+    return window.ensureScholarsData(disc ? {disc: disc} : {}).then(function(){
+      return (window.S || []).find(function(x){ return String(x.id) === String(id); });
     });
   };
 
@@ -171,9 +215,10 @@
     if (patchSD() || ++sdTries > 40) clearInterval(sdTimer);
   }, 150);
 
+  // 空闲后在后台预载全部分片：首屏先以索引级数据渲染，分片到达后按非空补丁合并，
+  // 并经 nssfc 刷新钩子 / 增量回调更新首页面板与学者视图。
   function idle(){
-    if (indexLoaded) return;
-    loadScript(INDEX_SRC).then(function(){ indexLoaded = true; });
+    try { ensureScholarsData({}); } catch(e){}
   }
   if (window.requestIdleCallback) requestIdleCallback(idle, {timeout: 4000});
   else setTimeout(idle, 3000);
