@@ -19048,5 +19048,18 @@ html.cssd-light scholar-card::part(inst) { color:#5A6575; }
   }, 500);
 })();
 </script>
+
+<style id="scholar-card-theme">
+/* External theme overrides via CSS variables */
+scholar-card {
+  --sc-radius: 14px;
+}
+html.cssd-light scholar-card {
+  --sc-card-bg: #ffffff;
+  --sc-name-color: #0A2A43;
+  --sc-meta-color: #5A6575;
+  --sc-hat-bg: #C8A24B;
+}
+</style>
 </body>
 </html>
