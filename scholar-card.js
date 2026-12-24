@@ -1,14 +1,13 @@
-/* CSSD Scholar Card Web Component v2
- * Shadow DOM + ::part + named slots (note, actions)
- * Usage:
- *   <scholar-card>
- *     <span slot="note">重点关注</span>
- *     <button slot="actions">对比</button>
- *   </scholar-card>
- *   el.scholar = {id, n, title, institution, hasHat, ...}
+/* CSSD Scholar Card v3 — CSS variables theming + slots + ::part
+ * External can override:
+ *   --sc-card-bg, --sc-card-border, --sc-name-color,
+ *   --sc-meta-color, --sc-hat-bg, --sc-hat-color, --sc-radius
  */
 (function(){
-  if (customElements.get('scholar-card')) return;
+  if (customElements.get('scholar-card')) {
+    // already defined; force re-define not possible, so just return
+    return;
+  }
 
   class ScholarCard extends HTMLElement {
     constructor() {
@@ -16,11 +15,27 @@
       const root = this.attachShadow({ mode: 'open' });
       root.innerHTML = `
         <style>
-          :host { display: block; }
+          :host {
+            display: block;
+            --sc-card-bg: #fff;
+            --sc-card-border: #e1e7ef;
+            --sc-name-color: #0A2A43;
+            --sc-meta-color: #5A6575;
+            --sc-hat-bg: #C8A24B;
+            --sc-hat-color: #3a2606;
+            --sc-radius: 12px;
+          }
+          :host-context(.cssd-light),
+          :host-context(html.cssd-light) {
+            --sc-card-bg: #ffffff;
+            --sc-card-border: rgba(10,42,67,.08);
+            --sc-name-color: #0A2A43;
+            --sc-meta-color: #5A6575;
+          }
           [part="card"] {
-            background: #fff;
-            border: 1px solid #e1e7ef;
-            border-radius: 12px;
+            background: var(--sc-card-bg);
+            border: 1px solid var(--sc-card-border);
+            border-radius: var(--sc-radius);
             padding: 16px;
             font-family: inherit;
             box-shadow: 0 2px 8px rgba(10,42,67,.04);
@@ -28,32 +43,29 @@
           [part="name"] {
             font-size: 1.15rem;
             font-weight: 700;
-            color: #0A2A43;
+            color: var(--sc-name-color);
             margin: 0 0 4px;
           }
-          [part="title"] {
-            font-size: .82rem;
-            color: #5A6575;
-            margin-bottom: 6px;
-          }
+          [part="title"],
           [part="inst"] {
-            font-size: .78rem;
-            color: #64748b;
+            font-size: .82rem;
+            color: var(--sc-meta-color);
+            margin-bottom: 4px;
           }
           [part="hat"] {
             display: inline-block;
             margin-top: 8px;
             padding: 2px 8px;
             border-radius: 999px;
-            background: #C8A24B;
-            color: #3a2606;
+            background: var(--sc-hat-bg);
+            color: var(--sc-hat-color);
             font-size: .7rem;
             font-weight: 600;
           }
           .slots { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
           ::slotted([slot="note"]) {
             font-size: .75rem;
-            color: #64748b;
+            color: var(--sc-meta-color);
             font-style: italic;
           }
           ::slotted([slot="actions"]) {
@@ -61,8 +73,9 @@
             font-size: .75rem;
             padding: 4px 10px;
             border-radius: 6px;
-            border: 1px solid #e1e7ef;
-            background: #f8fafc;
+            border: 1px solid var(--sc-card-border);
+            background: var(--sc-card-bg);
+            color: var(--sc-name-color);
             cursor: pointer;
           }
         </style>
