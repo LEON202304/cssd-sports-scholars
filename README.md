@@ -112,17 +112,19 @@ EdgeOne 对带内容哈希的资产（`portal.<hash>.js/css`、`sports-*.js`、`
 
 ## ⚠️ 学者数据加载链（改动前必读）
 
-`sports-scholars-data.<hash>.js` **不只是数据文件，还是目录引擎**。它同时提供两层内容：
+**当前架构（2026-12-25 起，引擎已拆分）**，脚本顺序不可随意调整：
 
-1. **数据**：`const S`（6,176 条索引记录）、`NOPSS_SPORTS_PROJECTS`、`JNL_CN` / `JNL_INT`；
-2. **视图引擎**：`go()` 路由与 `renderSc` / `renderDisc` / `renderHats` / `renderInst` / `renderClassify` / `openMod` 等全部列表与详情渲染函数，以及 `_PROV_INST_SET` 等全局量。
+1. `scholars-index.js`（1,055,594 B，6,176 条索引）→ 紧随其后的内联脚本把索引规范化为 `window.S`（缺字段补空数组/空串）。
+2. `scholars-core.js`（引擎，约 3.5 MB / gzip ≈439 KB）：`go()` 路由与 `renderSc` / `renderDisc` / `renderHats` / `renderInst` / `renderClassify` / `openMod` 等全部渲染函数，以及 NOPSS 项目库、期刊等次级数据集。
+3. `scholars-chunk-loader.js`（页面尾部）：按学科分片加载学者详情，按 id 原地补全 `window.S`。
 
-`scholars-chunk-loader.js`（分片加载器）目前**只实现数据分片与索引装配，没有实现视图引擎**。因此：
+历史教训与约束：
 
-- 在引擎尚未拆分为独立 `scholars-core.js` 之前，**不得删除或停止加载 `sports-scholars-data.<hash>.js`**——删除后首页 KPI、省份筛选、导航路由与学者目录会同时失效（线上表现：`go` undefined、点击「学者库」无反应）。
-- 引擎拆分迁移的完成标准：新 `scholars-core.js` 能独立挂载 `go` 与全部 `render*`，并由 `index.html` 显式引用；迁移完成、经四档视口与七路由实测通过后，方可移除单体文件。
+- 旧单体 `sports-scholars-data.b315b05d.js`（7,836,265 B）**同时是数据与视图引擎**，2026-12-24 曾因被当作"纯数据文件"删除导致线上 `go` 缺失、全站导航失效。该文件现**已不被 index.html 引用**，仅作为回滚备份保留一个版本；确认新架构稳定一个版本周期后可删除。
+- **不得在未实测的情况下调整上述脚本顺序或删除任一文件**：引擎在加载时即用 `window.S` 初始化筛选器与机构集合，索引必须先于引擎。
+- 已知限制：索引记录不含研究方向 `dL`，首页 8 位推荐卡首帧副标题会回落显示职称；学者库与详情页因分片补全而正确。
 
-守卫：`node scripts/check-asset-refs.cjs` 会检查 HTML 里引用的本地文件是否真实存在（建议接入 CI；当前令牌无 workflow 权限，需在 GitHub 网页端加一步 `node scripts/check-asset-refs.cjs`）。删了文件却留着引用会直接判红，避免再次出现「引用悬空 → 线上 404 → 全站不可用」。
+守卫：`scripts/check-asset-refs.cjs` 检查 HTML 引用的本地文件是否真实存在，且已串入 `scripts/cache-bust.mjs --check`（CI 现有入口），删文件留引用会直接判红。
 
 ---
 
