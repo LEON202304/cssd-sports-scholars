@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-25T00:31:17+08:00",
+  "source": "http://localhost:8811/index.html",
+  "method": "headless Chromium 读取运行时全局量（window.S / NOPSS_SPORTS_PROJECTS / JNL_CN / JNL_INT）",
+  "counts": {
+    "scholars": 6273,
+    "institutions": 595,
+    "journals": 164,
+    "journals_cn": 21,
+    "journals_intl": 143,
+    "nopss_projects": 3164,
+    "disc_groups": 4,
+    "undergrad_majors": 18
+  },
+  "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录 4 研究生学科大类 18 本科专业目录"
+}

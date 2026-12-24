@@ -17,12 +17,26 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const DRY = process.argv.includes('--dry');
+
+// --check 同时兼作 CI 的「引用完整性」门禁：现有 workflow 只调用本脚本，
+// 因此把 scripts/check-asset-refs.cjs 串在这里，避免 PAT 无 workflow 权限时无法加第二步。
+if (CHECK) {
+  const refs = spawnSync(process.execPath, [path.join(ROOT, 'scripts/check-asset-refs.cjs')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  if (refs.status !== 0) {
+    console.error('\n[check] HTML 存在悬空引用（见上），拒绝放行。');
+    process.exit(1);
+  }
+}
 
 /** @type {{ pattern: RegExp, kind: string }[]} */
 const HASHED = [
