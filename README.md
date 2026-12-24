@@ -92,6 +92,15 @@ EdgeOne 对带内容哈希的资产（`portal.<hash>.js/css`、`sports-*.js`、`
 
 每次发布以 `v4.6-XX` 递增命名，便于追溯历史；当前版本号见页面页脚标识。
 
+## 协作与发布标准（改代码前必读）
+
+协作、批次、门禁、回滚与统计口径规范见 **[docs/team-operating-standard.md](docs/team-operating-standard.md)**，要点：
+
+- **单写者**：同一时刻只有发布控制者能写 `main`，其他人只提交分支 + 变更说明。
+- **一批次一主题一次推送**；落地后 10 分钟内线上核验，未通过立即 `git revert`。
+- **门禁**：`node scripts/preflight.mjs --base <URL>`（引用完整性 + 内容哈希 + headless 四视口 / 七路由 / 详情弹窗 / KPI / 封面图），全绿才可推送。
+- **事实纪律**：报告数字必须标来源，区分「已实测」与「推算」，不把预期写成现状。
+
 ## ⚠️ 学者数据加载链（改动前必读）
 
 `sports-scholars-data.<hash>.js` **不只是数据文件，还是目录引擎**。它同时提供两层内容：
