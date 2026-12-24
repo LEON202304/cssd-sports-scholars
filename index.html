@@ -80,10 +80,20 @@ html.cssd-dark{background:#F5F7FA!important;} /* ignore dark class during load *
 /* Hide SPA shell chrome until portal mounts (nav flash) */
 html.cssd-light #navEl{opacity:0!important;}
 html.cssd-portal-ready #navEl{opacity:0!important;} /* portal hides it anyway */
-/* ── 首屏启动遮罩：解析与 SPA 挂载完成前隐藏全部内容，仅显示品牌启动屏，杜绝多版本闪烁 ── */
+/* ── 首屏启动遮罩：正文静态可见（服务端下发即可见）；遮罩仅以紧凑卡片覆盖自身区域，不再整页遮挡 ── */
 @keyframes cssdBootBar{0%{transform:translateX(-100%);}100%{transform:translateX(340%);}}
-html:not(.cssd-boot-ready) body>*:not(#bootSplash){visibility:hidden!important;}
-html.cssd-boot-ready #bootSplash{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+#bootSplash{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2147483647;padding:22px 28px;border-radius:16px;background:#FFFFFF;border:1px solid #E1E7EF;box-shadow:0 12px 42px rgba(10,42,67,.18);}
+html.cssd-boot-ready #bootSplash{opacity:0!important;visibility:hidden!important;pointer-events:none!important;overflow:hidden!important;}
+/* 静态关键入口：JS 启用后由内联脚本打 .js-on 隐藏；禁用 JS 时保留可见（标题/说明/板块链接/概览数据） */
+.cssd-static-entry{padding:14px 18px;background:#FFFFFF;border-bottom:1px solid #E6EEF7;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;}
+.js-on .cssd-static-entry{display:none!important;}
+.cssd-se-title{font-size:16px;font-weight:800;color:#15324F;margin:0 0 4px;}
+.cssd-se-desc{font-size:13px;color:#5B6B80;margin:0 0 10px;line-height:1.7;}
+.cssd-se-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+.cssd-se-nav a{display:inline-block;padding:6px 12px;border:1px solid #D8E4F0;border-radius:8px;color:#2C6E9E;text-decoration:none;font-size:13px;}
+.cssd-se-nav a:hover{background:#F0F5FB;}
+.cssd-se-kpi{font-size:12.5px;color:#5B6B80;margin:0;}
+.cssd-noscript{padding:10px 18px;background:#FFF7E6;color:#8A5A00;font-size:13px;line-height:1.7;}
 </style>
 <link rel="stylesheet" href="portal.8e9b0107.css">
 <style id="cssd-v46-95-type">body,button,input,select,textarea{line-height:1.6}</style>
@@ -5873,9 +5883,28 @@ html.cssd-light .nb.on{color:#2E9A89!important}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js-on');</script>
 
-<!-- 首屏启动遮罩：在最终样式与 SPA 挂载完成前覆盖视口，消除多版本闪烁 -->
-<div id="bootSplash" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F5F7FA;color:#0A2A43;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;transition:opacity .4s ease;visibility:visible;">
+<!-- 静态关键入口：禁用 JS 时仍可读到站点定位、主要板块链接与概览数据；JS 启用后由上方脚本隐藏 -->
+<div class="cssd-static-entry" id="cssdStaticEntry">
+  <p class="cssd-se-title">🏆 体育学人 · 中国体育学术资源数据库</p>
+  <p class="cssd-se-desc">面向体育学学科建设、师资队伍分析、院校对标与人才评价的综合知识库，持续收录全国体育学者，支持按学科方向、院校类型、人才项目、学位授权点与研究方向交叉检索。</p>
+  <nav class="cssd-se-nav" aria-label="主要板块">
+    <a href="#scholars" onclick="go('scholars')">学者目录</a>
+    <a href="#institutions" onclick="go('institutions')">院校机构</a>
+    <a href="#projects" onclick="go('projects')">科研项目</a>
+    <a href="#journals" onclick="go('journals')">学术期刊</a>
+    <a href="#classify" onclick="go('classify')">学科分类</a>
+    <a href="#hats" onclick="go('hats')">人才项目</a>
+  </nav>
+  <p class="cssd-se-kpi">6,273 位学者 · 595 家机构 · 164 种期刊 · 3,164 项项目记录 · 4 个研究生学科大类 · 18 个本科专业</p>
+</div>
+<noscript>
+  <div class="cssd-noscript">当前浏览器已禁用 JavaScript：检索、筛选、详情弹窗等交互功能暂不可用。以上为静态概览，可通过主要板块链接进入；完整功能请启用 JavaScript 后访问。</div>
+</noscript>
+
+<!-- 首屏启动遮罩：紧凑卡片，仅覆盖自身区域；正文其余部分静态可见，不整页遮挡 -->
+<div id="bootSplash" aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#0A2A43;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;transition:opacity .4s ease,visibility .4s ease;visibility:visible;">
   <div style="font-size:30px;font-weight:800;letter-spacing:.08em;color:#0A2A43;">体育学人</div>
   <div style="font-size:13px;letter-spacing:.22em;color:#5A6575;">中国体育学术资源数据库</div>
   <div style="width:188px;height:3px;border-radius:3px;background:rgba(10,42,67,.1);overflow:hidden;margin-top:8px;">
@@ -6063,6 +6092,9 @@ html.cssd-light .nb.on{color:#2E9A89!important}
     linear-gradient(180deg,#EAF3FC 0%, #F6FAFF 40%, #FFFFFF 100%)!important;
   padding:0!important;
 }
+/* 无 JS / portal 未挂载时显示遗留静态首页；portal 就绪（.cssd-portal-ready）后恢复由其外壳接管，避免双份内容。style/script 不参与显示。 */
+#vw-home > :not(#sportsPortal):not(style):not(script){display:block!important;}
+html.cssd-portal-ready #vw-home > :not(#sportsPortal):not(style):not(script){display:none!important;}
 #vw-home .cssd-newhome{
   max-width:1280px;margin:0 auto;padding:28px 24px 60px;
   font-family:'PingFang SC','Microsoft YaHei',sans-serif;
