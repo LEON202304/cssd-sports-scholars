@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-12-24",
   "account": {
     "name": "体育学人",
     "displayName": "体育学人前沿",
@@ -18,6 +18,102 @@
   ],
   "articles": [
     {
+      "id": "wx-20261222-wangjian-story",
+      "title": "王健：从田径少年到长江学者的学校体育之路",
+      "summary": "1985年考上北京体育学院研究生，他却在武汉教起了田径。四十年后，他主编的体育课本进了中小学课堂，学生成了教授，他仍会蹲在乡村中学的操场上给孩子纠正动作。",
+      "cover": "assets/wechat/wx-20261222-wangjian-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/NOdUF1DFNVMLkyGFZa0_zw",
+      "date": "2026-12-22",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": true
+    },
+    {
+      "id": "wx-20261215-lvwangang-story",
+      "title": "吕万刚与武体的四十二年",
+      "summary": "1984年，18岁的吕万刚考入武汉体育学院。四十二年间，他从体育系学生成长为大学校长；武体也在坚守竞技传统的同时拓展学科与办学边界——一个人的成长史，也是一所体育大学四十余年变迁的缩影。",
+      "cover": "assets/wechat/wx-20261215-lvwangang-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/Rlcsoc37O4_xaHu-yZM5Cw",
+      "date": "2026-12-15",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": true
+    },
+    {
+      "id": "wx-20261211-yanghua-story",
+      "title": "杨桦：冠军进了大学，还要学什么？",
+      "summary": "2004年，世界冠军李玲蔚提出课程要更贴近实践，杨桦反问：冠军进了大学，还要学什么？这个问题他问了半辈子，答案最终落在教材里“体育”的定义上。",
+      "cover": "assets/wechat/wx-20261211-yanghua-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/J3s0BsBWEjbiW-sbuGJH4Q",
+      "date": "2026-12-11",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": true
+    },
+    {
+      "id": "wx-20261206-majohn-story",
+      "title": "马约翰：毛主席曾称赞他是“全中国最健康的人”",
+      "summary": "一篇1926年的硕士论文提出：体育并不天然育人，好坏都会迁移，关键在于如何组织运动、引导学生。百年之后，这仍是体育人的课题。",
+      "cover": "assets/wechat/wx-20261206-majohn-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/izy5fw6cfvoBibI9H83BMg",
+      "date": "2026-12-06",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": false
+    },
+    {
+      "id": "wx-20261205-majohn-essay",
+      "title": "百年之后，再读马约翰",
+      "summary": "1882—1966，执教清华52年。他写下世界上第一篇系统论述“体育可以转化为道德品质”的科学论文，比西方实证研究早了近半个世纪；百年之后，这些洞见正被现代科学逐一验证。",
+      "cover": "assets/wechat/wx-20261205-majohn-essay.jpg",
+      "url": "https://mp.weixin.qq.com/s/-l0GabiGdmJ-BYF7DuDpwA",
+      "date": "2026-12-05",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": false
+    },
+    {
+      "id": "wx-20261201-yangwenxuan-story",
+      "title": "杨文轩：他从“进错了房间”开始，为中国体育学争一个名分",
+      "summary": "从一个被“替补”进体育系的青年，到为中国体育学争来独立学科地位、编写基础教材、创办一份刊物——杨文轩用五十年，把“进错了房间”走成了一条路。",
+      "cover": "assets/wechat/wx-20261201-yangwenxuan-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/C9okLnj5O8W50vYc_ZqYPw",
+      "date": "2026-12-01",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": false
+    },
+    {
+      "id": "wx-20261130-zhongshitong-story",
+      "title": "北体首任校长钟师统：把体育办成一门科学",
+      "summary": "一个自认不懂体育的部队教育家，被派去办新中国第一所体育学院。他没有把它办成运动队，而是用近三十年把身体经验翻译成能排课、能编教材、能授学位的知识。",
+      "cover": "assets/wechat/wx-20261130-zhongshitong-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/Mgwpf7_hsw9VhTXqWHO12Q",
+      "date": "2026-11-30",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": false
+    },
+    {
+      "id": "wx-20261124-chenpeijie-story",
+      "title": "陈佩杰：从临床医生到上海体院掌舵人",
+      "summary": "从舟山基层诊室的听诊器，到上海杨浦“绿瓦大楼”的学术灯火；从运动生理与免疫实验室的微观求证，到走进校园与社区的体医融合实践——一位跨界学者的四十年。",
+      "cover": "assets/wechat/wx-20261124-chenpeijie-story.jpg",
+      "url": "https://mp.weixin.qq.com/s/ywfJJT2jPa5mQ7BuYS5jow",
+      "date": "2026-11-24",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": false
+    },
+    {
       "id": "wx-20261113-maozhenming-story",
       "title": "毛振明：他把体育课还给了每一个孩子",
       "summary": "北京师范大学体育与运动学院首任院长、全国学校体育联盟（教学改革）主席毛振明：从体育中考、全员运动会到体育走班制，把“每个孩子都上场”做进三千余所学校的课表。",
@@ -27,7 +123,7 @@
       "read": "",
       "like": "",
       "column": "人物志",
-      "featured": true
+      "featured": false
     },
     {
       "id": "wx-20261106-xiongdouyin-story",
@@ -49,7 +145,7 @@
       "url": "https://mp.weixin.qq.com/s/FQ5icwvj6-PRyaXPedafig",
       "date": "2026-11-01",
       "column": "人物志",
-      "featured": true
+      "featured": false
     },
     {
       "id": "wx-20261101-luyuanzhen-visual",
@@ -69,7 +165,7 @@
       "url": "https://mp.weixin.qq.com/s/Rg2c7bn0lqkj6qOM3GXppA",
       "date": "2026-10-28",
       "column": "人物志",
-      "featured": true
+      "featured": false
     },
     {
       "id": "wx-20261028-tianmaijiu-data",
