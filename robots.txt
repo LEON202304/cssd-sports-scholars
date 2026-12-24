@@ -10,5 +10,9 @@ Disallow: /_boot_test/
 Disallow: /_backup_*/
 Disallow: /*.json$
 
-# 站点地图
-Sitemap: https://www.tiyuxueren.com/sitemap.xml
+# 站点地图（index 形式：sitemap-index.xml 拆分为 core / scholars / institutions 三个子表）
+Sitemap: https://www.tiyuxueren.com/sitemap-index.xml
+
+# 说明：站内搜索与筛选结果由前端脚本在同一 index.html 内渲染，不存在独立静态结果页；
+# 带查询参数（?q=、?disc= 等）的变体无法在静态 HTML 上逐页输出 noindex，
+# 建议在 GSC「网页参数」中对检索类参数做忽略/不跟踪处理。
