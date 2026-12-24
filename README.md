@@ -92,6 +92,20 @@ EdgeOne 对带内容哈希的资产（`portal.<hash>.js/css`、`sports-*.js`、`
 
 每次发布以 `v4.6-XX` 递增命名，便于追溯历史；当前版本号见页面页脚标识。
 
+## ⚠️ 学者数据加载链（改动前必读）
+
+`sports-scholars-data.<hash>.js` **不只是数据文件，还是目录引擎**。它同时提供两层内容：
+
+1. **数据**：`const S`（6,176 条索引记录）、`NOPSS_SPORTS_PROJECTS`、`JNL_CN` / `JNL_INT`；
+2. **视图引擎**：`go()` 路由与 `renderSc` / `renderDisc` / `renderHats` / `renderInst` / `renderClassify` / `openMod` 等全部列表与详情渲染函数，以及 `_PROV_INST_SET` 等全局量。
+
+`scholars-chunk-loader.js`（分片加载器）目前**只实现数据分片与索引装配，没有实现视图引擎**。因此：
+
+- 在引擎尚未拆分为独立 `scholars-core.js` 之前，**不得删除或停止加载 `sports-scholars-data.<hash>.js`**——删除后首页 KPI、省份筛选、导航路由与学者目录会同时失效（线上表现：`go` undefined、点击「学者库」无反应）。
+- 引擎拆分迁移的完成标准：新 `scholars-core.js` 能独立挂载 `go` 与全部 `render*`，并由 `index.html` 显式引用；迁移完成、经四档视口与七路由实测通过后，方可移除单体文件。
+
+守卫：`node scripts/check-asset-refs.cjs` 会检查 HTML 里引用的本地文件是否真实存在（建议接入 CI；当前令牌无 workflow 权限，需在 GitHub 网页端加一步 `node scripts/check-asset-refs.cjs`）。删了文件却留着引用会直接判红，避免再次出现「引用悬空 → 线上 404 → 全站不可用」。
+
 ---
 
 **维护**：体育学人（CSSD）项目组 · 数据纠错与学者信息认领请通过页面底部联系方式提交
