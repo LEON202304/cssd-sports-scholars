@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parent
 OUT_FILE = ROOT / "daily-dynamics.json"
 
 MAX_PER_JOURNAL = 4     # 每刊最多条数
+JOURNAL_WINDOW_DAYS = 180  # 期刊：有日期条目保留近 180 天，无日期（当期目录）另行保留
 MAX_PER_UNIV = 5        # 每校最多条数
 UNIV_WINDOW_DAYS = 14   # 院校新闻保留近 14 天
 UNIV_UNDATED_CAP = 2    # 每校无日期条目上限（主页轮播类）
@@ -56,7 +57,7 @@ BJT = dt.timezone(dt.timedelta(hours=8))
 sys.path.insert(0, str(ROOT))
 from scrapers.sportsmon import config as SM_CONFIG        # noqa: E402
 from scrapers.sportsmon.fetcher import Fetcher            # noqa: E402
-from scrapers.sportsmon.parsers import run_source         # noqa: E402
+from scrapers.sportsmon.parsers import run_source, clean_list_title         # noqa: E402
 
 
 def log(msg: str) -> None:
@@ -125,13 +126,27 @@ def in_window(d: str, days: int, today: dt.date | None = None) -> bool:
     return (today - base).days <= days
 
 
+def tidy_title_display(t: str, limit: int = 60) -> str:
+    """列表页偶尔把正文一起塞进 a 标签，这里按自然断点截到 60 字内。"""
+    t = t or ""
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    for sep in (" ", "，", "、", "；"):
+        i = cut.rfind(sep)
+        if i >= 20:
+            cut = cut[:i]
+            break
+    return cut.rstrip(" ，、；") + "…"
+
+
 def collect(src: dict) -> list[dict]:
     arts = run_source(Fetcher(), src)
     out = []
     for a in arts:
         if a.note or not a.url or not a.title:
             continue
-        title = clean(a.title)
+        title = tidy_title_display(clean(a.title))
         if is_noise_title(title):
             continue
         out.append({"cat": "期刊" if src.get("category", "期刊") == "期刊" else "院校",
@@ -234,11 +249,15 @@ def assemble_items(results: dict[str, list[dict]], *,
     if today is None:
         today = today_bjt()
 
-    # —— 期刊：每刊最多 MAX_PER_JOURNAL 条 ——
+    # —— 期刊：有日期条目限近窗口，无日期（当期目录/网络首发）按条数上限保留 ——
     j_items: list[dict] = []
     for name in sorted(results):
-        items = sorted(results[name], key=lambda x: date_key(x["date"]), reverse=True)
-        j_items.extend(items[:MAX_PER_JOURNAL])
+        items = results[name]
+        dated = [x for x in items if x["date"] and in_window(x["date"], JOURNAL_WINDOW_DAYS, today)]
+        undated = [x for x in items if not x["date"]]
+        dated.sort(key=lambda x: date_key(x["date"]), reverse=True)
+        merged_j = dated + undated
+        j_items.extend(merged_j[:MAX_PER_JOURNAL])
 
     # —— 院校：优先近窗口内有日期条目；无日期仅补足（每校上限 UNIV_UNDATED_CAP）——
     u_items: list[dict] = []
@@ -257,6 +276,12 @@ def assemble_items(results: dict[str, list[dict]], *,
         if k in seen:
             continue
         seen.add(k)
+        it = dict(it)
+        # 沿用上一版的条目也过一遍标题清理，历史「时间：」「地点：」碎片不再回流
+        t = clean_list_title(clean(it["title"]))
+        if not (t.endswith("…") and len(t) >= 59):
+            t = tidy_title_display(t)
+        it["title"] = t
         merged.append(it)
     merged = merged[:TOTAL_CAP]
     merged.sort(key=lambda x: date_key(x["date"]), reverse=True)

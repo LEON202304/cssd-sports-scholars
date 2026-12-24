@@ -133,6 +133,39 @@ def soup_of(r: requests.Response) -> BeautifulSoup:
     return BeautifulSoup(r.text, "lxml")
 
 
+def tidy_title_display(t: str, limit: int = 60) -> str:
+    """列表页偶尔把正文一起塞进 a 标签，按自然断点截到 60 字内。"""
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    for sep in (" ", "，", "、", "；"):
+        i = cut.rfind(sep)
+        if i >= 20:
+            cut = cut[:i]
+            break
+    return cut.rstrip(" ，、；") + "…"
+
+
+def clean_title(t: str) -> str:
+    """剥掉标题里粘连的日期、时间/地点子句，保留「（地点）」便于辨析。"""
+    t = t or ""
+    t = DATE_RE.sub(" ", t)
+    t = re.sub(r"(?:会议|活动|举办|培训)?(?:时间|日期)\s*[:：]\s*"
+               r"[\d年月日\-—~～、至\s:：\.点时分上午下午（）()]*", " ", t)
+    place = ""
+    m = re.search(r"(?:会议|活动|举办)?地点\s*[:：]\s*([^）)】\]，,；;|]+)", t)
+    if m:
+        place = clean(m.group(1))
+        t = t[:m.start()] + " " + t[m.end():]
+    t = re.sub(r"(?:时间|日期)\s*[:：]\s*[\-—~～\d日\s]*", " ", t)
+    t = re.sub(r"[（(]\s*[）)]", " ", t)
+    t = clean(t).strip(" ·|，,、;；:：")
+    t = re.sub(r"[\s\-—~～]+$", "", t)
+    if place and place not in t:
+        t = f"{t}（{place}）"
+    return t
+
+
 def normalize_date(raw: str | None) -> str:
     """返回 YYYY-MM-DD 或 YYYY-MM；解析失败返回空串。"""
     if not raw:
@@ -172,12 +205,16 @@ def abs_url(base: str, href: str) -> str:
     href = (href or "").strip()
     if not href or href.startswith("javascript") or href == "#":
         return ""
-    # 去掉怪异端口 :80
+    # 去掉怪异端口 :80；端口非法（如 "7pm 09"）时按非法链接丢弃
     full = urljoin(base, href)
     p = urlparse(full)
-    if p.port == 80 and p.scheme == "http":
+    try:
+        port = p.port
+    except ValueError:
+        return ""
+    if port == 80 and p.scheme == "http":
         full = f"http://{p.hostname}{p.path}" + (f"?{p.query}" if p.query else "")
-    elif p.port == 443 and p.scheme == "https":
+    elif port == 443 and p.scheme == "https":
         full = f"https://{p.hostname}{p.path}" + (f"?{p.query}" if p.query else "")
     return full
 
@@ -188,10 +225,9 @@ def extract_list_items(soup: BeautifulSoup, base_url: str) -> list[dict]:
     seen_href: set[str] = set()
     for a in soup.find_all("a", href=True):
         title = clean(a.get_text(" ", strip=True))
-        # 去掉标题里粘连的日期尾巴
-        title = DATE_RE.sub("", title)
         title = re.sub(r"\s*(MORE|查看详情|详情)\s*$", "", title).strip()
-        title = clean(title)
+        # 去掉标题里粘连的日期尾巴与「时间：…地点：…」子句
+        title = tidy_title_display(clean_title(title))
         if not (8 <= len(title) <= 120):
             continue
         href = abs_url(base_url, a["href"])
@@ -235,7 +271,7 @@ def extract_list_items(soup: BeautifulSoup, base_url: str) -> list[dict]:
 def make_item(type_: str, title: str, org: str, date: str, link: str, summary: str = "") -> dict:
     it = {
         "type": type_,
-        "title": clean(title),
+        "title": tidy_title_display(clean(title)) if len(clean(title)) <= 60 or not clean(title).endswith("…") else clean(title),
         "org": clean(org),
         "date": date,
         "link": link,
@@ -334,7 +370,17 @@ def load_old() -> list[dict]:
     try:
         data = json.loads(SNAPSHOT_FILE.read_text(encoding="utf-8"))
         items = data.get("items") if isinstance(data, dict) else data
-        return [x for x in (items or []) if isinstance(x, dict) and x.get("title")]
+        out = []
+        for x in (items or []):
+            if isinstance(x, dict) and x.get("title"):
+                x = dict(x)
+                # 历史版本残留的「时间：日—」等碎片在这里一并修正
+                t = clean_title(x["title"])
+                if not (t.endswith("…") and len(t) >= 59):
+                    t = tidy_title_display(t)
+                x["title"] = t
+                out.append(x)
+        return out
     except Exception:  # noqa: BLE001
         return []
 

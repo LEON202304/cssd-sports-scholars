@@ -79,6 +79,35 @@ def norm(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
 
+# 通知类标题里粘连的「时间：…」「地点：…」尾巴（只吞日期类字符，避免误删正文）
+TIME_CLAUSE_RE = re.compile(
+    r"[\s，,；;（(【\[]*(?:会议|活动|举办|培训)?(?:时间|日期)\s*[:：]\s*"
+    r"[\d年月日\-—~～、至\s:：\.点时分上午下午（）()]*")
+PLACE_CLAUSE_RE = re.compile(
+    r"[\s，,；;（(【\[]*(?:会议|活动|举办)?地点\s*[:：]\s*([^）)】\]，,；;|]+)")
+
+
+def clean_list_title(txt):
+    """剥掉标题中粘连的日期、时间/地点子句，保留正文并回填「（地点）」。"""
+    txt = DATE_RE3.sub(" ", txt or "")
+    txt = DATE_RE2.sub(" ", txt)
+    txt = DATE_RE.sub(" ", txt)
+    txt = TIME_CLAUSE_RE.sub(" ", txt)
+    place = ""
+    m = PLACE_CLAUSE_RE.search(txt)
+    if m:
+        place = norm(m.group(1))
+        txt = txt[:m.start()] + " " + txt[m.end():]
+    # 日期子句被剥离后可能残留「时间：日—」「—27日」之类碎片
+    txt = re.sub(r"(?:时间|日期)\s*[:：]\s*[\-—~～\d日\s]*", " ", txt)
+    txt = re.sub(r"[（(]\s*[）)]", " ", txt)
+    txt = re.sub(r"[\s\-—~～]+$", "", norm(txt))
+    txt = txt.strip(" ·|，,、;；:：")
+    if place and place not in txt:
+        txt = f"{txt}（{place}）"
+    return txt
+
+
 def _normalize_date(m, order):
     g = m.groups()
     if len(g) != 3:
@@ -132,11 +161,8 @@ def parse_generic_list(html, base_url, *, href_keep=None, href_skip=None,
         re.compile(keep_url_re, re.I) if keep_url_re else None)
     for a in soup.find_all("a", href=True):
         txt = norm(a.get_text())
-        # 去掉标题里粘连的日期尾巴（如 "12 2026-10 项目结项公示"）
-        txt = DATE_RE3.sub("", txt)
-        txt = DATE_RE2.sub("", txt)
-        txt = DATE_RE.sub("", txt)
-        txt = norm(txt)
+        # 去掉标题里粘连的日期尾巴（如 "12 2026-10 项目结项公示"）与时间/地点子句
+        txt = clean_list_title(txt)
         if len(txt) < min_len:
             continue
         if stopwords and txt in JUNK_TITLES:
