@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
@@ -388,14 +388,6 @@
       "link": "https://www.sdpei.edu.cn/2026/1223/c469a103098/page.htm"
     },
     {
-      "cat": "期刊",
-      "source": "天津体育学院学报",
-      "section": "网络首发",
-      "title": "数智驱动户外运动产业链升级的作用机制与实践进路",
-      "date": "2026-12-18",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/7f05aba31f56ae7af3060dbed11152f5"
-    },
-    {
       "cat": "院校",
       "source": "山东体育学院",
       "section": "学校主页",
@@ -420,36 +412,12 @@
       "link": "https://www.hrbipe.edu.cn/info/1045/8824.htm"
     },
     {
-      "cat": "期刊",
-      "source": "天津体育学院学报",
-      "section": "网络首发",
-      "title": "国际体育组织人才培养的国际经验与中国实践路径",
-      "date": "2026-12-17",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/08aed8e4532fecb805c9cabf151261ee"
-    },
-    {
-      "cat": "期刊",
-      "source": "天津体育学院学报",
-      "section": "网络首发",
-      "title": "新时代国家级体育训练基地发展的理念遵循与实践路径",
-      "date": "2026-12-17",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/9537b67c2a36ac3427e08cc848d1d7cc"
-    },
-    {
       "cat": "院校",
       "source": "首都体育学院",
       "section": "通知公告",
       "title": "首都体育学院安防维护-平安校园安防监控系统维护项目比选结果公示",
       "date": "2026-12-17",
       "link": "https://www.cupes.edu.cn/docs/2026-12/ed84e837767547d9b6e80aa7c2cf14d3.pdf"
-    },
-    {
-      "cat": "期刊",
-      "source": "天津体育学院学报",
-      "section": "网络首发",
-      "title": "实施学生体质强健计划视域下“每天锻炼2小时”的现实样态、实践模式和发展路径",
-      "date": "2026-12-17",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/76cc64cf1f9e75a4f62f0bde0405acb7"
     },
     {
       "cat": "院校",
@@ -666,6 +634,30 @@
       "title": "高原环境结合爆发力专项训练对国家健将级男子200 m个人混合泳蛙泳段划水效率的影响研究",
       "date": "",
       "link": "http://tykx.xml-journal.net/article/doi/10.16469/J.css.2026KX033"
+    },
+    {
+      "cat": "期刊",
+      "source": "天津体育学院学报",
+      "section": "当期目录",
+      "title": "“十五五”时期我国体育智库高质量发展研究",
+      "date": "",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/61cdf177d3e1a15096f0d6fff58bbe42"
+    },
+    {
+      "cat": "期刊",
+      "source": "天津体育学院学报",
+      "section": "当期目录",
+      "title": "“十五五”时期群众体育赛事消费潜力释放的机遇、挑战与路径研究",
+      "date": "",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/e0064d170914519fdb87beec83d66616"
+    },
+    {
+      "cat": "期刊",
+      "source": "天津体育学院学报",
+      "section": "当期目录",
+      "title": "“十五五”时期我国竞技体育治理数智化转型的突破路径研究",
+      "date": "",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/7c96e58caa4e747df365d9a6a046a469"
     },
     {
       "cat": "期刊",

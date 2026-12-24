@@ -1,8 +1,17 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "source": "期刊官网 TOC + Crossref 自动抓取（GitHub Actions 每日）：体育科学、上海体育大学学报、中国体育科技、北京体育大学学报、沈阳体育学院学报、体育学研究、体育学刊、天津体育学院学报、体育与科学、西安体育学院学报、British Journal of Sports Medicine、Sports Medicine、Journal of Sport and Health Science、Medicine & Science in Sports & Exercise、Journal of Sports Sciences、Scandinavian Journal of Medicine & Science in Sports",
   "statusHint": "live",
   "items": [
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Structural and functional brain findings in chronic ankle instability: A systematic review",
+      "authors": "Shunran He, Xuemei Zhang, Issei Ogasawara",
+      "link": "https://doi.org/10.1080/02640414.2026.2782283",
+      "date": "2026-12-24",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "慢性踝关节不稳的脑结构和功能学研究结果：系统综述"
+    },
     {
       "journal": "Journal of Sports Sciences",
       "title": "Lower extremity kinetics during baseball pitching: A scoping review of measurement approaches, variables and applications",
@@ -40,15 +49,6 @@
       "titleZh": "使用多变量模式分析，研究体育活动描述符分辨率对与结果关联的影响"
     },
     {
-      "journal": "Journal of Sports Sciences",
-      "title": "The state of youth sport research: A scoping review of reviews of research themes, trends, gaps, and future directions",
-      "authors": "Sam Elliott, Sarah Crossman, James Kay, Stuart Wilson, Haley Smith, Luc Martin, Jean Côté",
-      "link": "https://doi.org/10.1080/02640414.2026.2782263",
-      "date": "2026-12-22",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "青少年体育研究现状：对研究主题、趋势、差距和未来方向的综述进行范围综述"
-    },
-    {
       "journal": "Medicine & Science in Sports & Exercise",
       "title": "Head Impact Frequency and Magnitude Are Associated with Corticospinal Inhibition after Combat Sports Sparring",
       "authors": "Nasir Uddin, Patrick Schoenmakers, Thomas Adams, Leeza Voyevoda, Ben Jones, Stephen Patterson, Dawson Kidgell, Alan J. Pearce, Mark Waldron, Jamie Tallent",
@@ -84,16 +84,16 @@
     },
     {
       "journal": "天津体育学院学报",
-      "title": "“十五五”时期群众体育赛事消费潜力释放的机遇、挑战与路径研究",
-      "authors": "杜江, 夏雪",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/e0064d170914519fdb87beec83d66616",
+      "title": "“十五五”时期我国体育智库高质量发展研究",
+      "authors": "胡薇",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/61cdf177d3e1a15096f0d6fff58bbe42",
       "date": "2026-12-17"
     },
     {
       "journal": "天津体育学院学报",
-      "title": "深化治理背景下我国体育监管改革的逻辑转向与优化路径",
-      "authors": "袁钢, 王子晟",
-      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/1853949ceb181a197d386edc097f0d16",
+      "title": "“十五五”时期群众体育赛事消费潜力释放的机遇、挑战与路径研究",
+      "authors": "杜江, 夏雪",
+      "link": "https://tjty.cbpt.cnki.net/portal/journal/portal/client/paper/e0064d170914519fdb87beec83d66616",
       "date": "2026-12-17"
     },
     {
@@ -157,21 +157,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-      "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-      "link": "https://doi.org/10.1016/j.jshs.2025.101098",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
       "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
       "link": "https://doi.org/10.1016/j.jshs.2026.101136",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
+      "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
+      "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
