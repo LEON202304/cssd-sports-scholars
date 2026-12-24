@@ -8151,78 +8151,9 @@ html.cssd-light #vw-phdschools .phd-tab.on{
   </div>
 </div>
 
-<!-- 学者数据懒加载（7.8MB）。不再在首屏自动下载，仅在进入学者目录或空闲时加载。
-     原 defer 脚本已移除，改由下方 ensureScholarsData 按需注入。
-     所有对 S 的引用均有 typeof 守卫，加载时机后移是安全的。 -->
-<script>
-/* CSSD 学者数据懒加载器 */
-(function(){
-  var SRC = 'sports-scholars-data.2bb3e4ae.js';
-  var loading = false;
-  var queue = [];
-  window.ensureScholarsData = function(cb){
-    if (typeof S !== 'undefined') {
-      if (typeof cb === 'function') cb();
-      return;
-    }
-    if (typeof cb === 'function') queue.push(cb);
-    if (loading) return;
-    loading = true;
-    var s = document.createElement('script');
-    s.src = SRC;
-    s.async = false;
-    s.onload = function(){
-      loading = false;
-      var cbs = queue.splice(0);
-      for (var i = 0; i < cbs.length; i++) {
-        try { cbs[i](); } catch (e) {}
-      }
-      try {
-        var vw = document.getElementById('vw-scholars');
-        if (typeof renderSc === 'function' && vw && vw.classList.contains('on')) {
-          renderSc();
-        }
-      } catch (e) {}
-    };
-    s.onerror = function(){
-      loading = false;
-      console.warn('[CSSD] 学者数据加载失败:', SRC);
-    };
-    document.head.appendChild(s);
-  };
-
-  function patchGo(){
-    if (typeof window.go !== 'function') return false;
-    if (window.go.__cssdLazyPatched) return true;
-    var orig = window.go;
-    window.go = function(name, opts){
-      if (name === 'scholars' || name === 'scholar') {
-        window.ensureScholarsData();
-      }
-      return orig.apply(this, arguments);
-    };
-    window.go.__cssdLazyPatched = true;
-    return true;
-  }
-  if (!patchGo()) {
-    var tries = 0;
-    var timer = setInterval(function(){
-      if (patchGo() || ++tries > 60) clearInterval(timer);
-    }, 100);
-  }
-
-  // 空闲时预加载，保证首页 KPI 仍能在数秒内填充，同时不阻塞首屏
-  function idlePreload(){
-    if (typeof S !== 'undefined') return;
-    window.ensureScholarsData();
-  }
-  if (window.requestIdleCallback) {
-    requestIdleCallback(idlePreload, { timeout: 5000 });
-  } else {
-    setTimeout(idlePreload, 3500);
-  }
-})();
-</script>
+<!-- 学者数据分片加载（按学科）。索引 ~1MB，单学科分片最大 ~1.2MB。
+     进入学者目录时按当前筛选只拉取所需分片；全部则并行加载。 -->
+<script src="scholars-chunk-loader.js"></script>
 <div class="compare-bar" id="compareBar">
   <span style="font-size:.75rem;color:#8A94A8;">📊 已选：</span>
   <span class="cmp-cnt" id="compareCnt"><b style="color:#2E9A89">0</b>/5 位学者</span>
