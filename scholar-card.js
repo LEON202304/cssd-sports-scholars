@@ -1,6 +1,11 @@
-/* CSSD Scholar Card Web Component
- * Shadow DOM + ::part for controlled theming
- * Usage: <scholar-card></scholar-card> then el.scholar = {id, n, title, institution, ...}
+/* CSSD Scholar Card Web Component v2
+ * Shadow DOM + ::part + named slots (note, actions)
+ * Usage:
+ *   <scholar-card>
+ *     <span slot="note">重点关注</span>
+ *     <button slot="actions">对比</button>
+ *   </scholar-card>
+ *   el.scholar = {id, n, title, institution, hasHat, ...}
  */
 (function(){
   if (customElements.get('scholar-card')) return;
@@ -45,12 +50,31 @@
             font-size: .7rem;
             font-weight: 600;
           }
+          .slots { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+          ::slotted([slot="note"]) {
+            font-size: .75rem;
+            color: #64748b;
+            font-style: italic;
+          }
+          ::slotted([slot="actions"]) {
+            align-self: flex-start;
+            font-size: .75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #e1e7ef;
+            background: #f8fafc;
+            cursor: pointer;
+          }
         </style>
         <div part="card">
           <div part="name"></div>
           <div part="title"></div>
           <div part="inst"></div>
           <span part="hat" hidden></span>
+          <div class="slots">
+            <slot name="note"></slot>
+            <slot name="actions"></slot>
+          </div>
         </div>
       `;
       this._name = root.querySelector('[part="name"]');
