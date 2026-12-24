@@ -1,8 +1,6 @@
-/* CSSD 学者数据分片加载器 v3
- * 增量渲染 + 请求世代号（generation）防竞态
- * - 每个 ensureScholarsData 调用分配唯一 generation
- * - 分片回调与最终渲染仅在 generation 仍有效时执行
- * - 快速切换筛选时，旧请求的结果会被丢弃
+/* CSSD 学者数据分片加载器 v4
+ * - 请求世代号（generation）防竞态
+ * - 增量渲染 + 防抖（80ms），避免多分片同时到达时连续重绘
  */
 (function(){
   var INDEX_SRC = 'scholars-index.js';
@@ -12,7 +10,8 @@
   var indexLoaded = false;
   var manifest = null;
   var discToKeys = null;
-  var currentGen = 0; // 请求世代号
+  var currentGen = 0;
+  var renderTimer = null;
 
   function loadScript(src){
     return new Promise(function(resolve, reject){
@@ -60,12 +59,18 @@
     return vw && vw.classList.contains('on');
   }
 
-  function safeRender(){
-    try {
-      if (typeof renderSc === 'function' && isScholarsViewActive()) {
-        renderSc();
-      }
-    } catch(e){}
+  // 防抖渲染：80ms 内多次调用只执行最后一次
+  function scheduleRender(gen){
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(function(){
+      renderTimer = null;
+      if (gen !== currentGen) return;
+      try {
+        if (typeof renderSc === 'function' && isScholarsViewActive()) {
+          renderSc();
+        }
+      } catch(e){}
+    }, 80);
   }
 
   function keysFor(wantedDisc){
@@ -76,10 +81,10 @@
   window.ensureScholarsData = function(opts){
     opts = opts || {};
     var wantedDisc = opts.disc || null;
-    var gen = ++currentGen; // 新请求世代
+    var gen = ++currentGen;
 
     return (manifest ? Promise.resolve(manifest) : loadJSON(MANIFEST_SRC).then(function(m){
-      if (gen !== currentGen) return; // 已被更新请求取代
+      if (gen !== currentGen) return;
       manifest = m;
       discToKeys = buildDiscMap(m);
       return m;
@@ -98,14 +103,13 @@
         var file = manifest.chunks[k] && manifest.chunks[k].file;
         if (!file) { delete loading[k]; return Promise.resolve(); }
         return loadScript(file).then(function(){
-          // 世代检查：过期则丢弃
           if (gen !== currentGen) { delete loading[k]; return; }
           var varName = 'CSSD_SCHOLAR_CHUNK_' + k.toUpperCase().replace(/-/g,'_');
           loadedChunks[k] = window[varName] || [];
           delete loading[k];
-          // 增量：分片到达即组装并尝试渲染
+          // 增量：分片到达即组装，并防抖触发渲染
           assembleS(keys);
-          safeRender();
+          scheduleRender(gen);
         }).catch(function(e){
           delete loading[k];
           if (gen === currentGen) console.warn('[CSSD] chunk failed', k, e);
@@ -120,7 +124,7 @@
     .then(function(keys){
       if (gen !== currentGen || !keys) return;
       assembleS(keys);
-      safeRender();
+      scheduleRender(gen);
       return window.S;
     })
     .catch(function(e){
