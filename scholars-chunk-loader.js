@@ -1,9 +1,8 @@
-/* CSSD 学者数据分片加载器 v2
- * 策略：轻量索引 + 按学科分片，大分片再按体积二次拆分（目标 ≤~540KB）
- * - 进入学者目录时先确保索引可用
- * - 根据当前 disc 只拉取该学科的子分片（并行）
- * - 全部视图则并行拉取所有分片
- * - 组装为全局 S 后触发 renderSc；支持增量回调
+/* CSSD 学者数据分片加载器 v3
+ * 增量渲染 + 请求世代号（generation）防竞态
+ * - 每个 ensureScholarsData 调用分配唯一 generation
+ * - 分片回调与最终渲染仅在 generation 仍有效时执行
+ * - 快速切换筛选时，旧请求的结果会被丢弃
  */
 (function(){
   var INDEX_SRC = 'scholars-index.js';
@@ -12,7 +11,8 @@
   var loading = {};
   var indexLoaded = false;
   var manifest = null;
-  var discToKeys = null; // built from manifest.parent
+  var discToKeys = null;
+  var currentGen = 0; // 请求世代号
 
   function loadScript(src){
     return new Promise(function(resolve, reject){
@@ -55,6 +55,19 @@
     return all;
   }
 
+  function isScholarsViewActive(){
+    var vw = document.getElementById('vw-scholars');
+    return vw && vw.classList.contains('on');
+  }
+
+  function safeRender(){
+    try {
+      if (typeof renderSc === 'function' && isScholarsViewActive()) {
+        renderSc();
+      }
+    } catch(e){}
+  }
+
   function keysFor(wantedDisc){
     if (!wantedDisc) return Object.keys(manifest.chunks);
     return discToKeys[wantedDisc] || [wantedDisc];
@@ -63,52 +76,62 @@
   window.ensureScholarsData = function(opts){
     opts = opts || {};
     var wantedDisc = opts.disc || null;
+    var gen = ++currentGen; // 新请求世代
 
     return (manifest ? Promise.resolve(manifest) : loadJSON(MANIFEST_SRC).then(function(m){
+      if (gen !== currentGen) return; // 已被更新请求取代
       manifest = m;
       discToKeys = buildDiscMap(m);
       return m;
     }))
     .then(function(){
+      if (gen !== currentGen) return;
       if (!indexLoaded) return loadScript(INDEX_SRC).then(function(){ indexLoaded = true; });
     })
     .then(function(){
+      if (gen !== currentGen) return;
       var keys = keysFor(wantedDisc);
       var pending = keys.filter(function(k){ return !loadedChunks[k] && !loading[k]; });
+
       var promises = pending.map(function(k){
         loading[k] = true;
         var file = manifest.chunks[k] && manifest.chunks[k].file;
         if (!file) { delete loading[k]; return Promise.resolve(); }
         return loadScript(file).then(function(){
+          // 世代检查：过期则丢弃
+          if (gen !== currentGen) { delete loading[k]; return; }
           var varName = 'CSSD_SCHOLAR_CHUNK_' + k.toUpperCase().replace(/-/g,'_');
           loadedChunks[k] = window[varName] || [];
           delete loading[k];
+          // 增量：分片到达即组装并尝试渲染
+          assembleS(keys);
+          safeRender();
         }).catch(function(e){
           delete loading[k];
-          console.warn('[CSSD] chunk failed', k, e);
+          if (gen === currentGen) console.warn('[CSSD] chunk failed', k, e);
         });
       });
-      return Promise.all(promises).then(function(){ return keys; });
+
+      return Promise.all(promises).then(function(){
+        if (gen !== currentGen) return null;
+        return keys;
+      });
     })
     .then(function(keys){
+      if (gen !== currentGen || !keys) return;
       assembleS(keys);
-      try {
-        var vw = document.getElementById('vw-scholars');
-        if (typeof renderSc === 'function' && vw && vw.classList.contains('on')) {
-          renderSc();
-        }
-      } catch(e){}
+      safeRender();
       return window.S;
     })
-    .catch(function(e){ console.warn('[CSSD] ensureScholarsData error', e); });
+    .catch(function(e){
+      if (gen === currentGen) console.warn('[CSSD] ensureScholarsData error', e);
+    });
   };
 
-  // Expose for disc filter buttons to call directly
   window.loadScholarDisc = function(disc){
     return window.ensureScholarsData({disc: disc || null});
   };
 
-  // Patch go()
   function patchGo(){
     if (typeof window.go !== 'function' || window.go.__cssdChunkPatched) return false;
     var orig = window.go;
@@ -127,7 +150,6 @@
     var t = setInterval(function(){ if (patchGo() || ++tries > 50) clearInterval(t); }, 100);
   }
 
-  // Also patch sD if present so disc chip clicks load the right chunks
   function patchSD(){
     if (typeof window.sD !== 'function' || window.sD.__cssdPatched) return false;
     var orig = window.sD;
@@ -145,7 +167,6 @@
     if (patchSD() || ++sdTries > 40) clearInterval(sdTimer);
   }, 150);
 
-  // Idle: preload index only
   function idle(){
     if (indexLoaded) return;
     loadScript(INDEX_SRC).then(function(){ indexLoaded = true; });
