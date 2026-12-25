@@ -821,7 +821,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 }
 :where(html.cssd-light)html:not(.cssd-light){--cssd-row-alt:rgba(10,42,67,.04);--cssd-row-hover:rgba(10,42,67,.08);--cssd-list-bg:#0F172A;--cssd-cnki-title:#BFD4F2;--cssd-cnki-meta:#94A3B8;--cssd-cnki-author:#8CB8E0;--cssd-cnki-jnl:#6FC7B8;--cssd-link-hover:#5EC4B3;}
 </style>
-<link rel="stylesheet" href="portal.ed3a794b.css">
+<link rel="stylesheet" href="portal.8c6fc1d2.css">
 
 <link rel="stylesheet" href="portal.polish.css">
 <link rel="stylesheet" href="portal.premium.dff1431e.css">
@@ -829,7 +829,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 
 
 <link rel="preload" as="script" href="sports-univ-catalog.717dfbe5.js">
-<link rel="preload" as="script" href="portal.8343ac88.js">
+<link rel="preload" as="script" href="portal.d6e0899b.js">
 <link rel="preload" as="image" href="mountains-1600.2395febe.webp" media="(min-width:769px)" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="mountains-800.01e13e1c.webp" media="(max-width:768px)" type="image/webp" fetchpriority="high">
 
@@ -1103,6 +1103,33 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 
 
 <div class="vw on" id="vw-home">
+
+<!-- 静态首屏骨架：与 portal.d6e0899b.js 注入的 #sportsPortal 类名/层级/文案一致；脚本启动后复用同一 <main> 并 innerHTML 覆盖，LCP 元素在 HTML 到达时即存在、可绘制。 -->
+<main id="sportsPortal" tabindex="-1">
+  <section class="sp-banner">
+    <div class="sp-wrap">
+      <h1>中国体育学术资源数据库</h1>
+      <p class="sp-slogan">发现学者 · 洞见研究 · 连接合作</p>
+      <form class="sp-search" onsubmit="event.preventDefault();spSearch()">
+        <span>学者检索</span>
+        <input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…">
+        <button type="submit" class="sp-btn sp-btn--primary">搜索</button>
+      </form>
+      <div class="sp-hot">
+        <span>研究主题：</span>
+        <button type="button" onclick="spSearch('青少年体育')">青少年体育</button>
+        <button type="button" onclick="spSearch('运动心理')">运动心理</button>
+        <button type="button" onclick="spSearch('体育教育')">体育教育</button>
+        <button type="button" onclick="spSearch('运动训练')">运动训练</button>
+        <button type="button" onclick="spSearch('全民健身')">全民健身</button>
+        <button type="button" onclick="spSearch('体育产业')">体育产业</button>
+      </div>
+    </div>
+  </section>
+  <div class="sp-wrap">
+    <div class="sp-metrics" id="sp-metrics"></div>
+  </div>
+</main>
 
 <link rel="stylesheet" href="assets/css/seg-home-03.1ac55ce0.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-home-03.1ac55ce0.css"></noscript>
 
@@ -2644,7 +2671,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.b3cce65f.js"></script>
 
-<script defer src="portal.8343ac88.js"></script>
+<script defer src="portal.d6e0899b.js"></script>
 <script defer src="academic-feed.2cd06149.js"></script>
 
 

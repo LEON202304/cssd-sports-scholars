@@ -715,8 +715,8 @@ function start(){
   })();
 
 
-  const portal=document.createElement('main');
-  portal.id='sportsPortal';
+  let portal=document.getElementById('sportsPortal');
+  if(!portal){portal=document.createElement('main');portal.id='sportsPortal';}
   portal.tabIndex=-1;
   portal.innerHTML=
     '<section class="sp-banner"><div class="sp-wrap">'+

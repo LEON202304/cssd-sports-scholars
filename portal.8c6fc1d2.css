@@ -321,6 +321,7 @@ header.sp-header nav.sp-links{
   padding:16px 14px;border-radius:var(--sp-radius-md);
   border:1px solid var(--sp-line);box-shadow:var(--sp-shadow);
   margin-bottom:0;
+  min-height:124px;
 }
 .sp-metrics button{
   border-right:1px solid var(--sp-line);
@@ -782,7 +783,7 @@ html.cssd-light .mo .mv{color:var(--sp-text)!important}
 }
 @media(max-width:900px){
   .sp-links button:nth-child(n+6){display:none}
-  .sp-metrics{grid-template-columns:repeat(3,1fr);padding:16px 10px}
+  .sp-metrics{grid-template-columns:repeat(3,1fr);padding:16px 10px;min-height:157px}
   .sp-metrics button:nth-child(3){border-right:0}
   .sp-metrics .sp-metric{font-size:26px}
   .sp-quick{gap:12px}
