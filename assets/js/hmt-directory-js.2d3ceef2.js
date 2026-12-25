@@ -119,7 +119,15 @@
       (p.f?'<i>'+esc(p.f)+'</i>':'')+'</div>';
   }
 
+  var rendered=false;
+  function ensureRender(){
+    if(rendered)return;
+    render();
+  }
+  window.__cssdHmtEnsureRender=ensureRender;
+
   function render(){
+    rendered=true;
     var q=norm((document.getElementById('hmtQ')||{}).value);
     var region=(document.getElementById('hmtRegion')||{}).value;
     var univ=(document.getElementById('hmtUniv')||{}).value;
@@ -256,7 +264,21 @@
     var mask=document.getElementById('hmtMask');
     if(mask)mask.addEventListener('click',function(e){if(e.target===mask)closePerson();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')closePerson();});
-    render();
+    /* 惰性挂载：#hmtList 的 330 张卡不在加载时构建。
+       #vw-hmt 未激活时是 display:none，IntersectionObserver 不会触发；切到港澳台分栏、
+       面板进入视口的那一帧才建 DOM，因此首屏（首页/学者库）不再为一份看不见的名录付出
+       约 4,000 个节点的解析与样式计算。go('hmt') 再兜一层同步渲染，避免首帧空白。 */
+    if(list&&'IntersectionObserver' in window){
+      var panel=document.querySelector('#vw-hmt .hmt-panel')||list;
+      var io=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){
+          if(es[i].isIntersecting){io.disconnect();ensureRender();return;}
+        }
+      },{rootMargin:'200px 0px'});
+      io.observe(panel);
+    }else{
+      ensureRender();
+    }
   }
 
   function goHmt(){
@@ -297,7 +319,7 @@
     var old=window.go;
     window.go=function(name,opts){
       var ret=old.apply(this,arguments);
-      if(name==='hmt')setTimeout(function(){setActive('hmt');},24);
+      if(name==='hmt'){setTimeout(function(){setActive('hmt');},24);if(window.__cssdHmtEnsureRender)window.__cssdHmtEnsureRender();}
       else if(name==='overseas')setTimeout(function(){setActive('overseas');},24);
       else if(name==='scholars')setTimeout(function(){setActive('main');},24);
       return ret;
