@@ -2,7 +2,7 @@
    依赖 :root / .sp-* token；尽量不用 !important，仅在覆盖历史层叠时使用。 */
 
 :root{
-  --sp-teal:#2E9A89;
+  --sp-teal:#1F7A6C;
   --sp-accent:var(--sp-teal);
   --sp-gold:#C8A24B;
   --sp-brand-900:#0A2A43;
@@ -1221,7 +1221,7 @@ html.cssd-light body #sportsPortal .sp-search .sp-btn--primary{
   border-radius:10px;
   letter-spacing:.06em;
   flex:0 0 auto;
-  background:#2E9A89 !important;
+  background:#0F5B4F !important;
   color:#FFFFFF !important;
   font-weight:700 !important;
   font-size:15px !important;
@@ -4683,13 +4683,13 @@ html.cssd-light body #vw-academicnews#vw-academicnews .an-hero a{
   border:0 !important;
   border-radius:0 !important;
   box-shadow:none !important;
-  color:#2E9A89 !important;
-  -webkit-text-fill-color:#2E9A89 !important;
+  color:#1F7A6C !important;
+  -webkit-text-fill-color:#1F7A6C !important;
   font-weight:500 !important;
   text-decoration:none;
 }
 html.cssd-light body #vw-academicnews#vw-academicnews .an-hero a:hover{
-  color:#2E9A89 !important;
+  color:#1F7A6C !important;
   text-decoration:underline;
   text-underline-offset:3px;
 }
@@ -4748,8 +4748,8 @@ html.cssd-light body #homeNews#homeNews .af-all{
   border:0 !important;
   border-radius:0 !important;
   box-shadow:none !important;
-  color:#2E9A89 !important;
-  -webkit-text-fill-color:#2E9A89 !important;
+  color:#1F7A6C !important;
+  -webkit-text-fill-color:#1F7A6C !important;
 }
 html.cssd-light body #homeNews#homeNews .af-sheet,
 html.cssd-light body #homeNews#homeNews .af-item,
@@ -4954,8 +4954,8 @@ html.cssd-light body #cssd-home-projects-showcase #hm-kpi-moe .c-fxb span{
 }
 html.cssd-light body #cssd-home-projects-showcase #hm-kpi-nssfc .c-fxb span:last-child,
 html.cssd-light body #cssd-home-projects-showcase #hm-kpi-moe .c-fxb span:last-child{
-  color:#2E9A89 !important;
-  -webkit-text-fill-color:#2E9A89 !important;
+  color:#1F7A6C !important;
+  -webkit-text-fill-color:#1F7A6C !important;
 }
 html.cssd-light body #sp-scholars-tools,
 html.cssd-light body #sp-scholars-filter button{
@@ -4964,4 +4964,33 @@ html.cssd-light body #sp-scholars-filter button{
 html.cssd-light body #backToTop{
   right:16px !important;
   bottom:16px !important;
+}
+html.cssd-light body #vw-scholars .cr1 .sw{
+  flex:0 1 420px !important;
+  width:min(420px,100%) !important;
+  min-width:240px !important;
+  max-width:420px !important;
+  position:relative;
+}
+@media (max-width:420px){
+  html.cssd-light body #vw-scholars .ctlb .cr1 .sw{
+    flex:1 1 100% !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+  }
+}
+html.cssd-light body #vw-scholars #qsugg.qsugg-box{
+  max-height:280px;
+  overflow:auto;
+  z-index:30;
+}
+html.cssd-light body #vw-scholars .cr1 .chip.clr{
+  position:relative;
+  z-index:40;
+  order:1;
+}
+html.cssd-light body #vw-scholars .cr1 .fsel,
+html.cssd-light body #vw-scholars .cr1 input.fsel{
+  order:2;
 }

@@ -63,7 +63,7 @@ const PROMOTE = [
   { file: 'portal.premium.css', to: (h) => `portal.premium.${h}.css` },
 ];
 
-const HTML_FILES = ['index.html', 'nssf2026.html', '404.html', 'redesign-home.html'];
+const HTML_FILES = ['index.html', 'nssf2026.html', '404.html', 'redesign-home.html', 'thinktanks.html'];
 
 function sha8(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);

@@ -30,7 +30,8 @@
   .btn{background:var(--gold);color:#3a2a00;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
   .btn:hover{background:var(--gold2)}
   .cnt{margin-left:auto;font-size:13px;color:var(--gray)}
-  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(2,63,143,.08)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(2,63,143,.08)}
   th,td{padding:10px 12px;text-align:left;font-size:13.5px;border-bottom:1px solid #eef2f8}
   th{background:var(--blue);color:#fff;position:sticky;top:0;cursor:pointer;white-space:nowrap;user-select:none}
   th .ar{opacity:.5;font-size:11px}
@@ -63,6 +64,7 @@
     <button class="btn" id="exp">导出 CSV</button>
     <span class="cnt" id="cnt"></span>
   </div>
+  <div class="table-scroll">
   <table>
     <thead><tr>
       <th data-k="no">序号 <span class="ar">↕</span></th>
@@ -74,6 +76,7 @@
     </tr></thead>
     <tbody id="body"></tbody>
   </table>
+  </div>
   <div class="empty" id="empty" style="display:none">无匹配记录</div>
 </div>
 <footer>

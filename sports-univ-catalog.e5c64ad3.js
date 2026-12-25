@@ -393,12 +393,14 @@ function _cssdFillProvinceOptions(){
 /* 数据就绪后补填：监听既有事件；并对晚到数据做有限轮询兜底，首次拿到非空数组后停止 */
 var _provOptsInjected=false;
 (function cssdProvFilterInit(){
-  function refill(){ if(_provOptsInjected)_cssdFillProvinceOptions(); }
-  if(window.__cssdLazyOpts){
-    window.__cssdLazyOpts.register('fprov',function(){ _provOptsInjected=true; _cssdFillProvinceOptions(); });
-  }else{
-    _provOptsInjected=true; refill();
+  function refill(){
+    if(!_provOptsInjected) return;
+    _cssdFillProvinceOptions();
+    var fp=document.getElementById('fprov');
+    if(fp && fp.options.length>1) fp.hidden=false;
   }
+  _provOptsInjected=true;
+  refill();
   window.addEventListener('cssd:data-updated',refill);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refill);
   window.addEventListener('load',refill);
@@ -838,6 +840,8 @@ window._ucTp='all';
   }
   openMod=function(s){
     if(!s)return;
+    if(!/^#scholar-\d+$/.test(location.hash||'')) window._cssdModalReturnHash=location.hash||'#scholars';
+    try{history.replaceState(history.state,'',location.pathname+location.search+'#scholar-'+s.id);}catch(e){}
     var ov=document.getElementById('ov'), mo=ov?ov.querySelector('.mo'):null;
     if(mo)mo.classList.add('scholar-dossier');
     var mtp=document.getElementById('mtp'), mb=document.getElementById('mb');
@@ -863,7 +867,7 @@ window._ucTp='all';
           (s.role?'<b>角色</b><span>'+(RL[s.role]||s.role)+'</span>':'')+
           (String(s.academicCommittee||'').trim()?'<b>学委会</b><span>'+s.academicCommittee+'</span>':'')+
         '</div></div>'+
-        '<div class="sd-panel"><div class="sd-panel-title">研究方向 <span>RESEARCH</span></div><div class="sd-text">'+s.r+'</div></div>'+
+        (String(s.r||'').trim()?'<div class="sd-panel"><div class="sd-panel-title">研究方向 <span>RESEARCH</span></div><div class="sd-text">'+s.r+'</div></div>':'')+
         (s.edu?'<div class="sd-panel"><div class="sd-panel-title">教育背景 <span>EDUCATION</span></div><div class="sd-text">'+s.edu+'</div></div>':'')+
         (s.ach?'<div class="sd-panel"><div class="sd-panel-title">主要成就 <span>ACHIEVEMENTS</span></div><div class="sd-text">'+s.ach+'</div></div>':'')+
         '<div class="sd-panel"><div class="sd-panel-title">任职与荣誉时间线 <span>TIMELINE</span></div><div class="sd-timeline">'+sdTimeline(s)+'</div></div>'+

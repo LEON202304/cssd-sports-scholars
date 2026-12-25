@@ -828,8 +828,8 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="stylesheet" href="home-thinktanks.2e60de61.css">
 
 
-<link rel="preload" as="script" href="sports-univ-catalog.634831ea.js">
-<link rel="preload" as="script" href="portal.12cb707e.js">
+<link rel="preload" as="script" href="sports-univ-catalog.e5c64ad3.js">
+<link rel="preload" as="script" href="portal.614963d3.js">
 <link rel="preload" as="image" href="mountains-1600.2395febe.webp" media="(min-width:769px)" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="mountains-800.01e13e1c.webp" media="(max-width:768px)" type="image/webp" fetchpriority="high">
 
@@ -839,7 +839,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="preload" as="script" href="assets/js/inline-03.25bbddce.js">
 <link rel="preload" as="script" href="assets/js/home-projects-showcase.51ee31a7.js">
 <link rel="preload" as="script" href="assets/js/inline-05.b0c2fcd5.js">
-<link rel="preload" as="script" href="assets/js/consent.f7abfd54.js">
+<link rel="preload" as="script" href="assets/js/consent.d24eab30.js">
 <link rel="preload" as="script" href="assets/js/inline-07.dcbf4b71.js">
 <link rel="preload" as="script" href="assets/js/inline-08.2ac13507.js">
 <link rel="preload" as="script" href="assets/js/v46-40-dark-polish-js.a36088eb.js">
@@ -943,10 +943,10 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <div id="globalSearchBox">
 <div style="position:relative;">
 <span id="globalSearchIcon">🔍</span>
-<input id="globalSearchInput" type="text" placeholder="搜索学者姓名、机构、研究方向…" autocomplete="off" spellcheck="false"/>
+<input id="globalSearchInput" type="text" placeholder="输入学者姓名、高校/机构、研究方向或国社科项目关键词…" autocomplete="off" spellcheck="false"/>
 </div>
 <div id="gsrList"></div>
-<div id="gsrEmpty" style="display:none;">未找到相关学者，请换个关键词试试</div>
+<div id="gsrEmpty" style="display:none;">暂未检索到匹配条目。可尝试缩短关键词、改用机构全称，或通过页脚「信息认领/纠错」提交补充。</div>
 <div id="gsrFooter">
 <span><span class="gsrk">↑↓</span> 选择</span>
 <span><span class="gsrk">↩</span> 打开</span>
@@ -1100,7 +1100,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 
 <div class="vw on" id="vw-home">
 
-<!-- 静态首屏骨架：与 portal.12cb707e.js 注入的 #sportsPortal 类名/层级/文案一致；脚本启动后复用同一 <main> 并 innerHTML 覆盖，LCP 元素在 HTML 到达时即存在、可绘制。 -->
+<!-- 静态首屏骨架：与 portal.614963d3.js 注入的 #sportsPortal 类名/层级/文案一致；脚本启动后复用同一 <main> 并 innerHTML 覆盖，LCP 元素在 HTML 到达时即存在、可绘制。 -->
 <main id="sportsPortal" tabindex="-1">
   <section class="sp-banner">
     <div class="sp-wrap">
@@ -1110,7 +1110,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
       <p class="sp-scale">已收录 6,259 位学者 · 594 家机构 · 3,164 项国家社科基金项目</p>
       <form class="sp-search" onsubmit="event.preventDefault();spSearch()">
         <span>学者检索</span>
-        <input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…">
+        <input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="输入学者姓名、高校/机构、研究方向或国社科项目关键词…">
         <button type="submit" class="sp-btn sp-btn--primary">搜索</button>
       </form>
       <p class="sp-feed-entry"><button type="button" class="sp-btn" onclick="go('academicnews')">学术动态</button></p>
@@ -1171,15 +1171,15 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </div>
 <div class="ctlb"><div class="ci">
 <div class="cr1">
-<div class="sw"><span class="si">🔍</span><input type="text" id="qinp" class="fi" placeholder="搜索姓名/机构/方向/帽子/拼音首字母..." autocomplete="off" aria-label="搜索学者姓名、机构、方向或称号"/><button id="qsrch-btn" onclick="doScholarSearch()" title="确认搜索 (Enter)">搜索</button><div id="qsugg" class="qsugg-box"></div></div>
-<input id="fins" list="fins-dl" class="fsel" placeholder="&#x1F3DB; 搜索机构..." autocomplete="off" style="min-width:165px;padding-right:10px" oninput="inst=this.value.trim();_scholarsLimit=60;renderSc()"><datalist id="fins-dl"></datalist>
+<div class="sw"><span class="si">🔍</span><input type="text" id="qinp" class="fi" placeholder="输入学者姓名、高校/机构、研究方向或国社科项目关键词…" autocomplete="off" aria-label="搜索学者姓名、机构、方向或称号"/><button id="qsrch-btn" onclick="doScholarSearch()" title="确认搜索 (Enter)">搜索</button><div id="qsugg" class="qsugg-box"></div></div>
+<input id="fins" list="fins-dl" class="fsel" placeholder="&#x1F3DB; 搜索机构..." autocomplete="off" aria-label="按机构筛选" style="min-width:165px;padding-right:10px" oninput="inst=this.value.trim();_scholarsLimit=60;renderSc()"><datalist id="fins-dl"></datalist>
 <select id="fcat" class="fsel" style="min-width:118px" aria-label="按机构类型筛选"><option value="">全部类型</option></select>
 <select id="fgen" class="fsel" style="min-width:88px" aria-label="按性别筛选"><option value="">全部</option></select>
-<select id="fprov" class="fsel" style="min-width:100px" onchange="prov=this.value;_scholarsLimit=60;renderSc()">
+<select id="fprov" class="fsel" style="min-width:100px" aria-label="按省份筛选" hidden onchange="prov=this.value;_scholarsLimit=60;renderSc()">
 <option value="">全部省份</option>
 </select>
 <select id="fsort" class="fsel" style="min-width:100px" onchange="sortMode=this.value;renderSc()" aria-label="排序方式"><option value="">默认排序</option></select>
-<button type="button" class="chip clr" onclick="clrAll()">清除筛选</button>
+<button type="button" class="chip clr" onclick="if(typeof _closeQsugg==='function')_closeQsugg();clrAll()">清除筛选</button>
 </div>
 <div class="cr2">
 <span style="font-size:.68rem;color:var(--mu);align-self:center;font-family:'DM Mono',monospace;margin-right:2px">&#x56DB;&#x5927;&#x7C7B;&#xFF1A;</span>
@@ -1250,7 +1250,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <div class="inn" style="padding:26px 24px 68px">
 <div class="ri" id="rinfo"></div>
 <div class="sg" id="scgrid"></div>
-<div class="empty" id="scempty" style="display:none"><div class="emico">🔍</div><h3>未找到相关学者</h3><p style="margin-top:5px">请调整搜索词或筛选条件</p></div>
+<div class="empty" id="scempty" style="display:none"><div class="emico">🔍</div><h3>暂未检索到匹配条目</h3><p style="margin-top:5px">可尝试缩短关键词、改用机构全称，或通过页脚「信息认领/纠错」提交补充。</p></div>
 </div>
 <footer class="ft"><div class="fti"><div class="ftn">中国体育学人数据库</div><button class="bs2" style="padding:6px 13px;font-size:.78rem" onclick="go('home')">← 首页</button></div></footer>
 </div>
@@ -1285,7 +1285,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <div style="position:relative;z-index:1;">
 <div style="font-size:.68rem;letter-spacing:.12em;color:#1F7A6C;font-weight:700;margin-bottom:6px;">SPORTS COLLEGES FACULTY · 全国体育专业院校师资概览</div>
 <h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#0A2A43;margin:0 0 8px;">全国体育院校师资力量数据库</h2>
-<p style="color:#5A6575;font-size:.82rem;margin:0 0 20px;">涵盖 15 所本科体育院校与 21 所专科及职业体育院校（统计口径见下方说明）。</p>
+<p style="color:#5A6575;font-size:.82rem;margin:0 0 20px;">涵盖 15 所本科体育院校与 21 所专科及职业体育院校 · 师资数据截至 2024–2025 年整理，最新变动以各校官网公告为准。</p>
 <div style="display:flex;gap:24px;flex-wrap:wrap;">
 <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">15</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">本科院校</div></div>
 <div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">21</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">专科·职业院校</div></div>
@@ -2334,7 +2334,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <button class="cmp-clear" onclick="clearCompare()">✕ 清空</button>
 <span style="font-size:.7rem;color:#64748b;margin-left:auto;">多选模式 · 最多5位</span>
 </div>
-<script defer src="sports-univ-catalog.634831ea.js"></script>
+<script defer src="sports-univ-catalog.e5c64ad3.js"></script>
 
 
 <script src="assets/js/inline-05.b0c2fcd5.js"></script>
@@ -2412,8 +2412,8 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div class="claim-box">
 <button class="claim-close" onclick="closeClaimModal()">✕</button>
 <div id="claim-modal-body">
-<h3>✏️ 学者信息认领 / 纠错申请</h3>
-<p class="claim-sub">如您是本库收录学者本人，或发现信息有误，请填写以下申请表。我们将通过机构邮箱核实后处理。</p>
+<h3>信息认领 / 勘误</h3>
+<p class="claim-sub">本平台信息均整理自高校、科研机构及主管部门公开页面，仅供学术参考。如发现单位变动、学科误标或需行使查阅/更正/删除权，请提供学者姓名、单位及官方公开佐证链接，我们将在核验后更新。</p>
 <div class="claim-field">
 <label>申请类型 *</label>
 <select id="claim-type" aria-label="申请类型"><option value="">请选择…</option></select>
@@ -2460,7 +2460,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 </div>
 
-<script src="assets/js/consent.f7abfd54.js"></script>
+<script src="assets/js/consent.d24eab30.js"></script>
 <link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"></noscript>
 
 
@@ -2652,7 +2652,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.e06aff9e.js"></script>
 
-<script defer src="portal.12cb707e.js"></script>
+<script defer src="portal.614963d3.js"></script>
 <script defer src="academic-feed.97976fa9.js"></script>
 
 

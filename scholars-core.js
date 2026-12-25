@@ -717,7 +717,13 @@ function openCardById(id){
   if(!s&&typeof YOUTH_EXTRA_DATA!=='undefined'){
     s=YOUTH_EXTRA_DATA.find(function(x){return String(x.id)===String(id);});
   }
-  if(s)openMod(s);
+  if(!s)return;
+  openMod(s);
+  if(typeof window.ensureScholarDetail==='function' && !s.dept){
+    window.ensureScholarDetail(id).then(function(rec){
+      if(rec && document.getElementById('ov') && document.getElementById('ov').classList.contains('on')) openMod(rec);
+    }).catch(function(){});
+  }
 }
 function jumpToScholarFromProject(id,ev){
   if(ev&&ev.preventDefault)ev.preventDefault();
@@ -881,6 +887,9 @@ document.getElementById('qinp').addEventListener('keydown',function(e){
   else if(e.key==='Escape'){_closeQsugg();}
 });
 /* qinp 输入事件：实时候选 + 结果 */
+document.getElementById('qinp').addEventListener('blur',function(){
+  setTimeout(_closeQsugg,120);
+});
 document.getElementById('qinp').addEventListener('input',function(e){
   clearTimeout(_st);var v=e.target.value.trim();
   _st=setTimeout(function(){q=v;_scholarsLimit=60;renderSc();_showQsugg(v);},180);
@@ -1798,7 +1807,7 @@ function openMod(s){
     <div class="ml">官方链接</div>
     ${s.url?`<a href="${s.url}" target="_blank" class="mlb">🎓 查看官方学者主页 ↗</a>`:`<span class="mlb" style="opacity:.4;cursor:default;pointer-events:none;">🔗 暂无个人主页</span>`}
     ${s.institution?`<a href="${getInstUrl(s.institution,s)}" target="_blank" class="mib">🏛 访问 ${s.institution} 官网</a>`:''}
-    <div class="mn">ℹ️ 数据来源：${srcHtml} · 仅供学术参考 · <button onclick="openClaimModal(${s.id})" style="background:none;border:none;color:#2C6E9E;font-size:.7rem;cursor:pointer;font-family:inherit;padding:0;text-decoration:underline;">信息有误？点此认领/纠错 ✏️</button></div>
+    <div class="mn">ℹ️ 数据来源：${srcHtml} · 仅供学术参考 · <button onclick="openClaimModal(${s.id})" style="background:none;border:none;color:#2C6E9E;font-size:.7rem;cursor:pointer;font-family:inherit;padding:0;text-decoration:underline;">信息认领 / 勘误</button></div>
   `;
   // ── 认领提示条 ──
   var _nb=document.getElementById('claim-notice-bar');
@@ -1819,6 +1828,10 @@ function closeMod(){
   var _nb=document.getElementById('claim-notice-bar');
   if(_nb){_nb.className='';_nb.innerHTML='';}
   window._claimNoticeId=null;
+  if(/^#scholar-\d+$/.test(location.hash||'')){
+    var back=window._cssdModalReturnHash||'#scholars';
+    try{history.replaceState(history.state,'',location.pathname+location.search+back);}catch(e){location.hash=back.replace(/^#/,'');}
+  }
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMod();});
 window.addEventListener('scroll',()=>document.getElementById('navEl').classList.toggle('sc',scrollY>20));
@@ -3913,9 +3926,13 @@ var jnlInitialized = false;
 /* ── 主渲染函数 ── */
 function renderJournals() {
   if (jnlInitialized) return;
-  jnlInitialized = true;
+  if (typeof JNL_CN === 'undefined' || typeof JNL_INT === 'undefined') {
+    setTimeout(renderJournals, 0);
+    return;
+  }
   renderJnlCn(JNL_CN);
   renderJnlInt(JNL_INT);
+  jnlInitialized = true;
 }
 
 /* ── Tab 切换 ── */

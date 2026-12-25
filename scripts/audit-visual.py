@@ -142,6 +142,75 @@ def main():
             if ratio < 4.5:
                 fails.append(f"discipline icon {i} contrast {ratio:.2f} < 4.5 ({sample})")
 
+        # Direct #journals must render cards without a TDZ error.
+        jpage = browser.new_page(viewport={"width": 1280, "height": 800})
+        jerrs = []
+        jpage.on("pageerror", lambda e: jerrs.append(str(e)))
+        jpage.goto(args.base.split("#")[0] + "#journals", wait_until="load")
+        jpage.wait_for_timeout(2500)
+        jcards = jpage.evaluate("() => document.querySelectorAll('#vw-journals .jnl-cn-card').length")
+        if jerrs:
+            fails.append("direct #journals pageerror: " + jerrs[0][:160])
+        if jcards < 1:
+            fails.append(f"direct #journals rendered no journal cards: {jcards}")
+        nav = jpage.evaluate("""() => {
+          const btn = document.querySelector('header.sp-header button[data-route="journals"]');
+          return btn ? {active: btn.classList.contains('active'), current: btn.getAttribute('aria-current')} : null;
+        }""")
+        if not nav or not nav["active"] or nav["current"] != "page":
+            fails.append(f"direct #journals nav not marked current: {nav}")
+        jpage.close()
+
+        origin = args.base.split("/index.html")[0]
+        for path in ("/thinktanks.html", "/scholar/1.html"):
+            sp = browser.new_page(viewport={"width": 1280, "height": 800})
+            bad = []
+            cons = []
+            sp.on("response", lambda r: bad.append(r.url) if r.status >= 400 else None)
+            sp.on("console", lambda m: cons.append(m.text) if m.type == "error" else None)
+            sp.goto(origin + path, wait_until="load")
+            sp.wait_for_timeout(1200)
+            if bad:
+                fails.append(path + " 404: " + ", ".join(bad[:3]))
+            csp = [c for c in cons if "Content Security Policy" in c or "CSP" in c or "favicon" in c]
+            if csp:
+                fails.append(path + " CSP: " + csp[0][:160])
+            sp.close()
+
+        np = browser.new_page(viewport={"width": 390, "height": 844})
+        np.goto(origin + "/nssf2026.html", wait_until="load")
+        np.wait_for_timeout(800)
+        overflow = np.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        if overflow > 1:
+            fails.append(f"nssf2026.html 390px horizontal overflow {overflow}")
+        np.close()
+
+        spage = browser.new_page(viewport={"width": 1280, "height": 800})
+        spage.goto(args.base.split("#")[0] + "#scholars", wait_until="load")
+        spage.wait_for_timeout(2500)
+        prov = spage.evaluate("() => document.querySelectorAll('#fprov option').length")
+        if prov <= 1:
+            fails.append(f"#fprov option count {prov} <= 1")
+        spage.fill("#qinp", "刘")
+        spage.wait_for_timeout(400)
+        covered = spage.evaluate("""() => {
+          const box = document.querySelector('#qsugg');
+          const btn = document.querySelector('#vw-scholars button.chip.clr');
+          if (!box || !btn || getComputedStyle(box).display === 'none') return false;
+          const a = box.getBoundingClientRect(), b = btn.getBoundingClientRect();
+          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          return ox > 1 && oy > 1;
+        }""")
+        if covered:
+            fails.append("#qsugg overlaps clear-filter button")
+        spage.keyboard.press("Enter")
+        spage.wait_for_timeout(200)
+        still = spage.evaluate("() => getComputedStyle(document.querySelector('#qsugg')).display !== 'none'")
+        if still:
+            fails.append("#qsugg stayed open after Enter")
+        spage.close()
+
         browser.close()
 
     if fails:

@@ -37,8 +37,12 @@
     });
   }
 
+  var jsonPromises = {};
   function loadJSON(src){
-    return fetch(src).then(function(r){ if(!r.ok) throw new Error(src); return r.json(); });
+    if (!jsonPromises[src]) {
+      jsonPromises[src] = fetch(src).then(function(r){ if(!r.ok) throw new Error(src); return r.json(); });
+    }
+    return jsonPromises[src];
   }
 
   function buildDiscMap(m){
@@ -168,11 +172,13 @@
   // 按 id 取详情：记录已含详情字段则直接返回；否则补加载其学科分片后返回
   window.ensureScholarDetail = function(id){
     var rec = (window.S || []).find(function(x){ return String(x.id) === String(id); });
-    var hasDetail = rec && (rec.r || (Array.isArray(rec.hats) && rec.hats.length) || rec.dept || rec.url || rec.dL);
+    var hasDetail = rec && (rec._cssdDetailLoaded || rec.dept);
     if (hasDetail) return Promise.resolve(rec);
     var disc = rec && rec.disc;
     return window.ensureScholarsData(disc ? {disc: disc} : {}).then(function(){
-      return (window.S || []).find(function(x){ return String(x.id) === String(id); });
+      var next = (window.S || []).find(function(x){ return String(x.id) === String(id); });
+      if (next) next._cssdDetailLoaded = true;
+      return next;
     });
   };
 

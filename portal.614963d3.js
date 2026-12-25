@@ -724,7 +724,7 @@ function start(){
       '<p class="sp-scale">已收录 '+window.cssdFormatNumber((Array.isArray(S)&&S.length)?S.length:(window.CSSD_SCHOLAR_INDEX||[]).length)+' 位学者 · '+window.cssdFormatNumber(new Set(((Array.isArray(S)&&S.length)?S:(window.CSSD_SCHOLAR_INDEX||[])).map(function(s){return s.institution;}).filter(Boolean)).size)+' 家机构 · 3,164 项国家社科基金项目</p>'+
       '<form class="sp-search" onsubmit="event.preventDefault();spSearch()">'+
         '<span>学者检索</span>'+
-        '<input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…">'+
+        '<input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="输入学者姓名、高校/机构、研究方向或国社科项目关键词…">'+
         '<button type="submit" class="sp-btn sp-btn--primary">搜索</button>'+
       '</form>'+
       '<p class="sp-feed-entry"><button type="button" class="sp-btn" onclick="go(\'academicnews\')">学术动态</button></p>'+
@@ -767,7 +767,7 @@ function start(){
         '<button type="button" onclick="spNavigate(\'classify\')">分类统计</button>'+
         '<button type="button" onclick="spNavigate(\'journals\')">学术资源</button>'+
         '<button type="button" onclick="if(typeof openPrivacyModal===\'function\')openPrivacyModal()">隐私政策</button>'+
-        '<button type="button" onclick="if(typeof openClaimModal===\'function\')openClaimModal(null)">信息认领/纠错</button>'+
+        '<button type="button" onclick="if(typeof openClaimModal===\'function\')openClaimModal(null)">信息认领 / 勘误</button>'+
         '<br><small>数据沿用所提供资料，统计反映当前收录记录。</small>'+
       '</div>'+
     '</div></footer>';
@@ -804,10 +804,23 @@ function start(){
   }
 
   try{spRefresh();}catch(e){console.warn('spRefresh',e);}
-  if(spConfHash()) spOpenConfCal();
-  else spSyncShell('home');
+  function spRouteFromHash(){
+    var h=(location.hash||'').replace('#','');
+    if(!h) return 'home';
+    if(h==='confcal') return 'confcal';
+    if(document.getElementById('vw-'+h)) return h;
+    return null;
+  }
+  function spSyncHashRoute(){
+    if(spConfHash()){ spOpenConfCal(); return; }
+    var route=spRouteFromHash();
+    if(!route) return;
+    if(route!=='home' && typeof go==='function') go(route);
+    spSyncShell(route);
+  }
+  spSyncHashRoute();
   window.addEventListener('hashchange',function(){
-    if(spConfHash()) spOpenConfCal();
+    spSyncHashRoute();
   });
   window.addEventListener('popstate',function(){
     if(spConfHash()){

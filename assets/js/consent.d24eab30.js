@@ -98,8 +98,8 @@ function submitClaim(){
   if(body){
     body.innerHTML='<div class="claim-success">'
       +'<div class="cs-icon">✅</div>'
-      +'<h4>申请已提交</h4>'
-      +'<p>感谢您的反馈！我们将通过 <b>'+email+'</b> 与您联系核实身份，处理周期为 <b>15个工作日内</b>。</p>'
+      +'<h4>已收到勘误信息，核验通过后将随下次数据同步更新。</h4>'
+      +'<p>我们将通过 <b>'+email+'</b> 与您联系核实身份。</p>'
       +'<p style="margin-top:10px;color:#475569;font-size:.7rem;">申请编号：CSSD-'+Date.now().toString(36).toUpperCase()+'</p>'
       +'<button onclick="closeClaimModal()" style="margin-top:20px;padding:9px 28px;border-radius:8px;border:none;background:linear-gradient(135deg,#14476E,#5b21b6);color:#fff;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;">关闭</button>'
       +'</div>';

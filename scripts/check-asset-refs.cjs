@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const HTML_FILES = ['index.html', '404.html', 'nssf2026.html', 'redesign-home.html'];
+const HTML_FILES = ['index.html', '404.html', 'nssf2026.html', 'redesign-home.html', 'thinktanks.html'];
 
 // 跳过外链、锚点、模板占位（{{...}} 为构建占位符，${...} 为 JS 模板字符串）
 const SKIP = /^(?:[a-z]+:|\/\/|#|\{\{|\$\{)/i;
