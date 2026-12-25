@@ -694,7 +694,7 @@ html.cssd-light body .sp-level-pill{
   white-space:nowrap;
 }
 
-/* 头像字块：学者卡 / 青年卡 / 门户人物 — 统一浅灰底墨字 */
+/* 头像字块：无肖像学者使用姓氏字标，配色按既有节点色，不随机闪烁 */
 html.cssd-light body .av,
 html.cssd-light body .sch-av,
 html.cssd-light body .youth-av,
@@ -702,13 +702,19 @@ html.cssd-light body .sp-avatar,
 html.cssd-light body .sci-avatar,
 html.cssd-light body #vw-scholars .av,
 html.cssd-light body #vw-youthscholar .youth-av{
-  background:#F5F7FA !important;
+  background:#0A2A43 !important;
   background-image:none !important;
-  color:#0A2A43 !important;
-  border:1px solid #E3E8EF !important;
+  color:#FFFFFF !important;
+  border:0 !important;
+  border-radius:50% !important;
   box-shadow:none !important;
-  -webkit-text-fill-color:#0A2A43 !important;
+  font-family:"Noto Serif SC","Songti SC",serif !important;
+  font-weight:700 !important;
+  -webkit-text-fill-color:#FFFFFF !important;
 }
+html.cssd-light body #vw-scholars .av,
+html.cssd-light body .sp-avatar{width:44px;height:44px;}
+html.cssd-light body #ov .av,html.cssd-light body #ov .sch-av{width:64px;height:64px;}
 html.cssd-light body #vw-scholars .sc2:hover .av{
   border-color:#E3E8EF !important;
   box-shadow:none !important;
@@ -1170,11 +1176,35 @@ html.cssd-light body #sportsPortal .sp-banner h1{
   color:#0A2A43 !important;
 }
 html.cssd-light body #sportsPortal .sp-slogan{
-  margin:18px 0 28px;
-  font-size:15px;
+  margin:14px 0 10px;
+  font-size:13px;
   font-weight:500;
-  letter-spacing:.32em;
+  letter-spacing:.22em;
   color:#5B6575;
+}
+html.cssd-light body #sportsPortal .sp-lead{
+  max-width:720px;
+  margin:0 auto 10px;
+  font-size:15px;
+  line-height:1.7;
+  color:#1A2332;
+}
+html.cssd-light body #sportsPortal .sp-scale{
+  margin:0 0 18px;
+  font-size:13px;
+  color:#5B6575;
+}
+html.cssd-light body #sportsPortal .sp-feed-entry{
+  margin:14px 0 0;
+}
+html.cssd-light body #sportsPortal .sp-feed-entry .sp-btn{
+  min-height:40px;
+  padding:8px 16px;
+  border:1px solid #0A2A43;
+  border-radius:8px;
+  background:#fff;
+  color:#0A2A43;
+  font-weight:600;
 }
 html.cssd-light body #sportsPortal .sp-search{
   height:56px;
@@ -1582,10 +1612,11 @@ html.cssd-light body #sportsPortal footer.sp-footer p{
   font-size:13px !important;
   letter-spacing:.04em;
 }
-html.cssd-light body #sportsPortal footer.sp-footer .sp-footer-copy{
+html.cssd-light body #sportsPortal footer.sp-footer .sp-footer-copy,
+html.cssd-light body #sportsPortal footer.sp-footer small{
   margin-top:10px !important;
   font-size:12px !important;
-  color:var(--sp-muted2) !important;
+  color:#5B6575 !important;
   letter-spacing:.02em;
 }
 html.cssd-light body #sportsPortal footer.sp-footer .sp-wrap > div:last-child{
@@ -3236,10 +3267,11 @@ html.cssd-light body #confcal .cal-node{
   padding:12px;
   box-shadow:none !important;
 }
-html.cssd-light body #confcal .cal-node--cfp{border-left-color:#B42318;}
-html.cssd-light body #confcal .cal-node--accept{border-left-color:#C2410C;}
-html.cssd-light body #confcal .cal-node--reg{border-left-color:#0F5B4F;}
-html.cssd-light body #confcal .cal-node--event{border-left-color:#2C6E9E;}
+html.cssd-light body #confcal .cal-node--cfp,
+html.cssd-light body #confcal .cal-node--accept,
+html.cssd-light body #confcal .cal-node--reg,
+html.cssd-light body #confcal .cal-node--event{border-left-color:#D5DDE6;}
+html.cssd-light body #confcal .cal-node--event{border-left-color:#2E9A89;}
 html.cssd-light body #confcal .cal-node .t{
   color:var(--cal-ink) !important;
   font-size:13px;
@@ -4859,4 +4891,77 @@ html.cssd-light body #homeNews#homeNews{
     height:44px;
     flex:0 0 auto;
   }
+}
+
+/* 2026-12-25 视觉实测：学科图标对比、来源标签、对比度、公众号封面、筛选 chip、项目卡 */
+html.cssd-light #vw-disciplines .l3-disc-icon-wrap{
+  background:#EEF3F8 !important;
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+  box-shadow:none !important;
+}
+html.cssd-light body #vw-scholars .tag.t-src,
+html.cssd-light body #vw-scholars .tag.t-srcrole{
+  color:#5B6575 !important;
+  -webkit-text-fill-color:#5B6575 !important;
+  background:#F4F6F8 !important;
+  border-color:#E3E8EF !important;
+}
+html.cssd-light body .cssd-se-desc,
+html.cssd-light body #vw-home .cssd-sec-head .en,
+html.cssd-light body #confcal .cssd-cal-eye,
+html.cssd-light body .af .af-meta,
+html.cssd-light body #vw-home #wechat-section .wx-meta{
+  color:#5B6575 !important;
+  -webkit-text-fill-color:#5B6575 !important;
+}
+html.cssd-light body #vw-home #wechat-section .wx-lead-media,
+html.cssd-light body #vw-home #wechat-section .wx-mid-media{
+  background:#2E9A89 !important;
+  background-image:none !important;
+}
+html.cssd-light body #vw-home #wechat-section .wx-item-thumb{border-radius:10px !important;}
+html.cssd-light body #vw-home #wechat-section .wx-lead-body h3,
+html.cssd-light body #vw-home #wechat-section .wx-mid-body h3,
+html.cssd-light body #vw-home #wechat-section .wx-item-body h4,
+html.cssd-light body .sd-tl-card{
+  text-wrap:pretty;
+}
+html.cssd-light body .sd-name .sd-en{display:inline-block;white-space:nowrap;}
+html.cssd-light body #vw-scholars .cr2 .chip{
+  padding:5px 9px !important;
+}
+html.cssd-light body #cssd-home-projects-showcase > div{
+  align-items:start;
+}
+html.cssd-light body #cssd-home-projects-showcase .c-card{
+  padding:12px 14px !important;
+  min-height:0 !important;
+}
+html.cssd-light body #cssd-home-projects-showcase span[style*="background:#dc2626"],
+html.cssd-light body #cssd-home-projects-showcase span[style*="background:#2563eb"]{
+  background:#2E9A89 !important;
+}
+html.cssd-light body #cssd-home-projects-showcase #cssd-hm-nssfc-num,
+html.cssd-light body #cssd-home-projects-showcase #hm-kpi-moe > div:nth-child(2){
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+}
+html.cssd-light body #cssd-home-projects-showcase #hm-kpi-nssfc .c-fxb span,
+html.cssd-light body #cssd-home-projects-showcase #hm-kpi-moe .c-fxb span{
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+}
+html.cssd-light body #cssd-home-projects-showcase #hm-kpi-nssfc .c-fxb span:last-child,
+html.cssd-light body #cssd-home-projects-showcase #hm-kpi-moe .c-fxb span:last-child{
+  color:#2E9A89 !important;
+  -webkit-text-fill-color:#2E9A89 !important;
+}
+html.cssd-light body #sp-scholars-tools,
+html.cssd-light body #sp-scholars-filter button{
+  display:none !important;
+}
+html.cssd-light body #backToTop{
+  right:16px !important;
+  bottom:16px !important;
 }

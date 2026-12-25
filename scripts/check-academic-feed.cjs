@@ -26,7 +26,7 @@ const fixture = [{kind: 'papers', data: {items: [
 ]}}];
 const rows = feed.normalize(fixture);
 assert.equal(rows.length, 5, 'URL and title duplicates and unsafe links removed');
-assert.equal(feed.filter(rows, {cat: 'policy', q: '申报'}).length, 1);
+assert.equal(feed.filter(rows, {cat: 'cfp', q: '申报'}).length, 1);
 assert.equal(feed.filter(rows, {cat: 'conference', from: '2026-10-22', to: '2026-10-22'}).length, 1);
 assert.equal(feed.filter(rows, {cat: 'all', q: '不存在'}).length, 0);
 assert.equal(feed.filter(rows, {cat: 'all', from: '2026-10-01'}).length, 4, 'Date filter excludes undated records');
@@ -36,7 +36,7 @@ const autoSources = [['news-snapshot.json','papers'],['xuejie-snapshot.json','ci
 const curated = {kind:'curated', data:JSON.parse(fs.readFileSync(path.join(root,'curated-dynamics.json'),'utf8'))};
 const actual = feed.normalize([curated].concat(autoSources));
 assert(actual.length > 0);
-assert(actual.every(r => ['research','policy','community','conference'].includes(r.category)));
+assert(actual.every(r => ['research','policy','community','conference','cfp'].includes(r.category)));
 assert.equal(feed.homeLimit, 8, 'Homepage shows eight rows');
 const seminarTitle = '体育标准化发展研讨会将于11月27日至29日在成都举行，报名截止11月24日';
 const standardsTitle = '学会与中国通信标准化协会联合立项运动健康数据三项团体标准';
@@ -57,7 +57,7 @@ assert.equal(seminar[0].title, seminarTitle);
 assert.equal(seminar[0].date, '2026-11-09');
 assert.equal(seminar[0].summary, byLink('https://www.csss.cn/a2423.html').summary);
 assert.equal(seminar[0].cover, 'assets/curated/01-standards-seminar-cover.png');
-assert.equal(seminar[0].category, 'community', 'Title matches 在…举行, so category() stays on community');
+assert.equal(seminar[0].category, 'conference', '研讨会归入学会会议');
 assert.equal(actual.filter(r => r.title === officialTitle).length, 0, 'Rewritten seminar replaces the scraped title');
 const standards = actual.filter(r => r.url === 'https://www.csss.cn/a2424.html');
 assert.equal(standards.length, 1);
@@ -116,7 +116,7 @@ assert.equal(marathon[0].date, '2026-12-25');
 assert.equal(marathon[0].source, '国家体育总局');
 assert.equal(marathon[0].summary, byLink(marathonUrl).summary);
 assert.equal(marathon[0].cover, 'assets/curated/2026-12-25-02-marathon.png');
-assert.equal(marathon[0].category, 'community');
+assert.equal(marathon[0].category, 'policy');
 assert.equal(marathon[0].summary.split('\n\n').length, 2, 'Marathon brief keeps its two paragraphs');
 assert.match(marathon[0].summary, /行业实操工具书/);
 assert.match(marathon[0].summary, /三级责任/);
@@ -127,7 +127,7 @@ assert.equal(sociology[0].url, sociologyUrl, 'Sociology brief keeps the http ori
 assert.equal(sociology[0].source, '中国体育科学学会');
 assert.equal(sociology[0].summary, byLink(sociologyUrl).summary);
 assert.equal(sociology[0].cover, 'assets/curated/2026-12-25-01-sociology.png');
-assert.equal(sociology[0].category, 'community');
+assert.equal(sociology[0].category, 'conference');
 assert.equal(sociology[0].summary.split('\n\n').length, 2, 'Sociology brief keeps its two paragraphs');
 assert.match(sociology[0].summary, /杨桦作课程导学/);
 assert.match(sociology[0].summary, /共12讲由11位编写组专家授课/);
@@ -152,7 +152,7 @@ for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/cura
   assert.equal(buf.readUInt32BE(20), 400, file + ' height');
 }
 const blocked = feed.normalize([{kind:'curated', data:{items:[{title:'封面路径安全测试标题', link:'https://example.org/cover-safe', date:'2026-10-01', cover:'https://evil.example/a.png', summary:'摘要保留'}]}}]);
-assert.equal(blocked[0].cover, '');
+assert.equal(blocked[0].cover, 'assets/curated/defaults/default-institution.png');
 assert.equal(blocked[0].summary, '摘要保留');
 assert.equal(feed.filter(actual, {cat:'all', q:'金开国际会议中心'}).length, 1, 'Summary text is searchable');
 const feedSrc = fs.readFileSync(path.join(root, js), 'utf8');

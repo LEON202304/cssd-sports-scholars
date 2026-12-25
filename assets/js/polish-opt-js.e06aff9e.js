@@ -98,8 +98,8 @@
       setText(tabs[1], fmt(js.intl));
       /* CNKI tab: only write after lazy load — never invent a placeholder count */
       if(tabs.length>=3){
-        if(papers!=null) setText(tabs[2], fmt(papers));
-        else setText(tabs[2], '—');
+        if(papers!=null){ tabs[2].hidden=false; setText(tabs[2], fmt(papers)); }
+        else { tabs[2].hidden=true; setText(tabs[2], ''); }
       }
     }
     var navCnki=document.getElementById('navCnkiCnt');

@@ -1,1 +1,16 @@
-{"total": 6176, "byDisc": {"sci": 645, "psych": 111, "rehab": 422, "pe": 1618, "mgmt": 959, "trad": 466, "train": 768, "hu": 782, "eng": 37, "outdoor": 41, "other": 327}}
+{
+  "total": 6162,
+  "byDisc": {
+    "sci": 643,
+    "psych": 110,
+    "rehab": 422,
+    "pe": 1618,
+    "mgmt": 953,
+    "trad": 466,
+    "train": 764,
+    "hu": 781,
+    "eng": 37,
+    "outdoor": 41,
+    "other": 327
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-25T00:31:17+08:00",
-  "source": "http://localhost:8811/index.html",
-  "method": "headless Chromium 读取运行时全局量（window.S / NOPSS_SPORTS_PROJECTS / JNL_CN / JNL_INT）",
+  "generated_at": "2026-12-25T18:30:00+08:00",
+  "source": "scholars-index.js after 2026-12-25 merge/correction pack",
+  "method": "清洗后索引实数：学者 records / 去重 institution；期刊与项目沿用既有库计数",
   "counts": {
-    "scholars": 6273,
-    "institutions": 595,
+    "scholars": 6259,
+    "institutions": 594,
     "journals": 164,
     "journals_cn": 21,
     "journals_intl": 143,
@@ -12,7 +12,8 @@
     "disc_groups": 4,
     "undergrad_majors": 18
   },
-  "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录 4 研究生学科大类 18 本科专业目录",
+  "kpi_text": "6,259 收录学者 594 覆盖机构 164 收录期刊 3,164 项目记录 4 研究生学科大类 18 本科专业目录",
+  "index_counts": {"scholars": 6162, "institutions": 570, "moe_supplement": 97},
   "legacy_monolith": {
     "files": [
       {

@@ -36,6 +36,14 @@ if (CHECK) {
     console.error('\n[check] HTML 存在悬空引用（见上），拒绝放行。');
     process.exit(1);
   }
+  const audit = spawnSync(process.execPath, [path.join(ROOT, 'scripts/audit-portal.cjs')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  if (audit.status !== 0) {
+    console.error('\n[check] 门户自动审核未通过（见上），拒绝放行。');
+    process.exit(1);
+  }
 }
 
 /** @type {{ pattern: RegExp, kind: string }[]} */

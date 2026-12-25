@@ -26,7 +26,7 @@
     setButtonLabel('#ndd-journal>.ndd-t','资源');
     setButtonLabel('#ndd-founders>.ndd-t','奠基人');
     var news=document.getElementById('nb-academicnews');
-    if(news)news.textContent='动态';
+    if(news)news.textContent='学术动态';
     var projects=document.getElementById('nb-projects');
     if(projects)projects.textContent='项目';
   }

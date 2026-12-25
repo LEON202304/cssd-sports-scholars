@@ -208,7 +208,7 @@ function head({ title, description, canonical, ogType, ogTitle, breadcrumb }) {
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#0A2A43">
 <link rel="icon" href="${SITE}/favicon.ico">
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:site_name" content="体育学人 · 中国体育学术资源数据库">

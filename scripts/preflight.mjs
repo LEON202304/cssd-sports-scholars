@@ -35,7 +35,13 @@ step('引用完整性 check-asset-refs', 'node', ['scripts/check-asset-refs.cjs'
 step('内容哈希 cache-bust --check', 'node', ['scripts/cache-bust.mjs', '--check']);
 step('拆包预算 build-perf-split --check', 'node', ['scripts/build-perf-split.mjs', '--check']);
 step('旧单体数据包零引用 check-legacy-refs', 'node', ['scripts/check-legacy-refs.mjs']);
-step('渲染验收 preflight_render.py', 'python3', ['scripts/preflight_render.py', '--base', base]);
+step('门户自动审核 audit-portal', 'node', ['scripts/audit-portal.cjs']);
+const chrome = ['/usr/local/bin/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => {
+  try { return require('node:fs').existsSync(p); } catch { return false; }
+});
+const chromeArgs = chrome ? ['--chromium', chrome] : [];
+step('渲染验收 preflight_render.py', 'python3', ['scripts/preflight_render.py', '--base', base, ...chromeArgs]);
+step('视觉审核 audit-visual.py', 'python3', ['scripts/audit-visual.py', '--base', base, ...chromeArgs]);
 
 const failed = results.filter((r) => !r.ok);
 console.log('\n=== 汇总 ===');

@@ -442,9 +442,12 @@
 
         listBox.innerHTML = rows.map(function(ev, idx) {
           var diff = calcDiffDays(ev.start, refToday);
-          var badge = diff > 0
+          var ended = String(ev.end || ev.start || '') < refToday;
+          var badge = ended
+            ? '<span class="c-bdg b-gen">已结束</span>'
+            : (diff > 0
             ? '<span class="c-bdg b-key">⏳ 距举办 ' + diff + ' 天</span>'
-            : (diff >= -3 ? '<span class="c-bdg b-yth">🟢 正在/近期举办</span>' : '<span class="c-bdg b-gen">📌 ' + (ev.status || '年度重点会议') + '</span>');
+            : '<span class="c-bdg b-yth">进行中</span>');
           var lvlBadge = ev.level === 'national'
             ? '<span class="c-bdg" style="background:#fef2f2!important;color:#dc2626!important;border:1px solid #fecaca;">🏆 ' + ev.type + '</span>'
             : (ev.level === 'intl' ? '<span class="c-bdg" style="background:#f0f9ff!important;color:#0284c7!important;border:1px solid #bae6fd;">🌐 ' + ev.type + '</span>' : '<span class="c-bdg b-my">' + ev.type + '</span>');
@@ -510,7 +513,19 @@
     // Mount against the stable homepage anchor used by placeConfCal instead.
     if (!document.querySelector('#sportsPortal .sp-grid')) return;
 
-    var featuredList = CALENDAR_EVENTS.slice(0, 10);
+    var todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    function calEnded(ev) { return String(ev.end || ev.start || '') < todayISO; }
+    function calStatus(ev) {
+      var end = String(ev.end || ev.start || '');
+      var start = String(ev.start || '');
+      if (end && end < todayISO) return '已结束';
+      if (start && start <= todayISO && end >= todayISO) return '进行中';
+      return '即将召开';
+    }
+    var featuredList = CALENDAR_EVENTS.filter(function(ev) { return !calEnded(ev); })
+      .sort(function(a, b) { return String(a.start).localeCompare(String(b.start)); })
+      .slice(0, 10);
+    if (!featuredList.length) featuredList = CALENDAR_EVENTS.slice(0, 10);
     var nConf = CALENDAR_EVENTS.length;
     /* 倒计时只读 CALENDAR_EVENTS，不借用学界动态 / academicnews */
     var calSec = document.createElement('section');
@@ -555,7 +570,7 @@
       '<div class="cssd-cal-acts">' +
         '<button type="button" id="cal-act-cfp" class="cssd-cal-act cssd-m6-act"><b>在线论文投稿</b><small>Abstract / CFP</small></button>' +
         '<button type="button" id="cal-act-reg" class="cssd-cal-act cssd-m6-act"><b>会议参会注册</b><small>Registration</small></button>' +
-        '<button type="button" id="cal-act-ics" class="cssd-cal-act cssd-m6-act"><b>会议日程提醒</b><small>.ics</small></button>' +
+        '<button type="button" id="cal-act-ics" class="cssd-cal-act cssd-m6-act"><b>添加到日历</b><small>日历提醒</small></button>' +
         '<button type="button" id="cal-act-all" class="cssd-cal-act cssd-m6-act"><b>全网重点会议总览</b><small>All ' + nConf + ' Conferences</small></button>' +
       '</div>' +
       '<div class="cssd-cal-grid">' +
@@ -590,6 +605,13 @@
         ids.forEach(function(id){ setTxt(bar.querySelector(id), '—'); });
         return;
       }
+      var countBox = bar.querySelector('.cssd-cal-count');
+      if (calEnded(ev) || targetMs <= Date.now()) {
+        if (countBox) countBox.hidden = true;
+        ids.forEach(function(id){ setTxt(bar.querySelector(id), ''); });
+        return;
+      }
+      if (countBox) countBox.hidden = false;
       var nowMs = Date.now();
       var diffSec = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
       var d = Math.floor(diffSec / 86400);
@@ -623,7 +645,7 @@
         btn.classList.toggle('active', on);
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      setTxt(bar.querySelector('#cal-hero-badge'), (ev.type || '') + (ev.status ? ' · ' + ev.status : ''));
+      setTxt(bar.querySelector('#cal-hero-badge'), (ev.type || '') + ' · ' + calStatus(ev));
       setTxt(bar.querySelector('#cal-hero-title'), ev.title);
       setTxt(bar.querySelector('#cal-hero-host'), ev.host ? ('主办 / 承办：' + ev.host) : '');
       var when = ev.hold || ((ev.start && ev.end) ? (ev.start + ' ~ ' + ev.end) : (ev.start || ''));
@@ -709,7 +731,7 @@
       if (cd.indexOf('教育部') >= 0 || uSys.indexOf('教育部') >= 0 || tp.indexOf('教育部') >= 0) continue;
       if (yr === '2026' || cd.indexOf('2026') === 0 || cd.indexOf('26') === 0) {
         var ldr = p.leader || p.pi || p.applicant || p.name || ((!isNaN(Number(p.approvedDate)) ? '' : p.approvedDate)) || '';
-        addRec(cd, tp, p.title || p.name, ldr, p.unit || p.institution || p.org || '', p.province || '', '');
+        addRec(cd, tp, p.projectTitle || p.title || p.name, ldr, p.unit || p.institution || p.org || '', p.province || '', '');
       }
     }
     for (var j = 0; j < scholars.length; j++) {
@@ -755,7 +777,7 @@
       document.querySelectorAll('.cssd-nssfc-cnt').forEach(function(el) { if (nssfc.total > 0) setTxt(el, '(' + nssfc.total + '项)'); });
       var hn = document.getElementById('cssd-hm-nssfc-num'), hs = document.getElementById('cssd-hm-nssfc-sub');
       if (hn) setTxt(hn, nssfc.total + ' 项');
-      if (hs) setTxt(hs, '重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校');
+      if (hs) setTxt(hs, '2026 体育学立项 · 重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校');
       if (typeof window._cssdRenderHomeShowcase === 'function') window._cssdRenderHomeShowcase();
     } catch (e) {}
   }
@@ -800,6 +822,11 @@
       }
     }
     refreshNssfcPanel();
+    var scale = document.querySelector('.sp-scale');
+    if (scale && Array.isArray(window.S)) {
+      var instN = new Set(window.S.map(function(s){ return s.institution; }).filter(Boolean)).size;
+      scale.textContent = '已收录 ' + window.S.length.toLocaleString('zh-CN') + ' 位学者 · ' + instN.toLocaleString('zh-CN') + ' 家机构 · 3,164 项国家社科基金项目';
+    }
     window.dispatchEvent(new Event('cssd:data-updated'));
     return true;
   }
@@ -1123,8 +1150,8 @@
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">' +
         '<div id="hm-kpi-nssfc" class="c-card" style="background:#ffffff!important;cursor:pointer;">' +
           '<div class="c-fxb"><span style="font-size:12px;line-height:16px;font-weight:600;color:#991b1b!important;">🇨🇳 2026国家社科基金·体育学</span><span style="font-size:12px;line-height:16px;color:#dc2626!important;font-weight:600;">统计报告 →</span></div>' +
-          '<div id="cssd-hm-nssfc-num" style="font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0;">' + nssfc.total + ' 项</div>' +
-          '<div id="cssd-hm-nssfc-sub" style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校</div></div>' +
+          '<div id="cssd-hm-nssfc-num" style="font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums;color:#0A2A43!important;margin:4px 0;">' + nssfc.total + ' 项</div>' +
+          '<div id="cssd-hm-nssfc-sub" style="font-size:12px;line-height:16px;color:#5B6575!important;font-variant-numeric:tabular-nums;">2026 体育学立项 · 重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校</div></div>' +
         '<div id="hm-kpi-moe" class="c-card" style="background:#ffffff!important;cursor:pointer;">' +
           '<div class="c-fxb"><span style="font-size:12px;line-height:16px;font-weight:600;color:#1e40af!important;">🏅 2026教育部人文社科·体育学</span><span style="font-size:12px;line-height:16px;color:#2563eb!important;font-weight:600;">统计报告 →</span></div>' +
           '<div style="font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums;color:#2563eb!important;margin:4px 0;">108 项</div>' +
@@ -1142,6 +1169,8 @@
           '<div class="c-fx"><button type="button" class="cssd-cite-btn hm-mcat active" data-cat="">全部</button><button type="button" class="cssd-cite-btn hm-mcat" data-cat="规划基金项目">规划基金</button><button type="button" class="cssd-cite-btn hm-mcat" data-cat="青年基金项目">青年基金</button><button type="button" class="cssd-cite-btn hm-mcat" data-cat="西部和边疆地区">西部项目</button></div></div><div id="hm-moe-list"></div></div>' +
           '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #f4f4f5;"><button type="button" class="cssd-tb-btn moe" id="hm-more-moe" style="width:100%;padding:8px 12px;">📋 展开全部 108 项教育部人文社科名单 & 统计分析报告 →</button></div></div></div>';
 
+    setTimeout(function(){ try { refreshNssfcPanel(); } catch (e) {} }, 800);
+    setTimeout(function(){ try { refreshNssfcPanel(); } catch (e) {} }, 2500);
     // 优先将「科研项目动态」挂载在 8 大板块导航卡片（学者目录 / 科研项目查询 / 人才计划）的正下方
     var navBlock = findNavGridBlock(vwHome);
     if (navBlock && navBlock.parentNode) {
