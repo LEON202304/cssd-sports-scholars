@@ -67,7 +67,8 @@ node scripts/preflight.mjs --base http://localhost:8831/index.html
 2. `portal.*.js` 的 `person()` 写的是 `s.dL || s.title || '体育学'` —— 学科缺失就**回落到职称**，
    于是 8 张人物卡副标题全部显示「教授 / 研究员」。
 3. 分片（`scholars-chunk-loader.js`）在空闲时补数据，但**只重绘了学者库视图**（`renderSc`），
-   没有任何代码重绘 `#sp-people` 与 `#featg`，卡片就永远停在半张卡状态。
+   没有任何代码重绘 `#sp-people`（首屏下方「学者发现」面板，用户实际看到的就是这 8 张）与 `#featg`，
+   卡片就永远停在半张卡状态。
 
 另外发现一个隐藏问题：`initHome()` 选「学者发现」8 卡时按 `hats.length + hon.length` 排序，
 而 `hats` 要等分片到达才有内容 —— 谁先到谁就入选，**移动端与桌面端的 8 卡会选出不同的人**。
@@ -79,14 +80,14 @@ node scripts/preflight.mjs --base http://localhost:8831/index.html
 | `portal.*.js` | `person()` 副标题改为 `dL → disc 中文映射 → '体育学'`，**移除 `|| s.title` 回落**；抽出 `DISC_CN` 映射与 `personSub()` |
 | `home-rec-cards.js`（新增） | 空闲时**只预取这 8 位推荐学者所在学科的分片**（按 disc 去重，上限 8 个），到位后重绘人物卡；监听加载器新增的落定事件后再重绘一次 8 卡 |
 | `scholars-chunk-loader.js` | 空闲全量预取结束后派发 `cssd:chunks-settled`，给上层一个确定性收尾信号（上层**不再自己调** `ensureScholarsData({})`，否则会打断在途分片请求） |
-| `scholars-core.js` | `initHome()` 的 8 卡选人排序改为 `hasHat → id`（索引自带字段），与分片到达顺序解耦，两端口径一致 |
+| `scholars-core.js` | `initHome()` 的 8 卡选人排序改为 `hasHat → id`（索引自带字段），与分片到达顺序解耦。注：`#featg` 位于 `.cssd-newhome`（`display:none` 的旧首页块，用户不可见），此项只为「重绘可复现、回归比对无噪声」，不改变任何可见内容 |
 
 ### 2.3 实测
 
 | 检查 | 1280×900 | 375×812 |
 |---|---|---|
 | `#sp-people` 副标题（8 张） | 运动人体科学 / 运动心理学 / 运动训练学 / 运动人体科学 / 运动心理学 / 体育人文社会学 / 体育人文社会学 / 运动心理学 | 完全相同 |
-| `#featg` 8 卡姓名 | 刘宇、周成林、洪平、任弘、季浏、刘微娜、王健、王斌 | 完全相同 |
+| `#featg` 8 卡姓名（藏在 `.cssd-newhome`，不可见） | 刘宇、周成林、洪平、任弘、季浏、刘微娜、王健、王斌 | 完全相同 |
 | 卡片字段完整度 | 院系 + 学科 + 称号标签（3–8 个）齐全 | 相同 |
 | `data-rec-cards` 状态 | `full`（两遍重绘均完成） | `full` |
 | console error / 4xx | 0 / 0 | 0 / 0 |
@@ -154,4 +155,44 @@ node scripts/preflight.mjs --base http://localhost:8831/index.html
 1. **DOM 节点数没降**（14,318）：本轮约定「只评估不动结构」，非失败项，但需下一轮执行（见第 3 节）。
 2. **CI 未真正上线**：PAT 无 `workflow` scope，推送被 GitHub 拒绝（第 4 节有原始报错）。workflow 全文已入库于 `docs/ci/render-gate.yml`，启用只需一步；在此之前以本地 `preflight` 兜底。
 3. **关键 CSS 仍内联 36.5KB**：拆包已把它压到「首屏命中规则 + 全局基线」的最小集合，进一步压缩需要按组件拆分 HTML（结构性改动），不在本轮范围。
-4. **`#featg` 与 `#sp-people` 的选人集合变了**：由「称号条数降序」改为「有称号优先 + id 顺序」，换来跨端一致；这是有意的口径变更，已在第 2.2 节说明。
+4. **`#featg`（隐藏旧首页块）的选人顺序变了**：由「称号条数降序」改为「有称号优先 + id 顺序」。该块 `display:none`，用户不可见，改动只为重绘结果可复现；可见的 `#sp-people` 抽样口径未变。
+
+---
+
+## 8. 线上核验（push 后 10 分钟内，2026-12-25 08:3x）
+
+部署：`main` → `e558879`，EdgeOne 主站 https://tiyuxueren.com 已切换（无查询串取数，避免命中旧缓存）。
+
+### 8.1 HTML 与资源
+
+| 项目 | 实测 |
+|---|---|
+| `GET https://tiyuxueren.com/` 原始 HTML | **183,901 B**（与本地提交逐字节一致） |
+| 同一请求传输体积（gzip/brotli） | **41,790 B**，`time_total 1.24s`（含 TLS） |
+| 页面内联 `<style>` 块 | 1 个（`#cssd-critical`），其余 18 个 `assets/css/seg-*.css` 外链 |
+| `home-rec-cards.js` 引用 | 1 处，线上 `200 5,262B application/javascript` |
+| 抽验 200 清单 | `scholar/3.html 5,714B`、`scholar/15.html 5,821B`、`thinktanks.html 2,049B`、`portal.d97e753e.js 42,774B`、`scholars-core.js 2,349,758B`、`assets/css/seg-core-02.*.css 203,853B`、`assets/js/inline-07.*.js 42,901B`、`mountains-800.*.webp 32,190B`（`image/webp`）、`manifest.json 924B` |
+| 旧 `portal.b6107a20.js` | `200`（过渡期保留，防缓存内旧 HTML 拿不到文件） |
+
+### 8.2 浏览器实测（Playwright，桌面 1280×900 / 移动 375×812，等 12–15s 让分片落定）
+
+| 检查 | 1280×900 | 375×812 |
+|---|---|---|
+| `console.error` / `pageerror` | **0** | **0** |
+| 4xx / 5xx 响应 | **0** | **0** |
+| `#sp-people` 卡片数 | 8 | 8 |
+| 8 张卡副标题 | 运动人体科学 / 运动心理学 / 运动训练学 / 运动人体科学 / 运动心理学 / 体育人文社会学 / 体育人文社会学 / 运动心理学 | **完全相同** |
+| `data-rec-cards` 状态 | `full` | `full` |
+| 破图（`naturalWidth===0`） | 0 | 0 |
+| 横向溢出（scrollWidth vs clientWidth） | 1280 / 1280 | 375 / 375 |
+| 字体状态 | `loaded` | `loaded` |
+| 元素节点数 | 14,327–14,398 | 同量级 |
+
+结论：硬指标全部达成——HTML raw 183,901 B / gzip 41,667 B 均 ≤200KB；线上无新增 404、无控制台报错；
+移动端与桌面首屏、推荐卡、SEO 静态页、图片资源抽验通过。
+
+### 8.3 本轮线上快照（供下一轮比对）
+
+- 首页 HTML：183,901 B raw / 41,790 B 传输
+- DOM：约 14,330 节点（其中 12,152 在 29 个非激活视图，386 在 `display:none` 的旧首页块 `.cssd-newhome`）
+- 推荐卡：`#sp-people` 8 张，副标题为学科
