@@ -261,17 +261,17 @@ html:not(.cssd-light) .nav-search-kbd{
 }
 
 /* ── 2 · 卡片网格：同行等高（修复"精选学者框有长有短"） ─────── */
-#featg,.sg,.hg,.instg,.disc-grid,.ov-grid,.cj-grid,.crs-grid{
+.sg,.hg,.instg,.disc-grid,.ov-grid,.cj-grid,.crs-grid{
   align-items:stretch!important;
 }
-#featg .sc2,.sg .sc2{
+.sg .sc2{
   height:auto!important;
   display:flex!important;flex-direction:column!important;
 }
-#featg .sc2 .ct,.sg .sc2 .ct{
+.sg .sc2 .ct{
   display:flex!important;flex-direction:column!important;flex:1 1 auto!important;
 }
-#featg .sc2 .ct > *,.sg .sc2 .ct > *{flex:none!important;}
+.sg .sc2 .ct > *{flex:none!important;}
 
 /* ── 3 · 首页"核心目录"列底部索引说明（平衡与右侧专题库） ────── */
 html:not(.cssd-light) .cnki-index-note{

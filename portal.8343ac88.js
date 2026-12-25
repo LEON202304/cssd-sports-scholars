@@ -340,7 +340,7 @@ function spRefresh(){
     [4,'研究生学科大类','layers','disciplines'],
     [18,'本科专业目录','cap','majorcat']
   ];
-  spSet('sp-metrics',metrics.map(m=>'<button onclick="spNavigate(\''+m[3]+'\')">'+strokeIcon(m[2])+'<span><b>'+window.cssdFormatNumber(m[0])+'</b><small>'+m[1]+'</small></span></button>').join(''));
+  spSet('sp-metrics',metrics.map(m=>'<button onclick="spNavigate(\''+m[3]+'\')">'+strokeIcon(m[2])+'<span class="sp-metric" data-label="'+m[1]+'">'+window.cssdFormatNumber(m[0])+'</span></button>').join(''));
   spPeople('all');
   const ds=[
     ['sci','运动人体科学','flask'],['psych','运动心理学','user'],['pe','体育教育学','cap'],['hu','体育人文社会学','book'],

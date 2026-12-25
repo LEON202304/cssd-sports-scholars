@@ -16,8 +16,8 @@
         "label": "core"
       },
       {
-        "name": "seg-home-03.9c020855.css",
-        "size": 20264,
+        "name": "seg-home-03.1ac55ce0.css",
+        "size": 13636,
         "label": "home"
       },
       {
@@ -71,13 +71,13 @@
         "label": "viewslightfix"
       },
       {
-        "name": "seg-viewslightfix3-14.a4120347.css",
-        "size": 39801,
+        "name": "seg-viewslightfix3-14.4b91a24b.css",
+        "size": 39596,
         "label": "viewslightfix3"
       },
       {
-        "name": "seg-ds83-15.c24d0283.css",
-        "size": 19447,
+        "name": "seg-ds83-15.d61edc22.css",
+        "size": 18763,
         "label": "ds83"
       },
       {
@@ -169,28 +169,28 @@
         "size": 359
       },
       {
-        "name": "v46-46-overseas-js.4975be10.js",
-        "size": 15488
+        "name": "v46-46-overseas-js.56ae1098.js",
+        "size": 15474
       },
       {
         "name": "v46-47-scholar-overseas-js.96a109fb.js",
         "size": 4888
       },
       {
-        "name": "v46-48-overseas-profile-js.ecd9b74a.js",
-        "size": 19242
+        "name": "v46-48-overseas-profile-js.d2cdf53e.js",
+        "size": 19220
       },
       {
-        "name": "v46-49-overseas-screenshot-candidates-js.fa934945.js",
-        "size": 89957
+        "name": "v46-49-overseas-screenshot-candidates-js.7a9b83f9.js",
+        "size": 91453
       },
       {
         "name": "v46-50-groupmap-js.3c74c432.js",
         "size": 11191
       },
       {
-        "name": "v46-51-aitools-js.c99cc080.js",
-        "size": 38911
+        "name": "v46-51-aitools-js.bbd65c98.js",
+        "size": 41122
       },
       {
         "name": "v46-52-datafill.6cd2ba4f.js",
@@ -217,8 +217,8 @@
         "size": 64
       },
       {
-        "name": "ds-normalizer-83.a0d6cf00.js",
-        "size": 6073
+        "name": "ds-normalizer-83.3331b4df.js",
+        "size": 6307
       },
       {
         "name": "contrast-guard-83.60b60598.js",
@@ -249,8 +249,8 @@
         "size": 10060
       },
       {
-        "name": "hmt-directory-js.fd8685a6.js",
-        "size": 121879
+        "name": "hmt-directory-js.2d3ceef2.js",
+        "size": 122892
       },
       {
         "name": "quick-dock-js.f497fbce.js",

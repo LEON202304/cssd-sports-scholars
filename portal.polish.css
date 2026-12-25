@@ -588,7 +588,7 @@ html.cssd-light body #vw-academicnews.sp-news .an-wrap{
   #sportsPortal .sp-quick b{white-space:normal;}
   #sportsPortal .sp-quick-text small{-webkit-line-clamp:2;}
   #sportsPortal .sp-metrics{max-width:100%;}
-  #sportsPortal .sp-metrics b{font-size:24px;}
+  #sportsPortal .sp-metrics .sp-metric{font-size:24px;}
 
   /* 学者目录：页头 KPI 等分折行（3 项一行放得下；更多项自动 2×2），不横溢 */
   html.cssd-light body #vw-scholars .phi .sch-hero-kpis{
@@ -1232,7 +1232,7 @@ html.cssd-light body #sportsPortal .sp-metrics button{
   padding:6px 4px;
 }
 html.cssd-light body #sportsPortal .sp-metrics button:last-child{border-right:0;}
-html.cssd-light body #sportsPortal .sp-metrics b{
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric{
   font-family:var(--sp-serif) !important;
   font-weight:600 !important;
   font-size:32px !important;
@@ -1241,7 +1241,7 @@ html.cssd-light body #sportsPortal .sp-metrics b{
   color:#0A2A43 !important;
   font-variant-numeric:tabular-nums;
 }
-html.cssd-light body #sportsPortal .sp-metrics small{
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric::after{
   font-size:11px !important;
   letter-spacing:.14em;
   color:#5B6575 !important;
@@ -1670,8 +1670,8 @@ html.cssd-light body #vw-academicnews .an-tab:focus-visible{
     grid-template-columns:repeat(3,minmax(0,1fr));
     padding:14px 6px;
   }
-  html.cssd-light body #sportsPortal .sp-metrics b{font-size:22px !important;}
-  html.cssd-light body #sportsPortal .sp-metrics small{letter-spacing:.04em;font-size:10px !important;}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric{font-size:22px !important;}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric::after{letter-spacing:.04em;font-size:10px !important;}
   html.cssd-light body #sportsPortal .sp-metrics button:nth-child(3),
   html.cssd-light body #sportsPortal .sp-metrics button:nth-child(6){border-right:0;}
   html.cssd-light body #sportsPortal .sp-quick{margin:22px 0 16px;}
@@ -4294,7 +4294,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:active{
   filter:none !important;
   box-shadow:none !important;
 }
-html.cssd-light body #sportsPortal#sportsPortal .sp-metrics b{
+html.cssd-light body #sportsPortal#sportsPortal .sp-metrics .sp-metric{
   display:block;
   max-width:100%;
   margin:0;
@@ -4314,7 +4314,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-metrics b{
   overflow-wrap:anywhere;
   text-transform:none !important;
 }
-html.cssd-light body #sportsPortal#sportsPortal .sp-metrics small{
+html.cssd-light body #sportsPortal#sportsPortal .sp-metrics .sp-metric::after{
   display:block;
   max-width:100%;
   margin:0;
@@ -4444,7 +4444,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:focus-visible
   }
   html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:nth-child(3n){border-right:0 !important;}
   html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:nth-last-child(-n+3){border-bottom:0 !important;}
-  html.cssd-light body #sportsPortal#sportsPortal .sp-metrics b{font-size:26px !important;}
+  html.cssd-light body #sportsPortal#sportsPortal .sp-metrics .sp-metric{font-size:26px !important;}
   html.cssd-light body #sportsPortal#sportsPortal .sp-quick{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
@@ -4464,8 +4464,8 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:focus-visible
   html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:nth-child(2n){border-right:0 !important;}
   html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:nth-last-child(-n+3){border-bottom:1px solid rgba(10,42,67,.08) !important;}
   html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button:nth-last-child(-n+2){border-bottom:0 !important;}
-  html.cssd-light body #sportsPortal#sportsPortal .sp-metrics b{font-size:24px !important;}
-  html.cssd-light body #sportsPortal#sportsPortal .sp-metrics small{font-size:11px !important;letter-spacing:0 !important;}
+  html.cssd-light body #sportsPortal#sportsPortal .sp-metrics .sp-metric{font-size:24px !important;}
+  html.cssd-light body #sportsPortal#sportsPortal .sp-metrics .sp-metric::after{font-size:11px !important;letter-spacing:0 !important;}
   html.cssd-light body #sportsPortal#sportsPortal .sp-quick-card{
     padding:14px 12px !important;
     flex-direction:row !important;
@@ -4788,7 +4788,7 @@ html.cssd-light body #homeNews#homeNews{
   }
   html.cssd-light body #sportsPortal .sp-metrics button:nth-child(2n){border-right:1px solid var(--sp-line) !important;}
   html.cssd-light body #sportsPortal .sp-metrics button:nth-child(3n){border-right:0 !important;}
-  html.cssd-light body #sportsPortal .sp-metrics b{font-size:24px !important;}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric{font-size:24px !important;}
   html.cssd-light body #sportsPortal .sp-quick .sp-quick-card{height:auto !important;}
   html.cssd-light body #sportsPortal .sp-quick .sp-quick-text b,
   html.cssd-light body #sportsPortal .sp-quick .sp-quick-text small{

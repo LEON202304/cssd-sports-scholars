@@ -222,8 +222,8 @@ html.cssd-light body #sportsPortal .sp-metrics,
   background:linear-gradient(90deg,transparent,var(--sp-gold-line),transparent);
   pointer-events:none;
 }
-html.cssd-light body #sportsPortal .sp-metrics b,
-#sportsPortal .sp-metrics b{
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric,
+#sportsPortal .sp-metrics .sp-metric{
   font-family:var(--sp-serif) !important;
   font-weight:700 !important;
   font-size:34px !important;
@@ -236,8 +236,8 @@ html.cssd-light body #sportsPortal .sp-metrics b,
   -webkit-text-fill-color:transparent;
   background-clip:text;
 }
-html.cssd-light body #sportsPortal .sp-metrics small,
-#sportsPortal .sp-metrics small{
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric::after,
+#sportsPortal .sp-metrics .sp-metric::after{
   font-size:11px !important;
   letter-spacing:.18em !important;
   color:var(--sp-muted) !important;
@@ -563,7 +563,7 @@ footer a:hover{
 @media (max-width:900px){
   .sp-banner{min-height:260px !important}
   .sp-banner .sp-wrap{padding-top:56px !important;padding-bottom:40px !important}
-  html.cssd-light body #sportsPortal .sp-metrics b{font-size:28px !important}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric{font-size:28px !important}
 }
 
 @media (max-width:720px){
@@ -578,8 +578,8 @@ footer a:hover{
     padding:18px 8px 14px !important;
     border-radius:16px !important;
   }
-  html.cssd-light body #sportsPortal .sp-metrics b{font-size:24px !important}
-  html.cssd-light body #sportsPortal .sp-metrics small{letter-spacing:.1em !important;font-size:10px !important}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric{font-size:24px !important}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric::after{letter-spacing:.1em !important;font-size:10px !important}
   #sportsPortal .sp-quick{gap:12px !important;margin:24px 0 18px !important}
   html.cssd-light body #sportsPortal .sp-quick-card{padding:14px !important;border-radius:14px !important}
 }
@@ -899,10 +899,10 @@ html.cssd-light body .proj-kpi b{
 #sportsPortal .sp-metrics button:hover{
   background:rgba(31,138,122,.06) !important;
 }
-#sportsPortal .sp-metrics b{
+#sportsPortal .sp-metrics .sp-metric{
   font-size:36px !important;
 }
-#sportsPortal .sp-metrics small{
+#sportsPortal .sp-metrics .sp-metric::after{
   margin-top:4px;
   letter-spacing:.2em !important;
 }
@@ -1060,7 +1060,7 @@ html.cssd-light body #sportsPortal .sp-inst button{
   .sp-banner{min-height:300px !important}
   .sp-banner .sp-wrap{padding-top:64px !important;padding-bottom:44px !important}
   .sp-banner h1{font-size:28px !important;letter-spacing:.06em !important}
-  #sportsPortal .sp-metrics b{font-size:26px !important}
+  #sportsPortal .sp-metrics .sp-metric{font-size:26px !important}
   html.cssd-light body #sportsPortal .sp-quick-card{padding:15px !important}
 }
 

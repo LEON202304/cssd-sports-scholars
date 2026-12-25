@@ -328,11 +328,11 @@ header.sp-header nav.sp-links{
   text-align:left;color:var(--sp-text);padding:4px 8px;
 }
 .sp-metrics button:last-child{border:0}
-.sp-metrics b{
+.sp-metrics .sp-metric{
   font:700 30px/1.15 system-ui,Arial,sans-serif;display:block;
   color:var(--sp-brand-900);letter-spacing:.01em;
 }
-.sp-metrics small{font-size:12px;color:var(--sp-muted);font-weight:500}
+.sp-metrics .sp-metric::after{display:block;content:attr(data-label);font-family:"Manrope","Geist",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:12px;color:var(--sp-muted);-webkit-text-fill-color:currentColor;font-weight:500}
 .sp-metrics .sp-icon{color:var(--sp-brand-500)}
 .sp-icon{display:inline-flex;align-items:center;justify-content:center}
 .sp-icon svg{
@@ -784,7 +784,7 @@ html.cssd-light .mo .mv{color:var(--sp-text)!important}
   .sp-links button:nth-child(n+6){display:none}
   .sp-metrics{grid-template-columns:repeat(3,1fr);padding:16px 10px}
   .sp-metrics button:nth-child(3){border-right:0}
-  .sp-metrics b{font-size:26px}
+  .sp-metrics .sp-metric{font-size:26px}
   .sp-quick{gap:12px}
 }
 @media(max-width:768px){
