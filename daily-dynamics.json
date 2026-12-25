@@ -1,8 +1,24 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "校地共建思政课实践教学基地 ——南京体育学院马克思主义学院赴南京江北新区养老服务指导中心挂牌",
+      "date": "2026-12-25",
+      "link": "https://www.nsi.edu.cn/72/f3/c2342a94963/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "武术与艺术学院党总支所属各党支部顺利完成换届选举工作",
+      "date": "2026-12-25",
+      "link": "https://www.nsi.edu.cn/72/f4/c2342a94964/page.htm"
+    },
     {
       "cat": "院校",
       "source": "山东体育学院",
@@ -34,14 +50,6 @@
       "title": "▸ 广州体育学院师生在2026年广东省校园优秀艺术剧目培育及交流活动中斩获佳绩",
       "date": "2026-12-25",
       "link": "http://news.gzsport.edu.cn:80/info/18577"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "校史浸润社区，文化滋养青年——运动健康学院“一站式”学生社区组织学生参观校史馆",
-      "date": "2026-12-24",
-      "link": "https://www.nsi.edu.cn/72/de/c2342a94942/page.htm"
     },
     {
       "cat": "院校",
@@ -165,14 +173,6 @@
     },
     {
       "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "我校召开2026年第四季度安全工作联席会议",
-      "date": "2026-12-23",
-      "link": "https://www.nsi.edu.cn/72/c5/c2347a94917/page.htm"
-    },
-    {
-      "cat": "院校",
       "source": "天津体育学院",
       "section": "学校要闻",
       "title": "我校召开第八届党委第一轮巡察情况反馈会",
@@ -234,6 +234,14 @@
       "title": "首都体育学院滑雪实践教学（运动训练专业冰雪方向）项目比选公告(服务类)",
       "date": "2026-12-23",
       "link": "https://www.cupes.edu.cn/docs/2026-12/71d5a642b23345068a1ed503bf7fba63.pdf"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "我校召开2026年第四季度安全工作联席会议",
+      "date": "2026-12-23",
+      "link": "https://www.nsi.edu.cn/72/c5/c2347a94917/page.htm"
     },
     {
       "cat": "院校",
@@ -306,14 +314,6 @@
       "title": "首都体育学院2027年英文期刊制作和托管项目比选结果公示",
       "date": "2026-12-22",
       "link": "https://www.cupes.edu.cn/docs/2026-12/2dd2c354014b4cd1a8d886578474995a.pdf"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "通知公告",
-      "title": "综四教室信息化设备改造采购项目成交公告",
-      "date": "2026-12-22",
-      "link": "https://www.nsi.edu.cn/72/a8/c2349a94888/page.htm"
     },
     {
       "cat": "院校",
@@ -535,33 +535,33 @@
       "cat": "期刊",
       "source": "上海体育大学学报",
       "section": "最新发表",
-      "title": "数字化转型进程中青少年体质健康测评的全球图景与中国路径",
+      "title": "中外体育法治演进的共性规律、差异路径与深层动因",
       "date": "",
-      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2025.06.05.0004"
+      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2025.11.26.0009"
     },
     {
       "cat": "期刊",
       "source": "上海体育大学学报",
       "section": "最新发表",
-      "title": "新型视听媒介驱动群众体育赛事新生的传播动力机制",
+      "title": "体育财政事权配置的问题检视与法治化进路",
       "date": "",
-      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2026.05.11.0003"
+      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2025.10.30.0003"
     },
     {
       "cat": "期刊",
       "source": "上海体育大学学报",
       "section": "最新发表",
-      "title": "体育赛事数据治理的国际经验与中国方案",
+      "title": "新《体育法》法益结构的分布态势、构型特点及发展趋向",
       "date": "",
-      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2026.02.14.0007"
+      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2026.03.04.0007"
     },
     {
       "cat": "期刊",
       "source": "上海体育大学学报",
       "section": "最新发表",
-      "title": "体育消费试点城市政策的产业创新效应及其作用机制",
+      "title": "大概念统领下专项运动技能大单元教学模型构建",
       "date": "",
-      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2026.02.27.0002"
+      "link": "https://shtyxyxb.xml-journal.net/article/doi/10.16099/j.sus.2025.11.12.0005"
     },
     {
       "cat": "期刊",
