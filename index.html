@@ -1252,32 +1252,6 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </section>
 
 
-<section class="cssd-card" id="wechat-section">
-<div class="cssd-sec-head">
-<div class="ico" style="background:rgba(30,138,109,.12);color:#1E8A6D">
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-</div>
-<h2>公众号精选</h2><span class="en">WECHAT FEED</span>
-<span class="more" onclick="document.getElementById('wechat-follow').scrollIntoView({behavior:'smooth',block:'center'})">关注公众号 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</div>
-<div id="wechat-feed"><div style="padding:20px 0;color:#5B6B80;font-size:14px">正在加载公众号文章…</div></div>
-<div class="wx-follow" id="wechat-follow">
-<div class="wx-follow-qr"><img src="assets/wechat/wx-follow-qr.png" alt="体育学人前沿 微信公众号二维码" width="104" height="104" loading="lazy"></div>
-<div class="wx-follow-body">
-<span class="wx-follow-eyebrow">关注公众号</span>
-<h4>体育学人前沿</h4>
-<p>扫码关注，或在微信「搜一搜」输入“体育学人前沿”，每日接收体育学科最新论文、学界动态与院校资讯。</p>
-</div>
-<div class="wx-follow-act">
-<button class="wx-copy" type="button" id="wx-copy">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
-复制公众号名称
-</button>
-<span class="wx-copy-tip" id="wx-copy-tip" hidden>已复制，打开微信搜索即可关注</span>
-</div>
-</div>
-</section>
-<script src="assets/js/home-projects-showcase.51ee31a7.js"></script>
 
 
 <section class="cssd-card">
@@ -1404,6 +1378,34 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </section>
 
 </div>
+
+<!-- 公众号精选（活块）：运行时由 home-projects-showcase.js 按 #wechat-section 搬进 portal 的 .sp-wrap，故必须留在 .cssd-newhome 之外 -->
+<section class="cssd-card" id="wechat-section">
+<div class="cssd-sec-head">
+<div class="ico" style="background:rgba(30,138,109,.12);color:#1E8A6D">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</div>
+<h2>公众号精选</h2><span class="en">WECHAT FEED</span>
+<span class="more" onclick="document.getElementById('wechat-follow').scrollIntoView({behavior:'smooth',block:'center'})">关注公众号 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</div>
+<div id="wechat-feed"><div style="padding:20px 0;color:#5B6B80;font-size:14px">正在加载公众号文章…</div></div>
+<div class="wx-follow" id="wechat-follow">
+<div class="wx-follow-qr"><img src="assets/wechat/wx-follow-qr.png" alt="体育学人前沿 微信公众号二维码" width="104" height="104" loading="lazy"></div>
+<div class="wx-follow-body">
+<span class="wx-follow-eyebrow">关注公众号</span>
+<h4>体育学人前沿</h4>
+<p>扫码关注，或在微信「搜一搜」输入“体育学人前沿”，每日接收体育学科最新论文、学界动态与院校资讯。</p>
+</div>
+<div class="wx-follow-act">
+<button class="wx-copy" type="button" id="wx-copy">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+复制公众号名称
+</button>
+<span class="wx-copy-tip" id="wx-copy-tip" hidden>已复制，打开微信搜索即可关注</span>
+</div>
+</div>
+</section>
+<script src="assets/js/home-projects-showcase.51ee31a7.js"></script>
 
 </div>
 

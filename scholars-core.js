@@ -627,56 +627,19 @@ function goInst(instName){inst=instName;document.getElementById('fins').value=in
 
 /* ═══ HOME ═══ */
 function initHome(){
+  /* 首页正文（KPI / 推荐卡 / 方向总览 / 机构）唯一渲染者是 portal.spRefresh，
+     它把结果写进 #sp-metrics、#sp-people、#sp-disc、#sp-institutions —— 也就是线上真正显示的那几个块。
+     旧首页 .cssd-newhome 里的 #kpis / #tlist / #featg 是隐藏副本，已随死标记一并下线，
+     这里不再向它们写 innerHTML（写了也看不见，只白白重建 8 张推荐卡）。
+     保留的两件事：顶栏计数；portal 尚未绘制时用既有事件契约请它补一次。
+     已绘制则不发事件 —— 发事件会重排 KPI、重建 8 张卡并把人物 tab 复位到「学者浏览」。*/
   const total=S.length;
-  const instN=new Set(S.map(function(s){return s.institution;}).filter(Boolean)).size;
-  const deans=S.filter(function(s){return ['dean','vp','vdean'].includes(s.role);}).length;
-  const cj=S.filter(function(s){return s.hats.some(function(h){return h.includes('\u957f\u6c5f');});}).length;
-  const youth=S.filter(isYouthScholar).length;
-  const elite=S.filter(function(s){return s.hats.length>0||s.hon.length>0;}).length;
-  document.getElementById('kpis').innerHTML=''+
-    '<div class="kpi"><div class="kn">'+total+'</div><div class="kl">收录学者</div></div>'+
-    '<div class="kpi"><div class="kn">'+instN+'</div><div class="kl">覆盖机构</div></div>'+
-    '<div class="kpi"><div class="kn">'+elite+'</div><div class="kl">人才荣誉</div></div>'+
-    '<div class="kpi"><div class="kn">'+youth+'</div><div class="kl">青年人才</div></div>'+
-    '<div class="kpi"><div class="kn">'+deans+'</div><div class="kl">治理岗位</div></div>'+
-    '<div class="kpi"><div class="kn">'+cj+'</div><div class="kl">长江学者</div></div>';
-  document.getElementById('navCnt').textContent=total.toLocaleString('zh-CN')+' \u4eba';
-  const live=document.getElementById('heroLiveDate');if(live)live.textContent='持续更新';
-  const _hu=function(id,arr,key){var el=document.getElementById(id);if(el)el.textContent=S.filter(function(s){return s.hats.concat(s.hon).some(function(h){return h.includes(key);});}).length+'\u4eba';};
-  _hu('hkWanren',S,'\u4e07\u4eba\u8ba1\u5212');_hu('hkJieqing',S,'\u56fd\u5bb6\u6770\u51fa');
-  _hu('hkYouqing',S,'\u56fd\u5bb6\u4f18\u79c0\u9752\u5e74');_hu('hkYuanshi',S,'\u9662\u58eb');_hu('hkTjin',S,'\u56fd\u52a1\u9662\u7279\u6b8a\u6d25\u8d34');
-  const groups=[['edu_train','\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66','#3E82B0','pe','train'],['human','\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66','#F97316','hu','mgmt'],['science','\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66','#3E82B0','sci','rehab','psych','eng'],['trad','\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66','#A23B4E','trad']].map(function(g){return {key:g[0],label:g[1],color:g[2],cnt:S.filter(function(s){return g.slice(3).includes(s.disc);}).length};}).sort(function(a,b){return b.cnt-a.cnt;});
-  const max=groups[0].cnt;
-  document.getElementById('tlist').innerHTML=groups.map(function(d,i){return '<div class="tr3" onclick="navGoGradDisc(\''+d.key+'\')"><span class="trk">'+String(i+1).padStart(2,'0')+'</span><span class="tdd" style="background:'+d.color+'"></span><span class="tdn">'+d.label+'</span><div class="tbw"><div class="tbar" style="background:'+d.color+';width:'+Math.round(d.cnt/max*100)+'%"></div></div><span class="tc">'+d.cnt+' \u4eba</span></div>';}).join('');
-  const feat=(function(){
-    /* 选人口径必须与「分片是否已到达」无关：索引级记录自带 hasHat（是否有人才称号），
-       分片只补细节（称号文本/院系/研究方向）。因此排序只用 hasHat + id，
-       不用 hats/hon 的条数 —— 否则同一批人在移动端和桌面端会因分片到得早晚选出不同的 8 位。 */
-    var pool=[...S].filter(function(s){return s.n&&s.institution&&(s.hasHat||s.hats.length>0||s.hon.length>0);})
-      .sort(function(a,b){return ((b.hasHat?1:0)-(a.hasHat?1:0))||((Number(a.id)||0)-(Number(b.id)||0));});
-    var out=[], perInst={}, maxPer=2, target=8;
-    for(var i=0;i<pool.length&&out.length<target;i++){
-      var s=pool[i], key=s.institution||s.s||'';
-      var n=perInst[key]||0;
-      if(n>=maxPer)continue;
-      perInst[key]=n+1;
-      out.push(s);
-    }
-    /* 若精英池机构过少，用无称号学者补齐跨校 */
-    if(out.length<target){
-      var rest=S.filter(function(s){return s.n&&s.institution&&out.indexOf(s)<0;});
-      for(var j=0;j<rest.length&&out.length<target;j++){
-        var t=rest[j], k=t.institution||t.s||'';
-        var c=perInst[k]||0;
-        if(c>=maxPer)continue;
-        perInst[k]=c+1;
-        out.push(t);
-      }
-    }
-    return out;
-  })();
-  document.getElementById('featg').innerHTML=feat.map(function(s){return bCard(s);}).join('');
-  if(typeof syncLiveMetrics==='function')syncLiveMetrics();
+  const nc=document.getElementById('navCnt');
+  if(nc)nc.textContent=total.toLocaleString('zh-CN')+' \u4eba';
+  const live=document.getElementById('sp-metrics');
+  if(live&&!live.children.length){
+    try{window.dispatchEvent(new CustomEvent('cssd:data-updated'));}catch(e){}
+  }
 }
 
 function renderSc(){
