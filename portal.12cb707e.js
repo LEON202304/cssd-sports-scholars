@@ -434,7 +434,6 @@ function spEnsureScholarsTools(){
     tools.id='sp-scholars-tools';
     tools.className='sp-scholars-tools';
     tools.innerHTML=
-      '<button type="button" class="sp-btn sp-btn--primary" onclick="spExportScholarsCsv()">导出 CSV</button>'+
       '<button type="button" class="sp-btn sp-btn--ghost" onclick="spOpenCmd()">命令面板 /</button>';
     document.body.appendChild(tools);
   }
@@ -444,8 +443,7 @@ function spEnsureScholarsTools(){
     filter=document.createElement('div');
     filter.id='sp-scholars-filter';
     filter.className='sp-scholars-filter';
-    filter.innerHTML='<input id="sp-scholars-q" type="search" placeholder="筛选姓名 / 院校机构…" aria-label="筛选学者" autocomplete="off"/>'+
-      '<button type="button" class="sp-btn sp-btn--ghost" onclick="spExportScholarsCsv()">导出</button>';
+    filter.innerHTML='<input id="sp-scholars-q" type="search" placeholder="筛选姓名 / 院校机构…" aria-label="筛选学者" autocomplete="off"/>';
     const phi=vw.querySelector('.phi')||vw.querySelector('.ph')||vw.firstElementChild;
     if(phi&&phi.parentNode)phi.parentNode.insertBefore(filter, phi.nextSibling);
     else vw.insertBefore(filter, vw.firstChild);
@@ -720,13 +718,16 @@ function start(){
   portal.tabIndex=-1;
   portal.innerHTML=
     '<section class="sp-banner"><div class="sp-wrap">'+
-      '<h1>中国体育学术资源数据库</h1>'+
-      '<p class="sp-slogan">发现学者 · 洞见研究 · 连接合作</p>'+
+      '<h1>体育学人 · 中国体育学术资源平台</h1>'+
+      '<p class="sp-slogan">CHINA SPORTS ACADEMIC RESOURCE PLATFORM</p>'+
+      '<p class="sp-lead">面向体育学学科建设、院校对标与学术检索的公开资源库，持续收录全国体育学者、科研项目、学术期刊与每日学术动态。</p>'+
+      '<p class="sp-scale">已收录 '+window.cssdFormatNumber((Array.isArray(S)&&S.length)?S.length:(window.CSSD_SCHOLAR_INDEX||[]).length)+' 位学者 · '+window.cssdFormatNumber(new Set(((Array.isArray(S)&&S.length)?S:(window.CSSD_SCHOLAR_INDEX||[])).map(function(s){return s.institution;}).filter(Boolean)).size)+' 家机构 · 3,164 项国家社科基金项目</p>'+
       '<form class="sp-search" onsubmit="event.preventDefault();spSearch()">'+
         '<span>学者检索</span>'+
         '<input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…">'+
         '<button type="submit" class="sp-btn sp-btn--primary">搜索</button>'+
       '</form>'+
+      '<p class="sp-feed-entry"><button type="button" class="sp-btn" onclick="go(\'academicnews\')">学术动态</button></p>'+
       '<div class="sp-hot"><span>研究主题：</span>'+
         ['青少年体育','运动心理','体育教育','运动训练','全民健身','体育产业'].map(x=>'<button type="button" onclick="spSearch(\''+x+'\')">'+x+'</button>').join('')+
       '</div>'+

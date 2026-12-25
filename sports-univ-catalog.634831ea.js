@@ -796,7 +796,7 @@ window._ucTp='all';
   function sdTags(s){
     var disc=String(s.dL||'').trim();
     return (disc?'<span class="tag '+(DC[s.disc]||'')+'">'+disc+'</span>':'')+
-      (s.hats||[]).map(function(h){var l=hS(h);if(/…$/.test(l))l=h;l=String(l||'').trim();if(!l)return '';return '<span class="tag t-hat" title="'+sdAttr(h)+'">'+esc(l)+'</span>';}).join('')+
+      (window.talentHats?window.talentHats(s):(s.hats||[])).map(function(h){var l=hS(h);if(/…$/.test(l))l=h;l=String(l||'').trim();if(!l||/官网导入|官网采集/.test(l))return '';return '<span class="tag t-hat" title="'+sdAttr(h)+'">'+esc(l)+'</span>';}).join('')+
       (s.hon||[]).filter(function(h){return !sdHonProse(h)&&!(window.dictRoleLabel&&window.dictRoleLabel(h))&&String(h||'').trim();}).slice(0,2).map(function(h){return '<span class="tag t-honor" style="font-size:.7rem" title="'+sdAttr(h)+'">'+esc(String(h).trim())+'</span>';}).join('')+
       (window.sourceRoleTags?window.sourceRoleTags(s):'');
   }
@@ -845,10 +845,10 @@ window._ucTp='all';
     var role=roleLabel?'<div class="'+(RC[s.role]||'')+' rbadge" style="display:inline-flex;margin-bottom:7px">◈ '+roleLabel+'</div>':'';
     mtp.innerHTML='<div class="sd-hero">'+
       '<div class="sd-avatar" style="background:'+s.c+'22;color:'+s.c+'">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+s.n+'" loading="lazy">':s.i)+'</div>'+
-      '<div style="min-width:0">'+role+'<div class="sd-name">'+s.n+'</div>'+(s.rankTag&&typeof rankTagH==='function'?'<div class="sp-rank-row">'+rankTagH(s)+'</div>':'')+'<div class="sd-meta">'+(s.e||'')+'<br>🏛 '+s.institution+(s.dept?' · '+s.dept:'')+'<br>🎓 '+s.title+'</div>'+(sdTags(s)?'<div class="sd-tags">'+sdTags(s)+'</div>':'')+sdBio(s)+'</div>'+
+      '<div style="min-width:0">'+role+'<div class="sd-name">'+s.n+(s.e?'<span class="sd-en"> / '+s.e+'</span>':'')+'</div>'+(s.rankTag&&typeof rankTagH==='function'?'<div class="sp-rank-row">'+rankTagH(s)+'</div>':'')+'<div class="sd-meta">🏛 '+s.institution+(s.dept?' · '+s.dept:'')+'<br>🎓 '+s.title+'</div>'+(sdTags(s)?'<div class="sd-tags">'+sdTags(s)+'</div>':'')+sdBio(s)+'</div>'+
       '<div class="sd-actions">'+
         '<button class="sd-action primary" data-term="'+cssdAttr(s.institution)+'" onclick="cssdScholarSearchPreset(this.dataset.term);closeMod();">同机构学者</button>'+
-        '<button class="sd-action" data-term="'+cssdAttr(s.dL)+'" onclick="cssdScholarSearchPreset(this.dataset.term);closeMod();">同方向学者</button>'+
+        (String(s.dL||'').trim()?'<button class="sd-action" data-term="'+cssdAttr(s.dL)+'" onclick="cssdScholarSearchPreset(this.dataset.term);closeMod();">同方向学者</button>':'')+
         '<button class="sd-action" onclick="toggleCompare('+s.id+',event)">加入对比</button>'+
         (s.url?'<a class="sd-action" href="'+s.url+'" target="_blank" rel="noopener">官方主页 ↗</a>':'')+
       '</div></div>';
@@ -857,11 +857,11 @@ window._ucTp='all';
         '<div class="sd-panel"><div class="sd-panel-title">学术档案 <span>PROFILE</span></div><div class="sd-kv">'+
           '<b>姓名</b><span>'+s.n+(s.e?' / '+s.e:'')+'</span>'+
           '<b>机构</b><span>'+s.institution+'</span>'+
-          '<b>院系</b><span>'+(s.dept||'—')+'</span>'+
+          (String(s.dept||'').trim()?'<b>院系</b><span>'+s.dept+'</span>':'')+
           '<b>职称</b><span>'+s.title+'</span>'+
           (String(s.dL||'').trim()?'<b>学科</b><span>'+s.dL+'</span>':'')+
-          '<b>角色</b><span>'+(s.role?(RL[s.role]||s.role):'—')+'</span>'+
-          '<b>学委会</b><span>'+(s.academicCommittee||'—')+'</span>'+
+          (s.role?'<b>角色</b><span>'+(RL[s.role]||s.role)+'</span>':'')+
+          (String(s.academicCommittee||'').trim()?'<b>学委会</b><span>'+s.academicCommittee+'</span>':'')+
         '</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">研究方向 <span>RESEARCH</span></div><div class="sd-text">'+s.r+'</div></div>'+
         (s.edu?'<div class="sd-panel"><div class="sd-panel-title">教育背景 <span>EDUCATION</span></div><div class="sd-text">'+s.edu+'</div></div>':'')+
