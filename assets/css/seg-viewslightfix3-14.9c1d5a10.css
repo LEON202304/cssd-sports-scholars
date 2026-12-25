@@ -272,9 +272,6 @@ html:not(.cssd-light) .nav-search-kbd{
   display:flex!important;flex-direction:column!important;flex:1 1 auto!important;
 }
 #featg .sc2 .ct > *,.sg .sc2 .ct > *{flex:none!important;}
-#featg .sc2 .ct > :last-child{margin-top:auto!important;}
-/* 等高的兜底：让同行卡片占满行高 */
-#featg .sc2{min-height:100%!important;}
 
 /* ── 3 · 首页"核心目录"列底部索引说明（平衡与右侧专题库） ────── */
 html:not(.cssd-light) .cnki-index-note{

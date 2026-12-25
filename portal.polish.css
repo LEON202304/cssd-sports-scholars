@@ -4067,35 +4067,11 @@ html.cssd-light body .sp-news .an-spotlight .an-card h3{
   font-size:.88rem;
 }
 
-/* —— 首页静态占位新闻条（JS 未灌入前） —— */
-html.cssd-light body #vw-home .cssd-news-item{
-  gap:14px;
-  padding:12px 0;
-}
-html.cssd-light body #vw-home .cssd-news-thumb{
-  width:112px;
-  height:72px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:600;
-  opacity:.9;
-}
-html.cssd-light body #vw-home .cssd-news-body h4{
-  font-size:15px;
-  font-weight:600;
-  line-height:1.45;
-}
-html.cssd-light body #vw-home .cssd-news-meta{
-  margin-top:6px;
-  font-size:12.5px;
-}
-
 @media (max-width:860px){
   html.cssd-light body #sportsPortal .hn-lead h3{font-size:18px;}
   html.cssd-light body #sportsPortal .xj-lead h3{font-size:18px;}
   html.cssd-light body #sportsPortal .hn-lead,
   html.cssd-light body #sportsPortal .xj-lead{padding:14px 14px 12px;}
-  html.cssd-light body #vw-home .cssd-news-thumb{width:88px;height:60px;}
 }
 
 @media (prefers-reduced-motion:reduce){
