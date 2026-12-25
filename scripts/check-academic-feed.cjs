@@ -42,8 +42,14 @@ const seminarTitle = '体育标准化发展研讨会将于11月27日至29日在�
 const standardsTitle = '学会与中国通信标准化协会联合立项运动健康数据三项团体标准';
 const officialTitle = '中国体育科学学会标准化工作委员会关于举办2026年体育标准化发展研讨会的通知';
 const autoOnly = feed.normalize(autoSources);
-assert.equal(autoOnly.filter(r => r.url === 'https://www.csss.cn/a2423.html').length, 1, 'Automatic source still contains a2423');
-assert.equal(autoOnly.find(r => r.url === 'https://www.csss.cn/a2423.html').title, officialTitle);
+assert(autoOnly.length > 0, 'Automatic snapshots still normalize');
+const rewriteRace = feed.normalize([
+  {kind:'curated', data:{items:[{title:seminarTitle, link:'https://www.csss.cn/a2423.html', date:'2026-11-09', summary:'人工改写稿', org:'中国体育科学学会'}]}},
+  {kind:'daily', data:{items:[{title:officialTitle, link:'https://www.csss.cn/a2423.html', date:'2026-11-09'}]}}
+]);
+assert.equal(rewriteRace.length, 1, 'Curated rewrite wins a same-link collision');
+assert.equal(rewriteRace[0].title, seminarTitle);
+assert.equal(rewriteRace[0].summary, '人工改写稿');
 const byLink = (url) => curated.data.items.find(i => i.link === url);
 const seminar = actual.filter(r => r.url === 'https://www.csss.cn/a2423.html');
 assert.equal(seminar.length, 1, 'Merged feed keeps a single a2423');
@@ -66,7 +72,11 @@ assert.equal(/已经发布|已经实施|正式发布|现已实施|标准已发�
 const chengguoUrl = 'https://www.nopss.gov.cn/n1/2026/1118/c431033-40836449.html';
 const consortiumUrl = 'https://www.csss.cn/a2430.html';
 const forumUrl = 'https://www.bsu.edu.cn/xyyw/c649e4c1511842c08341a16b9527a6d4.htm';
-assert.deepEqual(curated.data.items.map(i => i.link), [forumUrl, chengguoUrl, consortiumUrl, 'https://www.csss.cn/a2423.html', 'https://www.csss.cn/a2424.html'], 'Newest curated items stay ahead of the Nov 10 briefs');
+const marathonUrl = 'https://www.sport.gov.cn/n20001280/n20067662/n20067613/c30263557/content.html';
+const sociologyUrl = 'http://www.csss.cn/a2446.html';
+const pickleballUrl = 'https://www.sdpei.edu.cn/2026/1223/c469a103098/page.htm';
+assert.equal(curated.data.generatedAt, '2026-12-25');
+assert.deepEqual(curated.data.items.map(i => i.link), [marathonUrl, sociologyUrl, pickleballUrl, forumUrl, chengguoUrl, consortiumUrl, 'https://www.csss.cn/a2423.html', 'https://www.csss.cn/a2424.html'], 'Newest curated items stay ahead of the Nov 10 briefs');
 const chengguo = actual.filter(r => r.url === chengguoUrl);
 const consortium = actual.filter(r => r.url === consortiumUrl);
 const forum = actual.filter(r => r.url === forumUrl);
@@ -95,7 +105,48 @@ assert.match(forum[0].summary, /中国体育科学学会体育管理分会主任
 assert.equal(forum[0].summary.includes('党委常委'), false);
 assert.equal(forum[0].summary.split('\n\n').length, 2, 'Forum brief keeps its two paragraphs');
 assert.equal(consortium[0].summary.split('\n\n').length, 2, 'Consortium brief keeps its two paragraphs');
-for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png']) {
+const marathon = actual.filter(r => r.url === marathonUrl);
+const sociology = actual.filter(r => r.url === sociologyUrl);
+const pickleball = actual.filter(r => r.url === pickleballUrl);
+assert.equal(marathon.length, 1, 'Marathon guide brief is kept once');
+assert.equal(sociology.length, 1, 'Sociology workshop brief is kept once');
+assert.equal(pickleball.length, 1, 'Pickleball textbook brief is kept once');
+assert.equal(marathon[0].title, '《马拉松赛事组织导则》在京出版发布，明确赛事组织「三级责任」框架');
+assert.equal(marathon[0].date, '2026-12-25');
+assert.equal(marathon[0].source, '国家体育总局');
+assert.equal(marathon[0].summary, byLink(marathonUrl).summary);
+assert.equal(marathon[0].cover, 'assets/curated/2026-12-25-02-marathon.png');
+assert.equal(marathon[0].category, 'community');
+assert.equal(marathon[0].summary.split('\n\n').length, 2, 'Marathon brief keeps its two paragraphs');
+assert.match(marathon[0].summary, /行业实操工具书/);
+assert.match(marathon[0].summary, /三级责任/);
+assert.equal(/已经实施|正式施行|国家标准/.test(marathon[0].title + marathon[0].summary), false);
+assert.equal(sociology[0].title, '中国体育科学学会公布「新时代体育社会学理论体系新构建」研修班课程安排，限额80人');
+assert.equal(sociology[0].date, '2026-12-24');
+assert.equal(sociology[0].url, sociologyUrl, 'Sociology brief keeps the http origin URL');
+assert.equal(sociology[0].source, '中国体育科学学会');
+assert.equal(sociology[0].summary, byLink(sociologyUrl).summary);
+assert.equal(sociology[0].cover, 'assets/curated/2026-12-25-01-sociology.png');
+assert.equal(sociology[0].category, 'community');
+assert.equal(sociology[0].summary.split('\n\n').length, 2, 'Sociology brief keeps its two paragraphs');
+assert.match(sociology[0].summary, /杨桦作课程导学/);
+assert.match(sociology[0].summary, /共12讲由11位编写组专家授课/);
+assert.equal(/12位编委各讲一讲/.test(sociology[0].title + sociology[0].summary), false);
+assert.equal(pickleball[0].title, '体育院校通用教材《匹克球运动》编写启动会在山东体育学院召开');
+assert.equal(pickleball[0].date, '2026-12-19');
+assert.equal(pickleball[0].source, '山东体育学院');
+assert.equal(pickleball[0].summary, byLink(pickleballUrl).summary);
+assert.equal(pickleball[0].cover, 'assets/curated/2026-12-25-03-pickleball.png');
+assert.equal(pickleball[0].category, 'community');
+assert.equal(pickleball[0].summary.split('\n\n').length, 2, 'Pickleball brief keeps its two paragraphs');
+assert.match(pickleball[0].summary, /12月18日/);
+assert.match(pickleball[0].summary, /尚未出版/);
+assert.equal(/已出版|已正式进入通用教材体系/.test(pickleball[0].title + pickleball[0].summary), false);
+assert.equal(actual.filter(r => r.title === '体育院校通用教材《匹克球运动》 编写启动会在山东体育学院召开…').length, 0, 'Rewritten pickleball brief replaces the scraped title');
+assert.equal(feed.filter(actual, {cat:'all', q:'三级责任'}).length, 1, 'Marathon brief is searchable');
+assert.equal(feed.filter(actual, {cat:'all', q:'限额80人'}).length, 1, 'Sociology brief is searchable');
+assert.equal(feed.filter(actual, {cat:'all', q:'尚未出版'}).length, 1, 'Pickleball brief is searchable');
+for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png','assets/curated/2026-12-25-01-sociology.png','assets/curated/2026-12-25-02-marathon.png','assets/curated/2026-12-25-03-pickleball.png']) {
   const buf = fs.readFileSync(path.join(root, file));
   assert.equal(buf.readUInt32BE(16), 1200, file + ' width');
   assert.equal(buf.readUInt32BE(20), 400, file + ' height');
