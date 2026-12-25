@@ -12,5 +12,17 @@
     "disc_groups": 4,
     "undergrad_majors": 18
   },
-  "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录 4 研究生学科大类 18 本科专业目录"
+  "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录 4 研究生学科大类 18 本科专业目录",
+  "legacy_monolith": {
+    "files": [
+      {
+        "file": "sports-scholars-data.b315b05d.js",
+        "bytes": 7836265
+      }
+    ],
+    "runtime_references": 0,
+    "checked_by": "scripts/check-legacy-refs.mjs（已串入 scripts/preflight.mjs 与 CI render-gate）",
+    "policy": "保留在仓库仅作回滚备份；零引用为硬约束，出现引用即门禁失败",
+    "checked_at": "2026-12-25T08:27:26+08:00"
+  }
 }

@@ -1,0 +1,149 @@
+
+(function(){
+  var VERSION='v4.6-107';
+  var profileBtnLabel=function(u){u=String(u||'').toLowerCase();if(u.indexOf('scholar.google.')>=0)return 'Scholar ↗';if(u.indexOf('researchgate.net')>=0)return 'ResearchGate ↗';return '官方主页 ↗';};
+  var ENRICH={
+    A001:{url:'https://www.uta.edu/academics/faculty/profile?username=xiangligu',url_status:'ok',url_checked_at:'2026-10-13',bio:'美国德州大学阿灵顿分校运动机能学系副教授，研究聚焦儿童青少年身体活动、健康促进与学校体育干预；现任 ICSPAH President(2025-2026)。',urlNote:'UTA 官方教师主页'},
+    A002:{url:'https://www.unr.edu/public-health/people/you-fu',url_status:'ok',url_checked_at:'2026-10-13',bio:'内华达大学里诺分校公共卫生学院副教授，研究关注身体活动、久坐行为与健康促进，担任 ICSPAH President-Elect(2025-2026)。',urlNote:'University of Nevada, Reno 官方主页'},
+    A003:{url:'https://people.coe.uga.edu/james-jianhui-zhang/',url_status:'ok',url_checked_at:'2026-10-13',bio:'佐治亚大学教育学院教授，长期从事体育管理、体育组织与消费行为研究；原表标注为 Past President 与提名委员会相关角色，姓名仍保留“待核”提示。',urlNote:'UGA COE directory（James Jianhui Zhang）'},
+    A004:{url:'https://www2.cortland.edu/departments/physical-education/faculty-staff.dot',url_status:'ok',url_checked_at:'2026-10-13',bio:'纽约州立大学科特兰分校体育教育系助理教授，主要方向为体育教师教育、课程与教学，兼具 ICSPAH 秘书和早期职业研究奖记录。',urlNote:'SUNY Cortland PE 教师名录（含 Baofu Wang）'},
+    A005:{url:'https://hhpr.uark.edu/directory/uid/adeng/name/Anqi+Deng/',url_status:'ok',url_checked_at:'2026-10-13',bio:'阿肯色大学教育与健康专业学院助理教授，研究与体育教学、体育教师教育和学习评价相关；原表记录其为 ICSPAH Treasurer(2025-2026)。',urlNote:'University of Arkansas HHPR 官方目录'},
+    A006:{url:'https://www.researchgate.net/profile/Jingwen-Liu-3',url_status:'ok',url_checked_at:'2026-10-13',bio:'加州州立大学富勒顿分校运动机能学系副教授，研究与体育教育、儿童青少年身体活动和健康促进相关；原表记录其为 ICSPAH Business Manager。',urlNote:'ResearchGate（CSUF 官方教师页已失效）'},
+    A007:{url:'https://mpaelab.uta.edu/lab-members/',url_status:'ok',url_checked_at:'2026-10-13',bio:'德州大学阿灵顿分校相关实验室博士生/成员，原表记录其为 ICSPAH Student Representative 与简报委员；姓名与方向仍按原表保留待核。',urlNote:'UTA MPAE Lab 成员页'},
+    A008:{url:'https://scholar.google.com/citations?user=x9ugZ4oAAAAJ&hl=en',url_status:'ok',url_checked_at:'2026-10-13',bio:'密歇根大学运动机能学院副教授，研究集中在体育课程与教学、青少年健康、身体活动促进和学校体育学习。',urlNote:'Google Scholar（官网 blocked）'},
+    A009:{url:'https://ehe.osu.edu/directory/person/li.832',url_status:'ok',url_checked_at:'2026-11-18',bio:'俄亥俄州立大学教育与人类生态学院教授，研究方向包括学生动机、体重污名、体育课程和生活方式干预；原表记录其为 ICSPAH Past President 与 NAK Fellow。',urlNote:'Ohio State EHE 官方教师页 person/li.832（2026-11-18 复核有效，含官网人像）'},
+    A010:{url:'https://education.wayne.edu/profile/av4286',url_status:'ok',url_checked_at:'2026-11-18',ph:'assets/overseas/bo_shen.jpg',bio:'韦恩州立大学运动机能学、健康与运动研究系终身正教授（Professor of Physical Education and Physical Activity Leadership），研究聚焦兴趣型动机理论、自我决定理论、体育课程教学、身体活动干预与适应性体育（含 ASD 亲子瑜伽干预），现任 IJPAH 主编、JTPE 编委，SHAPE America Research Fellow，曾任 AERA SIG 主席与 ICSPAH 会长。',urlNote:'Wayne State 官方主页'},
+    A011:{url:'https://directory.education.tamu.edu/view/746',url_status:'ok',url_checked_at:'2026-10-13',bio:'德州农工大学临床副教授，主要参与体育教学、研究生培养和教师教育相关工作；原表记录其长期担任 ICSPAH Secretary。',urlNote:'Texas A&M Education 官方目录'},
+    A012:{url:'https://appliedhumansciences.wvu.edu/faculty-and-staff/faculty-directory/school-of-sport-sciences/xiaoxia-zhang',url_status:'ok',url_checked_at:'2026-10-13',bio:'西弗吉尼亚大学助理教授，研究涉及体育测量、身体活动与健康促进；原表备注其曾属 Centenary College of Louisiana。',urlNote:'WVU Applied Human Sciences / Sport Sciences 教师页'},
+    A013:{url:'https://health.utah.edu/health-kinesiology/faculty',url_status:'ok',url_checked_at:'2026-10-13',bio:'犹他大学健康与运动机能相关学院副教授，研究方向包括身体活动测量、健康行为和干预评价；原表记录其为 ICSPAH Business Manager。',urlNote:'Utah Health & Kinesiology 教师名录（Yang Bai）'},
+    A018:{url:'https://www.ithaca.edu/faculty/hguan',url_status:'ok',url_checked_at:'2026-10-13',bio:'伊萨卡学院终身教授，研究方向包括运动行为、动作行为和身体活动相关议题；原表记录其多次获得 ICSPAH 杰出服务奖。',urlNote:'Ithaca College 官方主页'},
+    A019:{url:'https://hps.unt.edu/people/tao-zhang.html',url_status:'ok',url_checked_at:'2026-10-13',bio:'北德克萨斯大学教授，研究儿童青少年运动发展、身体活动干预和体育教育；原表记录其为 NAK Fellow 与 SHAPE 南区候任主席。',urlNote:'University of North Texas 官方主页'},
+    A020:{url:'https://cehhs.utk.edu/krss/people/songning-zhang/',url_status:'ok',url_checked_at:'2026-10-15',bio:'田纳西大学诺克斯维尔分校教授，专长运动生物力学、运动医学和运动表现分析；原表记录其为 NAK Fellow。',urlNote:'UTK KRSS Songning Zhang 教师页（people/ 新路径）'},
+    A021:{url:'https://cehhs.utk.edu/krss/zan-gao/',url_status:'ok',url_checked_at:'2026-10-13',bio:'田纳西大学诺克斯维尔分校教授兼系主任，研究身体活动与健康、可穿戴设备、VR/AI 干预和儿童青少年健康促进。',urlNote:'University of Tennessee 官方主页'},
+    A022:{url:'https://socialwork.nyu.edu/faculty-and-research/our-faculty/ruopeng-an.html',url_status:'ok',url_checked_at:'2026-10-13',bio:'纽约大学教授，研究肥胖流行病学、人工智能与公共卫生、环境和政策对健康行为的影响；原表记录其为 2025 年会主旨报告人。',urlNote:'NYU 官方主页'},
+    A024:{url:'https://scholar.google.com/citations?user=bS5hv0IAAAAJ&hl=en',url_status:'ok',url_checked_at:'2026-10-13',bio:'伊利诺伊大学香槟分校教授，长期从事体育测量、评价、身体活动监测和方法学研究；原表记录其为 ICSPAH 微信讲座主讲。',urlNote:'Google Scholar（UIUC 官方主页已失效，疑荣休）'},
+    A025:{url:'https://www.med.unc.edu/healthsciences/people/bing-yu/',url_status:'ok',url_checked_at:'2026-10-13',bio:'北卡罗来纳大学教堂山分校教授，研究聚焦运动生物力学、运动损伤风险和竞技体育科技；原表记录其为 ICSPAH 讲座主讲。',urlNote:'UNC Health Sciences Bing Yu 简介页'},
+    A027:{url:'https://usf.discovery.academicanalytics.com/scholar/stack/170530/HAICHUN-SUN',url_status:'ok',url_checked_at:'2026-10-13',bio:'南佛罗里达大学教授，研究体育教学、课程、身体活动促进与儿童青少年健康；该链接为 USF 官方学者发现系统。',urlNote:'USF 官方学者系统'},
+    A033:{url:'https://www.uncg.edu/employees/ang-chen/',url_status:'ok',url_checked_at:'2026-10-13',bio:'北卡罗来纳大学格林斯伯勒分校教授，研究 K-12 体育学习、动机、体育素养和课程干预，在体育教育研究领域具有长期影响。',urlNote:'UNCG employees profile Ang Chen'},
+    A034:{url:'https://scholar.google.com/citations?user=fGRHZRUAAAAJ&hl=en',url_status:'ok',url_checked_at:'2026-10-13',bio:'德州农工大学教授，研究成就动机、跨文化比较、体育教学法和体育教师教育；原表姓名带“待核”，仍保留复核提示。',urlNote:'Google Scholar（TAMU 目录页失效）'},
+    A035:{url:'https://education.utexas.edu/faculty/xiaofen_keating/',url_status:'ok',url_checked_at:'2026-10-13',bio:'德州大学奥斯汀分校教授，研究健身教育、K-16 身体活动促进、体育教师教育与技术应用；原表已提示其大学信息曾有误。',urlNote:'UT Austin 官方主页'},
+    A036:{url:'https://www.wbu.edu/about/directories/huang-charles.htm',url_status:'ok',url_checked_at:'2026-10-13',bio:'俄克拉荷马州立大学官方专家页显示其研究更多关联生理科学与呼吸系统方向；因原表标注为会议合作发表且姓名带“待核”，建议后续人工确认是否为同一位体育学相关学者。',urlNote:'Wayland Baptist University Charles Chaoqun Huang 教师页（已从 OSU 转任）'},
+    A037:{url:'https://www.lsu.edu/chse/kinesiology/about/faculty-and-staff/chen-senlin.php',url_status:'ok',url_checked_at:'2026-10-13',bio:'路易斯安那州立大学教授，研究体育教学、体育素养、儿童青少年身体活动和学校体育课程；原表记录其为 ICSPAH 社群核心成员。',urlNote:'LSU School of Kinesiology Senlin Chen'}
+  };
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s||'').toLowerCase();}
+  function unique(arr){return Array.from(new Set(arr.filter(Boolean))).sort(function(a,b){return String(a).localeCompare(String(b),'zh-Hans-CN');});}
+  function fieldBucket(v){
+    v=String(v||'');
+    if(/管理|公共卫生|流行病/.test(v))return '管理与公共健康';
+    if(/生物力学|医学|康复|测量|评价|动作|行为/.test(v))return '运动人体科学';
+    if(/教学|课程|PETE|体育教育|教师教育|素养|K-12|动机/.test(v))return '体育教育与教学';
+    if(/身体活动|健康|干预|肥胖|促进/.test(v))return '身体活动与健康促进';
+    return '其他方向';
+  }
+  function credClass(v){return /^C/.test(v)?'c':(/^B/.test(v)?'b':'');}
+  function patchVersion(){
+    document.documentElement.classList.add('cssd-v46-48');
+    if(document.body)document.body.classList.add('cssd-v46-48');
+    document.title=document.title.replace(/v4\.6-\d+/g,VERSION).replace(/V4\.6-\d+/g,'V4.6-94');
+    document.querySelectorAll('.bsb,#brandStats,.hs,.ftn,.pv-date,.cnki-dir-update span').forEach(function(el){
+      if(el&&el.textContent)el.textContent=el.textContent.replace(/v4\.6-\d+/g,VERSION).replace(/V4\.6-\d+/g,'V4.6-94');
+    });
+    if(document.body){
+      var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+        var p=n.parentNode&&n.parentNode.nodeName;
+        if(p==='SCRIPT'||p==='STYLE')return NodeFilter.FILTER_REJECT;
+        return /[vV]4\.6-\d+/.test(n.nodeValue||'')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;
+      }});
+      var nodes=[],node;
+      while((node=walker.nextNode()))nodes.push(node);
+      nodes.forEach(function(n){n.nodeValue=n.nodeValue.replace(/v4\.6-\d+/g,VERSION).replace(/V4\.6-\d+/g,'V4.6-94');});
+    }
+  }
+  function enrichData(){
+    var data=window.CSSD_OVERSEAS_SCHOLARS||[];
+    data.forEach(function(d){if(ENRICH[d.id])Object.assign(d,ENRICH[d.id]);});
+    return data;
+  }
+  function renderEnhanced(){
+    var DATA=enrichData();
+    var list=document.getElementById('ovList');if(!list||!DATA.length)return;
+    var q=norm(document.getElementById('ovQ')&&document.getElementById('ovQ').value);
+    var univ=document.getElementById('ovUniv')&&document.getElementById('ovUniv').value;
+    var field=document.getElementById('ovField')&&document.getElementById('ovField').value;
+    var cred=document.getElementById('ovCred')&&document.getElementById('ovCred').value;
+    var rows=DATA.filter(function(d){
+      var blob=norm([d.id,d.cn,d.en,d.title,d.univ,d.role,d.field,d.source,d.cred,d.bio,d.urlNote].join(' '));
+      return (!q||blob.indexOf(q)>-1)&&(!univ||d.univ===univ)&&(!field||fieldBucket(d.field)===field)&&(!cred||String(d.cred).charAt(0)===cred);
+    });
+    var info=document.getElementById('ovInfo');
+    if(info)info.innerHTML='当前显示 <b>'+rows.length+'</b> / '+DATA.length+' 位海外华人学者 · 已补充 <b>'+DATA.filter(function(d){return d.url;}).length+'</b> 条官方主页/官方目录链接';
+    if(!rows.length){list.innerHTML='<div class="ov-empty">没有匹配的学者，请调整关键词或筛选条件。</div>';return;}
+    list.innerHTML=rows.map(function(d){
+      var ph=d.ph||(window.CSSD_OV_PH||{})[d.id]||'';
+      var cc=credClass(d.cred),bucket=fieldBucket(d.field),st=String(d.url_status||'').toLowerCase(),hasUrl=!!d.url;
+      var linkable=hasUrl&&st!=='dead';
+      var pending=st==='blocked'||st==='unknown';
+      var name=linkable?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.cn)+'</a>':esc(d.cn);
+      var btn,note;
+      if(st==='dead'&&hasUrl){
+        btn='<span class="ov-profile-btn dead" aria-disabled="true">链失效</span>';
+        note='<div class="ov-link-note dead">'+esc((d.urlNote?d.urlNote+' · ':'')+'链失效（保留原址备查）')+'</div>';
+      }else if(linkable&&pending){
+        btn='<a class="ov-profile-btn" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+profileBtnLabel(d.url)+'</a>';
+        note='<div class="ov-link-note warn">'+esc((d.urlNote?d.urlNote+' · ':'')+'待核链')+'</div>';
+      }else if(linkable){
+        btn='<a class="ov-profile-btn" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+profileBtnLabel(d.url)+'</a>';
+        note='<div class="ov-link-note">'+esc(d.urlNote||'官方主页')+'</div>';
+      }else{
+        btn='<span class="ov-profile-btn muted">主页待补</span>';
+        note='<div class="ov-link-note">'+esc(d.urlNote||'官方主页待补')+'</div>';
+      }
+      return '<article class="ov-card '+(linkable?'has-profile':'')+'"><div>'+(ph?'<figure class="ov-face"><img src="'+esc(ph)+'" alt="'+esc(d.cn)+' 官网人像" loading="lazy"><figcaption>官网人像 · 4:5</figcaption></figure>':'')+'<div class="ov-name">'+name+'<small>'+esc(d.en)+' · '+esc(d.id)+'</small></div><div class="ov-role">'+esc(d.title)+'</div></div>'+
+        '<div class="ov-main"><div class="ov-univ">'+esc(d.univ)+'</div><div class="ov-text">'+esc(d.role)+'</div><div class="ov-bio"><b>简介：</b>'+esc(d.bio||'暂未补充简介，后续需结合官方主页继续核验。')+'</div><div class="ov-tags"><span class="ov-tag">'+esc(bucket)+'</span><span class="ov-tag">'+esc(d.field)+'</span></div></div>'+
+        '<div class="ov-source"><div class="ov-cred-row"><span class="ov-cred '+cc+'">'+esc(String(d.cred).charAt(0))+'</span><span class="ov-cred-label">'+esc(d.cred)+'</span></div><div class="ov-src-line">信源：'+esc(d.source)+'</div><div class="ov-actions">'+btn+'</div>'+note+'</div></article>';
+    }).join('');
+  }
+  function install(){
+    enrichData();
+    patchVersion();
+    ['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&!el.__cssdV48Bound){el.addEventListener(id==='ovQ'?'input':'change',function(){setTimeout(renderEnhanced,0);});el.__cssdV48Bound=true;}
+    });
+    var reset=document.getElementById('ovReset');
+    if(reset&&!reset.__cssdV48Bound){reset.addEventListener('click',function(){setTimeout(renderEnhanced,0);});reset.__cssdV48Bound=true;}
+    renderEnhanced();
+  }
+  ready(function(){
+    /* v4.6-53: 移除原10个setTimeout + setInterval，仅执行一次 */
+    install();
+  });
+})();
+
+
+/* v4.6-53: 彻底禁用此脚本。原逻辑每80ms用TreeWalker遍历整个DOM持续45秒，是性能杀手 */
+
+
+/* 海外学者官网页人像映射：photo 由各人官方主页头像抓取、4:5 裁切压缩后入库 */
+window.CSSD_OV_PH={
+    "A003":"assets/overseas/a003_zhang.jpg", "A004":"assets/overseas/a004_wang.jpg", "A008":"assets/overseas/a008_chen.jpg", "A009":"assets/overseas/a009_li.jpg", "A010":"assets/overseas/bo_shen.jpg",
+    "A012":"assets/overseas/a012_zhang.jpg", "A018":"assets/overseas/a018_guan.jpg", "A019":"assets/overseas/a019_zhang.jpg", "A033":"assets/overseas/a033_chen.jpg",
+    "A034":"assets/overseas/a034_xiang.jpg", "A037":"assets/overseas/a037_chen.jpg", "A039":"assets/overseas/a039_wang.jpg", "A040":"assets/overseas/a040_chen.jpg",
+    "A042":"assets/overseas/a042_li.jpg", "A043":"assets/overseas/a043_zhu.jpg", "A046":"assets/overseas/a046_guan.jpg", "A047":"assets/overseas/a047_wang.jpg",
+    "A048":"assets/overseas/a048_ji.jpg", "A049":"assets/overseas/a049_yan.jpg", "A052":"assets/overseas/a052_lai.jpg", "A056":"assets/overseas/a056_he.jpg",
+    "A058":"assets/overseas/a058_zhou.jpg", "A059":"assets/overseas/a059_hu.jpg", "A060":"assets/overseas/a060_zheng.jpg", "A061":"assets/overseas/a061_yin.jpg",
+    "A062":"assets/overseas/a062_zhu.jpg", "A067":"assets/overseas/a067_zhang.jpg", "A068":"assets/overseas/a068_zhang.jpg", "A069":"assets/overseas/a069_wang.jpg",
+    "A070":"assets/overseas/a070_li.jpg", "A076":"assets/overseas/a076_wong.jpg", "A078":"assets/overseas/a078_yang.jpg", "A079":"assets/overseas/a079_zhang.jpg",
+    "A080":"assets/overseas/a080_wang.jpg", "A081":"assets/overseas/a081_shum.jpg", "A082":"assets/overseas/a082_chen.jpg", "A083":"assets/overseas/a083_peng.jpg",
+    "A087":"assets/overseas/a087_guan.jpg", "A089":"assets/overseas/a089_pang.jpg", "A092":"assets/overseas/a092_lu.jpg", "A096":"assets/overseas/a096_wong.jpg",
+    "A098":"assets/overseas/a098_han.jpg", "A102":"assets/overseas/a102_li.jpg", "A106":"assets/overseas/a106_chen.jpg", "A107":"assets/overseas/a107_wang.jpg",
+    "A108":"assets/overseas/a108_wang.jpg", "A109":"assets/overseas/a109_liu.jpg", "A110":"assets/overseas/a110_chou.jpg", "A112":"assets/overseas/a112_zhang.jpg",
+    "A113":"assets/overseas/a113_sun.jpg", "A114":"assets/overseas/a114_chen.jpg", "A115":"assets/overseas/a115_wu.jpg", "A117":"assets/overseas/a117_kao.jpg",
+    "A120":"assets/overseas/a120_li.jpg", "A121":"assets/overseas/a121_liu.jpg", "A125":"assets/overseas/a125_wu.jpg", "A126":"assets/overseas/a126_liu.jpg",
+    "A127":"assets/overseas/a127_wu.jpg", "A129":"assets/overseas/a129_pan.jpg", "A130":"assets/overseas/a130_jin.jpg", "A133":"assets/overseas/a133_xing.jpg",
+    "A134":"assets/overseas/a134_jiang.jpg", "A136":"assets/overseas/a136_xu.jpg", "A137":"assets/overseas/a137_chen.jpg", "A138":"assets/overseas/a138_gao.jpg",
+    "A140":"assets/overseas/a140_chen.jpg", "A142":"assets/overseas/a142_chen.jpg", "A143":"assets/overseas/a143_wang.jpg", "A144":"assets/overseas/a144_ge.jpg",
+    "A145":"assets/overseas/a145_kao.jpg", "A146":"assets/overseas/a146_li.jpg", "A148":"assets/overseas/a148_yu.jpg"
+, "A024":"assets/overseas/a024_zhu.jpg"};

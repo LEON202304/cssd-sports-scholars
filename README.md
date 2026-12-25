@@ -61,6 +61,24 @@ EdgeOne 对带内容哈希的资产（`portal.<hash>.js/css`、`sports-*.js`、`
 
 `--dry` 可只看计划不落盘。
 
+## 首页 HTML 拆包与预算（≤200KB）
+
+`index.html` 的内联样式与内联脚本已外置到 `assets/css/`、`assets/js/`（文件名带内容哈希），
+只保留首屏关键 CSS（`#cssd-critical`，约 36KB）与 JSON-LD。维护方式：
+
+```bash
+node scripts/build-perf-split.mjs --analyze   # 只看分布（需本地服务 + Chromium）
+node scripts/build-perf-split.mjs --build     # 重新拆包并自动压缩
+node scripts/build-perf-split.mjs --minify    # 仅做结构无损压缩（删独占整行注释 + 行首缩进）
+node scripts/build-perf-split.mjs --check     # CI：资产哈希 + 内联清零 + raw ≤204,800B
+```
+
+压缩规则：`<script>/<style>/<textarea>/<pre>` 内文逐字节保留，只删换行后的缩进（换行本身保留），
+所以行内元素间距与文本折行不变；改完请用 `scripts/preflight_render.py` 四视口核验。
+
+首页推荐卡（`#featg` 8 卡、`#sp-people` 人物卡）的数据分两级：索引级先渲染，`home-rec-cards.js`
+在空闲时只预取这 8 人所在学科的分片，到位后重绘；卡片副标题口径为「学科名称」，不回落职称。
+
 ## 自动化：学术动态每日更新
 
 每日由 **GitHub Actions**（`.github/workflows/update-papers.yml`，北京时间约 07:17）自动运行 `update_latest_papers.py`、`update_xuejie_news.py` 与 `update_daily_dynamics.py`，抓取期刊最新论文、学界动态与每日动态日报，按标题去重合并写入四个 JSON；**有变化才提交到 `main`，随后 EdgeOne 主站与 GitHub Pages 镜像自动发布**。
@@ -98,7 +116,8 @@ EdgeOne 对带内容哈希的资产（`portal.<hash>.js/css`、`sports-*.js`、`
 
 - **单写者**：同一时刻只有发布控制者能写 `main`，其他人只提交分支 + 变更说明。
 - **一批次一主题一次推送**；落地后 10 分钟内线上核验，未通过立即 `git revert`。
-- **门禁**：`node scripts/preflight.mjs --base <URL>`（引用完整性 + 内容哈希 + headless 四视口 / 七路由 / 详情弹窗 / KPI / 封面图），全绿才可推送。
+- **门禁**：`node scripts/preflight.mjs --base <URL>`（引用完整性 + 内容哈希 + HTML 预算 ≤200KB + 旧单体零引用 + headless 四视口 / 七路由 / 详情弹窗 / KPI / 封面图），全绿才可推送。
+- **CI**：`.github/workflows/render-gate.yml` 在 PR 与 `main` push 上跑同一套门禁（缓存 Playwright Chromium，对本轮 `index.html` 改动做真实浏览器回归）。
 - **事实纪律**：报告数字必须标来源，区分「已实测」与「推算」，不把预期写成现状。
 
 ## 统计口径（KPI 数字来源）

@@ -1,0 +1,389 @@
+
+/* ── 1. 主题切换按钮 ── */
+.cssd-theme-toggle{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:4px 11px 4px 5px;
+  border:1px solid var(--bdr);border-radius:999px;
+  background:var(--sur);color:var(--mu);
+  font-size:.7rem;font-weight:600;font-family:'DM Mono',monospace;
+  cursor:pointer;flex-shrink:0;line-height:1;
+  transition:border-color .25s,color .25s,box-shadow .25s,background .25s;
+}
+.cssd-theme-toggle:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 3px rgba(46,154,137,.12);}
+html.cssd-light .cssd-theme-toggle{background:#fff;box-shadow:0 1px 2px rgba(10,42,67,.05);}
+html.cssd-light .cssd-theme-toggle:hover{box-shadow:0 0 0 3px rgba(31,122,108,.15);}
+.tt-track{
+  position:relative;width:31px;height:17px;border-radius:999px;
+  background:rgba(10,42,67,.17);display:inline-block;flex-shrink:0;
+  transition:background .34s cubic-bezier(.4,0,.2,1);
+}
+html.cssd-light .tt-track{background:linear-gradient(92deg,#1F7A6C,#14476E);}
+.tt-knob{
+  position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;
+  background:#fff;color:#14476E;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 3px rgba(0,0,0,.28);
+  transition:transform .36s cubic-bezier(.34,1.56,.64,1),color .3s,background .3s;
+}
+html.cssd-light .tt-knob{transform:translateX(14px);color:#C8A24B;}
+.tt-ico{position:absolute;transition:opacity .22s,transform .34s cubic-bezier(.4,0,.2,1);}
+.tt-sun{opacity:0;transform:rotate(-90deg) scale(.35);}
+.tt-moon{opacity:1;transform:none;}
+html.cssd-light .tt-sun{opacity:1;transform:none;}
+html.cssd-light .tt-moon{opacity:0;transform:rotate(90deg) scale(.35);}
+.tt-label{letter-spacing:.05em;min-width:24px;text-align:center;}
+@media (max-width:900px){.cssd-theme-toggle{padding:4px 6px 4px 5px;gap:0;}.tt-label{display:none;}}
+
+/* ── 2. 浅色主题精修层 ── */
+/* 2.1 导航 */
+html.cssd-light .nav{
+  background:rgba(255,255,255,.82)!important;
+  border-bottom:1px solid var(--bdr)!important;
+  box-shadow:0 1px 14px rgba(10,42,67,.055)!important;
+}
+html.cssd-light .nav.sc{background:rgba(255,255,255,.96)!important;}
+html.cssd-light .nb:hover,html.cssd-light .nb.on{background:rgba(10,42,67,.055)!important;color:var(--tx)!important;}
+html.cssd-light .nr,html.cssd-light .brand{border-color:var(--bdr)!important;}
+html.cssd-light .cpill{background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.26)!important;color:#155E52!important;}
+html.cssd-light .lb:hover{border-color:var(--cyan)!important;color:var(--cyan)!important;}
+/* 2.2 下拉面板 */
+html.cssd-light .ndd-p,html.cssd-light .route-history-tools{
+  background:rgba(255,255,255,.98)!important;
+  border-color:var(--bdr)!important;
+  box-shadow:0 18px 48px rgba(10,42,67,.13)!important;
+}
+html.cssd-light .ndd-item:hover{background:rgba(10,42,67,.05)!important;}
+/* 2.3 Hero */
+html.cssd-light .hero{background:var(--gh)!important;}
+html.cssd-light .orb{opacity:.5!important;filter:blur(88px)!important;}
+html.cssd-light .grid-bg{opacity:.55!important;}
+html.cssd-light .pd{opacity:.8!important;}
+/* 2.4 标题渐变与发光（浅色下改用深色渐变、去发光） */
+html.cssd-light .h1 .hl,
+html.cssd-light .kn,
+html.cssd-light .kpi .kn,
+html.cssd-light .set,
+html.cssd-light .phi h1{text-shadow:none!important;}
+html.cssd-light .set,
+html.cssd-light body.cssd-v46-40 .set,
+html.cssd-light .cnki-dir-head .set{color:#0A2A43!important;}
+html.cssd-light body.cssd-v46-40 .ph{
+  background:linear-gradient(160deg,#F8FAFC 0%,#F1F5F9 65%,#EDF2F7 100%)!important;
+}
+html.cssd-light body.cssd-v46-40 .phi h1{color:#0A2A43!important;}
+html.cssd-light body.cssd-v46-40 .phi p{color:#5A6575!important;}
+html.cssd-light .phi h1,
+html.cssd-light .phi p{-webkit-text-fill-color:unset!important;text-fill-color:unset!important;}
+html.cssd-light .h1 .hl{
+  background:linear-gradient(94deg,#1F7A6C 0%,#14476E 56%,#14476E 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+html.cssd-light .kpi .kn{
+  background:linear-gradient(92deg,#1F7A6C,#14476E)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+html.cssd-light .kpi.is-exact .kn{
+  background:linear-gradient(92deg,#155E52,#1F7A6C)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+/* 2.5 KPI 面板 */
+html.cssd-light .kpis{
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(245,247,251,.99))!important;
+  border:1px solid var(--bdr)!important;
+  box-shadow:0 12px 34px rgba(10,42,67,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+html.cssd-light .kpi{
+  background:linear-gradient(180deg,#FFFFFF,#F7F9FC)!important;
+  border:1px solid var(--bdr)!important;
+  box-shadow:0 1px 2px rgba(10,42,67,.045)!important;
+}
+html.cssd-light .kpi:hover{border-color:rgba(31,122,108,.32)!important;box-shadow:0 8px 22px rgba(10,42,67,.09)!important;}
+/* 2.6 卡片通用层次（浅底上的白色卡片需要更明确的边框与柔和投影） */
+html.cssd-light .sc2,html.cssd-light .dc,html.cssd-light .hc2,html.cssd-light .ic,
+html.cssd-light .phd-card,html.cssd-light .sci-topic-card,html.cssd-light .sci-scard,
+html.cssd-light .dlab-scard,html.cssd-light .l3-inst-card,html.cssd-light .l3-hat-card,
+html.cssd-light .l3-disc-card,html.cssd-light .cj-card{
+  background:#FFFFFF!important;
+  border-color:var(--bdr)!important;
+  box-shadow:0 1px 2px rgba(10,42,67,.045),0 6px 20px rgba(10,42,67,.04)!important;
+}
+html.cssd-light .sc2:hover,html.cssd-light .dc:hover,html.cssd-light .hc2:hover,html.cssd-light .ic:hover,
+html.cssd-light .phd-card:hover,html.cssd-light .sci-topic-card:hover,html.cssd-light .sci-scard:hover,
+html.cssd-light .dlab-scard:hover,html.cssd-light .l3-inst-card:hover{
+  border-color:rgba(31,122,108,.3)!important;
+  box-shadow:0 10px 28px rgba(10,42,67,.1)!important;
+}
+/* 2.7 表格 / 分区标题 */
+html.cssd-light .phd-tw,html.cssd-light .sci-sec-hd,html.cssd-light .dlab-sec-hd{border-color:var(--bdr)!important;}
+html.cssd-light .phd-t th{
+  background:#F1F4F9!important;color:var(--text-secondary)!important;border-bottom-color:var(--bdr)!important;
+}
+html.cssd-light .phd-t td{border-bottom-color:var(--bdr)!important;}
+/* 2.8 标签 / 按钮 */
+html.cssd-light .l1-tab,html.cssd-light .phd-tab,html.cssd-light .sci-btn,html.cssd-light .dlab-btn{
+  background:#FFFFFF!important;border-color:var(--bdr)!important;color:var(--text-secondary)!important;
+}
+html.cssd-light .l1-tab.on{background:rgba(31,122,108,.1)!important;color:#155E52!important;border-color:rgba(31,122,108,.28)!important;}
+/* 2.9 选区与焦点 */
+html.cssd-light ::selection{background:rgba(31,122,108,.2)!important;color:#0B3A4A!important;}
+html.cssd-light #qinp:focus{border-color:rgba(31,122,108,.45)!important;box-shadow:0 0 0 3px rgba(31,122,108,.13)!important;}
+/* 2.10 首页高特异性覆盖（对应 body.cssd-v46-43 #vw-home 系列深色规则） */
+html.cssd-light body.cssd-v46-43 #vw-home .kpis,
+html.cssd-light body.cssd-v46-42 #vw-home .kpis,
+html.cssd-light #vw-home .kpis{
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(245,247,251,.99))!important;
+  border:1px solid var(--bdr)!important;
+  box-shadow:0 12px 34px rgba(10,42,67,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+html.cssd-light body.cssd-v46-43 #vw-home .kpi,
+html.cssd-light #vw-home .kpi{
+  background:linear-gradient(180deg,#FFFFFF,#F7F9FC)!important;
+  border:1px solid var(--bdr)!important;
+  box-shadow:0 1px 2px rgba(10,42,67,.045)!important;
+}
+html.cssd-light body.cssd-v46-43 #vw-home .kpi:hover,
+html.cssd-light #vw-home .kpi:hover{
+  border-color:rgba(31,122,108,.32)!important;
+  box-shadow:0 8px 22px rgba(10,42,67,.09)!important;
+}
+/* KPI 数字与标签：硬编码浅色文字 → 深色 */
+html.cssd-light body.cssd-v46-40 .kn,
+html.cssd-light #vw-home .kn,
+html.cssd-light .kn{
+  color:#123B63!important;
+  -webkit-text-fill-color:#123B63!important;
+}
+html.cssd-light #vw-home .kpi .kn{
+  background:linear-gradient(92deg,#1F7A6C,#14476E)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+html.cssd-light .kpi.is-exact .kn{
+  background:linear-gradient(92deg,#155E52,#1F7A6C)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+html.cssd-light body.cssd-v46-40 .kpi .kl,
+html.cssd-light body #vw-home .kpi .kl,
+html.cssd-light #vw-home .kpi .kl,
+html.cssd-light .kpi .kl,
+html.cssd-light .kl{
+  color:#33415C!important;
+  -webkit-text-fill-color:#33415C!important;
+}
+/* 导航按钮：浅色白 rgba(240,244,255,.55) → 墨蓝灰 */
+html.cssd-light .nav .nb,
+html.cssd-light .nav .ndd-t{
+  color:#33415C!important;
+  -webkit-text-fill-color:#33415C!important;
+}
+html.cssd-light .nav .nb:hover,
+html.cssd-light .nav .nb.on,
+html.cssd-light .nav .ndd-t:hover{
+  color:#0A2A43!important;
+  -webkit-text-fill-color:#0A2A43!important;
+}
+/* 搜索输入框：文字深色 */
+html.cssd-light #qinp,
+html.cssd-light .cssd-dark-search input,
+html.cssd-light .cssd-dark-search input::placeholder{
+  color:#0A2A43!important;
+  -webkit-text-fill-color:#0A2A43!important;
+}
+html.cssd-light .cssd-dark-search input::placeholder{
+  -webkit-text-fill-color:#7A8494!important;
+}
+/* 2.11 Hero 文字：硬编码白字 → 墨蓝 */
+html.cssd-light .hero .h1,
+html.cssd-light #vw-home .h1{
+  color:#0A2A43!important;
+  -webkit-text-fill-color:#0A2A43!important;
+}
+html.cssd-light .hero .h1 .hl{
+  background:linear-gradient(100deg,#1F7A6C 0%,#14476E 40%,#14476E 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+/* 2.12 搜索面板与快捷按钮 */
+html.cssd-light .cssd-v46-40 .cssd-dark-search,
+html.cssd-light body.cssd-v46-41 .cssd-dark-search,
+html.cssd-light body.cssd-v46-43 #vw-home .cssd-dark-search,
+html.cssd-light .cssd-dark-search{
+  background:linear-gradient(180deg,#FFFFFF,#E7E0D2)!important;
+  border:1px solid var(--bdr)!important;
+  box-shadow:0 14px 38px rgba(10,42,67,.08)!important;
+}
+html.cssd-light .cssd-v46-40 .cssd-dark-search-links button,
+html.cssd-light body.cssd-v46-43 #vw-home .cssd-dark-search-links button,
+html.cssd-light .cssd-dark-search-links button{
+  background:#FFFFFF!important;
+  border:1px solid var(--bdr)!important;
+  color:#33415C!important;
+  box-shadow:0 1px 2px rgba(10,42,67,.04)!important;
+}
+html.cssd-light .cssd-dark-search-links button:hover{
+  border-color:rgba(31,122,108,.32)!important;color:#155E52!important;
+}
+html.cssd-light .cssd-v46-40 .cssd-dark-search-submit,
+html.cssd-light .cssd-dark-search-submit,
+html.cssd-light #vw-home .bp{
+  background:linear-gradient(92deg,#1F7A6C,#14476E)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 6px 18px rgba(31,122,108,.28)!important;
+}
+/* 2.13 学者表格浅色适配 */
+html.cssd-light .scholar-table th{
+  background:#F1F5F9!important;color:#475569!important;
+  border-bottom:2px solid #CBD5E1!important;
+}
+html.cssd-light .scholar-table td{
+  color:#33415C!important;border-bottom:1px solid rgba(10,42,67,.06)!important;
+}
+html.cssd-light .scholar-table tr:hover td{background:rgba(31,122,108,.04)!important;}
+html.cssd-light .scholar-table td[style*="color:#2E9A89"],
+html.cssd-light .scholar-table td[style*="color: #2E9A89"]{
+  color:#1F7A6C!important;
+}
+html.cssd-light .scholar-table td[style*="color:#8A94A8"],
+html.cssd-light .scholar-table td[style*="color: #8A94A8"]{
+  color:#5A6575!important;
+}
+html.cssd-light .cmp-btn{
+  background:#FFFFFF!important;border:1px solid #CBD5E1!important;color:#475569!important;
+}
+/* 2.13a 学者筛选栏浅色适配 */
+html.cssd-light .ctlb{
+  background:rgba(248,250,252,.95)!important;
+  border-bottom:1px solid var(--bdr)!important;
+}
+html.cssd-light .ctlb input[type="search"],
+html.cssd-light .ctlb input[type="text"],
+html.cssd-light .ctlb .search-input,
+html.cssd-light .ctlb select,
+html.cssd-light .ctlb .filter-select{
+  background:#FFFFFF!important;
+  border:1px solid #CBD5E1!important;
+  color:#33415C!important;
+}
+html.cssd-light .ctlb input::placeholder{color:#94A3B8!important;}
+html.cssd-light .cins{color:#5A6575!important;}
+/* 2.14 资源总览面板（cnki-dir-shell） */
+html.cssd-light .cnki-home-directory,
+html.cssd-light #home-dashboard{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(31,122,108,.05),transparent 58%),
+    linear-gradient(180deg,#F7F9FC,#F2F5F9)!important;
+}
+html.cssd-light body.cssd-v46-42 .cnki-dir-shell,
+html.cssd-light .cnki-dir-shell{
+  background:linear-gradient(180deg,#FFFFFF,#E7E0D2)!important;
+  border:1px solid var(--bdr)!important;
+  box-shadow:0 14px 38px rgba(10,42,67,.08)!important;
+}
+html.cssd-light .cnki-dir-update{
+  background:rgba(31,122,108,.07)!important;
+  border-color:rgba(31,122,108,.2)!important;
+  color:#33415C!important;
+}
+html.cssd-light .cnki-dir-update b{color:#155E52!important;}
+html.cssd-light .cnki-dir-update span,
+html.cssd-light .cnki-dir-update em{color:#7A8494!important;}
+html.cssd-light .hero p,
+html.cssd-light .hero-sub{
+  color:#33415C!important;
+  -webkit-text-fill-color:#33415C!important;
+}
+/* 2.16 模态弹窗浅色适配 */
+html.cssd-light .ov{
+  background:rgba(10,42,67,.55)!important;
+  backdrop-filter:blur(10px)!important;
+}
+html.cssd-light .mo{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.12)!important;
+  box-shadow:0 24px 60px rgba(10,42,67,.16),0 0 0 1px rgba(10,42,67,.04)!important;
+}
+html.cssd-light .mcl{
+  color:#5A6575!important;
+}
+html.cssd-light .mcl:hover{color:#0A2A43!important;background:#F1F5F9!important;}
+html.cssd-light .ml{color:#5A6575!important;}
+html.cssd-light .mv{color:#33415C!important;}
+html.cssd-light .mlb,
+html.cssd-light .mib{
+  background:#F8FAFC!important;border-color:var(--bdr)!important;color:#33415C!important;
+}
+html.cssd-light .mlb:hover,
+html.cssd-light .mib:hover{background:#EDF2F7!important;border-color:rgba(31,122,108,.35)!important;color:#155E52!important;}
+html.cssd-light .mn{color:#7A8494!important;}
+html.cssd-light .mal{border-color:rgba(31,122,108,.2)!important;background:rgba(31,122,108,.08)!important;}
+html.cssd-light .sn-link{color:#1F7A6C!important;}
+html.cssd-light .sn-link:hover{color:#155E52!important;text-decoration:underline!important;}
+html.cssd-light .sn-link-plain{color:#5A6575!important;}
+html.cssd-light .sn-link-plain:hover{color:#155E52!important;}
+/* 2.17 各视图顶部硬编码渐变卡片（学科、人才计划等） */
+html.cssd-light #vw-disciplines > div > div:first-child,
+html.cssd-light #vw-hats > div > div:first-child,
+html.cssd-light #vw-projects > div > div:first-child,
+html.cssd-light #vw-journals > div > div:first-child,
+html.cssd-light #vw-ranking > div > div:first-child{
+  background:linear-gradient(135deg,#FFFFFF,#F1F5F9)!important;
+  box-shadow:0 4px 16px rgba(10,42,67,.06)!important;
+}
+html.cssd-light #vw-disciplines h2,
+html.cssd-light #vw-hats h2,
+html.cssd-light #vw-projects h2,
+html.cssd-light #vw-journals h2,
+html.cssd-light #vw-ranking h2{color:#0A2A43!important;}
+html.cssd-light #vw-disciplines p,
+html.cssd-light #vw-hats p,
+html.cssd-light #vw-projects p,
+html.cssd-light #vw-journals p,
+html.cssd-light #vw-ranking p{color:#5A6575!important;}
+html.cssd-light #vw-disciplines div[style*="color:rgba(0,212,240"],
+html.cssd-light #vw-hats div[style*="color:rgba(245,158,11"]{color:#1F7A6C!important;}
+/* 2.18 底部隐私提示条 */
+html.cssd-light #consent-banner{
+  background:rgba(255,255,255,.97)!important;
+  border-top:1px solid var(--bdr)!important;
+  box-shadow:0 -4px 30px rgba(10,42,67,.08)!important;
+}
+html.cssd-light #consent-banner p{color:#5A6575!important;}
+html.cssd-light #consent-banner a{color:#1F7A6C!important;}
+/* 2.19 视图过渡（支持的浏览器切换时交叉淡入） */
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important;}
+}
+
+/* v4.6-56 浅色主题：首页/详情页 hero 采用参考版的墨蓝深色带 + 浅色文字 */
+html.cssd-light .hero,
+/* 浅色：banner 改为米色学术卡片（不再用 var(--gh) 暗色渐变） */
+html.cssd-light .phi{
+  color:#475569!important;
+  background:transparent!important;
+}
+html.cssd-light .hero .h1,
+html.cssd-light #vw-home .h1,
+html.cssd-light .phi h1{
+  color:#0A2A43!important;
+  -webkit-text-fill-color:#0A2A43!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  text-shadow:none!important;
+}
+html.cssd-light .hero p,
+html.cssd-light .hero-sub,
+html.cssd-light .phi p{
+  color:#475569!important;
+  -webkit-text-fill-color:unset!important;
+}
+html.cssd-light .hero .set,
+html.cssd-light .phi .set{
+  color:#0A2A43!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:#0A2A43!important;
+}

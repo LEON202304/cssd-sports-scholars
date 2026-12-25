@@ -1,0 +1,330 @@
+
+body.cssd-v46-50 #nb-groupmap{color:#d7f8ff;border-color:rgba(46,154,137,.18);background:rgba(46,154,137,.055)}
+body.cssd-v46-50 #nb-groupmap.active,body.cssd-v46-50 #nb-groupmap.on{color:#06121f;background:#2E9A89;border-color:#2E9A89}
+body.cssd-v46-50 .gm-page{min-height:100vh;padding:96px 24px 72px;background:
+  radial-gradient(circle at 12% 0%,rgba(46,154,137,.12),transparent 32%),
+  linear-gradient(180deg,#070b1d 0%,#091225 48%,#060916 100%);color:#eaf2ff}
+body.cssd-v46-50 .gm-wrap{max-width:1180px;margin:0 auto}
+body.cssd-v46-50 .gm-hero{border:1px solid rgba(120,170,255,.22);background:linear-gradient(135deg,rgba(13,24,54,.92),rgba(8,12,30,.96));border-radius:18px;padding:26px 28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+body.cssd-v46-50 .gm-kicker{display:flex;align-items:center;gap:8px;font:800 12px/1 'DM Mono',monospace;letter-spacing:.13em;color:#2E9A89;text-transform:uppercase;margin-bottom:12px}
+body.cssd-v46-50 .gm-kicker:before{content:"";width:26px;height:1px;background:#2E9A89}
+body.cssd-v46-50 .gm-title{font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:clamp(2rem,4vw,3.35rem);font-weight:900;line-height:1.08;margin:0 0 10px;color:#f6fbff}
+body.cssd-v46-50 .gm-lead{max-width:860px;color:rgba(226,238,255,.78);font-size:15px;line-height:1.9;margin:0}
+body.cssd-v46-50 .gm-privacy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border:1px solid rgba(46,154,137,.22);background:rgba(46,154,137,.06);border-radius:12px;color:rgba(226,238,255,.78);font-size:13px}
+body.cssd-v46-50 .gm-privacy b{color:#5FB8AA}
+body.cssd-v46-50 .gm-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;margin-top:18px}
+body.cssd-v46-50 .gm-panel{border:1px solid rgba(120,170,255,.18);background:rgba(9,15,36,.82);border-radius:16px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
+body.cssd-v46-50 .gm-panel h3{margin:0 0 12px;font-size:17px;color:#fff}
+body.cssd-v46-50 .gm-field{display:grid;gap:6px;margin-bottom:10px}
+body.cssd-v46-50 .gm-field label{font-size:12px;color:rgba(226,238,255,.62);font-weight:800}
+body.cssd-v46-50 .gm-input,body.cssd-v46-50 .gm-select,body.cssd-v46-50 .gm-textarea{width:100%;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(5,11,28,.86);color:#eaf2ff;padding:10px 11px;font:600 13px/1.45 inherit;outline:none}
+body.cssd-v46-50 .gm-textarea{min-height:82px;resize:vertical}
+body.cssd-v46-50 .gm-input:focus,body.cssd-v46-50 .gm-select:focus,body.cssd-v46-50 .gm-textarea:focus{border-color:rgba(46,154,137,.62);box-shadow:0 0 0 3px rgba(46,154,137,.10)}
+body.cssd-v46-50 .gm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.cssd-v46-50 .gm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eaf2ff;font:900 13px/1 inherit;cursor:pointer}
+body.cssd-v46-50 .gm-btn.primary{background:linear-gradient(135deg,#2E9A89,#2563eb);border-color:rgba(46,154,137,.65);color:#fff}
+body.cssd-v46-50 .gm-btn.warn{background:rgba(200,162,75,.09);border-color:rgba(200,162,75,.28);color:#facc15}
+body.cssd-v46-50 .gm-btn.danger{background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.25);color:#fb7185}
+body.cssd-v46-50 .gm-actions{display:flex;gap:8px;flex-wrap:wrap}
+body.cssd-v46-50 .gm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+body.cssd-v46-50 .gm-tab{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(226,238,255,.72);border-radius:999px;padding:7px 12px;font:900 12px/1 inherit;cursor:pointer}
+body.cssd-v46-50 .gm-tab.on{background:rgba(46,154,137,.16);border-color:rgba(46,154,137,.56);color:#fff}
+body.cssd-v46-50 .gm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+body.cssd-v46-50 .gm-stat{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);border-radius:12px;padding:12px}
+body.cssd-v46-50 .gm-stat b{display:block;color:#2E9A89;font:900 24px/1 'DM Mono',monospace;margin-bottom:5px}
+body.cssd-v46-50 .gm-stat span{font-size:12px;color:rgba(226,238,255,.62)}
+body.cssd-v46-50 .gm-list{display:grid;gap:10px}
+body.cssd-v46-50 .gm-card{border:1px solid rgba(255,255,255,.10);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+body.cssd-v46-50 .gm-name{font-size:18px;font-weight:900;color:#fff}
+body.cssd-v46-50 .gm-meta{color:rgba(226,238,255,.67);font-size:13px;line-height:1.7;margin-top:4px}
+body.cssd-v46-50 .gm-note{color:rgba(226,238,255,.70);font-size:13px;line-height:1.75;margin-top:8px}
+body.cssd-v46-50 .gm-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+body.cssd-v46-50 .gm-badge{border:1px solid rgba(46,154,137,.18);background:rgba(46,154,137,.07);color:#b9f3ff;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
+body.cssd-v46-50 .gm-badge.hidden{border-color:rgba(200,162,75,.24);background:rgba(200,162,75,.08);color:#facc15}
+body.cssd-v46-50 .gm-card-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+body.cssd-v46-50 .gm-empty{padding:28px;text-align:center;color:rgba(226,238,255,.58);border:1px dashed rgba(255,255,255,.14);border-radius:12px}
+body.cssd-v46-50 .gm-public-preview{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+body.cssd-v46-50 .gm-public-preview h4{margin:0 0 8px;color:#dff9ff}
+body.cssd-v46-50 .gm-public-item{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(226,238,255,.76);font-size:13px}
+@media(max-width:900px){
+  body.cssd-v46-50 .gm-page{padding:82px 16px 52px}
+  body.cssd-v46-50 .gm-grid{grid-template-columns:1fr}
+  body.cssd-v46-50 .gm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.cssd-v46-50 .gm-card{grid-template-columns:1fr}
+  body.cssd-v46-50 .gm-card-actions{flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:480px){
+  body.cssd-v46-50 .gm-title{font-size:30px}
+  body.cssd-v46-50 .gm-row{grid-template-columns:1fr}
+  body.cssd-v46-50 .gm-stats{grid-template-columns:1fr}
+}
+
+
+/* 学术AI工具导航专栏 */
+.at-cat-hd{display:flex;align-items:center;gap:9px;margin:24px 0 12px;}
+.at-cat-dot{width:9px;height:9px;border-radius:50%;}
+.at-cat-hd h3{font-size:.96rem;font-weight:800;color:#e2e8f0;margin:0;}
+.at-cat-cnt{font-family:'DM Mono',monospace;font-size:.7rem;color:#64748b;background:rgba(255,255,255,.05);padding:2px 9px;border-radius:20px;}
+.at-note{font-size:.7rem;color:#64748b;line-height:1.7;margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);}
+
+
+/* ── 1. 视图切换更流畅 ── */
+.vw.on{animation:vInSmooth .35s cubic-bezier(.4,0,.2,1)!important}
+@keyframes vInSmooth{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── 2. 全局平滑滚动 ── */
+html{scroll-behavior:smooth!important}
+
+/* ── 3. Hero 渐变更高级 ── */
+
+/* ── 4. 标题排版优化 ── */
+.h1 .hl{background:linear-gradient(90deg,#2E9A89 0%,#60A5FA 50%,#2C6E9E 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+
+/* ── 5. 学者卡片 — 更大气 ── */
+.sc2{border-radius:16px!important;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease,border-color .25s ease!important;will-change:transform}
+.sc2:hover{transform:translateY(-6px)!important;box-shadow:0 20px 48px rgba(0,0,0,.35),0 0 0 1px rgba(46,154,137,.12)!important;border-color:rgba(46,154,137,.2)!important}
+.sc2 .ct{padding:22px 22px 16px!important}
+.sc2 .av{width:52px!important;height:52px!important;border-radius:14px!important;font-size:1.15rem!important;transition:transform .25s ease!important}
+.sc2:hover .av{transform:scale(1.08)!important}
+.cn{letter-spacing:-.01em!important}
+
+/* ── 6. 区域标题更精致 ── */
+.sey{letter-spacing:.16em!important}
+.set{letter-spacing:-.02em!important}
+.sec{padding:64px 24px!important}
+
+/* ── 7. 导航更流畅 ── */
+.nav{transition:background .3s ease,box-shadow .3s ease!important}
+.nb{transition:color .15s ease,background .15s ease!important}
+.ndd-p{transition:opacity .15s ease,transform .15s ease!important}
+
+/* ── 8. 滚动条优化 ── */
+::-webkit-scrollbar{width:6px!important;height:6px!important}
+::-webkit-scrollbar-track{background:rgba(7,9,26,.3)!important}
+::-webkit-scrollbar-thumb{background:rgba(46,154,137,.18)!important;border-radius:3px!important;transition:background .2s ease!important}
+::-webkit-scrollbar-thumb:hover{background:rgba(46,154,137,.3)!important}
+
+/* ── 9. 模态弹窗更流畅 ── */
+.mo{animation:mInSmooth .28s cubic-bezier(.34,1.56,.64,1)!important}
+@keyframes mInSmooth{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.ov{transition:opacity .2s ease!important}
+
+/* ── 10. 首页目录区更大气 ── */
+.cnki-dir-shell:hover{box-shadow:0 16px 50px rgba(0,0,0,.22)!important}
+.cnki-index-row:hover{transform:translateX(4px)!important;box-shadow:0 4px 16px rgba(0,0,0,.12)!important}
+
+/* ── 11. 学科分布条更流畅 ── */
+.tr3{transition:transform .22s ease,background .22s ease,border-color .22s ease!important}
+.tbar{transition:width 1s cubic-bezier(.4,0,.2,1)!important}
+
+/* ── 12. 学科卡片更精致 ── */
+.dc:hover{transform:translateY(-4px)!important;box-shadow:0 16px 40px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.05)!important}
+
+/* ── 13. 人才计划卡片 ── */
+.hc2:hover{transform:translateY(-3px)!important;box-shadow:0 14px 36px rgba(0,0,0,.28)!important}
+
+/* ── 14. 机构卡片 ── */
+.ic:hover{transform:translateY(-3px)!important;box-shadow:0 14px 36px rgba(0,0,0,.25)!important}
+
+/* ── 15. 回到顶部按钮 ── */
+#backToTop{transition:opacity .25s ease,transform .25s ease!important}
+#backToTop:hover{transform:translateY(-3px)!important}
+
+/* ── 16. 搜索弹窗更流畅 ── */
+#globalSearchBox{animation:gsIn .25s cubic-bezier(.34,1.56,.64,1)!important}
+@keyframes gsIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ── 17. 页面进度条 ── */
+#pageProgress{transition:width .15s ease,opacity .3s ease!important}
+
+/* ── 18. 底部承诺区更精致 ── */
+.pledge-item:hover{transform:translateX(3px)!important}
+
+/* ── 19. 快速入口按钮更流畅 ── */
+
+/* ── 20. 卡片入场动画更流畅 ── */
+@keyframes cIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sc2{animation:cIn .4s ease both!important}
+
+/* ── 21. 选中标签更流畅 ── */
+.chip,.dcp,.psych-sf,.sci-btn,.dlab-btn,.dp-tab{transition:all .18s ease!important}
+
+/* ── 22. 链接和按钮 ── */
+a,button{transition:color .15s ease,background .15s ease,border-color .15s ease}
+.plnk{transition:background .18s ease,border-color .18s ease!important}
+
+/* ── 23. 响应式微调 ── */
+@media(max-width:768px){
+  .hero{padding:90px 16px 56px!important}
+  .sec{padding:44px 16px!important}
+  .h1{font-size:clamp(1.8rem,7vw,2.6rem)!important}
+}
+
+/* ── 24. 焦点环 ── */
+*:focus-visible{outline:2px solid rgba(46,154,137,.5)!important;outline-offset:2px!important;border-radius:6px!important}
+
+/* ── 25. 文本选区高亮 ── */
+::selection{background:rgba(46,154,137,.2)!important;color:#fff!important}
+
+
+/* ══ 1. 字距系统 — 中文拉宽字距立刻显大气 ══ */
+/* 主标题区 */
+
+/* 区块标题 — 借鉴体育学人 letter-spacing:2px */
+.set{letter-spacing:.05em!important;line-height:1.35!important}
+.sey{letter-spacing:.22em!important}
+
+/* 页面 Hero 标题 */
+.phi h1{letter-spacing:.05em!important}
+.phi p{letter-spacing:.02em!important}
+
+/* 品牌名 */
+.bn{letter-spacing:.06em!important}
+
+/* 导航项 */
+.nb,.ndd-t{letter-spacing:.03em!important}
+
+/* ══ 2. 装饰短横线 — 区块标题前的金色引导线 ══ */
+/* section 副标题标签：前方 22px 青色短线 */
+.sey{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:11px!important;
+}
+.sey::before{
+  content:""!important;
+  width:22px!important;
+  height:2px!important;
+  background:linear-gradient(90deg,#2E9A89,#2C6E9E)!important;
+  border-radius:1px!important;
+  flex:none!important;
+}
+
+/* 详情弹窗内的分区标题：金色短线 */
+.ml{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+}
+.ml::before{
+  content:""!important;
+  width:16px!important;
+  height:2px!important;
+  background:#C8A24B!important;
+  border-radius:1px!important;
+  flex:none!important;
+}
+
+/* 学科卡片标题 */
+
+/* ══ 3. 卡片顶部渐变条 — hover 时淡入（比单纯阴影位移更有层次）══ */
+.sc2{position:relative!important;overflow:hidden!important}
+.sc2::before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  height:3px!important;
+  background:linear-gradient(90deg,#2E9A89 0%,#2C6E9E 55%,#2C6E9E 100%)!important;
+  opacity:0!important;
+  transition:opacity .28s ease!important;
+  z-index:3!important;
+}
+.sc2:hover::before{opacity:1!important}
+
+/* 学科卡片同样处理 */
+.dc::before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  height:3px!important;
+  background:var(--dc-c,linear-gradient(90deg,#2E9A89,#2C6E9E))!important;
+  opacity:0!important;
+  transition:opacity .28s ease!important;
+  z-index:3!important;
+}
+.dc:hover::before{opacity:1!important}
+
+/* 人才计划卡片 */
+.hc2::before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  height:3px!important;
+  background:linear-gradient(90deg,#C8A24B,#FBBF24)!important;
+  opacity:0!important;
+  transition:opacity .28s ease!important;
+  z-index:3!important;
+}
+.hc2:hover::before{opacity:1!important}
+
+/* 机构卡片 */
+.ic::before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;left:0!important;right:0!important;
+  height:3px!important;
+  background:linear-gradient(90deg,#10B981,#22C55E)!important;
+  opacity:0!important;
+  transition:opacity .28s ease!important;
+  z-index:3!important;
+}
+.ic:hover::before{opacity:1!important}
+
+/* ══ 4. 微交互箭头 — "查看全部"箭头 hover 右移 ══ */
+.bs2{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  transition:all .22s ease!important;
+}
+.bs2:hover{gap:11px!important;border-color:#2E9A89!important;color:#2E9A89!important}
+/* 官方主页链接箭头 */
+.plnk{transition:all .2s ease!important}
+.plnk:hover{transform:translateX(2px)!important}
+/* 学科方向标签 */
+.dcp:hover{transform:translateX(2px)!important}
+/* 学者名录行 hover 位移 */
+.tr3:hover{transform:translateX(6px)!important}
+
+/* ══ 5. 呼吸节奏 — 区块留白与行高 ══ */
+.sec{padding:80px 24px!important}
+.sec.alt{padding:80px 24px!important}
+/* 正文行高提升 */
+.crt{line-height:1.8!important}
+.mv{line-height:1.85!important}
+/* 区块标题与内容间距 */
+.set{margin-bottom:12px!important}
+/* 网格间距略放大 */
+.sg{gap:20px!important}
+.instg{gap:20px!important}
+
+/* ══ 6. 头像改为圆角矩形（更现代，借鉴体育学人 14px 圆角）══ */
+.av{border-radius:13px!important;transition:transform .26s ease!important}
+.sc2:hover .av{transform:scale(1.06)!important}
+
+/* ══ 7. 学者姓名衬线字重与字距 ══ */
+.cn{letter-spacing:.04em!important;line-height:1.35!important;overflow-wrap:anywhere}
+.cins{letter-spacing:.02em!important}
+.cen{letter-spacing:.04em!important;overflow-wrap:anywhere;line-height:1.35}
+
+/* ══ 8. 标签字距优化 ══ */
+.tag{letter-spacing:.03em!important}
+.rbadge{letter-spacing:.05em!important}
+.ctb{letter-spacing:.03em!important}
+.chip{letter-spacing:.03em!important}
+
+/* ══ 9. 页脚优化 — 借鉴三栏网格 ══ */
+.ft{padding:56px 24px 40px!important}
+.ftn{letter-spacing:.02em!important;line-height:1.9!important}
+
+/* ══ 10. 搜索框与筛选控件字距 ══ */
+.fi{letter-spacing:.02em!important}
+.fsel{letter-spacing:.02em!important}
+
+/* ══ 11. 响应式：移动端适当收紧字距避免过度拉伸 ══ */
+@media(max-width:640px){
+  .h1{letter-spacing:.02em!important}
+  .set{letter-spacing:.03em!important}
+  .sec{padding:56px 16px!important}
+  .sec.alt{padding:56px 16px!important}
+}

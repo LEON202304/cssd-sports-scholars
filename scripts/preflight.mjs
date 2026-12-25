@@ -33,6 +33,8 @@ function step(title, cmd, cmdArgs) {
 console.log(`\n=== 门禁检查 @ ${base} ===\n`);
 step('引用完整性 check-asset-refs', 'node', ['scripts/check-asset-refs.cjs']);
 step('内容哈希 cache-bust --check', 'node', ['scripts/cache-bust.mjs', '--check']);
+step('拆包预算 build-perf-split --check', 'node', ['scripts/build-perf-split.mjs', '--check']);
+step('旧单体数据包零引用 check-legacy-refs', 'node', ['scripts/check-legacy-refs.mjs']);
 step('渲染验收 preflight_render.py', 'python3', ['scripts/preflight_render.py', '--base', base]);
 
 const failed = results.filter((r) => !r.ok);

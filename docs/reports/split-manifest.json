@@ -1,0 +1,266 @@
+{
+  "generated_at": "2026-12-25T00:15:16.963Z",
+  "css": {
+    "total_inline_before": 552926,
+    "critical_bytes": 36471,
+    "critical_rules": 180,
+    "segments": [
+      {
+        "name": "seg-foucguard-01.d13bcef2.css",
+        "size": 2059,
+        "label": "foucguard"
+      },
+      {
+        "name": "seg-core-02.8071706d.css",
+        "size": 203853,
+        "label": "core"
+      },
+      {
+        "name": "seg-home-03.9c020855.css",
+        "size": 20264,
+        "label": "home"
+      },
+      {
+        "name": "seg-nopssprojectstyle-04.47322b6c.css",
+        "size": 13467,
+        "label": "nopssprojectstyle"
+      },
+      {
+        "name": "seg-core-05.15806eee.css",
+        "size": 22517,
+        "label": "core"
+      },
+      {
+        "name": "seg-focusedfixes-06.6838e046.css",
+        "size": 13301,
+        "label": "focusedfixes"
+      },
+      {
+        "name": "seg-navpolish-07.435a8588.css",
+        "size": 13442,
+        "label": "navpolish"
+      },
+      {
+        "name": "seg-groupmap-08.f49a8436.css",
+        "size": 16616,
+        "label": "groupmap"
+      },
+      {
+        "name": "seg-themeswitch-09.928d1565.css",
+        "size": 16977,
+        "label": "themeswitch"
+      },
+      {
+        "name": "seg-fontcontrastfixes-10.e297bdcf.css",
+        "size": 20399,
+        "label": "fontcontrastfixes"
+      },
+      {
+        "name": "seg-designsystem-11.0ca6aab5.css",
+        "size": 28111,
+        "label": "designsystem"
+      },
+      {
+        "name": "seg-final-12.c9801425.css",
+        "size": 14508,
+        "label": "final"
+      },
+      {
+        "name": "seg-viewslightfix-13.d1868e12.css",
+        "size": 30942,
+        "label": "viewslightfix"
+      },
+      {
+        "name": "seg-viewslightfix3-14.a4120347.css",
+        "size": 39801,
+        "label": "viewslightfix3"
+      },
+      {
+        "name": "seg-ds83-15.c24d0283.css",
+        "size": 19447,
+        "label": "ds83"
+      },
+      {
+        "name": "seg-scholarsdirectorypolish-16.e048315d.css",
+        "size": 22997,
+        "label": "scholarsdirectorypolish"
+      },
+      {
+        "name": "seg-h1hierarchy-17.234c08b8.css",
+        "size": 26960,
+        "label": "h1hierarchy"
+      },
+      {
+        "name": "seg-hmtdirectory-18.023ab5c7.css",
+        "size": 27318,
+        "label": "hmtdirectory"
+      }
+    ],
+    "light_auto": {
+      "name": "light-auto.40bcf0cb.css",
+      "size": 62585
+    }
+  },
+  "js": {
+    "blocks_before": 47,
+    "files": [
+      {
+        "name": "theme.1e4f6aed.js",
+        "size": 241
+      },
+      {
+        "name": "theme-lock-light.9aafa663.js",
+        "size": 168
+      },
+      {
+        "name": "inline-03.25bbddce.js",
+        "size": 48
+      },
+      {
+        "name": "home-projects-showcase.51ee31a7.js",
+        "size": 6980
+      },
+      {
+        "name": "inline-05.b0c2fcd5.js",
+        "size": 273
+      },
+      {
+        "name": "consent.f50af607.js",
+        "size": 4357
+      },
+      {
+        "name": "inline-07.dcbf4b71.js",
+        "size": 42901
+      },
+      {
+        "name": "inline-08.2ac13507.js",
+        "size": 5466
+      },
+      {
+        "name": "v46-40-dark-polish-js.a36088eb.js",
+        "size": 10790
+      },
+      {
+        "name": "v46-41-focused-fixes-js.f602ca15.js",
+        "size": 7880
+      },
+      {
+        "name": "v46-42-home-dedupe-js.2c3c10f5.js",
+        "size": 1770
+      },
+      {
+        "name": "v46-43-hero-metrics-js.e8b51121.js",
+        "size": 3046
+      },
+      {
+        "name": "v46-44-reduced-motion-js.c0fe9a6b.js",
+        "size": 111
+      },
+      {
+        "name": "v46-44-final-override-js.f5069e12.js",
+        "size": 112
+      },
+      {
+        "name": "v46-45-nav-polish-js.ab139c03.js",
+        "size": 1464
+      },
+      {
+        "name": "v46-45-final-version-js.2f26a7ce.js",
+        "size": 359
+      },
+      {
+        "name": "v46-46-overseas-js.4975be10.js",
+        "size": 15488
+      },
+      {
+        "name": "v46-47-scholar-overseas-js.96a109fb.js",
+        "size": 4888
+      },
+      {
+        "name": "v46-48-overseas-profile-js.ecd9b74a.js",
+        "size": 19242
+      },
+      {
+        "name": "v46-49-overseas-screenshot-candidates-js.fa934945.js",
+        "size": 89957
+      },
+      {
+        "name": "v46-50-groupmap-js.3c74c432.js",
+        "size": 11191
+      },
+      {
+        "name": "v46-51-aitools-js.c99cc080.js",
+        "size": 38911
+      },
+      {
+        "name": "v46-52-datafill.6cd2ba4f.js",
+        "size": 9081
+      },
+      {
+        "name": "v46-53-optimization-js.69989d58.js",
+        "size": 4042
+      },
+      {
+        "name": "v46-55-theme-switch-js.13c9704c.js",
+        "size": 5141
+      },
+      {
+        "name": "v46-80-final-js.85055de3.js",
+        "size": 1747
+      },
+      {
+        "name": "light-autofix82.f4cb3f3e.js",
+        "size": 7806
+      },
+      {
+        "name": "lineheight-observer82.61ca65d8.js",
+        "size": 64
+      },
+      {
+        "name": "ds-normalizer-83.a0d6cf00.js",
+        "size": 6073
+      },
+      {
+        "name": "contrast-guard-83.60b60598.js",
+        "size": 5415
+      },
+      {
+        "name": "polish-opt-js.b3cce65f.js",
+        "size": 12477
+      },
+      {
+        "name": "boot-reveal.2e09dd58.js",
+        "size": 477
+      },
+      {
+        "name": "scholar.1431bdf5.js",
+        "size": 558
+      },
+      {
+        "name": "v46-103-cnki-author-deleg.147e0d29.js",
+        "size": 705
+      },
+      {
+        "name": "cf-web-analytics.777f1a8b.js",
+        "size": 468
+      },
+      {
+        "name": "v46-106-nav-mobile-js.74ce7808.js",
+        "size": 10060
+      },
+      {
+        "name": "hmt-directory-js.fd8685a6.js",
+        "size": 121879
+      },
+      {
+        "name": "quick-dock-js.f497fbce.js",
+        "size": 2768
+      },
+      {
+        "name": "inline-39.beb3b73f.js",
+        "size": 1452
+      }
+    ]
+  },
+  "html_bytes_after": 206827
+}

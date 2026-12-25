@@ -218,7 +218,16 @@
   // 空闲后在后台预载全部分片：首屏先以索引级数据渲染，分片到达后按非空补丁合并，
   // 并经 nssfc 刷新钩子 / 增量回调更新首页面板与学者视图。
   function idle(){
-    try { ensureScholarsData({}); } catch(e){}
+    try {
+      Promise.resolve(ensureScholarsData({})).then(
+        function () {
+          /* 全量分片落定：给上层（首页推荐卡重绘等）一个确定性的收尾信号，
+             避免各自再调 ensureScholarsData 打断在途分片 */
+          try { window.dispatchEvent(new Event('cssd:chunks-settled')); } catch(e){}
+        },
+        function () { try { window.dispatchEvent(new Event('cssd:chunks-settled')); } catch(e){} }
+      );
+    } catch(e){}
   }
   if (window.requestIdleCallback) requestIdleCallback(idle, {timeout: 4000});
   else setTimeout(idle, 3000);

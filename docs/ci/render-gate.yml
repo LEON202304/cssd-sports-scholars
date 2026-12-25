@@ -1,0 +1,111 @@
+name: Render Gate
+
+# 渲染门禁：把「本地能跑」变成「合并前必须证明在真实浏览器里没坏」。
+#
+# ⚠️ 本文件暂存在 docs/ci/ 而不是 .github/workflows/：
+#    当前推送用的 PAT 没有 workflow scope，直接提交到 .github/workflows/ 会被 GitHub 拒绝。
+#    启用方式（任选其一）：
+#      A. GitHub 网页端新建 .github/workflows/render-gate.yml，把本文件内容整段粘进去；
+#      B. 用带 workflow scope 的令牌执行：
+#           mkdir -p .github/workflows && git mv docs/ci/render-gate.yml .github/workflows/render-gate.yml
+#           git commit -m "ci: 启用渲染门禁" && git push
+#    启用前，同一套检查在本地用 `node scripts/preflight.mjs --base <URL>` 兜底（含渲染）。
+#
+# 触发范围（刻意收窄，避免文档/数据自动提交把 runner 排队占满）：
+#   - pull_request            ：任何 PR（评审前先跑）
+#   - push → main             ：合并后回归（含 update-papers 机器人提交）
+#   - workflow_dispatch       ：手动重跑
+# 不做 schedule 触发：定时任务每天两次推 main，push 事件已经覆盖。
+#
+# 覆盖内容（全部复用本地已有脚本，不另写一套判据）：
+#   1) node scripts/preflight.mjs
+#        ├ scripts/check-asset-refs.cjs          悬空引用
+#        ├ scripts/cache-bust.mjs --check        内容哈希是否与文件名一致
+#        ├ scripts/build-perf-split.mjs --check  HTML ≤200KB 预算 + 内联样式/脚本清零
+#        ├ scripts/check-legacy-refs.mjs         旧单体数据包零引用
+#        └ scripts/preflight_render.py           四视口 × 七路由 pageerror / 4xx / 溢出 / 卡片 / 弹窗
+#
+# Chromium 缓存：~/.cache/ms-playwright 按「Playwright 版本 + runner OS」缓存，
+# 命中时只做 apt 依赖安装，不再下载浏览器（省 ~60s）。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_VERSION: '1.49.1'
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+          restore-keys: |
+            pw-chromium-${{ runner.os }}-
+
+      - name: Install Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install "playwright==${PLAYWRIGHT_VERSION}"
+          if [ -z "$(ls -A ~/.cache/ms-playwright 2>/dev/null)" ]; then
+            echo "cache miss → downloading chromium"
+            python -m playwright install chromium
+          fi
+          python -m playwright install-deps chromium
+
+      - name: Verify Node-side Playwright binding resolves
+        # scripts/playwright-loader.mjs 会先找本地 node_modules，找不到再找全局路径；
+        # 这里显式装同名版本，保证 node 侧与 python 侧使用同一个浏览器内核缓存。
+        run: npm install --no-save --no-audit --no-fund "playwright@${PLAYWRIGHT_VERSION}"
+
+      - name: Start static server
+        run: |
+          python3 -m http.server 8811 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://127.0.0.1:8811/index.html; then
+              echo "server up"; break
+            fi
+            sleep 1
+          done
+          curl -sf -o /dev/null http://127.0.0.1:8811/index.html
+
+      - name: Run preflight gate
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ~/.cache/ms-playwright
+        run: node scripts/preflight.mjs --base http://127.0.0.1:8811/index.html
+
+      - name: Upload failure log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-gate-http-log
+          path: /tmp/http.log
+          if-no-files-found: ignore
+          retention-days: 7

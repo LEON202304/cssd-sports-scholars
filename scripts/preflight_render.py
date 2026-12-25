@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import os
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -74,7 +75,9 @@ def main():
 
     failures = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"])
+        # 本地默认用系统 Chromium；CI 里没装系统浏览器时回落到 Playwright 自带内核
+        exe = args.chromium if args.chromium and os.path.exists(args.chromium) else None
+        browser = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
         for w, h in VIEWPORTS:
             pg = browser.new_page(viewport={"width": w, "height": h})
             r = probe(pg, args.base)

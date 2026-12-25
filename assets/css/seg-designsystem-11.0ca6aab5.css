@@ -1,0 +1,633 @@
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CSSD v4.6-87 · 设计统整层（Design System Refinement）
+   目标：颜色协调自然、文字清晰可读、布局有节奏、深浅两套主题统一语言
+   —— 浅色：米白纸底 + 墨蓝标题 + 青绿强调 + 少量金点缀（学术排版）
+   —— 深色：深海军蓝底 + 高对比中性文字 + 收敛的强调色
+   位置：文件最末尾（最后一个 <style>），确保最终级联生效。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ────────────────────────────── 0 · 设计令牌 ────────────────────────────── */
+/* 深色主题：统一中性文字阶、柔和边框、收敛强调 */
+html:not(.cssd-light),
+html:not(.cssd-light) body{
+  --ink:#0A1322; --ink2:#0E1A2C; --sur:rgba(255,255,255,.045); --sur2:rgba(255,255,255,.075);
+  --bdr:rgba(255,255,255,.09); --bdr2:rgba(255,255,255,.17);
+  --tx:#E9F1FA; --mu:#A6B4C6; --mu2:#8494A9;
+  --cyan:#37B7A2; --blue:#3F7FB6; --gold:#D8B45E;
+}
+html:not(.cssd-light) body.cssd-v46-40{
+  --ink:#0A1322; --ink2:#0E1A2C; --sur:rgba(255,255,255,.045); --sur2:rgba(255,255,255,.075);
+  --bdr:rgba(255,255,255,.09); --bdr2:rgba(255,255,255,.17);
+  --tx:#E9F1FA; --mu:#A6B4C6; --mu2:#8494A9;
+}
+/* 浅色主题：统一为米白纸感 + 墨蓝文字阶（替代残留冷灰白） */
+html.cssd-light,
+html.cssd-light body{
+  --ink:#F6F2EA; --ink2:#FFFFFF; --sur:#FFFFFF; --sur2:#EDE8DC;
+  --bdr:rgba(10,42,67,.13); --bdr2:rgba(10,42,67,.24);
+  --tx:#0A2A43; --mu:#46596E; --mu2:#5F7083;
+  --gh:linear-gradient(148deg,#0B2A44 0%,#0E3A5E 48%,#0F3357 100%);
+}
+html.cssd-light body.cssd-v46-40{
+  --ink:#F6F2EA; --ink2:#FFFFFF; --sur:#FFFFFF; --sur2:#EDE8DC;
+  --bdr:rgba(10,42,67,.13); --bdr2:rgba(10,42,67,.24);
+  --tx:#0A2A43; --mu:#46596E; --mu2:#5F7083;
+  --gh:linear-gradient(148deg,#0B2A44 0%,#0E3A5E 48%,#0F3357 100%);
+}
+
+/* ────────────────────────────── 1 · 字体与排版节奏 ────────────────────────────── */
+body{
+  font-family:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:optimizeLegibility!important;
+}
+/* 中文字距回归自然：避免过度拉大导致段落松散 */
+.h1,.set,.cn,.phi h1,#vw-home .h1, .sd-name{
+  letter-spacing:.015em!important;
+}
+.hs,.sey{
+  letter-spacing:.2em!important;
+}
+.hd,.sed,.crt,.mv{
+  line-height:1.85!important;
+}
+.set{
+  color:var(--tx)!important;
+  font-weight:900!important;
+  line-height:1.3!important;
+}
+.sey{
+  color:var(--cyan)!important;
+}
+/* 标题层级间留白统一 */
+.sec .set{margin-bottom:10px!important;}
+.sec .sed{margin-bottom:4px!important;}
+
+/* ────────────────────────────── 2 · 交互通用（焦点/选区/滚动条）────────────────────────────── */
+*:focus-visible{
+  outline:2px solid rgba(31,122,108,.55)!important;
+  outline-offset:2px!important;
+}
+html.cssd-light ::selection{background:rgba(31,122,108,.18)!important;color:#07202E!important;}
+html:not(.cssd-light) ::selection{background:rgba(55,183,162,.3)!important;color:#fff!important;}
+html.cssd-light ::-webkit-scrollbar-track{background:#EFEAE0!important;}
+html.cssd-light ::-webkit-scrollbar-thumb{background:rgba(31,122,108,.3)!important;border-radius:3px!important;}
+html:not(.cssd-light) ::-webkit-scrollbar-track{background:#0A1322!important;}
+html:not(.cssd-light) ::-webkit-scrollbar-thumb{background:rgba(55,183,162,.24)!important;}
+
+/* ────────────────────────────── 3 · 导航 ────────────────────────────── */
+.nav{
+  backdrop-filter:blur(14px) saturate(150%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%)!important;
+}
+html.cssd-light .nav{
+  background:rgba(255,255,255,.86)!important;
+  border-bottom:1px solid rgba(10,42,67,.1)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.6),0 2px 14px rgba(10,42,67,.05)!important;
+}
+html.cssd-light .nav.sc{background:rgba(255,255,255,.97)!important;}
+html:not(.cssd-light) .nav{
+  background:rgba(8,14,26,.88)!important;
+  border-bottom:1px solid rgba(255,255,255,.07)!important;
+}
+/* 激活态：克制的青绿底线 */
+html.cssd-light .nb.on,
+html.cssd-light .ndd-t.on{
+  color:#0A2A43!important;
+  background:rgba(31,122,108,.08)!important;
+}
+/* 品牌名：浅色下用衬线墨蓝 + 实心（去掉全局 .bn 的渐变 text 描边特效）；
+   深色下保留原渐变效果，仅保证与 .bsb 配色一致。 */
+html.cssd-light .bn{
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:#0A2A43!important;
+  color:#0A2A43!important;
+}
+html.cssd-light .bsb{color:#6B7A8C!important;}
+html:not(.cssd-light) .bsb{color:#8FA1B6!important;}
+/* 下拉菜单统一白卡（浅色）/ 深浮层（深色） */
+html.cssd-light .ndd-p,
+html.cssd-light .route-history-tools{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  box-shadow:0 20px 50px rgba(10,42,67,.14)!important;
+  border-radius:14px!important;
+  padding:8px!important;
+}
+html.cssd-light .ndd-item{border-radius:10px!important;padding:9px 10px!important;}
+html.cssd-light .ndd-item:hover{background:#F4F0E6!important;}
+html.cssd-light .ndd-hd{color:#46596E!important;}
+html.cssd-light .ndd-item small{color:#7A8A9C!important;}
+html:not(.cssd-light) .ndd-p{border:1px solid rgba(255,255,255,.1)!important;}
+
+/* ────────────────────────────── 4 · 页面头带（Hero / Page Header）统一 ────────────────────────────── */
+/* 头带统一为墨蓝渐变（浅色）与深海军蓝（深色），正文区干净留白 */
+/* 仅首页 .hero 保留暗色墨蓝头带（这是品牌门面），其余 .ph 内页头带改为米色学术卡片 */
+html.cssd-light .hero{
+  background:var(--gh)!important;
+  color:#EAF1F6!important;
+}
+/* 内页头带：浅色主题用米色学术卡片（衬线墨蓝大标题 + 金/青小标题 + 灰副文） */
+html.cssd-light .ph{
+  background:linear-gradient(135deg,rgba(10,42,67,.02) 0%,rgba(31,122,108,.04) 100%)!important;
+  color:#475569!important;
+  border-bottom:1px solid rgba(10,42,67,.08)!important;
+}
+html.cssd-light .phi{
+  background:transparent!important;
+}
+html:not(.cssd-light) .hero,
+html:not(.cssd-light) .ph{
+  background:linear-gradient(160deg,#070E1E 0%,#0A1A31 45%,#081625 100%)!important;
+}
+/* 头带内的光球与噪点网格收敛：更安静 */
+.orb{opacity:.24!important;filter:blur(80px)!important;}
+html.cssd-light .orb{opacity:.2!important;}
+.grid-bg{opacity:.3!important;}
+html.cssd-light .grid-bg{opacity:.12!important;}
+/* 头带文字：首页仍用浅色大标题（暗底）；内页 .ph 用深色（浅底） */
+html.cssd-light .hero .h1,
+html.cssd-light #vw-home .h1{
+  color:#F7FAFC!important;
+  -webkit-text-fill-color:#F7FAFC!important;
+  text-shadow:0 2px 30px rgba(0,0,0,.18)!important;
+}
+html.cssd-light .phi h1{
+  color:#0A2A43!important;
+  -webkit-text-fill-color:#0A2A43!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  text-shadow:none!important;
+}
+html.cssd-light .hero .hs,
+html.cssd-light .hero .hd{
+  color:rgba(236,244,250,.78)!important;
+  -webkit-text-fill-color:rgba(236,244,250,.78)!important;
+}
+html.cssd-light .phi p{
+  color:#475569!important;
+  -webkit-text-fill-color:unset!important;
+}
+/* 头带渐变文字：青绿→金，去掉紫色第三色（更协调） */
+html.cssd-light .hero .h1 .hl{
+  background:linear-gradient(96deg,#6FE0C8 0%,#9CC9EC 52%,#E4C878 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+/* eyebrow 徽章适配墨蓝头带 */
+html.cssd-light .hero .ey,
+html.cssd-light .ph .ey{
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  color:#BFE7DB!important;
+}
+html.cssd-light .hero .ey .pd,
+html.cssd-light .ph .ey .pd{
+  background:#7FE0C9!important;
+  box-shadow:0 0 10px rgba(127,224,201,.8)!important;
+}
+/* 头带按钮：主按钮青绿金渐变，次按钮白描边 */
+html.cssd-light .hero .bp,
+html.cssd-light .phi .bp{
+  background:linear-gradient(92deg,#1F7A6C,#14476E)!important;
+  box-shadow:0 8px 24px rgba(20,71,110,.35)!important;
+  color:#fff!important;
+}
+html.cssd-light .hero .hb-btn,
+html.cssd-light .phi .hb-btn{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.34)!important;
+  color:#EFF6FA!important;
+}
+html.cssd-light .hero .hb-btn:hover,
+html.cssd-light .phi .hb-btn:hover{
+  background:rgba(255,255,255,.14)!important;
+  border-color:rgba(255,255,255,.55)!important;
+  color:#fff!important;
+}
+/* 深色头带：同语言微调 */
+html:not(.cssd-light) .hero .hb-btn{border-color:rgba(255,255,255,.16)!important;color:#DCE7F2!important;}
+/* 各专题页（学科/机构等）顶部横幅同样收进米白纸体系 */
+html.cssd-light #vw-disciplines > div > div:first-child,
+html.cssd-light #vw-hats > div > div:first-child,
+html.cssd-light #vw-projects > div > div:first-child,
+html.cssd-light #vw-journals > div > div:first-child,
+html.cssd-light #vw-ranking > div > div:first-child{
+  background:linear-gradient(150deg,#FFFFFF,#F4EFE5)!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  border-radius:18px!important;
+  box-shadow:0 2px 10px rgba(10,42,67,.04)!important;
+}
+
+/* ────────────────────────────── 5 · KPI 指标区 ────────────────────────────── */
+html.cssd-light .kn,
+html.cssd-light .kpi .kn{
+  background:linear-gradient(92deg,#0A2A43,#14476E)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  font-weight:900!important;
+}
+html.cssd-light .kpi .kl,
+html.cssd-light .kl{
+  color:#5A6C80!important;
+  -webkit-text-fill-color:#5A6C80!important;
+  letter-spacing:.08em!important;
+}
+html:not(.cssd-light) .kpi .kn{
+  background:linear-gradient(92deg,#6FE0C8,#8FC4EC)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+html:not(.cssd-light) .kpi .kl{color:#93A3B8!important;}
+
+/* ────────────────────────────── 6 · 分区与内容容器：统一节奏 ────────────────────────────── */
+.sec{
+  padding:clamp(56px,7.2vw,88px) 24px!important;
+}
+html.cssd-light .sec.alt{
+  background:linear-gradient(180deg,#F1ECE1,#F6F2EA)!important;
+}
+html:not(.cssd-light) .sec.alt{
+  background:rgba(255,255,255,.016)!important;
+}
+.inn,.ci,.phi,.fti,.inst-tabs{
+  max-width:1200px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+/* 内容网格留白：更大呼吸感 */
+.sg,.hg,.instg,.disc-grid,.pledge-grid,.cnki-topic-grid,.ov-grid,.cj-grid,.crs-grid{
+  gap:clamp(16px,1.8vw,22px)!important;
+}
+.sg{
+  grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important;
+}
+
+/* ────────────────────────────── 7 · 卡片家族：统一框架语言 ────────────────────────────── */
+html.cssd-light .sc2,html.cssd-light .dc,html.cssd-light .hc2,html.cssd-light .ic,
+html.cssd-light .crs-card,html.cssd-light .cnki-index-row,html.cssd-light .l3-disc-card,
+html.cssd-light .l3-inst-card,html.cssd-light .l3-hat-card,html.cssd-light .cj-card,
+html.cssd-light .sci-scard,html.cssd-light .dlab-scard,html.cssd-light .phd-card,
+html.cssd-light .sci-topic-card{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.09)!important;
+  border-radius:14px!important;
+  box-shadow:0 1px 3px rgba(10,42,67,.04),0 8px 24px rgba(10,42,67,.045)!important;
+}
+html.cssd-light .sc2:hover,html.cssd-light .dc:hover,html.cssd-light .hc2:hover,html.cssd-light .ic:hover,
+html.cssd-light .crs-card:hover,html.cssd-light .cnki-index-row:hover,html.cssd-light .l3-disc-card:hover{
+  border-color:rgba(31,122,108,.34)!important;
+  box-shadow:0 12px 32px rgba(10,42,67,.1)!important;
+  transform:translateY(-2px)!important;
+}
+/* 卡片顶部 hover 渐变条收敛成单一青绿（去掉多色条纹） */
+html.cssd-light .sc2::before,
+html.cssd-light .dc::before,
+html.cssd-light .hc2::before,
+html.cssd-light .ic::before{
+  background:linear-gradient(90deg,#1F7A6C,#14476E)!important;
+}
+/* 卡片内文字层级（浅色） */
+html.cssd-light .sc2 .cn,
+html.cssd-light .dcb h3,
+html.cssd-light .hc2 h3,
+html.cssd-light .ic h3,
+html.cssd-light .crs-card-name,
+html.cssd-light .cnki-row-title,
+html.cssd-light .l3-disc-name{
+  color:#0A2A43!important;
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+  font-weight:700!important;
+}
+html.cssd-light .sc2 .cins,
+html.cssd-light .sc2 .cen,
+html.cssd-light .sc2 .sc-meta,
+html.cssd-light .dc .sed,
+html.cssd-light .hc2 small,
+html.cssd-light .ic small,
+html.cssd-light .crs-card-sch,
+html.cssd-light .crs-card-meta,
+html.cssd-light .crs-foot,
+html.cssd-light .cnki-row-desc{
+  color:#5A6C80!important;
+}
+/* 头像统一：墨蓝块 + 米金字（学术气质） */
+html.cssd-light .sc2 .av,
+html.cssd-light .sav,
+html.cssd-light .sd-mini-av{
+  background:linear-gradient(145deg,#0A2A43,#14476E)!important;
+  color:#E4C878!important;
+  border:none!important;
+  border-radius:12px!important;
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+  font-weight:700!important;
+  box-shadow:0 4px 14px rgba(10,42,67,.22)!important;
+}
+html:not(.cssd-light) .sc2 .av,
+html:not(.cssd-light) .sav{
+  background:linear-gradient(145deg,#0E3A5E,#15566E)!important;
+  color:#BFE7DB!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:12px!important;
+}
+/* 标签统一：薄荷青胶囊（学科）& 淡金（荣誉）& 中性灰（来源） */
+html.cssd-light .tag,
+html.cssd-light .l3-badge,
+html.cssd-light .cb985,
+html.cssd-light .cb211{
+  border-radius:999px!important;
+  font-weight:600!important;
+  border:1px solid rgba(31,122,108,.16)!important;
+  background:rgba(31,122,108,.07)!important;
+  color:#155E52!important;
+}
+html.cssd-light .tag.t-hat,
+html.cssd-light .tag.t-honor{
+  background:rgba(200,162,75,.12)!important;
+  border-color:rgba(200,162,75,.3)!important;
+  color:#8A6D1F!important;
+}
+html.cssd-light .tag.t-src{
+  background:rgba(10,42,67,.05)!important;
+  border-color:rgba(10,42,67,.1)!important;
+  color:#5F7083!important;
+}
+
+/* ────────────────────────────── 8 · 控件：筛选/按钮/输入 统一高度与字距 ────────────────────────────── */
+.ctlb .chip,.ctlb button,.cf .chip,.cf button,
+.l1-tab,.view-btn,.sci-btn,.dlab-btn,.dp-tab,.rbadge,.cmp-btn{
+  font-size:.79rem!important;
+  border-radius:9px!important;
+}
+/* 未着色 chip：中性白底；on 态：青绿 */
+html.cssd-light .chip:not([style*="color"]),
+html.cssd-light .ctlb button:not(.on),
+html.cssd-light .cf .view-btn:not(.on){
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.16)!important;
+  color:#3E5468!important;
+}
+html.cssd-light .chip:not([style*="color"]):hover,
+html.cssd-light .ctlb button:not(.on):hover{
+  border-color:rgba(31,122,108,.42)!important;
+  color:#155E52!important;
+  background:#FBF8F1!important;
+}
+html.cssd-light .chip.on:not([style*="color"]),
+html.cssd-light .ctlb button.on,
+html.cssd-light .view-btn.on{
+  background:rgba(31,122,108,.1)!important;
+  border:1px solid rgba(31,122,108,.34)!important;
+  color:#0F5B4F!important;
+  font-weight:700!important;
+}
+html:not(.cssd-light) .chip.on:not([style*="color"]),
+html:not(.cssd-light) .ctlb button.on{
+  background:rgba(55,183,162,.14)!important;
+  border-color:rgba(55,183,162,.45)!important;
+  color:#8FE8D3!important;
+}
+/* 输入与选择框 */
+html.cssd-light .ctlb input[type="search"],
+html.cssd-light .ctlb input[type="text"],
+html.cssd-light .ctlb select,
+html.cssd-light .ctlb .filter-select,
+html.cssd-light .cf select,
+html.cssd-light .fi,html.cssd-light .fsel{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.16)!important;
+  color:#243B4E!important;
+  border-radius:10px!important;
+}
+html.cssd-light .ctlb input:focus,
+html.cssd-light .ctlb select:focus,
+html.cssd-light .fi:focus{
+  border-color:rgba(31,122,108,.5)!important;
+  box-shadow:0 0 0 3px rgba(31,122,108,.13)!important;
+  outline:none!important;
+}
+/* 次级按钮 .bs2（浅色） */
+html.cssd-light .bs2{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.18)!important;
+  color:#0A2A43!important;
+}
+html.cssd-light .bs2:hover{
+  border-color:#1F7A6C!important;
+  color:#155E52!important;
+  background:#FBF8F1!important;
+}
+
+/* ────────────────────────────── 9 · 学者页控制栏 / 结果条 / 表格 ────────────────────────────── */
+html.cssd-light .ctlb{
+  background:rgba(251,248,241,.96)!important;
+  border-bottom:1px solid rgba(10,42,67,.1)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(10,42,67,.05)!important;
+}
+html.cssd-light .ctlb.slim{background:rgba(251,248,241,.98)!important;}
+html.cssd-light .ri,.html.cssd-light .ri span,.html.cssd-light .ri b{color:#46596E!important;}
+html.cssd-light .ri b{color:#155E52!important;}
+html:not(.cssd-light) .ri b{color:#6FE0C8!important;}
+/* 学者表格（浅色）：暖白表头 + 墨蓝正文 + 分隔细线 */
+html.cssd-light .scholar-table{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+  box-shadow:0 8px 24px rgba(10,42,67,.05)!important;
+}
+html.cssd-light .scholar-table thead th{
+  background:#F2EDE2!important;
+  color:#243B4E!important;
+  border-bottom:2px solid rgba(10,42,67,.12)!important;
+  font-weight:700!important;
+  letter-spacing:.02em!important;
+}
+html.cssd-light .scholar-table td{
+  color:#33415C!important;
+  border-bottom:1px solid rgba(10,42,67,.06)!important;
+}
+html.cssd-light .scholar-table tbody tr:hover td{background:rgba(31,122,108,.05)!important;}
+html.cssd-light .scholar-table td[style*="color:#2E9A89"],
+html.cssd-light .scholar-table td[style*="color: #2E9A89"],
+html.cssd-light .scholar-table td[style*="color:#1F7A6C"]{color:#0F5B4F!important;}
+/* 层级表（.tlst 学科总览）行 */
+html.cssd-light .tlst .tr3{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  border-radius:12px!important;
+}
+html.cssd-light .tlst .tr3:hover{
+  background:#FBF8F1!important;
+  border-color:rgba(31,122,108,.3)!important;
+}
+html.cssd-light .tlst .tdn{color:#0A2A43!important;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;}
+html.cssd-light .tlst .trk,.html.cssd-light .tlst .tc{color:#5F7083!important;}
+
+/* ────────────────────────────── 10 · 弹窗 / 全局搜索 / 目录面板 ────────────────────────────── */
+html.cssd-light .mo{
+  border-radius:18px!important;
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  box-shadow:0 30px 80px rgba(10,42,67,.2),0 0 0 1px rgba(10,42,67,.03)!important;
+}
+html.cssd-light .mo .mh{
+  background:linear-gradient(120deg,#0A2A43,#14476E)!important;
+  color:#F2F6F9!important;
+}
+html.cssd-light .mo .mh .mcl{color:rgba(255,255,255,.85)!important;}
+html.cssd-light .mo .ml{color:#5F7083!important;}
+html.cssd-light .mo .mlb,.html.cssd-light .mo .mib{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.16)!important;
+  color:#33415C!important;
+  border-radius:10px!important;
+}
+html.cssd-light .mo .mlb:hover,.html.cssd-light .mo .mib:hover{
+  border-color:#1F7A6C!important;
+  color:#155E52!important;
+  background:#FBF8F1!important;
+}
+html.cssd-light #globalSearchBox{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.12)!important;
+  box-shadow:0 30px 70px rgba(10,42,67,.22)!important;
+}
+/* 首页资源总目录面板：白纸 + 柔和分区线 */
+html.cssd-light .cnki-dir-shell{
+  background:linear-gradient(180deg,#FFFFFF,#F6F2EA)!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  box-shadow:0 20px 50px rgba(10,42,67,.09)!important;
+}
+html.cssd-light .cnki-col-title{color:#8A6D1F!important;letter-spacing:.18em!important;font-weight:700!important;}
+html.cssd-light .cnki-row-code{
+  background:rgba(31,122,108,.09)!important;
+  color:#0F5B4F!important;
+  border-radius:8px!important;
+  font-family:'DM Mono',monospace!important;
+  font-weight:700!important;
+}
+html.cssd-light .cnki-topic-grid button{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  color:#33415C!important;
+  border-radius:12px!important;
+}
+html.cssd-light .cnki-topic-grid b{color:#0A2A43!important;}
+html.cssd-light .cnki-topic-grid span{color:#5F7083!important;}
+html.cssd-light .cnki-topic-grid button:hover{
+  border-color:rgba(31,122,108,.38)!important;
+  box-shadow:0 8px 20px rgba(10,42,67,.08)!important;
+}
+html.cssd-light .cnki-meta-strip{
+  background:rgba(10,42,67,.035)!important;
+  border:1px solid rgba(10,42,67,.07)!important;
+  border-radius:12px!important;
+}
+
+/* ────────────────────────────── 11 · 承诺区 / 页脚 / 徽章 ────────────────────────────── */
+html.cssd-light .pledge-section{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.09)!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 30px rgba(10,42,67,.05)!important;
+}
+html.cssd-light .pledge-hdr-title{color:#0A2A43!important;}
+html.cssd-light .pledge-hdr-sub{color:#5F7083!important;}
+html.cssd-light .pledge-item{border-radius:12px!important;}
+html.cssd-light .pledge-text b{color:#0A2A43!important;}
+html.cssd-light .pledge-text{color:#46596E!important;}
+html.cssd-light .qbadge{
+  background:#F4F0E6!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  color:#3E5468!important;
+  border-radius:999px!important;
+}
+/* 页脚统一为墨蓝带（学术出版物式落款） */
+html.cssd-light .ft{
+  background:linear-gradient(160deg,#0A2A43,#0E3A5E)!important;
+  border-top:none!important;
+  color:rgba(236,244,250,.85)!important;
+}
+html.cssd-light .ft .ftn,.html.cssd-light .ft .ft-compliance button,
+html.cssd-light .ft .ft-compliance span,.html.cssd-light .ft div[style]{
+  color:rgba(236,244,250,.8)!important;
+}
+html.cssd-light .ft .ft-sep{color:rgba(255,255,255,.25)!important;}
+html:not(.cssd-light) .ft{border-top:1px solid rgba(255,255,255,.07)!important;}
+
+/* ────────────────────────────── 12 · 深色主题额外协调 ────────────────────────────── */
+html:not(.cssd-light) .kpis{
+  background:linear-gradient(180deg,rgba(16,26,44,.92),rgba(12,21,38,.96))!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+}
+html:not(.cssd-light) .sc2{
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.028))!important;
+  border-color:rgba(255,255,255,.08)!important;
+}
+html:not(.cssd-light) .sc2:hover{border-color:rgba(55,183,162,.3)!important;}
+html:not(.cssd-light) .h1 .hl{
+  background:linear-gradient(94deg,#37B7A2,#5AA3D6 55%,#D8B45E)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+html:not(.cssd-light) .set{color:#E9F1FA!important;}
+
+/* ────────────────────────────── 13 · 浅色主题残留清扫（内联硬编码修正） ────────────────────────────── */
+/* 13.1 正文区白透明分隔线 → 墨蓝细线（不触碰墨蓝头带） */
+html.cssd-light .sec [style*="border-bottom:1px solid rgba(255,255,255"],
+html.cssd-light .sec [style*="border-top:1px solid rgba(255,255,255"]{
+  border-bottom-color:rgba(10,42,67,.1)!important;
+  border-top-color:rgba(10,42,67,.1)!important;
+}
+html.cssd-light .sec [style*="border:1px solid rgba(255,255,255"]{
+  border-color:rgba(10,42,67,.1)!important;
+}
+/* 13.2 半透明青绿标注 → 实色墨绿（浅底可读） */
+html.cssd-light .sec span[style*="color:rgba(46,154,137,.5)"]{color:#1F7A6C!important;}
+html.cssd-light .sec [style*="color:rgba(46,154,137"]{color:#155E52!important;}
+/* 13.3 精选学者条（首页）半透明描边按钮 → 白底实描边 */
+html.cssd-light .sec [style*="border:1px solid rgba(46,154,137,.25)"],
+html.cssd-light .sec [style*="border:1px solid rgba(200,162,75,.25)"],
+html.cssd-light .sec [style*="border:1px solid rgba(244,63,94,.25)"],
+html.cssd-light .sec [style*="border:1px solid rgba(44,110,158,.25)"],
+html.cssd-light .sec [style*="border:1px solid rgba(44,110,158,.25)"],
+html.cssd-light .sec [style*="border:1px solid rgba(101,163,13,.25)"]{
+  background:#FFFFFF!important;
+}
+html.cssd-light .sec button[style*="color:#2E9A89"]{color:#0F5B4F!important;}
+html.cssd-light .sec button[style*="color:#C8A24B"]{color:#8A6D1F!important;}
+html.cssd-light .sec button[style*="color:#A23B4E"]{color:#8A3A48!important;}
+html.cssd-light .sec button[style*="color:#2C6E9E"]{color:#6D3FD6!important;}
+html.cssd-light .sec button[style*="color:#2C6E9E"]{color:#6D3FD6!important;}
+html.cssd-light .sec button[style*="color:#84cc16"]{color:#55801E!important;}
+html.cssd-light .sec button[style*="color:#f59e0b"]{color:#9A6A15!important;}
+html.cssd-light .sec button[style*="color:#2C6E9E"]{color:#4F46C8!important;}
+/* 13.4 冷灰白面 → 暖纸面 */
+html.cssd-light .scholar-table thead th{background:#F5F7FA!important;color:#0A2A43!important;}
+html.cssd-light .tlst .tbw{background:#F2EDE2!important;}
+/* 13.5 剩余暗色实底文字 → 墨蓝 */
+html.cssd-light #vw-home [style*="color:#1e293b"]{color:#243B4E!important;}
+html.cssd-light [style*="color:#0f172a"]{color:#0A2A43!important;}
+html.cssd-light .ft [style*="color:#1e293b"]{color:rgba(236,244,250,.75)!important;}
+
+/* ────────────────────────────── 14 · 响应式微调 ────────────────────────────── */
+@media(max-width:900px){
+  .sec{padding:52px 16px!important;}
+  .orb{opacity:.2!important;}
+  .grid-bg{opacity:.2!important;}
+}
+@media(max-width:640px){
+  .sec{padding:44px 14px!important;}
+  .hero{padding:96px 14px 48px!important;}
+  .kpis{gap:10px!important;}
+  .sg{grid-template-columns:1fr!important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb,.grid-bg,.pd,.sc2::before,.dc::before,.hc2::before,.ic::before{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto!important;}
+}

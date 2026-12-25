@@ -1,0 +1,314 @@
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CSSD v4.6-87 · 专家评审定稿层（Design System Final v1）
+   来源：五人评审团裁决（色彩/布局/排版/美术/无障碍）
+   1) 弃枣红头带 → 回归墨蓝体系头带，金仅作细封边与荣誉点缀
+   2) Hero 降载：放弃 100vh，KPI 移出 Hero 作贴头带"统计条"
+   3) 令牌收敛（文字灰阶/边框/弱色）+ 残留清扫
+   4) 字体：正文中文字栈修正、小字下限、聚焦环/链接可读性
+   5) 容器与节奏统一（1200px / 区块 / 网格）
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 0 · 主题令牌收敛 ─────────────────────────────────────────── */
+html.cssd-light,
+html.cssd-light body,
+html.cssd-light body.cssd-v46-40{
+  --ink:#F6F2EA; --ink2:#FFFFFF; --sur:#FFFFFF; --sur2:#EFE9DC;
+  --bdr:rgba(10,42,67,.12); --bdr2:rgba(10,42,67,.22);
+  --tx:#0A2A43; --mu:#46596E; --mu2:#53657A; --mu3:#6B7B8C;
+  --cyan:#1F7A6C; --blue:#14476E; --gold:#C8A24B;
+  --gh:linear-gradient(150deg,#0B2B46 0%,#10395C 46%,#0C2D4B 100%);
+}
+html:not(.cssd-light),
+html:not(.cssd-light) body,
+html:not(.cssd-light) body.cssd-v46-40{
+  --ink:#0A1322; --ink2:#0E1A2C; --sur:rgba(255,255,255,.045); --sur2:rgba(255,255,255,.075);
+  --bdr:rgba(255,255,255,.1); --bdr2:rgba(255,255,255,.18);
+  --tx:#E9F1FA; --mu:#A6B4C6; --mu2:#93A3B8; --mu3:#8494A9;
+  --cyan:#37B7A2; --blue:#3F7FB6; --gold:#D8B45E;
+  --gh:linear-gradient(160deg,#0A1424 0%,#122A45 48%,#0C2138 100%);
+}
+
+/* ── 1 · 字体：中文正文栈修正 + 小字下限 + mono 中文回退 ─────────── */
+body{
+  font-family:'Inter','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif!important;
+}
+/* 含中文的等宽元素补 CJK 回退，避免落系统宋体 */
+.ey,.bsb,.hs,.kl,.rbadge,.sey,.cnki-row-code,.cnki-col-title,.cnki-dir-update{
+  font-family:'DM Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',monospace!important;
+}
+/* 小字下限 ≥12px */
+.tag,.l3-badge,.cb985,.cb211,.chip,.view-btn,.afchip,.rbadge{
+  font-size:.78rem!important;
+}
+.ey,.kl,.bsb,.ctb,.cnki-row-code,.cnki-meta-strip span{font-size:.72rem!important;}
+.sey{font-size:.72rem!important;letter-spacing:.2em!important;}
+/* 标题字重收敛 */
+.set{font-weight:800!important;}
+.cn,.phi h1,#vw-home .h1{font-weight:800!important;}
+
+/* ── 2 · 头带：墨蓝体系 + 细金封边 + 米白标题（不再 100vh）────── */
+html.cssd-light .hero,
+html.cssd-light .ph{
+  background:var(--gh)!important;
+  border-bottom:2px solid rgba(200,162,75,.5)!important;
+}
+html:not(.cssd-light) .hero,
+html:not(.cssd-light) .ph{
+  background:var(--gh)!important;
+  border-bottom:1px solid rgba(216,180,94,.55)!important;
+}
+/* 头带降噪：弱化光斑与网格 */
+.orb{opacity:.14!important;}
+html.cssd-light .orb{opacity:.12!important;}
+.grid-bg{opacity:.18!important;}
+html.cssd-light .grid-bg{opacity:.1!important;}
+/* 大标题：米白 + 轻微金点缀（单一处渐变即可） */
+html.cssd-light .hero .h1,
+html.cssd-light #vw-home .h1,
+html.cssd-light .phi h1{
+  color:#FBF6EA!important;-webkit-text-fill-color:#FBF6EA!important;
+  text-shadow:0 2px 26px rgba(0,0,0,.22)!important;
+}
+html.cssd-light .hero .h1 .hl{
+  background:linear-gradient(96deg,#D8B45E 0%,#E9CF8B 60%,#F3E4B4 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+}
+html.cssd-light .hero .hs,
+html.cssd-light .hero .hd,
+html.cssd-light .phi p{
+  color:rgba(248,244,236,.85)!important;-webkit-text-fill-color:rgba(248,244,236,.85)!important;
+}
+html:not(.cssd-light) .hero .h1,
+html:not(.cssd-light) #vw-home .h1,
+html:not(.cssd-light) .phi h1{
+  color:#F6F0E4!important;-webkit-text-fill-color:#F6F0E4!important;
+}
+html:not(.cssd-light) .hero .h1 .hl{
+  background:linear-gradient(96deg,#D8B45E,#EFD9A0 60%,#F7EBC7)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+}
+html:not(.cssd-light) .hero .hs,
+html:not(.cssd-light) .hero .hd,
+html:not(.cssd-light) .phi p{
+  color:rgba(236,242,248,.82)!important;-webkit-text-fill-color:rgba(236,242,248,.82)!important;
+}
+/* 眉标：低存在感白胶囊 */
+html.cssd-light .hero .ey,
+html.cssd-light .ph .ey{
+  background:rgba(255,255,255,.07)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  color:rgba(250,246,238,.9)!important;
+}
+html.cssd-light .hero .ey .pd,
+html.cssd-light .ph .ey .pd{background:#D8B45E!important;}
+html:not(.cssd-light) .hero .ey,
+html:not(.cssd-light) .ph .ey{
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  color:rgba(230,236,244,.85)!important;
+}
+/* 头带按钮：主=青绿→墨蓝 渐变；次=白描边（去掉金底） */
+html.cssd-light .hero .bp,
+html.cssd-light .phi .bp{
+  background:linear-gradient(92deg,#1F7A6C,#14476E)!important;
+  color:#fff!important;
+  border:none!important;
+  box-shadow:0 10px 26px rgba(10,42,67,.35)!important;
+}
+html.cssd-light .hero .hb-btn,
+html.cssd-light .phi .hb-btn{
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.32)!important;
+  color:#F7F3EA!important;
+}
+html.cssd-light .hero .hb-btn:hover,
+html.cssd-light .phi .hb-btn:hover{
+  background:rgba(255,255,255,.13)!important;
+  border-color:rgba(255,255,255,.55)!important;
+}
+html:not(.cssd-light) .hero .bp,
+html:not(.cssd-light) .phi .bp{
+  background:linear-gradient(92deg,#1F7A6C,#14476E)!important;
+  color:#fff!important;
+  border:none!important;
+}
+html:not(.cssd-light) .hero .hb-btn,
+html:not(.cssd-light) .phi .hb-btn{
+  background:rgba(255,255,255,.04)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:#DCE7F2!important;
+}
+/* 页脚取消墨蓝大色带 vs 头带的"三段色"，浅色回纸面收细线 */
+html.cssd-light .ft{
+  background:#F1EBDF!important;
+  border-top:1px solid rgba(10,42,67,.1)!important;
+  color:var(--tx)!important;
+}
+html.cssd-light .ft .ftn,html.cssd-light .ft .ft-compliance button,
+html.cssd-light .ft .ft-compliance span,html.cssd-light .ft div[style]{
+  color:#42576C!important;
+}
+html.cssd-light .ft .ft-sep{color:rgba(10,42,67,.25)!important;}
+
+/* ── 3 · KPI 统计条（已由脚本移动到头带下方） ──────────────────── */
+html.cssd-light #vw-home .kpis.hstrip,
+html.cssd-light #kpis.hstrip{
+  position:relative!important;z-index:2!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;
+  justify-content:center!important;
+  gap:0!important;
+  max-width:1160px!important;
+  margin:-64px auto 0!important;
+  padding:6px 10px!important;
+  background:rgba(255,255,255,.98)!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  border-radius:18px!important;
+  box-shadow:0 18px 44px rgba(10,42,67,.14)!important;
+  width:auto!important;
+}
+html.cssd-light #kpis.hstrip .kpi{
+  flex:1 1 150px!important;min-width:126px!important;
+  padding:10px 16px 8px!important;
+  background:transparent!important;border:none!important;box-shadow:none!important;
+}
+html.cssd-light #kpis.hstrip .kpi + .kpi{
+  border-left:1px solid rgba(10,42,67,.1)!important;
+}
+html.cssd-light #kpis.hstrip .kpi + .kpi::before{display:none!important;}
+html.cssd-light #kpis.hstrip .kn{
+  font-size:clamp(1.4rem,2.6vw,1.9rem)!important;
+  font-weight:900!important;
+}
+html.cssd-light #kpis.hstrip .kl{
+  font-size:.68rem!important;letter-spacing:.06em!important;
+}
+html:not(.cssd-light) #vw-home .kpis.hstrip,
+html:not(.cssd-light) #kpis.hstrip{
+  position:relative!important;z-index:2!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;
+  justify-content:center!important;
+  gap:0!important;
+  max-width:1160px!important;
+  margin:-60px auto 0!important;
+  padding:6px 10px!important;
+  background:linear-gradient(180deg,rgba(22,34,54,.96),rgba(14,24,40,.98))!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:18px!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.4)!important;
+  width:auto!important;
+}
+html:not(.cssd-light) #kpis.hstrip .kpi{
+  flex:1 1 150px!important;min-width:126px!important;
+  padding:10px 16px 8px!important;
+  background:transparent!important;border:none!important;box-shadow:none!important;
+}
+html:not(.cssd-light) #kpis.hstrip .kpi + .kpi{border-left:1px solid rgba(255,255,255,.12)!important;}
+html:not(.cssd-light) #kpis.hstrip .kpi + .kpi::before{display:none!important;}
+html:not(.cssd-light) #kpis.hstrip .kl{font-size:.68rem!important;color:#93A3B8!important;}
+
+/* ── 4 · 布局节奏：容器/区块/标题组/网格 ──────────────────────── */
+.inn,.ci,.phi,.fti,.inst-tabs{
+  max-width:1200px!important;margin-left:auto!important;margin-right:auto!important;
+}
+.sec{padding:clamp(56px,7vw,88px) 24px!important;}
+html.cssd-light .sec.alt{background:linear-gradient(180deg,#F1EBDF,#F6F2EA)!important;}
+/* 标题组留白统一 */
+.sec .set{margin-bottom:12px!important;}
+.sec .sed{margin-bottom:6px!important;}
+.sec > .inn > .sey,
+.sec > .inn > div > .sey{margin-bottom:4px!important;}
+/* 网格统一：主卡 min320/gap20，次级 240 */
+.sg,.hg,.instg,.disc-grid,.pledge-grid,.ov-grid,.cj-grid,.crs-grid,.cnki-topic-grid{
+  gap:20px!important;
+}
+.sg{
+  grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))!important;
+}
+
+/* ── 5 · 导航/筛选栏：高度同步（统一 64px，sticky 对齐） ───────── */
+body.cssd-v46-40 .nav,body.cssd-v46-41 .nav,body.cssd-v46-42 .nav,
+body.cssd-v46-43 .nav,body.cssd-v46-44 .nav,body.cssd-v46-45 .nav,
+body.cssd-v46-46 .nav,body.cssd-v46-47 .nav,body.cssd-v46-48 .nav,
+body.cssd-v46-49 .nav,body.cssd-v46-50 .nav,body.cssd-v46-53 .nav,
+html .nav,.nav{
+  height:64px!important;padding-top:0!important;padding-bottom:0!important;
+}
+html body .ctlb,
+html body .ctlb.slim,
+.ctlb{top:64px!important;}
+
+/* ── 6 · 可访问性：实色聚焦环 / 链接线索 / 选区 / 占位 ─────────── */
+html.cssd-light *:focus-visible{outline:2px solid #0F5B4F!important;outline-offset:2px!important;}
+html:not(.cssd-light) *:focus-visible{outline:2px solid #6FE0C8!important;outline-offset:2px!important;}
+.plnk,.sn-link{
+  text-decoration:underline!important;
+  text-decoration-color:rgba(31,122,108,.35)!important;
+  text-underline-offset:3px!important;
+}
+html.cssd-light ::selection{background:rgba(31,122,108,.18)!important;color:#07202E!important;}
+html:not(.cssd-light) ::selection{background:rgba(55,183,162,.32)!important;color:#fff!important;}
+html.cssd-light ::placeholder{color:#53657A!important;opacity:.8!important;}
+html:not(.cssd-light) ::placeholder{color:#8494A9!important;opacity:.8!important;}
+
+/* ── 7 · 残留清扫（浅色） ─────────────────────────────────────── */
+/* 导航下拉里残留的紫链接 */
+html.cssd-light .ndd-ft button[style*="color:#2C6E9E"],
+html.cssd-light .ndd-ft button[style*="color:#2C6E9E"]{
+  color:#14476E!important;background:rgba(20,71,110,.05)!important;
+}
+/* 荣誉语义一色化归金：去除徽章条上的玫红/紫残留观感由细色保留 */
+html.cssd-light .sec button[style*="color:#2E9A89"]{color:#0F5B4F!important;}
+html.cssd-light .sec button[style*="color:#C8A24B"]{color:#8A6D1F!important;}
+html.cssd-light .sec button[style*="color:#A23B4E"]{color:#8A3A48!important;}
+html.cssd-light .sec button[style*="color:#2C6E9E"],
+html.cssd-light .sec button[style*="color:#2C6E9E"]{color:#14476E!important;}
+html.cssd-light .sec button[style*="color:#84cc16"]{color:#557A20!important;}
+html.cssd-light .sec button[style*="color:#f59e0b"]{color:#8A6D1F!important;}
+html.cssd-light .sec button[style*="color:#2C6E9E"]{color:#14476E!important;}
+html.cssd-light .sec span[style*="color:rgba(46,154,137,.5)"]{color:#1F7A6C!important;}
+/* 正文区白透明分隔线 → 墨蓝细线 */
+html.cssd-light .sec [style*="border-bottom:1px solid rgba(255,255,255"],
+html.cssd-light .sec [style*="border-top:1px solid rgba(255,255,255"]{
+  border-bottom-color:rgba(10,42,67,.1)!important;
+  border-top-color:rgba(10,42,67,.1)!important;
+}
+
+/* ── 8 · 响应式补充 ───────────────────────────────────────────── */
+@media(max-width:1024px){
+  .sec{padding:52px 20px!important;}
+  html.cssd-light #kpis.hstrip,html:not(.cssd-light) #kpis.hstrip{margin-top:-52px!important;}
+}
+@media(max-width:768px){
+  .sg{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))!important;}
+  .hero{padding:84px 16px 46px!important;}
+  .hb .hb-btn{flex:1 1 44%!important;min-width:0!important;}
+  html.cssd-light #kpis.hstrip,html:not(.cssd-light) #kpis.hstrip{
+    margin:-40px auto 0!important;border-radius:14px!important;
+  }
+  html.cssd-light #kpis.hstrip .kpi,html:not(.cssd-light) #kpis.hstrip .kpi{
+    flex:1 1 40%!important;min-width:120px!important;
+  }
+}
+@media(max-width:640px){
+  .sec{padding:42px 14px!important;}
+  .sg{grid-template-columns:1fr!important;}
+  .hb{flex-direction:column!important;align-items:stretch!important;}
+  .hb .bp,.hb .hb-btn{width:100%!important;justify-content:center!important;}
+  html.cssd-light #kpis.hstrip,html:not(.cssd-light) #kpis.hstrip{
+    margin:-34px auto 0!important;padding:4px 6px!important;
+  }
+  html.cssd-light #kpis.hstrip .kpi,html:not(.cssd-light) #kpis.hstrip .kpi{
+    flex:1 1 100%!important;max-width:none!important;border-left:none!important;
+    border-bottom:1px solid rgba(10,42,67,.08)!important;
+  }
+  html.cssd-light #kpis.hstrip .kpi:last-child,html:not(.cssd-light) #kpis.hstrip .kpi:last-child{border-bottom:none!important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb,.grid-bg,.pd,.ey .pd{animation:none!important;transition:none!important;}
+  html{scroll-behavior:auto!important;}
+}

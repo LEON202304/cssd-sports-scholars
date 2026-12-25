@@ -1,0 +1,606 @@
+
+/* ═══════════════════════════════════════════════════════════════════════
+   学者目录 · 筛选栏与卡片规范化
+   目标：统一 chip/输入框/标签的字体、颜色、尺寸与对齐，使界面更整洁
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 0 · 控制栏整体：更柔和的浅色背景与内边距 ── */
+html.cssd-light #vw-scholars .ctlb{
+  background:rgba(251,248,241,.96) !important;
+  border-bottom:1px solid rgba(10,42,67,.1) !important;
+  box-shadow:0 6px 18px rgba(10,42,67,.05) !important;
+  padding:16px 24px 14px !important;
+}
+html.cssd-light #vw-scholars .ci{
+  max-width:1280px !important;
+}
+
+/* ── 1 · 行间距规范 ── */
+html.cssd-light #vw-scholars .cr1,
+html.cssd-light #vw-scholars .cr2,
+html.cssd-light #vw-scholars .cr3,
+html.cssd-light #vw-scholars .cr4{
+  gap:8px 10px !important;
+  align-items:center !important;
+}
+html.cssd-light #vw-scholars .cr1{margin-bottom:12px !important;}
+html.cssd-light #vw-scholars .cr2{margin-bottom:10px !important;}
+html.cssd-light #vw-scholars .cr3{margin-bottom:0 !important;}
+html.cssd-light #vw-scholars .cr4{
+  padding-top:10px !important;
+  border-top:1px solid rgba(10,42,67,.08) !important;
+  margin-top:10px !important;
+}
+
+/* ── 2 · 行标签：统一字体、右对齐、固定宽度 ── */
+html.cssd-light #vw-scholars .cr2 > span:not(.chip):not(.cdiv),
+html.cssd-light #vw-scholars .cr3 > span:not(.chip):not(.cdiv){
+  font-family:inherit !important;
+  font-size:.68rem !important;
+  font-weight:700 !important;
+  color:#5A6575 !important;
+  letter-spacing:.04em !important;
+  min-width:56px !important;
+  text-align:right !important;
+  margin-right:4px !important;
+  padding:0 2px !important;
+  align-self:center !important;
+  flex-shrink:0 !important;
+}
+/* 特殊：四大学科 label 稍宽 */
+html.cssd-light #vw-scholars .cr2:first-of-type > span:not(.chip):not(.cdiv){
+  min-width:66px !important;
+}
+
+/* ── 3 · 输入框与下拉框：统一高度和圆角 ── */
+html.cssd-light #vw-scholars .fi,
+html.cssd-light #vw-scholars .fsel,
+html.cssd-light #vw-scholars select.fsel{
+  height:34px !important;
+  min-height:34px !important;
+  padding:0 12px !important;
+  border-radius:8px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.14) !important;
+  color:#243B4E !important;
+  font-size:.82rem !important;
+  font-family:inherit !important;
+  box-sizing:border-box !important;
+}
+html.cssd-light #vw-scholars .fi{
+  padding-left:33px !important;
+  padding-right:58px !important;
+}
+html.cssd-light #vw-scholars .fi::placeholder{
+  color:#94A3B8 !important;
+}
+html.cssd-light #vw-scholars .fi:focus,
+html.cssd-light #vw-scholars .fsel:focus{
+  border-color:rgba(31,122,108,.5) !important;
+  box-shadow:0 0 0 3px rgba(31,122,108,.1) !important;
+}
+
+/* 搜索按钮 */
+html.cssd-light #vw-scholars #qsrch-btn{
+  height:26px !important;
+  padding:0 12px !important;
+  border-radius:6px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  background:rgba(31,122,108,.1) !important;
+  border:1px solid rgba(31,122,108,.32) !important;
+  color:#155E52 !important;
+  font-size:.74rem !important;
+  font-weight:600 !important;
+}
+html.cssd-light #vw-scholars #qsrch-btn:hover{
+  background:rgba(31,122,108,.18) !important;
+  border-color:rgba(31,122,108,.5) !important;
+}
+
+/* 搜索图标 */
+html.cssd-light #vw-scholars .si{
+  color:#7A8494 !important;
+  font-size:.82rem !important;
+}
+
+/* ── 4 · 筛选 chip：统一尺寸、字体、颜色、对齐 ── */
+html.cssd-light #vw-scholars .chip{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  height:28px !important;
+  min-height:28px !important;
+  padding:0 12px !important;
+  border-radius:999px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.14) !important;
+  color:#33415C !important;
+  font-size:.75rem !important;
+  font-weight:600 !important;
+  font-family:inherit !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+  transition:all .15s ease !important;
+}
+html.cssd-light #vw-scholars .chip:hover{
+  background:rgba(31,122,108,.06) !important;
+  border-color:rgba(31,122,108,.32) !important;
+  color:#155E52 !important;
+}
+html.cssd-light #vw-scholars .chip.on{
+  background:rgba(31,122,108,.1) !important;
+  border-color:rgba(31,122,108,.32) !important;
+  color:#155E52 !important;
+}
+
+/* 帽子 chip */
+html.cssd-light #vw-scholars .chip.hat:hover,
+html.cssd-light #vw-scholars .chip.hat.on{
+  background:rgba(200,162,75,.1) !important;
+  border-color:rgba(200,162,75,.35) !important;
+  color:#8A6A26 !important;
+}
+
+/* 角色 chip */
+html.cssd-light #vw-scholars .chip.role:hover,
+html.cssd-light #vw-scholars .chip.role.on{
+  background:rgba(16,185,129,.1) !important;
+  border-color:rgba(16,185,129,.32) !important;
+  color:#0F766E !important;
+}
+
+/* 清除 chip */
+html.cssd-light #vw-scholars .chip.clr{
+  padding:0 10px !important;
+  color:#53657A !important;
+  border-color:rgba(10,42,67,.14) !important;
+}
+html.cssd-light #vw-scholars .chip.clr:hover{
+  background:rgba(244,63,94,.06) !important;
+  border-color:rgba(244,63,94,.3) !important;
+  color:#B3261E !important;
+}
+
+/* 覆盖 inline color/border 的个别 chip */
+html.cssd-light #vw-scholars .chip[style*="color"],
+html.cssd-light #vw-scholars .chip[style*="border-color"]{
+  color:#33415C !important;
+  border-color:rgba(10,42,67,.14) !important;
+}
+html.cssd-light #vw-scholars .chip[style*="color"]:hover,
+html.cssd-light #vw-scholars .chip.on[style*="color"]{
+  color:#155E52 !important;
+  border-color:rgba(31,122,108,.32) !important;
+}
+
+/* ── 5 · 分栏 tab：国内/海外学者切换 ── */
+html.cssd-light #vw-scholars .sch-branch-tab{
+  height:34px !important;
+  min-height:34px !important;
+  padding:0 14px !important;
+  border-radius:8px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.14) !important;
+  color:#33415C !important;
+  font-size:.82rem !important;
+  font-weight:600 !important;
+  font-family:inherit !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  transition:all .15s ease !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab small,
+html.cssd-light #vw-scholars .sch-branch-tab .small{
+  font-size:.68rem !important;
+  font-weight:700 !important;
+  color:#155E52 !important;
+  background:rgba(31,122,108,.08) !important;
+  padding:2px 6px !important;
+  border-radius:999px !important;
+  margin-left:2px !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab:hover{
+  background:rgba(31,122,108,.06) !important;
+  border-color:rgba(31,122,108,.28) !important;
+  color:#155E52 !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab.on{
+  background:rgba(31,122,108,.1) !important;
+  border-color:rgba(31,122,108,.32) !important;
+  color:#155E52 !important;
+  box-shadow:inset 0 -2px 0 rgba(31,122,108,.2) !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab.on small{
+  background:#FFFFFF !important;
+  color:#155E52 !important;
+}
+
+/* 分栏说明文字 */
+html.cssd-light #vw-scholars .sch-branch-note{
+  font-size:.72rem !important;
+  color:#6B7D90 !important;
+  font-family:inherit !important;
+}
+
+/* ── 6 · 视图切换与导出按钮：统一高度 ── */
+html.cssd-light #vw-scholars .view-toggle{
+  background:rgba(10,42,67,.05) !important;
+  border:1px solid rgba(10,42,67,.1) !important;
+  border-radius:8px !important;
+  padding:3px !important;
+}
+html.cssd-light #vw-scholars .view-btn{
+  height:26px !important;
+  min-height:26px !important;
+  padding:0 12px !important;
+  border-radius:6px !important;
+  font-size:.74rem !important;
+  font-weight:600 !important;
+  color:#53657A !important;
+  background:transparent !important;
+  border:none !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:4px !important;
+}
+html.cssd-light #vw-scholars .view-btn.on{
+  background:#FFFFFF !important;
+  color:#155E52 !important;
+  box-shadow:0 1px 3px rgba(10,42,67,.12) !important;
+}
+html.cssd-light #vw-scholars .export-btn{
+  height:28px !important;
+  min-height:28px !important;
+  padding:0 12px !important;
+  border-radius:8px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.14) !important;
+  color:#33415C !important;
+  font-size:.74rem !important;
+  font-weight:600 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:5px !important;
+}
+html.cssd-light #vw-scholars .export-btn:hover{
+  background:rgba(31,122,108,.08) !important;
+  border-color:rgba(31,122,108,.32) !important;
+  color:#155E52 !important;
+}
+
+/* ── 7 · 结果提示条与空状态 ── */
+html.cssd-light #vw-scholars .ri,
+html.cssd-light #vw-scholars #rinfo,
+html.cssd-light #vw-scholars .ri span,
+html.cssd-light #vw-scholars #rinfo span{
+  color:#6B7D90 !important;
+  font-size:.8rem !important;
+}
+html.cssd-light #vw-scholars .ri b,
+html.cssd-light #vw-scholars #rinfo b{
+  color:#155E52 !important;
+  font-weight:700 !important;
+}
+html.cssd-light #vw-scholars #compareHint{
+  color:#6B7D90 !important;
+  font-size:.72rem !important;
+}
+
+/* ── 8 · 分隔线 ── */
+html.cssd-light #vw-scholars .cdiv{
+  background:rgba(10,42,67,.12) !important;
+  height:18px !important;
+  margin:0 4px !important;
+}
+
+/* ── 9 · 深色主题兜底（与浅色一致，但用深色变量） ── */
+html:not(.cssd-light) #vw-scholars .chip{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:5px !important;
+  height:28px !important;
+  min-height:28px !important;
+  padding:0 12px !important;
+}
+html:not(.cssd-light) #vw-scholars .cr2 > span:not(.chip):not(.cdiv),
+html:not(.cssd-light) #vw-scholars .cr3 > span:not(.chip):not(.cdiv){
+  font-family:inherit !important;
+  font-weight:700 !important;
+  align-self:center !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   10 · 学者目录 hero：单一卡片（对齐「院校机构导航」）
+   ⚠ portal.css 的 html.cssd-light [id^=vw-] .phi 已把 .phi 变成卡片
+     （背景 #F5F7FA + 1px 描边 + 阴影 + 16px 圆角）。
+     若再把外层 .ph 也画成卡片，就会出现「大框套小框」的重叠线。
+     因此这里：.ph 只做定位/留白，卡片完全交给 .phi。
+   ═══════════════════════════════════════════════════════════════════════ */
+html.cssd-light #vw-scholars .ph{
+  width:min(1200px, calc(100% - 32px)) !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  background:transparent !important;
+  background-image:none !important;
+  border:none !important;
+  border-bottom:none !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  position:relative !important;
+  overflow:visible !important;
+}
+html.cssd-light #vw-scholars .ph .hbg{display:none !important;}
+html.cssd-light #vw-scholars .ph::after,
+html.cssd-light #vw-scholars .ph::before{display:none !important;content:none !important;}
+
+/* 唯一的 hero 卡片：容器尺寸 + 青绿径向装饰与院校机构导航完全一致
+   选择器与 portal.css:1591 完全一致（同特异性、本< style >在后面 → 覆盖生效） */
+html.cssd-light #vw-scholars > .ph .phi,
+html.cssd-light #vw-scholars .phi{
+  position:relative !important;
+  z-index:1 !important;
+  max-width:1200px !important;
+  margin:24px auto 20px !important;
+  padding:28px 32px !important;
+  box-sizing:border-box !important;
+  background-color:#F5F7FA !important;
+  background-image:none !important;
+  border:1px solid rgba(10,42,67,.08) !important;
+  border-radius:16px !important;
+  box-shadow:0 2px 10px rgba(10,42,67,.04) !important;
+  overflow:hidden !important;
+}
+html.cssd-light #vw-scholars .phi .sey{
+  color:#1F7A6C !important;
+  font-family:inherit !important;
+  font-size:.7rem !important;
+  letter-spacing:.1em !important;
+  text-transform:uppercase !important;
+  font-weight:700 !important;
+  margin:0 0 6px !important;
+}
+html.cssd-light #vw-scholars .phi h1{
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif !important;
+  font-size:1.6rem !important;
+  line-height:1.3 !important;
+  font-weight:800 !important;
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+  background:none !important;
+  text-shadow:none !important;
+  margin:0 0 6px !important;
+}
+html.cssd-light #vw-scholars .phi p{
+  color:#5A6575 !important;
+  font-size:.83rem !important;
+  margin:0 0 16px !important;
+}
+html.cssd-light #vw-scholars .sch-hero-tabs{margin:0 !important;}
+
+/* 分栏切换：hero 内胶囊 pill（对齐院校机构导航 KPI 胶囊） */
+html.cssd-light #vw-scholars .sch-branch-tabs{
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+  gap:10px !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:none !important;
+  border-radius:0 !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px !important;
+  height:auto !important;
+  min-height:30px !important;
+  padding:5px 14px !important;
+  border-radius:999px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(46,154,137,.22) !important;
+  color:#155E52 !important;
+  font:600 .78rem/1.1 inherit !important;
+  cursor:pointer !important;
+  box-shadow:0 1px 2px rgba(10,42,67,.04) !important;
+  transition:all .15s ease !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab:hover{
+  background:rgba(46,154,137,.08) !important;
+  border-color:rgba(46,154,137,.38) !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab.on{
+  background:rgba(46,154,137,.12) !important;
+  border-color:rgba(46,154,137,.45) !important;
+  color:#0F5B4F !important;
+  box-shadow:none !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab small,
+html.cssd-light #vw-scholars .sch-branch-tab .small{
+  font-size:.72rem !important;
+  font-weight:700 !important;
+  color:#2E9A89 !important;
+  background:transparent !important;
+  border:none !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* 海外分栏：白底墨字（禁紫），激活时仅 teal 描边 */
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"]{
+  background:#FFFFFF !important;
+  border-color:rgba(10,42,67,.14) !important;
+  color:#0A2A43 !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"] small{
+  color:#0A2A43 !important;
+  background:rgba(10,42,67,.06) !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"]:hover{
+  background:#FFFFFF !important;
+  border-color:rgba(46,154,137,.35) !important;
+  color:#0A2A43 !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on{
+  background:#FFFFFF !important;
+  border-color:rgba(46,154,137,.45) !important;
+  color:#0A2A43 !important;
+  box-shadow:none !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on small{
+  color:#2E9A89 !important;
+  background:rgba(46,154,137,.1) !important;
+}
+html.cssd-light #vw-scholars .sch-branch-note{
+  flex-basis:100% !important;
+  font-size:.72rem !important;
+  color:#6B7D90 !important;
+  font-family:inherit !important;
+  margin:2px 0 0 !important;
+}
+
+/* 隐藏 portal.js 注入的重复搜索条（与 .ctlb 搜索重复，曾造成卡片内重叠） */
+#vw-scholars #sp-scholars-filter{display:none !important;}
+
+/* 控制栏与 hero 卡片分离，改为独立圆角筛选条 */
+html.cssd-light #vw-scholars .ctlb{
+  width:min(1200px, calc(100% - 32px)) !important;
+  margin:0 auto 20px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.1) !important;
+  border-radius:14px !important;
+  box-shadow:0 1px 3px rgba(10,42,67,.04) !important;
+  padding:16px 20px 14px !important;
+}
+/* 收起态：原为深色重阴影，浅色主题下改为轻阴影 */
+html.cssd-light #vw-scholars .ctlb.slim{
+  box-shadow:0 6px 18px rgba(10,42,67,.08) !important;
+}
+
+/* 「筛选」折叠标签：
+   原样式是「贴合满宽条」的下挂页签（border-top:none + 只圆下方两角），
+   现在 .ctlb 已是独立圆角卡片，页签会切断卡片描边，且悬挂在卡片下方会压到
+   内容区顶部 → 显得线/框重叠。改为卡片内部右下角的独立胶囊，彻底消除重叠。 */
+html.cssd-light #vw-scholars #fltToggle,
+html.cssd-light #fltToggle{
+  right:20px !important;
+  bottom:14px !important;
+  top:auto !important;
+  transform:none !important;
+  padding:5px 14px !important;
+  border-radius:999px !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(46,154,137,.28) !important;
+  color:#1F7A6C !important;
+  font-size:.74rem !important;
+  box-shadow:0 2px 8px rgba(10,42,67,.07) !important;
+}
+html.cssd-light #fltToggle:hover{
+  background:rgba(46,154,137,.08) !important;
+  border-color:rgba(46,154,137,.45) !important;
+  color:#0F5B4F !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   通用：消除「内页 hero 双框重叠」
+   portal.css 的 html.cssd-light [id^=vw-] .phi 会把内层 .phi 变成卡片；
+   若外层 .ph 的首个子元素是装饰层 .hbg（如 #vw-classify 学者分类总览），
+   该装饰层又同时命中 *>div>div:first-child 卡片规则 → 大框套小框。
+   .hbg 只是光球/网格装饰层，本就不该是卡片 → 一律还原为透明。
+   ═══════════════════════════════════════════════════════════════════════ */
+html.cssd-light [id^="vw-"] .hbg,
+html.cssd-light #vw-classify > .ph > .hbg,
+html.cssd-light #vw-classify > div > div:first-child{
+  background:transparent !important;
+  background-image:none !important;
+  border:none !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   专题页顶部横幅：米黄渐变 → 淡灰（与全站浅灰体系一致）
+   这些 hero 的内联样式本就写了 background:#F5F7FA，
+   但 index.html:73316 那条带 !important 的米黄渐变
+   （linear-gradient(150deg,#FFFFFF,#F4EFE5)）覆盖了内联样式 → 显示成米黄。
+   必须在同等特异性下、用更靠后的位置把它改回淡灰。
+   ═══════════════════════════════════════════════════════════════════════ */
+html.cssd-light #vw-disciplines > div > div:first-child,
+html.cssd-light #vw-hats > div > div:first-child,
+html.cssd-light #vw-ranking > div > div:first-child,
+html.cssd-light #vw-projects > div > div:first-child,
+html.cssd-light #vw-journals > div > div:first-child{
+  background:#F5F7FA !important;
+  background-image:none !important;
+  /* 卡片底色与页面底色同为 #F5F7FA，用细描边+极轻阴影留住层次（同期刊页 hero） */
+  border:1px solid rgba(10,42,67,.08) !important;
+  box-shadow:0 2px 10px rgba(10,42,67,.04) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   期刊数据库 hero：米白纸底 → 淡灰色；修复 KPI 标签不可见
+   ═══════════════════════════════════════════════════════════════════════ */
+/* 用与米白渐变规则相同的选择器（同特异性、位置更靠后 → 覆盖生效） */
+html.cssd-light #vw-journals > div > div:first-child{
+  background:#F5F7FA !important;
+  background-image:none !important;
+  border:1px solid rgba(10,42,67,.08) !important;
+  border-radius:18px !important;
+  box-shadow:0 2px 10px rgba(10,42,67,.04) !important;
+}
+html.cssd-light #vw-journals .jnl-hero::after{
+  display:none !important;
+}
+/* KPI 面板：白底、清晰描边与细分隔线 */
+html.cssd-light #vw-journals .jnl-kpi-row{
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.08) !important;
+  box-shadow:0 1px 3px rgba(10,42,67,.04) !important;
+}
+html.cssd-light #vw-journals .jnl-kpi + .jnl-kpi::before{
+  background:rgba(10,42,67,.1) !important;
+}
+html.cssd-light #vw-journals .jnl-kpi:hover{
+  background:rgba(46,154,137,.04) !important;
+}
+/* KPI 标签：由浅蓝 → 可读的灰蓝（修复"下面的字看不到"） */
+html.cssd-light #vw-journals .jnl-kpi-l{
+  color:#5B6575 !important;
+  -webkit-text-fill-color:#5B6575 !important;
+  font-family:inherit !important;
+  font-size:.72rem !important;
+  letter-spacing:.02em !important;
+}
+/* KPI 数字保持墨蓝/青绿层次 */
+html.cssd-light #vw-journals .jnl-kpi-n{
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif !important;
+}
+
+
+/* 最终层：海外 pill 白底墨字；清除链；搜索独占行兜底 */
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"],
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"]:hover,
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on{
+  background:#FFFFFF !important;
+  border-color:rgba(10,42,67,.14) !important;
+  color:#0A2A43 !important;
+  box-shadow:none !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on{
+  border-color:rgba(46,154,137,.45) !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"] small,
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on small{
+  color:#0A2A43 !important;
+  background:rgba(10,42,67,.06) !important;
+}
+html.cssd-light #vw-scholars .sch-branch-tab[data-branch="overseas"].on small{
+  color:#2E9A89 !important;
+  background:rgba(46,154,137,.10) !important;
+}

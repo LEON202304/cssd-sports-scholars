@@ -1,0 +1,424 @@
+
+body.cssd-v46-41 .cssd-dark-search{
+  margin-top:22px!important;
+  margin-bottom:30px!important;
+  padding:12px!important;
+  overflow:visible!important;
+}
+body.cssd-v46-41 .cssd-dark-search-row{
+  grid-template-columns:minmax(0,1fr) 112px!important;
+  gap:10px!important;
+}
+body.cssd-v46-41 .cssd-dark-search-links{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin-top:12px!important;
+  padding-top:12px!important;
+  border-top:1px solid rgba(122,132,148,.16)!important;
+}
+body.cssd-v46-41 .cssd-dark-search-links button{
+  width:100%!important;
+  min-width:0!important;
+  min-height:36px!important;
+}
+body.cssd-v46-41 .cssd-dark-search + .hb{
+  margin-top:0!important;
+  margin-bottom:22px!important;
+  clear:both;
+}
+body.cssd-v46-41 #ndd-founders>.ndd-t,
+body.cssd-v46-41 #ndd-founders>.ndd-t.open,
+body.cssd-v46-41 #ndd-founders>.ndd-t:hover{
+  color:var(--cssd-muted)!important;
+  background:transparent;
+}
+body.cssd-v46-41 #ndd-founders>.ndd-t.open,
+body.cssd-v46-41 #ndd-founders>.ndd-t:hover{
+  color:var(--cssd-text)!important;
+  background:rgba(255,255,255,.055)!important;
+}
+body.cssd-v46-41 #ndd-founders>.ndd-t::after{
+  background:var(--cssd-cyan)!important;
+}
+body.cssd-v46-41 .cssd41-nav-menu .ndd-hd{
+  color:#8cecff;
+}
+body.cssd-v46-41 .cssd41-nav-menu .ndd-grid{
+  grid-template-columns:1fr!important;
+}
+body.cssd-v46-41 .cssd41-nav-menu .ndd-info small{
+  color:#8b9ab3!important;
+}
+body.cssd-v46-41 .cssd41-diverse-note{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-left:10px;
+  padding:3px 9px;
+  border:1px solid rgba(46,154,137,.22);
+  border-radius:999px;
+  background:rgba(46,154,137,.07);
+  color:#8cecff;
+  font-size:.68rem;
+  font-weight:700;
+  vertical-align:middle;
+}
+@media (max-width:900px){
+  body.cssd-v46-41 .cssd-dark-search-row,
+  body.cssd-v46-41 .cssd-dark-search-links{
+    grid-template-columns:1fr!important;
+  }
+  body.cssd-v46-41 .cssd-dark-search{
+    margin-bottom:18px!important;
+  }
+}
+@media (max-width:760px){
+  body.cssd-v46-41 .cssd-dark-search + .hb{
+    margin-top:2px!important;
+  }
+}
+
+
+body.cssd-v46-42 #vw-home .hero{
+  min-height:auto!important;
+  padding:92px 20px 48px!important;
+  overflow-x:hidden!important;
+}
+body.cssd-v46-42 #vw-home .hc{
+  transform:none!important;
+  width:min(100%,1040px)!important;
+  box-sizing:border-box!important;
+}
+body.cssd-v46-42 #vw-home .h1{
+  margin-bottom:10px!important;
+}
+body.cssd-v46-42 #vw-home .hd{
+  max-width:760px!important;
+  margin-bottom:18px!important;
+}
+body.cssd-v46-42 #vw-home .cssd-dark-search{
+  margin-top:16px!important;
+  width:min(100%,920px)!important;
+  box-sizing:border-box!important;
+}
+body.cssd-v46-42 #vw-home .hb{
+  display:none!important;
+}
+body.cssd-v46-42 #vw-home .kpis{
+  margin-top:20px!important;
+}
+body.cssd-v46-42 #home-dashboard .inn{
+  max-width:1040px!important;
+}
+body.cssd-v46-42 .cnki-topic-grid button:nth-child(n+5){
+  grid-column:1 / -1;
+  min-height:64px!important;
+}
+@media(max-width:760px){
+  html,body{
+    overflow-x:hidden!important;
+  }
+  body.cssd-v46-42 #vw-home .hero{
+    padding:76px 14px 28px!important;
+  }
+  body.cssd-v46-42 #vw-home .hc,
+  body.cssd-v46-42 #vw-home .cssd-dark-search,
+  body.cssd-v46-42 #vw-home .kpis,
+  body.cssd-v46-42 #home-dashboard .inn,
+  body.cssd-v46-42 .cnki-dir-shell{
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  body.cssd-v46-42 #vw-home .cssd-dark-search{
+    padding:10px!important;
+  }
+  body.cssd-v46-42 #vw-home .cssd-dark-search-row{
+    grid-template-columns:1fr!important;
+  }
+  body.cssd-v46-42 #vw-home .cssd-dark-search-input{
+    min-width:0!important;
+    flex-wrap:wrap!important;
+  }
+  body.cssd-v46-42 #vw-home .cssd-dark-search-input span{
+    display:block!important;
+    width:100%!important;
+    margin-left:0!important;
+    white-space:normal!important;
+  }
+  body.cssd-v46-42 #vw-home .cssd-dark-search-submit,
+  body.cssd-v46-42 #vw-home .cssd-dark-search-links button{
+    width:100%!important;
+  }
+  body.cssd-v46-42 #vw-home .kpis{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body.cssd-v46-42 #home-dashboard{
+    padding-top:22px!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  body.cssd-v46-42 .cnki-dir-layout,
+  body.cssd-v46-42 .cnki-topic-grid{
+    grid-template-columns:1fr!important;
+  }
+  body.cssd-v46-42 .cnki-topic-grid button:nth-child(n+5){
+    grid-column:auto;
+  }
+  body.cssd-v46-42 #consent-banner,
+  body.cssd-v46-42 .consent-banner{
+    left:10px!important;
+    right:10px!important;
+    bottom:10px!important;
+    width:auto!important;
+    max-width:none!important;
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+    padding:10px!important;
+    border-radius:12px!important;
+  }
+  body.cssd-v46-42 #consent-banner p,
+  body.cssd-v46-42 .consent-banner p{
+    font-size:.68rem!important;
+    line-height:1.55!important;
+  }
+  body.cssd-v46-42 #consent-banner button,
+  body.cssd-v46-42 .consent-banner button{
+    width:100%!important;
+    min-height:34px!important;
+  }
+}
+
+
+body.cssd-v46-43 #vw-home .kpis{
+  width:min(100%,980px)!important;
+  margin-top:22px!important;
+  display:grid!important;
+  grid-template-columns:1.18fr 1fr 1.18fr .88fr .88fr .74fr!important;
+  gap:10px!important;
+  padding:10px!important;
+  border:1px solid rgba(46,154,137,.20)!important;
+  border-radius:18px!important;
+  background:linear-gradient(180deg,rgba(10,42,67,.82),rgba(4,8,23,.90))!important;
+  box-shadow:0 18px 60px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+body.cssd-v46-43 #vw-home .kpi{
+  position:relative!important;
+  min-width:0!important;
+  min-height:94px!important;
+  padding:15px 14px 13px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  gap:5px!important;
+  border:1px solid rgba(122,132,148,.13)!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))!important;
+  overflow:hidden!important;
+}
+body.cssd-v46-43 #vw-home .kpi::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0 auto 0 0!important;
+  width:3px!important;
+  background:linear-gradient(180deg,var(--metric-color,#2E9A89),transparent)!important;
+  opacity:.85!important;
+}
+body.cssd-v46-43 #vw-home .kpi::after{
+  content:""!important;
+  position:absolute!important;
+  right:-24px!important;
+  top:-24px!important;
+  width:78px!important;
+  height:78px!important;
+  border-radius:999px!important;
+  background:var(--metric-glow,rgba(46,154,137,.12))!important;
+  filter:blur(6px)!important;
+}
+body.cssd-v46-43 #vw-home .kpi:nth-child(1){--metric-color:#2E9A89;--metric-glow:rgba(46,154,137,.15);}
+body.cssd-v46-43 #vw-home .kpi:nth-child(2){--metric-color:#60a5fa;--metric-glow:rgba(96,165,250,.14);}
+body.cssd-v46-43 #vw-home .kpi:nth-child(3){--metric-color:#2C6E9E;--metric-glow:rgba(44,110,158,.16);}
+body.cssd-v46-43 #vw-home .kpi:nth-child(4){--metric-color:#34d399;--metric-glow:rgba(52,211,153,.13);}
+body.cssd-v46-43 #vw-home .kpi:nth-child(5){--metric-color:#f59e0b;--metric-glow:rgba(200,162,75,.12);}
+body.cssd-v46-43 #vw-home .kpi:nth-child(6){--metric-color:#f472b6;--metric-glow:rgba(244,114,182,.13);}
+body.cssd-v46-43 #vw-home .kpi .kn{
+  position:relative!important;
+  z-index:1!important;
+  font-family:'DM Mono','JetBrains Mono',monospace!important;
+  font-size:clamp(1.46rem,2.15vw,2.18rem)!important;
+  line-height:.95!important;
+  letter-spacing:0!important;
+  color:#eaf6ff!important;
+  -webkit-text-fill-color:transparent!important;
+  background:linear-gradient(90deg,#2E9A89 0%,#60a5fa 64%,#2C6E9E 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  text-shadow:0 0 28px rgba(46,154,137,.18)!important;
+  white-space:nowrap!important;
+}
+body.cssd-v46-43 #vw-home .kpi .kl{
+  position:relative!important;
+  z-index:1!important;
+  color:#eef6ff!important;
+  -webkit-text-fill-color:#eef6ff!important;
+  font-size:.75rem!important;
+  font-weight:800!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+}
+body.cssd-v46-43 #vw-home .kpi .ks{
+  position:relative!important;
+  z-index:1!important;
+  color:#8fa3c2!important;
+  font-size:.62rem!important;
+  line-height:1.25!important;
+}
+body.cssd-v46-43 #vw-home .kpi.is-exact .kn{
+  background:linear-gradient(90deg,#f0f9ff,#2E9A89)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+}
+body.cssd-v46-43 #consent-banner{
+  left:24px!important;
+  right:24px!important;
+  bottom:12px!important;
+  padding:9px 14px!important;
+  border:1px solid rgba(46,154,137,.18)!important;
+  border-radius:14px!important;
+  background:rgba(5,8,23,.94)!important;
+  box-shadow:0 18px 60px rgba(0,0,0,.38)!important;
+}
+body.cssd-v46-43 #consent-banner p{
+  font-size:.68rem!important;
+  line-height:1.5!important;
+}
+body.cssd-v46-43 #consent-banner button{
+  min-height:34px!important;
+  padding:7px 18px!important;
+  white-space:nowrap!important;
+}
+@media(max-width:980px){
+  body.cssd-v46-43 #vw-home .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:760px){
+  body.cssd-v46-43 #vw-home .kpis{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    padding:8px!important;
+  }
+  body.cssd-v46-43 #vw-home .cssd-dark-search-links{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  body.cssd-v46-43 #vw-home .cssd-dark-search-links button{
+    width:auto!important;
+    min-height:38px!important;
+    padding:7px 8px!important;
+    font-size:.72rem!important;
+    line-height:1.2!important;
+  }
+  body.cssd-v46-43 #vw-home .kpi{
+    min-height:82px!important;
+    padding:13px 12px!important;
+  }
+  body.cssd-v46-43 #vw-home .kpi .kn{font-size:1.45rem!important;}
+  body.cssd-v46-43 #vw-home .kpi .kl{font-size:.7rem!important;}
+  body.cssd-v46-43 #vw-home .kpi .ks{font-size:.58rem!important;}
+  body.cssd-v46-43 #consent-banner{
+    left:10px!important;
+    right:10px!important;
+    bottom:10px!important;
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    padding:8px!important;
+    gap:6px!important;
+  }
+  body.cssd-v46-43 #consent-banner p{
+    grid-column:1 / -1!important;
+    max-height:36px!important;
+    overflow:hidden!important;
+    font-size:.62rem!important;
+    line-height:1.45!important;
+  }
+  body.cssd-v46-43 #consent-banner button{
+    min-height:32px!important;
+    padding:7px 10px!important;
+    width:100%!important;
+  }
+}
+
+
+/* 恢复首页 orb 浮动光球 — 更柔和、更慢、更高级 */
+body #vw-home .orb{
+  animation:of 14s ease-in-out infinite!important;
+  opacity:.13!important;
+  filter:blur(90px)!important;
+  will-change:transform,opacity;
+}
+body #vw-home .o1{opacity:.12!important;animation-delay:0s!important}
+body #vw-home .o2{opacity:.10!important;animation-delay:-5s!important}
+body #vw-home .o3{opacity:.08!important;animation-delay:-9s!important}
+@keyframes of{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.03)}}
+
+/* 恢复脉冲点 — 极柔和 */
+body #vw-home .pd{
+  animation:pulse 2.4s ease-in-out infinite!important;
+  opacity:.7!important;
+}
+@keyframes pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:.4;transform:scale(.82)}}
+
+/* KPI 卡片 — 玻璃质感增强 */
+body #vw-home .kpis{
+  background:linear-gradient(180deg,rgba(12,18,38,.6),rgba(4,8,22,.75))!important;
+  border-color:rgba(46,154,137,.12)!important;
+  box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04)!important;
+  border-radius:18px!important;
+}
+body #vw-home .kpi{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.018))!important;
+  border:1px solid rgba(122,132,148,.08)!important;
+  border-radius:14px!important;
+  padding:18px 22px!important;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s ease,box-shadow .25s ease!important;
+}
+body #vw-home .kpi:hover{
+  transform:translateY(-4px)!important;
+  border-color:rgba(46,154,137,.25)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.2),0 0 20px rgba(46,154,137,.08)!important;
+}
+body #vw-home .kpi .kn{
+  background:linear-gradient(90deg,#38d9ee 0%,#60a5fa 74%,#9aa9ff 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+body #vw-home .kpi .kl{
+  margin-top:6px!important;
+  letter-spacing:.08em!important;
+}
+
+/* 主按钮增强 */
+body #vw-home .bp{
+  box-shadow:0 6px 20px rgba(37,99,235,.18)!important;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease!important;
+}
+body #vw-home .bp:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 30px rgba(46,154,137,.28)!important;
+}
+
+/* 尊重系统减少动效设置 */
+@media (prefers-reduced-motion: reduce){
+  body *{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+
+/* 空占位：原 v4.6-44 的 animation:none!important 已由 v4.6-53 流畅动效块取代 */

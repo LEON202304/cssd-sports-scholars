@@ -1,0 +1,407 @@
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CSSD v4.6-87 · 顶部栏目浅色修复层（Light-theme per-view fixes）
+   依据：无头浏览器逐栏目对比度审计（v4.6-87 实测 29 个视图）
+   问题本质：各专题视图 CSS 写于"深色时代"，浅色下容器已变纸面/白底，
+   文字仍是白/浅色系 → 大面积看不清。本层只作用于 html.cssd-light。
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 0 · 通用：内联亮色字 → 深色同色相（浅底可读） ────────────────── */
+html.cssd-light [style*="color:#2E9A89"],html.cssd-light [style*="color:#5FB8AA"]{color:#0F5B4F!important;}
+html.cssd-light [style*="color:#2C6E9E"],html.cssd-light [style*="color:#2C6E9E"],
+html.cssd-light [style*="color:#2C6E9E"],html.cssd-light [style*="color:#C4B5FD"],
+html.cssd-light [style*="color:#14476E"]{color:#14476E!important;}
+html.cssd-light [style*="color:#2C6E9E"],html.cssd-light [style*="color:#2C6E9E"]{color:#4338CA!important;}
+html.cssd-light [style*="color:#22C55E"],html.cssd-light [style*="color:#4ADE80"],
+html.cssd-light [style*="color:#16A34A"],html.cssd-light [style*="color:#86EFAC"]{color:#15803D!important;}
+html.cssd-light [style*="color:#10B981"],html.cssd-light [style*="color:#34D399"],
+html.cssd-light [style*="color:#6EE7B7"],html.cssd-light [style*="color:#5EEAD4"]{color:#0F766E!important;}
+html.cssd-light [style*="color:#F97316"],html.cssd-light [style*="color:#FB923C"]{color:#C2410C!important;}
+html.cssd-light [style*="color:#F59E0B"],html.cssd-light [style*="color:#FDBA74"]{color:#B45309!important;}
+html.cssd-light [style*="color:#EAB308"],html.cssd-light [style*="color:#FACC15"],
+html.cssd-light [style*="color:#FCD34D"],html.cssd-light [style*="color:#FDE047"]{color:#A16207!important;}
+html.cssd-light [style*="color:#C8A24B"],html.cssd-light [style*="color:#D4AE5A"],
+html.cssd-light [style*="color:#E4C878"],html.cssd-light [style*="color:#D8B45E"],
+html.cssd-light [style*="color:#C9A956"]{color:#8A6D1F!important;}
+html.cssd-light [style*="color:#3E82B0"],html.cssd-light [style*="color:#60A5FA"]{color:#14476E!important;}
+html.cssd-light [style*="color:#06B6D4"],html.cssd-light [style*="color:#22D3EE"],
+html.cssd-light [style*="color:#38BDF8"]{color:#0E7490!important;}
+html.cssd-light [style*="color:#84CC16"],html.cssd-light [style*="color:#A3E635"]{color:#4D7C0F!important;}
+html.cssd-light [style*="color:#F87171"],html.cssd-light [style*="color:#FB7185"]{color:#B3261E!important;}
+html.cssd-light [style*="color:#E0F2FE"],html.cssd-light [style*="color:#DBEAFE"],
+html.cssd-light [style*="color:#BFDBFE"]{color:#243B4E!important;}
+
+/* ── 1 · 首页残留 ─────────────────────────────────────────────── */
+html.cssd-light .cnki-row-go{
+  color:#42576C!important;background:rgba(10,42,67,.05)!important;
+  border:1px solid rgba(10,42,67,.14)!important;border-radius:8px!important;
+}
+html.cssd-light .cnki-meta-strip b{color:#155E52!important;}
+html.cssd-light .cnki-dir-update span,html.cssd-light .cnki-dir-update em{color:#53657A!important;}
+html.cssd-light .tlst .tc{color:#42576C!important;}
+html.cssd-light .cssd40-source-cue{color:#42576C!important;}
+html.cssd-light .cssd-dark-search-input b{color:#0A2A43!important;}
+html.cssd-light .cssd-dark-search-input span{color:#42576C!important;}
+html.cssd-light .tag.t-hat,html.cssd-light .tag.t-honor,
+html.cssd-light .sec span[style*="color:rgba(46,154,137,.5)"]{color:#7A5F14!important;}
+
+/* ── 2 · 通用页脚返回按钮（多视图同病） ───────────────────────── */
+html.cssd-light .ft .bs2,html.cssd-light .fti .bs2{
+  color:#0A2A43!important;background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.16)!important;
+}
+html.cssd-light .ft .bs2:hover,html.cssd-light .fti .bs2:hover{
+  border-color:#1F7A6C!important;color:#155E52!important;background:#FBF8F1!important;
+}
+
+/* ── 3 · 学术动态（vw-academicnews） ─────────────────────────── */
+html.cssd-light #vw-academicnews .an-hero h1,
+html.cssd-light #vw-academicnews .an-hero h2{color:#0A2A43!important;}
+html.cssd-light #vw-academicnews .an-section-head h2,
+html.cssd-light #vw-academicnews .an-side-block h3,
+html.cssd-light #vw-academicnews .an-card h3,
+html.cssd-light #vw-academicnews h3{color:#14476E!important;}
+html.cssd-light #vw-academicnews .an-side-block p,
+html.cssd-light #vw-academicnews p{color:#42576C!important;}
+html.cssd-light #vw-academicnews .an-side-block button,
+html.cssd-light #vw-academicnews .an-side-block a{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.15)!important;
+  color:#42576C!important;
+}
+html.cssd-light #vw-academicnews .an-side-block button:hover,
+html.cssd-light #vw-academicnews .an-side-block a:hover{border-color:#1F7A6C!important;color:#155E52!important;}
+html.cssd-light #vw-academicnews .an-tabs .an-tab,
+html.cssd-light #vw-academicnews .an-tab{color:#42576C!important;background:#FFFFFF!important;border:1px solid rgba(10,42,67,.12)!important;}
+html.cssd-light #vw-academicnews .an-tab.on{color:#0F5B4F!important;background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.32)!important;font-weight:700!important;}
+html.cssd-light #vw-academicnews .an-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:12px!important;}
+html.cssd-light #vw-academicnews .an-meta,html.cssd-light #vw-academicnews .an-time{color:#53657A!important;}
+
+/* ── 4 · 精品课程（vw-courses） ──────────────────────────────── */
+html.cssd-light #vw-courses .crs-sec-hd h3{color:#14476E!important;}
+html.cssd-light #vw-courses .crs-sec-hd{border-color:rgba(10,42,67,.1)!important;}
+html.cssd-light #vw-courses .crs-chip{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.14)!important;color:#42576C!important;
+}
+html.cssd-light #vw-courses .crs-chip i{color:#42576C!important;}
+html.cssd-light #vw-courses .crs-chip.on{
+  background:#0F5B4F!important;background-image:none!important;border-color:#0F5B4F!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+}
+html.cssd-light #vw-courses .crs-chip.on i{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;}
+
+/* ── 5 · 本科专业目录（vw-majorcat） ─────────────────────────── */
+html.cssd-light #vw-majorcat .mc-name{color:#0A2A43!important;}
+html.cssd-light #vw-majorcat .mc-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:14px!important;}
+html.cssd-light #vw-majorcat .mc-badge{color:#0F766E!important;}
+html.cssd-light #vw-majorcat .mc-note,html.cssd-light #vw-majorcat .mc-legend span,
+html.cssd-light #vw-majorcat div[style*="color:rgba(255,255,255"]{color:#53657A!important;}
+html.cssd-light #vw-majorcat div[style*="opacity:.75"]{opacity:1!important;color:color-mix(in srgb,currentColor 45%,#0A2A43)!important;}
+
+/* ── 6 · 体育院校师资（vw-sportscolleges） ───────────────────── */
+html.cssd-light #vw-sportscolleges .sc-inst-name{color:#0A2A43!important;}
+html.cssd-light #vw-sportscolleges button[style*="rgba(240, 244, 255, 0.45)"],
+html.cssd-light #vw-sportscolleges button[style*="rgba(240,244,255,.45)"],
+html.cssd-light #vw-degreepoint button[style*="rgba(240, 244, 255, 0.45)"],
+html.cssd-light #vw-degreepoint button[style*="rgba(240,244,255,.45)"]{
+  color:#42576C!important;
+}
+
+/* ── 7 · 学位点（vw-degreepoint） ────────────────────────────── */
+html.cssd-light #vw-degreepoint .dp-new35-card{color:#243B4E!important;background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:10px!important;}
+html.cssd-light #vw-degreepoint .dp-new35-card div[style*="color:#E2E8F0"],
+html.cssd-light #vw-degreepoint div[style*="color:#E2E8F0"]{color:#243B4E!important;}
+html.cssd-light #vw-degreepoint .dp-card,html.cssd-light #vw-degreepoint .tlst .tr3{background:#FFFFFF!important;}
+
+/* ── 8 · 青年学者（vw-youthscholar） ─────────────────────────── */
+html.cssd-light #vw-youthscholar .view-btn{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.15)!important;color:#42576C!important;
+}
+html.cssd-light #vw-youthscholar .view-btn.on{
+  background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.32)!important;color:#0F5B4F!important;font-weight:700!important;
+}
+html.cssd-light #vw-youthscholar span[style*="color:#E2E8F0"],
+html.cssd-light #vw-youthscholar b{color:#243B4E!important;}
+html.cssd-light #vw-youthscholar div[style*="color:#8A94A8"],html.cssd-light #vw-youthscholar span{color:#42576C!important;}
+html.cssd-light #vw-youthscholar div[style*="color:rgba(255,255,255"]{color:#53657A!important;}
+html.cssd-light #vw-youthscholar .youth-hero,html.cssd-light #vw-youthscholar .yw-hero{background:linear-gradient(180deg,#FFFFFF,#F3EEE3)!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:16px!important;}
+
+/* ── 9 · 期刊（vw-journals） ─────────────────────────────────── */
+html.cssd-light #vw-journals .jnl-chip{
+  color:#42576C!important;background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.16)!important;
+}
+html.cssd-light #vw-journals .jnl-chip.on{
+  color:#0F5B4F!important;background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.32)!important;font-weight:700!important;
+}
+html.cssd-light #vw-journals .jnl-sec-hd h3{color:#14476E!important;}
+html.cssd-light #vw-journals .jnl-cn-meta-val{color:#42576C!important;}
+html.cssd-light #vw-journals .jnl-cn-card,html.cssd-light #vw-journals .jnl-row{background:#FFFFFF!important;border-color:rgba(10,42,67,.08)!important;}
+html.cssd-light #vw-journals .jnl-cn-meta-item{color:#53657A!important;}
+
+/* ── 10 · AI工具（vw-aitools） ───────────────────────────────── */
+html.cssd-light #vw-aitools .at-cat-hd h3{color:#14476E!important;}
+html.cssd-light #vw-aitools .at-cat-cnt,html.cssd-light #vw-aitools .at-cat-hd small{color:#53657A!important;}
+html.cssd-light #vw-aitools .at-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:12px!important;}
+
+/* ── 11 · 学科总览卡片（vw-disciplines）内强调字加深 ─────────── */
+html.cssd-light #vw-disciplines button,
+html.cssd-light #vw-disciplines .l3-disc-cnt,
+html.cssd-light #vw-disciplines .l3-disc-icon-wrap{
+  color:color-mix(in srgb,currentColor 40%,#0A2A43)!important;
+}
+html.cssd-light #vw-disciplines .l3-disc-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:14px!important;}
+html.cssd-light #vw-disciplines .l3-disc-name{color:#0A2A43!important;}
+
+/* ── 12 · 机构页（vw-institutions）：筛选小标题与字母头像 ─────── */
+html.cssd-light #vw-institutions div[style*="color:rgba(255,255,255,.3)"]{color:#42576C!important;}
+html.cssd-light #vw-institutions .chip-av,
+html.cssd-light #vw-institutions .l3-scholar-chip .chip-av,
+html.cssd-light #vw-institutions .iv-filter-label{color:color-mix(in srgb,currentColor 42%,#0A2A43)!important;}
+html.cssd-light #vw-institutions .l3-inst-card,html.cssd-light #vw-institutions .sc-inst-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:14px!important;}
+html.cssd-light #vw-institutions .sc-inst-name,html.cssd-light #vw-institutions .l3-inst-name{color:#0A2A43!important;}
+
+/* ── 13 · 分类统计（vw-classify） ────────────────────────────── */
+html.cssd-light #vw-classify sup{color:#8A6D1F!important;}
+html.cssd-light #vw-classify span[style*="opacity:.7"]{opacity:1!important;color:color-mix(in srgb,currentColor 45%,#0A2A43)!important;}
+
+/* ── 14 · 排名（vw-ranking） ─────────────────────────────────── */
+html.cssd-light #vw-ranking .rk-num{color:#42576C!important;background:rgba(10,42,67,.05)!important;}
+html.cssd-light #vw-ranking .rk-item{background:#FFFFFF!important;border-color:rgba(10,42,67,.08)!important;}
+html.cssd-light #vw-ranking .rk-name{color:#0A2A43!important;}
+
+/* ── 15 · 长江学者专栏（vw-yangtze） ─────────────────────────── */
+html.cssd-light #vw-yangtze .cj-sec-hd.gold span{color:#8A6D1F!important;}
+html.cssd-light #vw-yangtze .cj-disc,html.cssd-light #vw-yangtze .cj-name span{color:color-mix(in srgb,currentColor 45%,#0A2A43)!important;}
+html.cssd-light #vw-yangtze .cj-card,html.cssd-light #vw-yangtze .cj-card-inner{background:#FFFFFF!important;border-color:rgba(10,42,67,.09)!important;}
+
+/* ── 16 · 博士点（vw-phdschools） 评价等级 pill ──────────────── */
+html.cssd-light #vw-phdschools .phd-rank-pill.rAm,
+html.cssd-light #vw-phdschools .phd-legend-item span{color:#8A6D1F!important;}
+html.cssd-light #vw-phdschools .phd-rank-pill.rB{color:#0F766E!important;}
+html.cssd-light #vw-phdschools .phd-rank-pill.rA{color:#0F5B4F!important;}
+html.cssd-light #vw-phdschools .pb-new{color:#0F766E!important;}
+html.cssd-light #vw-phdschools .phd-badge.pb-prof{color:#B45309!important;}
+html.cssd-light #vw-phdschools .phd-card,html.cssd-light #vw-phdschools .dp-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:14px!important;}
+html.cssd-light #vw-phdschools .phd-card-top{color:#243B4E!important;}
+
+/* ── 17 · 方向实验室（sci-*/dlab-* 全系列） ───────────────────── */
+html.cssd-light [class*="sci-topic-cnt"],html.cssd-light [class*="sci-topic-card"] b{color:color-mix(in srgb,currentColor 42%,#0A2A43)!important;}
+html.cssd-light .sci-tag,.html.cssd-light .sci-tag-hat,
+html.cssd-light .dlab-tag,.html.cssd-light .dlab-tag-hat{color:#7A5F14!important;}
+html.cssd-light .sci-tag.dlab-tag-hat{color:#7A5F14!important;}
+html.cssd-light .sci-scard,html.cssd-light .dlab-scard{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:14px!important;}
+
+/* ── 18 · 人才荣誉（vw-hats） ────────────────────────────────── */
+html.cssd-light #vw-hats .sci-avatar,html.cssd-light #vw-hats .l3-hat-avatar{
+  color:#7A5F14!important;
+}
+html.cssd-light #vw-hats .l3-hat-badge,html.cssd-light #vw-hats .sci-tag-hat,
+html.cssd-light #vw-hats .tag.t-hat{color:#7A5F14!important;}
+
+/* ── 19 · 学者目录杂项 ───────────────────────────────────────── */
+html.cssd-light .sch-branch-note{color:#53657A!important;}
+html.cssd-light .sch-branch-tab small,
+html.cssd-light .sch-branch-tab .small{color:#0F5B4F!important;}
+html.cssd-light #rinfo,html.cssd-light #rinfo span{color:#53657A!important;}html.cssd-light #rinfo b{color:#0A2A43!important;}
+
+/* ── 20 · 海外学者（vw-overseas） ────────────────────────────── */
+html.cssd-light #vw-overseas .ov-stat span{color:#5A6575!important;}html.cssd-light #ovInfo b{color:#0A2A43!important;-webkit-text-fill-color:#0A2A43!important;}html.cssd-light #vw-overseas .ov-stat b{color:#0A2A43!important;-webkit-text-fill-color:#0A2A43!important;}
+html.cssd-light #vw-overseas .ov-profile-btn{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.18)!important;
+  color:#14476E!important;
+}
+html.cssd-light #vw-overseas .ov-profile-btn:hover{border-color:#1F7A6C!important;color:#155E52!important;}
+html.cssd-light #vw-overseas .ov-profile-btn.dead,html.cssd-light #vw-overseas .ov-profile-btn.muted{
+  background:#F1F5F9!important;border-color:rgba(90,101,117,.28)!important;color:var(--cssd-muted-2,#5A6575)!important;
+}
+html.cssd-light #vw-overseas .ov-link-note.dead{color:var(--cssd-muted-2,#5A6575)!important;}
+html.cssd-light #vw-overseas .ov-cred.b{color:#FFFFFF!important;}
+html.cssd-light #vw-overseas .ov-card,html.cssd-light #vw-overseas .ov-panel{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:14px!important;}
+html.cssd-light #vw-overseas .ov-bio,html.cssd-light #vw-overseas .ov-sub,html.cssd-light #vw-overseas .ov-note{color:#42576C!important;}
+
+/* 海外学者 · 官网页人像（仅带 ph 的记录渲染） */
+#vw-overseas .ov-face{margin:0 0 12px;padding:0;max-width:132px}
+#vw-overseas .ov-face img{display:block;width:108px;height:135px;object-fit:cover;object-position:50% 14%;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
+#vw-overseas .ov-face figcaption{margin-top:6px;font-size:10.5px;line-height:1.4;letter-spacing:.02em;color:rgba(226,238,255,.52)}
+html.cssd-light #vw-overseas .ov-face img{border-color:rgba(10,42,67,.14);box-shadow:0 6px 16px rgba(10,42,67,.08)}
+html.cssd-light #vw-overseas .ov-face figcaption{color:#5A6575!important;}
+@media(max-width:900px){#vw-overseas .ov-face img{width:112px;height:140px}}
+@media(max-width:900px){
+  html body #vw-overseas .ov-card{grid-template-columns:1fr!important;gap:12px}
+  html body #vw-overseas .ov-card>*{min-width:0}
+  html body #vw-overseas .ov-source{justify-self:stretch;text-align:left}
+}
+
+/* ── 21 · 科研项目（vw-projects）面板 ────────────────────────── */
+html.cssd-light #vw-projects .proj-panel{
+  background:rgba(255,255,255,.9)!important;border:1px solid rgba(10,42,67,.1)!important;
+  color:#243B4E!important;
+}
+html.cssd-light #vw-projects .proj-hd p{color:#42576C!important;}
+html.cssd-light #vw-projects th,html.cssd-light #vw-projects .proj-unit-lnk{color:#42576C!important;}
+html.cssd-light #vw-projects .proj-note{color:#42576C!important;}
+
+/* ── 22 · 体育先驱（vw-founders / school-origin） ────────────── */
+html.cssd-light #vw-founders .school-origin-section{
+  background:linear-gradient(180deg,#F6F2EA,#F1EBDF)!important;
+}
+html.cssd-light #vw-founders .school-origin-card,
+html.cssd-light #vw-founders .fdr-card{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:14px!important;
+}
+html.cssd-light #vw-founders .school-origin-person,
+html.cssd-light #vw-founders .fdr-name{color:#0A2A43!important;}
+html.cssd-light #vw-founders .fdr-pinyin,html.cssd-light #vw-founders .fdr-role,
+html.cssd-light #vw-founders .fdr-contrib-item{color:#42576C!important;}
+html.cssd-light #vw-founders .fdr-inst{color:#14476E!important;}
+html.cssd-light #vw-founders .fdr-tag{
+  color:#7A5F14!important;border:1px solid rgba(200,162,75,.3)!important;
+  background:rgba(200,162,75,.09)!important;
+}
+html.cssd-light #vw-founders .fdr-legend,.html.cssd-light #vw-founders .school-origin-sub{color:#53657A!important;}
+
+/* ── 23 · 组图/其它空视图兜底文字色 ─────────────────────────── */
+html.cssd-light #vw-groupmap,#vw-aitools,#vw-projects{color:#243B4E!important;}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   CSSD v4.6-87 · 栏目浅色修复 · 第二轮补漏（承 v4.6-87，仅浅色生效）
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── 0 · 内联亮色字 小写/混合写 兜底（同色加深） ────────────────── */
+html.cssd-light [style*="color:#2e9a89"],html.cssd-light [style*="color:#5fb8aa"]{color:#0F5B4F!important;}
+html.cssd-light [style*="color:#2C6E9E"],html.cssd-light [style*="color:#2C6E9E"],
+html.cssd-light [style*="color:#2C6E9E"],html.cssd-light [style*="color:#c4b5fd"],
+html.cssd-light [style*="color:#7c3aed"]{color:#14476E!important;}
+html.cssd-light [style*="color:#2C6E9E"],html.cssd-light [style*="color:#2C6E9E"]{color:#4338CA!important;}
+html.cssd-light [style*="color:#22c55e"],html.cssd-light [style*="color:#4ade80"],
+html.cssd-light [style*="color:#16a34a"]{color:#15803D!important;}
+html.cssd-light [style*="color:#10b981"],html.cssd-light [style*="color:#34d399"]{color:#0F766E!important;}
+html.cssd-light [style*="color:#f97316"],html.cssd-light [style*="color:#fb923c"]{color:#C2410C!important;}
+html.cssd-light [style*="color:#f59e0b"],html.cssd-light [style*="color:#fdba74"]{color:#B45309!important;}
+html.cssd-light [style*="color:#eab308"],html.cssd-light [style*="color:#facc15"],
+html.cssd-light [style*="color:#fcd34d"]{color:#A16207!important;}
+html.cssd-light [style*="color:#c8a24b"],html.cssd-light [style*="color:#d4ae5a"],
+html.cssd-light [style*="color:#e4c878"],html.cssd-light [style*="color:#d8b45e"]{color:#8A6D1F!important;}
+html.cssd-light [style*="color:#3e82b0"],html.cssd-light [style*="color:#60a5fa"]{color:#14476E!important;}
+html.cssd-light [style*="color:#06b6d4"],html.cssd-light [style*="color:#22d3ee"]{color:#0E7490!important;}
+html.cssd-light [style*="color:#84cc16"],html.cssd-light [style*="color:#a3e635"]{color:#4D7C0F!important;}
+html.cssd-light [style*="color:#f87171"],html.cssd-light [style*="color:#fb7185"]{color:#B3261E!important;}
+html.cssd-light [style*="color:rgba(46,154,137,.5)"]{color:#1F7A6C!important;}
+html.cssd-light [style*="color:rgba(255,255,255"]{color:#243B4E!important;}
+html.cssd-light [style*="color:rgba(240,244,255"]{color:#42576C!important;}
+html.cssd-light [style*="color:rgba(245,234,208"]{color:#42576C!important;}
+html.cssd-light [style*="color:rgba(232,240,255"]{color:#42576C!important;}
+html.cssd-light [style*="color:rgba(226,238,255"]{color:#42576C!important;}
+
+/* ── 1 · 学位点（vw-degreepoint）名单/页签 ────────────────────── */
+html.cssd-light #vw-degreepoint .dp-new35-card,
+html.cssd-light #vw-degreepoint .dp-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:10px!important;}
+html.cssd-light #vw-degreepoint .dp-new35-card div,
+html.cssd-light #vw-degreepoint .dp-new35-card span,
+html.cssd-light #vw-degreepoint .dp-card div:not([class*="pill"]):not([class*="badge"]){color:#243B4E!important;}
+html.cssd-light #vw-degreepoint [id^="dpTab"],
+html.cssd-light #vw-degreepoint button[id^="dp"],
+html.cssd-light #vw-sportscolleges [id^="scTab"]{color:#42576C!important;}
+
+/* ── 2 · 体育院校师资（vw-sportscolleges） ────────────────────── */
+html.cssd-light #vw-sportscolleges div[style*="color:rgba(255,255,255"],
+html.cssd-light #vw-sportscolleges .sc-source-note{color:#53657A!important;}
+html.cssd-light #vw-sportscolleges .sc-rank-badge,
+html.cssd-light #vw-sportscolleges div[style*="color:#f59e0b"]{color:#B45309!important;}
+html.cssd-light #vw-sportscolleges span:not([class]),html.cssd-light #vw-sportscolleges b:not([class]){color:color-mix(in srgb,currentColor 40%,#0A2A43)!important;}
+
+/* ── 3 · 本科专业（vw-majorcat） 类型字母/标签/说明 ───────────── */
+html.cssd-light #vw-majorcat .mc-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;}
+html.cssd-light #vw-majorcat .mc-card b,html.cssd-light #vw-majorcat .mc-type,
+html.cssd-light #vw-majorcat .mc-card span{color:color-mix(in srgb,currentColor 40%,#0A2A43)!important;}
+html.cssd-light #vw-majorcat .mc-tag{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.14)!important;color:#42576C!important;
+}
+html.cssd-light #vw-majorcat .mc-tag.on{
+  color:#0F5B4F!important;background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.32)!important;font-weight:700!important;
+}
+html.cssd-light #vw-majorcat .mc-field-chip{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.1)!important;color:#42576C!important;
+}
+
+/* ── 4 · 期刊（vw-journals）卡片与页签计数 ────────────────────── */
+html.cssd-light #vw-journals .jnl-cn-title{color:#0A2A43!important;}
+html.cssd-light #vw-journals .jnl-cn-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;border-radius:12px!important;}
+html.cssd-light #vw-journals .jnl-tab{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.12)!important;color:#42576C!important;
+}
+html.cssd-light #vw-journals .jnl-tab-cnt{color:#42576C!important;}
+html.cssd-light #vw-journals .jnl-tab.on{color:#0F5B4F!important;background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.3)!important;}
+html.cssd-light #vw-journals .jnl-cn-meta-label,html.cssd-light #vw-journals .jnl-cn-meta-val{color:#42576C!important;}
+
+/* ── 5 · 课程/AI工具 卡内小标签（crs-tag 共用） ───────────────── */
+html.cssd-light .crs-tag{color:color-mix(in srgb,currentColor 35%,#0A2A43)!important;}
+html.cssd-light #vw-aitools .at-note{color:#42576C!important;}
+
+/* ── 6 · 学术动态 剩余类型徽标/按钮 ──────────────────────────── */
+html.cssd-light #vw-academicnews .an-card-type,
+html.cssd-light #vw-academicnews .an-news-type{color:color-mix(in srgb,currentColor 40%,#0A2A43)!important;}
+html.cssd-light #vw-academicnews .an-sync-btn{
+  color:#42576C!important;background:#FFFFFF!important;border:1px solid rgba(10,42,67,.14)!important;
+}
+html.cssd-light #vw-academicnews .an-news-act button{color:color-mix(in srgb,currentColor 45%,#0A2A43)!important;}
+
+/* ── 7 · 机构页 详情链接 ─────────────────────────────────────── */
+html.cssd-light .l3-inst-links a{color:#0F766E!important;}
+html.cssd-light #vw-institutions .l3-inst-links a:hover{color:#155E52!important;}
+
+/* ── 8 · 博士点 双授权徽章 ───────────────────────────────────── */
+html.cssd-light #vw-phdschools .phd-badge.pb-dual{color:#0F766E!important;}
+html.cssd-light #vw-phdschools .phd-types{color:#243B4E!important;}
+
+/* ── 9 · 方向实验室 主题统计卡（sci/dlab） ────────────────────── */
+html.cssd-light [class*="sci-topic-cnt"],html.cssd-light [class*="dlab-topic-cnt"],
+html.cssd-light [class*="sci-sec-badge"],html.cssd-light [class*="dlab-sec-badge"],
+html.cssd-light [class*="sci-topic-icon"],html.cssd-light [class*="dlab-topic-icon"]{
+  color:color-mix(in srgb,currentColor 35%,#0A2A43)!important;
+}
+html.cssd-light [class*="sci-topic-card"],html.cssd-light [class*="dlab-topic-card"],
+html.cssd-light [class*="sci-scard"],html.cssd-light [class*="dlab-scard"]{
+  background:#FFFFFF!important;border:1px solid rgba(10,42,67,.08)!important;border-radius:14px!important;
+}
+
+/* ── 10 · 长江学者 分段徽标/标题 ─────────────────────────────── */
+html.cssd-light #vw-yangtze .cj-badge{
+  background:#FFFFFF!important;border:1px solid rgba(200,162,75,.45)!important;color:#8A6D1F!important;
+}
+html.cssd-light #vw-yangtze .cj-sec-hd.violet span{color:#4338CA!important;}
+html.cssd-light #vw-yangtze .cj-sec-hd.gold span{color:#7A5F14!important;}
+
+/* ── 11 · 科研项目（vw-projects）单元格与说明 ─────────────────── */
+html.cssd-light #vw-projects .proj-panel{color:#243B4E!important;}
+html.cssd-light #vw-projects .proj-title-cell,
+html.cssd-light #vw-projects td,html.cssd-light #vw-projects th{color:#243B4E!important;}
+html.cssd-light #vw-projects tr:nth-child(even){background:#FBF8F1!important;}
+html.cssd-light #vw-projects .proj-note{color:#42576C!important;}
+
+/* ── 12 · 体育先驱（vw-founders）时间线/起源名单 ─────────────── */
+html.cssd-light #vw-founders .fdr-chip{
+  color:#42576C!important;background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.12)!important;
+}
+html.cssd-light #vw-founders .school-origin-card{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.09)!important;}
+html.cssd-light #vw-founders .school-origin-top{color:#243B4E!important;}
+html.cssd-light #vw-founders .school-origin-name{color:#0A2A43!important;}
+html.cssd-light #vw-founders .school-origin-sub,html.cssd-light #vw-founders .school-origin-year{color:#42576C!important;}
+html.cssd-light #vw-founders .fdr-card-info{color:#243B4E!important;}
+
+/* ── 13 · 海外学者 姓名/页签 ─────────────────────────────────── */
+html.cssd-light #vw-overseas .ov-name{color:#0A2A43!important;}
+html.cssd-light #vw-overseas .ov-name:hover{color:#155E52!important;text-decoration:underline!important;}
+html.cssd-light #vw-overseas .ov-tab{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.12)!important;color:#42576C!important;}
+html.cssd-light #vw-overseas .ov-tab.on{color:#0F5B4F!important;background:rgba(31,122,108,.1)!important;border-color:rgba(31,122,108,.3)!important;}
+
+/* ── 14 · 学者目录 结果提示/提示行 ───────────────────────────── */
+html.cssd-light .sch-branch-note{color:#53657A!important;}
+html.cssd-light #rinfo,html.cssd-light #rinfo span{color:#53657A!important;}html.cssd-light #rinfo b{color:#0A2A43!important;-webkit-text-fill-color:#0A2A43!important;}
+
+/* ── 15 · 首页细项补漏 ───────────────────────────────────────── */
+html.cssd-light .tlst .tc{color:#42576C!important;}
+html.cssd-light .sec span[style*="color:#8a6a26"],
+html.cssd-light .sec span[style*="color:#4d7c0f"]{font-weight:700!important;}

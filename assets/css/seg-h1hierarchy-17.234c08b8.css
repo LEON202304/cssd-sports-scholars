@@ -1,0 +1,465 @@
+
+/* ── home_hero · 中国体育学人才综合数据库（原 h1 标签，现 h2.cssd-h2v） ── */
+.hero h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #c7f9ff 40%, var(--pro-cyan) 70%, #60A5FA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ── scholars · 学者目录（原 h1 标签，现 h2.cssd-h2v） ── */
+html.cssd-light .phi h2:where(.cssd-h2v), #vw-scholars .phi h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v), html.cssd-light [id^="vw-"] > .ph h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+}
+html.cssd-light [id^="vw-"] .phi h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+  -webkit-text-fill-color: var(--sp-brand-900) !important;
+}
+.phi h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+.phi h2:where(.cssd-h2v){
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: rgb(232, 240, 255) !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+}
+body.cssd-v46-40 .phi h2:where(.cssd-h2v){
+  color: var(--cssd-text);
+}
+.phi h2:where(.cssd-h2v){
+  letter-spacing: 0.05em !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  text-shadow: none !important;
+}
+html.cssd-light body.cssd-v46-40 .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  -webkit-text-fill-color: unset !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  background: none border-box !important;
+  text-shadow: none !important;
+}
+.phi h2:where(.cssd-h2v){
+  letter-spacing: 0.015em !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  background: none border-box !important;
+  text-shadow: none !important;
+}
+.phi h2:where(.cssd-h2v){
+  font-weight: 800 !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(251, 246, 234) !important;
+  -webkit-text-fill-color: rgb(251, 246, 234) !important;
+  text-shadow: rgba(0, 0, 0, 0.22) 0px 2px 26px !important;
+}
+html:not(.cssd-light) .phi h2:where(.cssd-h2v){
+  color: rgb(246, 240, 228) !important;
+  -webkit-text-fill-color: rgb(246, 240, 228) !important;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+  background: none border-box !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  text-shadow: none !important;
+}
+html.cssd-light #vw-scholars .phi h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif !important;
+  font-size: 1.6rem !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+  color: rgb(10, 42, 67) !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  background: none !important;
+  text-shadow: none !important;
+  margin: 0px 0px 6px !important;
+}
+
+/* ── classify · 学者分类总览（原 h1 标签，现 h2.cssd-h2v） ── */
+html.cssd-light .phi h2:where(.cssd-h2v), #vw-classify .phi h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v), html.cssd-light [id^="vw-"] > .ph h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+}
+html.cssd-light [id^="vw-"] .phi h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+  -webkit-text-fill-color: var(--sp-brand-900) !important;
+}
+.phi h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+.phi h2:where(.cssd-h2v){
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: rgb(232, 240, 255) !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+}
+body.cssd-v46-40 .phi h2:where(.cssd-h2v){
+  color: var(--cssd-text);
+}
+.phi h2:where(.cssd-h2v){
+  letter-spacing: 0.05em !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  text-shadow: none !important;
+}
+html.cssd-light body.cssd-v46-40 .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  -webkit-text-fill-color: unset !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  background: none border-box !important;
+  text-shadow: none !important;
+}
+.phi h2:where(.cssd-h2v){
+  letter-spacing: 0.015em !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  background: none border-box !important;
+  text-shadow: none !important;
+}
+.phi h2:where(.cssd-h2v){
+  font-weight: 800 !important;
+}
+html.cssd-light .phi h2:where(.cssd-h2v){
+  color: rgb(251, 246, 234) !important;
+  -webkit-text-fill-color: rgb(251, 246, 234) !important;
+  text-shadow: rgba(0, 0, 0, 0.22) 0px 2px 26px !important;
+}
+html:not(.cssd-light) .phi h2:where(.cssd-h2v){
+  color: rgb(246, 240, 228) !important;
+  -webkit-text-fill-color: rgb(246, 240, 228) !important;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+  background: none border-box !important;
+  -webkit-text-fill-color: rgb(10, 42, 67) !important;
+  text-shadow: none !important;
+}
+
+/* ── academicnews · 体育学最新学术动态（原 h1 标签，现 h2.cssd-h2v） ── */
+html.cssd-light .an-hero h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+  -webkit-text-fill-color: var(--sp-brand-900) !important;
+}
+html.cssd-light #vw-academicnews .an-hero h2:where(.cssd-h2v), #vw-academicnews .an-hero h2:where(.cssd-h2v){
+  font-family: var(--sp-serif) !important;
+  font-size: clamp(1.6rem, 3vw, 2.1rem) !important;
+  line-height: 1.25 !important;
+  margin: 0px 0px 8px !important;
+  color: var(--sp-brand-900) !important;
+  -webkit-text-fill-color: var(--sp-brand-900) !important;
+}
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+.an-hero h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.12;
+  margin: 0px 0px 10px;
+  color: rgb(248, 251, 255);
+}
+html.cssd-light #vw-academicnews .an-hero h2:where(.cssd-h2v){
+  color: rgb(10, 42, 67) !important;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ── projects · 科研项目查询（原 h1 标签，现 h2.cssd-h2v） ── */
+html.cssd-light .proj-hero h2:where(.cssd-h2v), #vw-projects .proj-hero h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+  -webkit-text-fill-color: var(--sp-brand-900) !important;
+}
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ── overseas · 海外华人体育学者（原 h1 标签，现 h2.cssd-h2v） ── */
+html.cssd-light .ov-hero h2:where(.cssd-h2v){
+  color: var(--sp-brand-900) !important;
+  -webkit-text-fill-color: var(--sp-brand-900) !important;
+}
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ── groupmap · 我的小组组谱（原 h1 标签，现 h2.cssd-h2v） ── */
+h2:where(.cssd-h2v){
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+h2:where(.cssd-h2v){
+  font-family: var(--pro-font-head);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--pro-text-primary);
+  letter-spacing: -0.01em;
+}
+html h2:where(.cssd-h2v){
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+
+:root{--cssd-row-alt:#F7F9FC;--cssd-row-hover:#EEF3FA;--cssd-cnki-title:var(--sp-brand-900,#0A2A43);--cssd-cnki-meta:#5A6575;--cssd-link-hover:#2A7368;--cssd-list-bg:#fff;--cssd-cnki-author:#1F5A85;--cssd-cnki-jnl:#1D6B5F;}
+#jnl-panel-cnki .cnki-scroll{overflow-x:visible;background:var(--cssd-list-bg);border:1px solid #E3E8EF;border-radius:10px;}
+#jnl-panel-cnki .cnki-table{border-collapse:collapse!important;border-spacing:0!important;min-width:0!important;margin:0;}
+#jnl-panel-cnki .cnki-table th{padding:10px 14px!important;color:#5A6575!important;background:#fff!important;border-bottom:1px solid #E3E8EF;text-transform:none;letter-spacing:.02em;}
+#cnkiTbody tr.cnki-item td{background:transparent!important;border:0!important;border-radius:0!important;padding:12px 14px!important;font-family:inherit!important;white-space:normal!important;color:var(--cssd-cnki-meta)!important;}
+#cnkiTbody tr.cnki-item:nth-child(even){background:var(--cssd-row-alt);}
+#cnkiTbody tr.cnki-item:hover{background:var(--cssd-row-hover);}
+#cnkiTbody tr.cnki-item:hover td{background:transparent!important;}
+#cnkiTbody .cnki-title-link{color:var(--cssd-cnki-title)!important;font-weight:700;font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-decoration:none;}
+#cnkiTbody a.cnki-title-link:hover{color:var(--cssd-link-hover)!important;text-decoration:underline;}
+.cnki-title-text{cursor:default;}
+#cnkiTbody .cnki-l2{margin-top:4px;font-size:13px;line-height:1.6;color:var(--cssd-cnki-meta)!important;min-height:1.6em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;}
+#cnkiTbody .cnki-author-link{color:var(--cssd-cnki-author)!important;font-weight:600;white-space:nowrap;cursor:pointer;}
+#cnkiTbody .cnki-author-link:hover,#cnkiTbody .cnki-author-link:focus{color:var(--cssd-link-hover)!important;text-decoration:underline;}
+#cnkiTbody .cnki-author-empty{color:var(--cssd-cnki-meta)!important;}
+#cnkiTbody .cnki-meta-jnl{color:var(--cssd-cnki-jnl)!important;}
+#cnkiTbody .cnki-meta-date{font-family:'DM Mono',monospace;color:var(--cssd-cnki-meta)!important;}
+#cnkiTbody .cnki-search-link{margin-left:auto;font-size:12px;color:#5A6575!important;text-decoration:none;white-space:nowrap;font-weight:400;}
+#cnkiTbody .cnki-search-link:hover{color:var(--cssd-link-hover)!important;text-decoration:underline;}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media(max-width:760px){#cnkiTbody .cnki-search-link{margin-left:0;}#jnl-panel-cnki .cnki-table{table-layout:fixed;}}
+/* v4.6-103：第一作者标注 / 手机斑马纹加深 / 深色主题 token（深色 = html 无 .cssd-light） */
+#cnkiTbody .cnki-first-author{margin-left:4px;font-size:inherit;color:var(--cssd-cnki-meta)!important;font-weight:400;}
+#cnkiTbody .cnki-author-link:focus-visible{outline:2px solid var(--cssd-link-hover);outline-offset:2px;border-radius:2px;}
+@media(max-width:640px){:root{--cssd-row-alt:#F1F5F9;--cssd-row-hover:#E6EDF6;}}
+html:not(.cssd-light){--cssd-row-alt:rgba(255,255,255,.04);--cssd-row-hover:rgba(255,255,255,.08);--cssd-list-bg:#0F172A;--cssd-cnki-title:#BFD4F2;--cssd-cnki-meta:#94A3B8;--cssd-cnki-author:#8CB8E0;--cssd-cnki-jnl:#6FC7B8;--cssd-link-hover:#5EC4B3;}
+html:not(.cssd-light) #vw-journals #jnl-panel-cnki .cnki-scroll{background:var(--cssd-list-bg)!important;border-color:rgba(255,255,255,.10)!important;}
+html:not(.cssd-light) #jnl-panel-cnki .cnki-table th{background:var(--cssd-list-bg)!important;color:var(--cssd-cnki-meta)!important;border-bottom-color:rgba(255,255,255,.10);}
+html:not(.cssd-light) #cnkiTbody .cnki-search-link{color:var(--cssd-cnki-meta)!important;}
+
+
+/* v4.6-105 · 桌面/平板顶栏不再溢出（原先 ≥1920px 也会把「全部导航」挤出屏幕）。
+   - ≥721px：「人才与学者」「学位与专业」两组下拉收起，其条目本就在「全部导航」里；
+   - 721–1439px：收紧间距/字号，奠基人/精品课程/学术AI工具 收进「全部导航」，学术动态保留在外；
+   - 「全部导航」移到 EN/登录/注册 之前，登录/注册始终最右侧（flex-shrink:0），注册改为小号描边按钮；
+   - 不用 overflow:hidden 藏项；≤720px 汉堡菜单逻辑不动。 */
+@media (min-width:721px){
+  html.cssd-light body .sp-links details.sp-nav-group{display:none !important;}
+  html.cssd-light body header.sp-header nav.sp-links{min-width:0;}
+  html.cssd-light body .sp-tools{gap:8px !important;flex-shrink:0;}
+  html.cssd-light body .sp-more summary{white-space:nowrap;}
+  html.cssd-light body .sp-tools > details.sp-more{order:-1;}
+  html.cssd-light body details.sp-more .sp-more-group-label{all:unset;display:block !important;position:static !important;padding:10px 16px 4px !important;font-size:11.5px !important;font-weight:600 !important;letter-spacing:.06em !important;color:#5A6575 !important;background:none !important;box-shadow:none !important;border:0 !important;}
+  html.cssd-light body details.sp-more .sp-more-group-label:not(:first-child){border-top:1px solid #E3E8EF !important;margin-top:4px !important;}
+}
+@media (min-width:721px) and (max-width:1439px){
+  html.cssd-light body header.sp-header nav.sp-links{gap:14px !important;}
+  html.cssd-light body .sp-links button{font-size:13.5px !important;letter-spacing:.02em !important;padding:0 2px !important;}
+  html.cssd-light body .sp-links button.sp-nav-promoted:not([data-route="academicnews"]){display:none !important;}
+  html.cssd-light body .sp-more .sp-more-promoted{display:block !important;}
+  html.cssd-light body .sp-tools .sp-btn{height:32px !important;min-height:0 !important;padding:0 12px !important;font-size:13px !important;}
+  html.cssd-light body .sp-tools .sp-register{background:transparent !important;color:var(--sp-accent,#1F7A6C) !important;border:1px solid currentColor !important;box-shadow:none !important;}
+}
+@media (min-width:721px) and (max-width:960px){
+  html.cssd-light body header.sp-header nav.sp-links{gap:10px !important;}
+  html.cssd-light body .sp-links button{font-size:13px !important;letter-spacing:0 !important;}
+  html.cssd-light body .sp-tools .sp-en{display:none !important;}
+}
+@media (min-width:961px) and (max-width:1439px){
+  html.cssd-light body .sp-more .sp-more-promoted[data-route="academicnews"]{display:none !important;}
+}
+@media (min-width:1440px) and (max-width:1799px){
+  html.cssd-light body header.sp-header nav.sp-links{gap:18px !important;}
+  html.cssd-light body .sp-links button{letter-spacing:.03em !important;}
+}
+
+
+/* v4.6-106 · ≤720px 顶栏 56px：只留 logo+「体育学人」、搜索图标、汉堡按钮；其余入口进右侧抽屉菜单（不用 overflow:hidden 藏项）。
+   721–900px：「学科分类」补进「全部导航」；721–960px：EN 被收起，补进「全部导航」（v4.6-107：EN 暂整体隐藏，见 EN_ENABLED）。 */
+.sp-burger,.sp-msearch,.sp-mnav{display:none;}
+/* EN 开关见下方脚本 EN_ENABLED；关闭时隐藏所有 EN 入口 */
+/* v4.6-108：EN 隐藏后，≥1281px 顶栏「全部导航」与「登录」之间只剩一个孤零零的「/」。它不是 EN 分隔符，是命令面板快捷键提示 span.sp-cmd-hint（title=打开命令面板）。
+   这里直接隐藏它（不改父元素字号等），按 / 键打开命令面板的功能不受影响。 */
+html body header.sp-header .sp-tools > .sp-cmd-hint{display:none !important;}
+/* v4.6-108：桌面（≥721px）顶栏也显示搜索图标，旁边是键帽样式的 <kbd>/</kbd> 快捷键提示 */
+@media (min-width:721px){
+  html.cssd-light body header.sp-header .sp-tools > .sp-msearch{display:inline-flex !important;align-items:center;gap:6px;order:-2;height:36px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#0A2A43;cursor:pointer;flex-shrink:0;}
+  html.cssd-light body header.sp-header .sp-msearch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+  html.cssd-light body header.sp-header .sp-msearch:hover{background:#F1F5F9;}
+  html.cssd-light body header.sp-header .sp-msearch:focus-visible{outline:2px solid #1F7A6C;outline-offset:0;}
+}
+html.cssd-light body header.sp-header .sp-msearch kbd.sp-kbd{display:inline-block;border:1px solid #CBD5E1;border-radius:4px;padding:1px 6px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#64748B;background:#fff;box-shadow:none;}
+/* 只在会造成裁切的宽度隐藏键帽：手机（抽屉模式）和 721–900px（最挤） */
+@media (max-width:900px){html.cssd-light body header.sp-header .sp-msearch kbd.sp-kbd{display:none !important;}}
+/* 721–780px 连搜索图标都放不下（会压住「科研项目」），这一段只隐藏图标；命令面板仍可按 / 打开 */
+@media (min-width:721px) and (max-width:780px){html.cssd-light body header.sp-header .sp-tools > .sp-msearch{display:none !important;}}
+html[data-en-off] body .sp-en,html[data-en-off] body .sp-more-en,html[data-en-off] body .sp-mnav-en{display:none !important;}
+/* AUTH 开关见下方脚本 AUTH_ENABLED；关闭时隐藏桌面登录/注册与手机抽屉底部登录。
+   用户说「先藏」：账号系统还没做，点了只开认领弹窗。实现后把 AUTH_ENABLED 改成 true 即可恢复。 */
+html[data-auth-off] body .sp-login,html[data-auth-off] body .sp-register,html[data-auth-off] body .sp-mnav-login{display:none !important;}
+html.cssd-light body .sp-mnav-foot:empty{display:none !important;}
+/* 跳转链接未聚焦时原来露出约 2px 绿条（logo 上方），彻底移出视口 */
+html body a.sp-skip:not(:focus):not(:focus-visible){transform:translateY(calc(-100% - 12px)) !important;}
+html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.sp-more .sp-more-en{display:none !important;}
+@media (min-width:721px) and (max-width:900px){html.cssd-light body details.sp-more .sp-more-disc{display:block !important;}}
+@media (min-width:721px) and (max-width:960px){html.cssd-light body details.sp-more .sp-more-en{display:block !important;}}
+/* #63 遗留：≥1440px 头部有左右 padding（1440 时 100px、1920 时 340px），10 个主栏项放不下，「首页」压在 logo 上、「学术动态」被工具区盖住。
+   ≥1440px 也把奠基人/精品课程/学术AI工具收进「全部导航」（与 721–1439px 一致）。 */
+@media (min-width:1440px){
+  html.cssd-light body .sp-links button.sp-nav-promoted:not([data-route="academicnews"]){display:none !important;}
+  html.cssd-light body .sp-more .sp-more-promoted{display:block !important;}
+  html.cssd-light body .sp-more .sp-more-promoted[data-route="academicnews"]{display:none !important;}
+}
+@media (max-width:720px){
+  html.cssd-light body header.sp-header{height:56px !important;min-height:56px !important;padding:0 8px 0 12px !important;justify-content:space-between;gap:8px;}
+  html.cssd-light body header.sp-header nav.sp-links,
+  html.cssd-light body header.sp-header .sp-tools > :not(.sp-msearch):not(.sp-burger){display:none !important;}
+  html.cssd-light body header.sp-header .sp-brand small{display:none !important;}
+  html.cssd-light body header.sp-header .sp-brand{flex-shrink:0;}
+  html.cssd-light body header.sp-header .sp-tools{display:flex !important;align-items:center;gap:4px !important;margin-left:auto;flex-shrink:0;}
+  html.cssd-light body header.sp-header .sp-msearch,html.cssd-light body header.sp-header .sp-burger{display:inline-flex !important;align-items:center;justify-content:center;
+    width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:#0A2A43;cursor:pointer;flex-shrink:0;}
+  html.cssd-light body header.sp-header .sp-msearch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+  html.cssd-light body header.sp-header .sp-msearch:focus-visible,html.cssd-light body header.sp-header .sp-burger:focus-visible{outline:2px solid #1F7A6C;outline-offset:0;}
+  html.cssd-light body .sp-burger-icon{position:relative;width:20px;height:2px;background:currentColor;border-radius:1px;}
+  html.cssd-light body .sp-burger-icon::before,html.cssd-light body .sp-burger-icon::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:1px;}
+  html.cssd-light body .sp-burger-icon::before{top:-6px;} html.cssd-light body .sp-burger-icon::after{top:6px;}
+  html.cssd-light body .sp-mnav.is-open{display:block !important;position:fixed;inset:0;z-index:10050;}
+  html.cssd-light body .sp-mnav-backdrop{position:absolute;inset:0;background:rgba(10,20,35,.5);}
+  html.cssd-light body .sp-mnav-panel{position:absolute;top:0;right:0;bottom:0;width:85%;max-width:360px;background:#fff;color:#0A2A43;display:flex;flex-direction:column;
+    box-shadow:-8px 0 24px rgba(10,42,67,.18);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;animation:spMnavIn .2s ease-out;}
+  @keyframes spMnavIn{from{transform:translateX(100%)}to{transform:none}}
+  @media (prefers-reduced-motion:reduce){html.cssd-light body .sp-mnav-panel{animation:none;}}
+  html.cssd-light body .sp-mnav-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 6px 0 16px;background:#fff;border-bottom:1px solid #E3E8EF;flex-shrink:0;}
+  html.cssd-light body .sp-mnav-top strong{font-size:16px;}
+  html.cssd-light body .sp-mnav-close{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#0A2A43;cursor:pointer;border-radius:8px;}
+  html.cssd-light body .sp-mnav-group{border-top:1px solid #E3E8EF;}
+  html.cssd-light body .sp-mnav-group:first-of-type{border-top:0;}
+  html.cssd-light body .sp-mnav-label{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 16px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#5A6575;margin:0;cursor:pointer;list-style:none;}
+  html.cssd-light body .sp-mnav-label::-webkit-details-marker{display:none;}
+  html.cssd-light body details.sp-mnav-group > .sp-mnav-label::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px;transition:transform .15s;}
+  html.cssd-light body details.sp-mnav-group[open] > .sp-mnav-label::after{transform:rotate(-135deg);}
+  html.cssd-light body .sp-mnav-panel button.sp-mnav-item{display:block;width:100%;height:48px;padding:0 16px 0 20px;border:0;border-left:3px solid transparent;background:none;text-align:left;font-size:15px !important;color:#0A2A43;cursor:pointer;box-sizing:border-box;}
+  html.cssd-light body .sp-mnav-panel button.sp-mnav-item:hover{background:#F1F5F9;}
+  html.cssd-light body .sp-mnav-panel button.sp-mnav-item[aria-current="page"]{border-left-color:var(--sp-accent,#1F7A6C);color:var(--sp-accent,#1F7A6C);font-weight:600;background:#EEF6F4;}
+  html.cssd-light body .sp-mnav-panel :focus-visible{outline:2px solid #1F7A6C;outline-offset:-2px;}
+  html.cssd-light body .sp-mnav-foot{margin-top:auto;display:flex;gap:10px;padding:16px;border-top:1px solid #E3E8EF;}
+  html.cssd-light body .sp-mnav-foot button{flex:1;height:44px;border:1px solid #D5DCE6;border-radius:8px;background:#fff;font-size:15px;color:#0A2A43;cursor:pointer;}
+  html.cssd-light body #spMobileNav button.sp-mnav-item{font-size:15px !important;height:48px !important;}
+  html.cssd-light body #spMobileNav .sp-mnav-list,html.cssd-light body #spMobileNav details.sp-mnav-group,html.cssd-light body #spMobileNav summary.sp-mnav-label{background:#fff !important;box-shadow:none !important;border-radius:0 !important;color:#5A6575 !important;margin:0 !important;position:static !important;height:auto !important;width:auto !important;display:block;}
+  html.cssd-light body #spMobileNav summary.sp-mnav-label{display:flex !important;}
+  html.cssd-light body #spMobileNav details.sp-mnav-group{border:0 !important;border-top:1px solid #E3E8EF !important;padding:0 !important;}
+  html.cssd-light body #spMobileNav details.sp-mnav-group:first-child{border-top:0 !important;}
+  html.cssd-light body #spMobileNav button.sp-mnav-item{color:#0A2A43 !important;background:transparent !important;}
+  html.cssd-light body #spMobileNav button.sp-mnav-item[aria-current="page"]{color:var(--sp-accent,#1F7A6C) !important;background:#EEF6F4 !important;}
+  html.cssd-mnav-lock body{overflow:hidden !important;}
+}

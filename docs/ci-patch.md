@@ -30,3 +30,30 @@
 - CI 里 `preflight_render.py` 依赖 `playwright` Python 包与 `/usr/local/bin/chromium` 默认路径，
   在 ubuntu-latest 上需把 `--chromium` 指到 `~/.cache/ms-playwright/chromium-*/chrome-linux/chrome`。
 - 提交任何 workflow 改动必须使用带 `workflow` scope 的令牌，或用网页端编辑。
+
+---
+
+## 阶段三补充（2026-12-25）：完整渲染门禁已写好，等待启用
+
+不再需要「往现有 workflow 里补几步」的碎片方案。完整可用的 workflow 已放在
+**`docs/ci/render-gate.yml`**（触发范围：`pull_request` + `push: main` + 手动；缓存 Playwright Chromium），
+它串联的就是 `node scripts/preflight.mjs`（引用完整性 / 内容哈希 / HTML ≤200KB 预算 /
+旧单体零引用 / 四视口七路由渲染验收）。
+
+启用（任选其一）：
+
+- **A. 网页端**：GitHub → Add file → Create new file → 路径填 `.github/workflows/render-gate.yml`，粘贴 `docs/ci/render-gate.yml` 全文 → Commit。
+- **B. 带 `workflow` scope 的令牌**：
+
+```bash
+mkdir -p .github/workflows
+git mv docs/ci/render-gate.yml .github/workflows/render-gate.yml
+git commit -m "ci: 启用渲染门禁（PR + main push，缓存 Chromium）" && git push
+```
+
+启用前，同一套判据在本地一条命令即可跑完：
+
+```bash
+python3 -m http.server 8811 &
+node scripts/preflight.mjs --base http://localhost:8811/index.html
+```

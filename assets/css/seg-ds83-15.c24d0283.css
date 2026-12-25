@@ -1,0 +1,431 @@
+
+/* ── 1. 设计 Token ───────────────────────────────────────────── */
+:root{
+  /* 字号阶梯（9 级，1.125 与黄金比混合） */
+  --ds-fs-1:11px;  --ds-fs-2:12px;  --ds-fs-3:13px;
+  --ds-fs-4:14px;  --ds-fs-5:16px;  --ds-fs-6:18px;
+  --ds-fs-7:22px;  --ds-fs-8:28px;  --ds-fs-9:36px;
+  /* 圆角阶梯（5 级） */
+  --ds-r-1:3px; --ds-r-2:6px; --ds-r-3:10px; --ds-r-4:16px; --ds-r-5:22px;
+  --ds-r-full:999px;
+  /* 间距阶梯（8 级） */
+  --ds-sp-1:4px;  --ds-sp-2:8px;  --ds-sp-3:12px; --ds-sp-4:16px;
+  --ds-sp-5:24px; --ds-sp-6:32px; --ds-sp-7:48px; --ds-sp-8:64px;
+  /* 过渡 */
+  --ds-ease:cubic-bezier(.4,0,.2,1);
+  --ds-dur:.2s;
+}
+/* 浅色（学术期刊：米色纸 / 墨蓝 / 青绿 / 金） */
+html.cssd-light{
+  --ds-ink-1:#0A2A43; --ds-ink-2:#33415C; --ds-ink-3:#5A6575; --ds-ink-4:#8A94A8;
+  --ds-bg:#F7F4EE; --ds-card:#FFFFFF; --ds-card-2:#EFEAE0;
+  --ds-line:rgba(10,42,67,.10); --ds-line-strong:rgba(10,42,67,.18);
+  --ds-accent:#1F7A6C; --ds-accent-hover:#155E52;
+  --ds-gold:#C8A24B; --ds-blue:#14476E; --ds-rose:#A23B4E;
+  --ds-sh-1:0 1px 2px rgba(10,42,67,.05);
+  --ds-sh-2:0 1px 3px rgba(10,42,67,.06),0 1px 2px rgba(10,42,67,.04);
+  --ds-sh-3:0 4px 12px rgba(10,42,67,.07);
+  --ds-sh-4:0 12px 32px rgba(10,42,67,.10);
+  --ds-sh-5:0 24px 60px rgba(10,42,67,.13);
+}
+/* 深色（墨蓝 / 青绿 / 金） */
+html:not(.cssd-light){
+  --ds-ink-1:#F0F4FF; --ds-ink-2:#D9E3F5; --ds-ink-3:#A8B5CA; --ds-ink-4:#7F8DA5;
+  --ds-bg:#06121C; --ds-card:rgba(13,21,48,.82); --ds-card-2:rgba(17,27,59,.92);
+  --ds-line:rgba(122,132,148,.18); --ds-line-strong:rgba(122,132,148,.30);
+  --ds-accent:#2E9A89; --ds-accent-hover:#33DCF3;
+  --ds-gold:#D4AE5A; --ds-blue:#3b82f6; --ds-rose:#fb7185;
+  --ds-sh-1:0 1px 2px rgba(0,0,0,.30);
+  --ds-sh-2:0 1px 3px rgba(0,0,0,.36),0 1px 2px rgba(0,0,0,.24);
+  --ds-sh-3:0 4px 12px rgba(0,0,0,.40);
+  --ds-sh-4:0 12px 32px rgba(0,0,0,.46);
+  --ds-sh-5:0 24px 60px rgba(0,0,0,.54);
+}
+
+/* ── 2. 学术期刊风：衬线标题 ─────────────────────────────────── */
+html .cn, html .rk-h2, html .hl, html .kn,
+html h1, html h2, html h3,
+html .scholar-stat-h, html .privacy-box h3, html .claim-box h3,
+html .ndd-hd, html .proj-hd h3, html .sec-h, html .dlab-sec-h{
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,'Times New Roman',serif;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+/* 正文：学术阅读行高 */
+html p, html .pledge-text, html .contact-pref-opt span,
+html .ndd-info small, html .proj-hd p{
+  line-height:1.78;
+}
+/* 细分割线：给区块标题加下划 rule */
+html .rk-h2, html .sec-h, html .dlab-sec-h{
+  border-bottom:1px solid var(--ds-line);
+  padding-bottom:10px;
+  margin-bottom:18px;
+}
+
+/* ── 3. 学术期刊风：大留白 ───────────────────────────────────── */
+html .vw > section, html .vw > div > section{
+  margin-bottom:var(--ds-sp-7);
+}
+html .vw{padding-bottom:var(--ds-sp-8);}
+
+/* ── 4. 卡片：统一圆角与阴影层级（只做温和提升） ──────────────── */
+html .sc2, html .l3-disc-card, html .l3-inst-card, html .l3-hat-card{
+  border-radius:var(--ds-r-3)!important;
+  box-shadow:var(--ds-sh-1)!important;
+  transition:transform var(--ds-dur) var(--ds-ease),
+             box-shadow var(--ds-dur) var(--ds-ease),
+             border-color var(--ds-dur) var(--ds-ease)!important;
+}
+html .sc2:hover, html .l3-disc-card:hover,
+html .l3-inst-card:hover, html .l3-hat-card:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:var(--ds-sh-3)!important;
+}
+
+/* ── 5. 滚动条：细窄克制 ─────────────────────────────────────── */
+html ::-webkit-scrollbar{width:6px;height:6px;}
+html.cssd-light ::-webkit-scrollbar-thumb{background:rgba(31,122,108,.28);border-radius:3px;}
+html.cssd-light ::-webkit-scrollbar-thumb:hover{background:rgba(31,122,108,.45);}
+html:not(.cssd-light) ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:3px;}
+html:not(.cssd-light) ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.24);}
+
+/* ── 7. 深色主题：玫红系文字提亮 ──────────────────────────────
+   #A23B4E 在深底上对比度仅 r≈2.94（低于 3.0 阈值），
+   深色下改用亮玫红 #F08FA3，保留品牌色相同时达标。 */
+html:not(.cssd-light) .pe-t-eval,
+html:not(.cssd-light) .pe-t-std,
+html:not(.cssd-light) .pt-comp,
+html:not(.cssd-light) .td-eng,
+html:not(.cssd-light) .td-hu{color:#F08FA3!important;}
+/* 首页"精选学者"行内硬编码玫红 chip（#A23B4E 深底 r≈2.94）同样提亮。
+   吸附器 setProperty 会把该按钮内联 style 反序列化为 rgb(162, 59, 78)，
+   故同时匹配 hex 与两种 rgb 空格形态，保证选择器在运行期仍命中。 */
+html:not(.cssd-light) #eliteStrip ~ button[style*="A23B4E"],
+html:not(.cssd-light) #eliteStrip ~ button[style*="a23b4e"],
+html:not(.cssd-light) #eliteStrip ~ button[style*="rgb(162, 59, 78)"],
+html:not(.cssd-light) #eliteStrip ~ button[style*="rgb(162,59,78)"]{color:#F08FA3!important;}
+
+/* ── 8. 焦点可见性（ accessibility ） ─────────────────────────── */
+html a:focus-visible, html button:focus-visible,
+html input:focus-visible, html select:focus-visible{
+  outline:2px solid var(--ds-accent);
+  outline-offset:2px;
+}
+
+/* ── 9. 浅色主题：内页头带（.ph）与品牌名（.bn）的学术期刊化收尾
+  击败前面所有 body.cssd-v46-* 版本钉的暗色头带样式，
+  使用「所有已知 body class 串链」提高特异性 + !important。
+  首页 .hero 保留墨蓝暗头带（品牌门面），其余 .ph 改为米色学术卡片。 */
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .ph{
+  background:linear-gradient(135deg,rgba(10,42,67,.025) 0%,rgba(31,122,108,.045) 100%)!important;
+  color:#475569!important;
+  border-bottom:1px solid rgba(10,42,67,.08)!important;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi h1{
+  color:#0A2A43!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:#0A2A43!important;
+  text-shadow:none!important;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi p,
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .set{
+  color:#475569!important;
+  background:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:#475569!important;
+  text-shadow:none!important;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .sey{
+  color:#1F7A6C!important;
+}
+/* 头带内的眉标 .ey：浅色下用白胶囊+青绿文字 */
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .ph .ey,
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .ey{
+  background:rgba(31,122,108,.08)!important;
+  border:1px solid rgba(31,122,108,.2)!important;
+  color:#1F7A6C!important;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .ph .ey .pd,
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .ey .pd{
+  background:#1F7A6C!important;
+  box-shadow:0 0 8px rgba(31,122,108,.5)!important;
+}
+/* 头带按钮在浅底上换为青绿主色 */
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .bp{
+  background:linear-gradient(92deg,#1F7A6C,#155E52)!important;
+  box-shadow:none!important;
+  color:#fff!important;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .hb-btn{
+  background:rgba(31,122,108,.06)!important;
+  border:1px solid rgba(31,122,108,.24)!important;
+  color:#1F7A6C!important;
+}
+html.cssd-light body.cssd-v46-40.cssd-v46-41.cssd-v46-42.cssd-v46-43.cssd-v46-45.cssd-v46-46.cssd-v46-47.cssd-v46-48.cssd-v46-49.cssd-v46-50.cssd-v46-53.cssd-v46-80 .phi .hb-btn:hover{
+  background:rgba(31,122,108,.12)!important;
+  border-color:rgba(31,122,108,.5)!important;
+  color:#155E52!important;
+}
+
+
+/* site-nav theme */
+.site-nav-item:last-child{border-bottom:none;}
+.site-nav-item:hover{color:#155E52;transform:translateX(3px);}
+.site-nav-item b::after{content:' \2197';margin-left:5px;font-size:.78em;color:#1F7A6C;font-weight:400;opacity:.7;}
+html:not(.cssd-light) .site-nav-card{background:#121B2B;border-color:rgba(255,255,255,.1);}
+html:not(.cssd-light) .site-nav-hd{color:#E9F1FA;border-bottom-color:rgba(255,255,255,.12);}
+html:not(.cssd-light) .site-nav-item{color:#E9F1FA;border-bottom-color:rgba(255,255,255,.07);}
+html:not(.cssd-light) .site-nav-item:hover{color:#8FE8D3;}
+html:not(.cssd-light) .site-nav-item b::after{color:#6FE0C8;}
+html:not(.cssd-light) .site-nav-item span{color:#A9B7C9;}
+
+
+/* site-nav panel + symmetric grids */
+#siteNav .inn{background:#FFFFFF!important;border:1px solid rgba(10,42,67,.1)!important;border-radius:18px!important;padding:28px 30px 20px!important;box-shadow:0 12px 32px rgba(10,42,67,.06)!important;}
+#siteNav .set{margin-bottom:8px!important;}
+@media(max-width:920px){#siteNav .site-nav-card,#siteNav .site-nav-grid{flex-basis:100%!important;}}
+html:not(.cssd-light) #siteNav .inn{background:#121B2B!important;border-color:rgba(255,255,255,.1)!important;}
+html:not(.cssd-light) #siteNav .site-nav-card{background:#16202F!important;}
+
+/* 首页资源总览：左右等宽、等高，对称 */
+/* 重点专题：固定 2 列、等高；奇数末项补满整行 */
+.cnki-topic-grid > *:last-child:nth-child(odd){grid-column:1/-1!important;}
+
+
+/* 精选学者（综合评级排序）：工整网格 + 等高卡片 + 底部对齐 */
+#featg{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:20px!important;}
+#featg .sc2{display:flex!important;flex-direction:column!important;height:100%!important;min-height:100%!important;}
+#featg .sc2 .ct{flex:none!important;}
+#featg .sc2 .cb{flex:1 1 auto!important;min-height:0!important;}
+#featg .sc2 .cf{margin-top:auto!important;}
+@media(max-width:1100px){#featg{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:640px){#featg{grid-template-columns:1fr!important;}}
+/* 区块标题行：更紧凑、明确 */
+#featg{--x:0;}
+#home-dashboard + .sec .inn{position:relative;}
+/* 精选学者所在区块标题与"查看全部"对齐 */
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   学科分类总览 · 卡片网格美化
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 网格容器：增大间距与响应式列宽 */
+#discg{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)) !important;
+  gap:16px !important;
+  padding:4px 2px 8px !important;
+}
+
+/* 图标：由 CSS 变量 --dc（学科色）统一着色，适配深浅主题 */
+.l3-disc-icon-wrap{
+  width:54px !important;
+  height:54px !important;
+  border-radius:14px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-size:1.7rem !important;
+  flex-shrink:0 !important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--dc,#2E9A89) 12%,transparent),color-mix(in srgb,var(--dc,#2E9A89) 26%,transparent)) !important;
+  color:var(--dc,#2E9A89) !important;
+  transition:transform .25s ease,box-shadow .25s ease !important;
+}
+
+/* 浅色主题：图标加柔和投影；悬浮时微缩放 */
+html.cssd-light #vw-disciplines .l3-disc-icon-wrap{
+  box-shadow:0 6px 16px color-mix(in srgb,var(--dc,#2E9A89) 16%,transparent) !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-card:hover .l3-disc-icon-wrap{
+  transform:scale(1.06) !important;
+}
+
+/* 浅色主题：卡片纸面感、左侧彩色强调线、悬浮抬升 */
+html.cssd-light #vw-disciplines .l3-disc-card{
+  position:relative !important;
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.09) !important;
+  border-left:3px solid transparent !important;
+  border-radius:14px !important;
+  padding:18px 18px 18px 20px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:16px !important;
+  box-shadow:0 1px 3px rgba(10,42,67,.04),0 8px 24px rgba(10,42,67,.045) !important;
+  transition:all .25s cubic-bezier(.22,1,.36,1) !important;
+  cursor:pointer !important;
+  overflow:hidden !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-card:hover{
+  transform:translateY(-4px) !important;
+  border-color:rgba(31,122,108,.22) !important;
+  border-left-color:var(--dc,#2E9A89) !important;
+  box-shadow:0 14px 36px rgba(10,42,67,.1) !important;
+}
+
+/* 标题 */
+html.cssd-light #vw-disciplines .l3-disc-name{
+  font-size:1.02rem !important;
+  color:#0A2A43 !important;
+  margin-bottom:7px !important;
+  letter-spacing:-.01em !important;
+}
+
+/* 统计标签（学者 / 机构） */
+.l3-disc-stats{
+  display:flex !important;
+  gap:10px !important;
+  flex-wrap:wrap !important;
+  margin-bottom:9px !important;
+}
+.l3-disc-stat{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:4px !important;
+  padding:3px 9px !important;
+  border-radius:999px !important;
+  font-size:.72rem !important;
+  font-weight:600 !important;
+  white-space:nowrap !important;
+}
+.l3-disc-stat::before{
+  content:attr(data-icon) !important;
+  font-size:.95em !important;
+  line-height:1 !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-stat{
+  background:rgba(10,42,67,.06) !important;
+  color:#3E5A70 !important;
+}
+
+/* 人才计划提示 */
+.l3-disc-elite{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:4px !important;
+  font-size:.7rem !important;
+  font-weight:600 !important;
+  margin-bottom:11px !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-elite{
+  color:#B48A2C !important;
+}
+
+/* 方向小标签容器 */
+.l3-disc-chips{
+  display:flex !important;
+  gap:6px !important;
+  flex-wrap:wrap !important;
+}
+.l3-disc-chip{
+  border-radius:8px !important;
+  padding:4px 9px !important;
+  font-size:.71rem !important;
+  font-weight:700 !important;
+  cursor:pointer !important;
+  font-family:inherit !important;
+  border:1px solid transparent !important;
+  transition:all .18s ease !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-chip{
+  border-color:color-mix(in srgb,var(--c,#2E9A89) 32%,transparent) !important;
+  background:color-mix(in srgb,var(--c,#2E9A89) 10%,transparent) !important;
+  color:var(--c,#2E9A89) !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-chip:hover{
+  background:color-mix(in srgb,var(--c,#2E9A89) 18%,transparent) !important;
+  border-color:color-mix(in srgb,var(--c,#2E9A89) 55%,transparent) !important;
+  transform:translateY(-1px) !important;
+}
+.l3-disc-chip-cnt{
+  opacity:.75 !important;
+  font-weight:700 !important;
+  margin-left:2px !important;
+}
+
+/* 箭头按钮 */
+.l3-disc-arrow{
+  width:34px !important;
+  height:34px !important;
+  border-radius:50% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-shrink:0 !important;
+  transition:all .25s cubic-bezier(.22,1,.36,1) !important;
+}
+.l3-disc-arrow svg{
+  width:18px !important;
+  height:18px !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-arrow{
+  background:rgba(10,42,67,.06) !important;
+  color:#5A6F83 !important;
+}
+html.cssd-light #vw-disciplines .l3-disc-card:hover .l3-disc-arrow{
+  background:var(--dc,#2E9A89) !important;
+  color:#FFFFFF !important;
+  transform:translateX(3px) !important;
+}
+
+/* 深色主题：卡片与控件适配（避免 button 默认样式） */
+html:not(.cssd-light) #vw-disciplines .l3-disc-card{
+  position:relative !important;
+  background:var(--card-bg,#16202F) !important;
+  border:1px solid var(--border,rgba(255,255,255,.1)) !important;
+  border-left:3px solid transparent !important;
+  border-radius:14px !important;
+  padding:18px 18px 18px 20px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:16px !important;
+  transition:all .25s cubic-bezier(.22,1,.36,1) !important;
+  cursor:pointer !important;
+  overflow:hidden !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-card:hover{
+  transform:translateY(-4px) !important;
+  border-color:color-mix(in srgb,var(--dc,#2E9A89) 40%,transparent) !important;
+  border-left-color:var(--dc,#2E9A89) !important;
+  box-shadow:0 14px 36px rgba(0,0,0,.4) !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-name{
+  color:var(--text-primary,#E6EDF6) !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-stat{
+  background:rgba(255,255,255,.07) !important;
+  color:#9FB2C6 !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-elite{
+  color:#E0B65A !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-chip{
+  border-color:color-mix(in srgb,var(--c,#2E9A89) 40%,transparent) !important;
+  background:color-mix(in srgb,var(--c,#2E9A89) 16%,transparent) !important;
+  color:#EAF1F8 !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-chip:hover{
+  background:color-mix(in srgb,var(--c,#2E9A89) 26%,transparent) !important;
+  border-color:color-mix(in srgb,var(--c,#2E9A89) 65%,transparent) !important;
+  transform:translateY(-1px) !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-arrow{
+  background:rgba(255,255,255,.07) !important;
+  color:#A9B7C9 !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-card:hover .l3-disc-arrow{
+  background:var(--dc,#2E9A89) !important;
+  color:#FFFFFF !important;
+  transform:translateX(3px) !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-icon-wrap{
+  box-shadow:0 6px 16px color-mix(in srgb,var(--dc,#2E9A89) 30%,transparent) !important;
+}
+html:not(.cssd-light) #vw-disciplines .l3-disc-card:hover .l3-disc-icon-wrap{
+  transform:scale(1.06) !important;
+}

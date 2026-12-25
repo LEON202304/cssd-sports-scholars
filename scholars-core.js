@@ -649,8 +649,11 @@ function initHome(){
   const max=groups[0].cnt;
   document.getElementById('tlist').innerHTML=groups.map(function(d,i){return '<div class="tr3" onclick="navGoGradDisc(\''+d.key+'\')"><span class="trk">'+String(i+1).padStart(2,'0')+'</span><span class="tdd" style="background:'+d.color+'"></span><span class="tdn">'+d.label+'</span><div class="tbw"><div class="tbar" style="background:'+d.color+';width:'+Math.round(d.cnt/max*100)+'%"></div></div><span class="tc">'+d.cnt+' \u4eba</span></div>';}).join('');
   const feat=(function(){
-    var pool=[...S].filter(function(s){return s.n&&s.institution&&(s.hats.length>0||s.hon.length>0);})
-      .sort(function(a,b){return (b.hats.length+b.hon.length)-(a.hats.length+a.hon.length);});
+    /* 选人口径必须与「分片是否已到达」无关：索引级记录自带 hasHat（是否有人才称号），
+       分片只补细节（称号文本/院系/研究方向）。因此排序只用 hasHat + id，
+       不用 hats/hon 的条数 —— 否则同一批人在移动端和桌面端会因分片到得早晚选出不同的 8 位。 */
+    var pool=[...S].filter(function(s){return s.n&&s.institution&&(s.hasHat||s.hats.length>0||s.hon.length>0);})
+      .sort(function(a,b){return ((b.hasHat?1:0)-(a.hasHat?1:0))||((Number(a.id)||0)-(Number(b.id)||0));});
     var out=[], perInst={}, maxPer=2, target=8;
     for(var i=0;i<pool.length&&out.length<target;i++){
       var s=pool[i], key=s.institution||s.s||'';

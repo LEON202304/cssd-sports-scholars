@@ -1,0 +1,1 @@
+(function(){try{var r=document.documentElement;r.classList.add("cssd-light");r.classList.remove("cssd-dark");localStorage.setItem("cssd-theme","light");}catch(e){}})();

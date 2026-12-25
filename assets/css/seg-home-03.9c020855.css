@@ -1,0 +1,303 @@
+
+#vw-home{
+  background:
+    radial-gradient(1200px 500px at 80% -10%, #DCEBFB 0%, rgba(220,235,251,0) 60%),
+    linear-gradient(180deg,#EAF3FC 0%, #F6FAFF 40%, #FFFFFF 100%)!important;
+  padding:0!important;
+}
+/* 无 JS / portal 未挂载时显示遗留静态首页；portal 就绪（.cssd-portal-ready）后恢复由其外壳接管，避免双份内容。style/script 不参与显示。 */
+#vw-home > :not(#sportsPortal):not(style):not(script){display:block!important;}
+html.cssd-portal-ready #vw-home > :not(#sportsPortal):not(style):not(script){display:none!important;}
+#vw-home .cssd-newhome{
+  max-width:1280px;margin:0 auto;padding:28px 24px 60px;
+  font-family:'PingFang SC','Microsoft YaHei',sans-serif;
+}
+/* Hero */
+#vw-home .cssd-hero{text-align:center;padding:36px 0 8px}
+#vw-home .cssd-hero .ey{font-size:13px;font-weight:600;letter-spacing:.28em;color:#1E8A6D}
+#vw-home .cssd-hero h1{font-size:44px;font-weight:800;color:#15324F;margin:14px 0 8px;letter-spacing:.01em}
+#vw-home .cssd-hero h1 span{color:#1E8A6D}
+#vw-home .cssd-hero .sub{font-size:13.5px;font-weight:600;letter-spacing:.2em;color:#9FB2C8}
+#vw-home .cssd-hero .desc{max-width:720px;margin:16px auto 0;font-size:15px;line-height:1.9;color:#5B6B80}
+#vw-home .cssd-search{
+  max-width:720px;margin:24px auto 0;display:flex;gap:10px;align-items:center;
+  background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(35,85,140,.10);padding:8px 8px 8px 20px;
+}
+#vw-home .cssd-search input{flex:1;border:none;outline:none;font-size:15px;background:transparent;color:#15324F}
+#vw-home .cssd-search button{
+  background:#1E8A6D;color:#fff;border:none;border-radius:12px;padding:12px 28px;font-size:15px;font-weight:600;cursor:pointer;
+  box-shadow:0 4px 12px rgba(30,138,109,.3);
+}
+#vw-home .cssd-hottags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#vw-home .cssd-hottags span{
+  padding:5px 14px;border-radius:20px;background:#fff;border:1px solid #E6EEF7;font-size:13px;color:#5B6B80;cursor:pointer;
+}
+/* 统计条 */
+#vw-home .cssd-stats{
+  background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(35,85,140,.10);padding:26px 10px;
+  margin-top:30px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;
+}
+#vw-home .cssd-stat{display:flex;align-items:center;gap:12px;padding:6px 18px;border-right:1px solid #E6EEF7;cursor:pointer}
+#vw-home .cssd-stat:last-child{border-right:none}
+#vw-home .cssd-stat .dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+#vw-home .cssd-stat b{font-size:26px;font-weight:700;line-height:1.1;color:#15324F}
+#vw-home .cssd-stat small{display:flex;align-items:center;gap:3px;font-size:13px;color:#5B6B80;font-weight:600;margin-top:3px}
+/* 功能卡 */
+#vw-home .cssd-features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+#vw-home .cssd-feature{
+  background:#fff;border-radius:22px;box-shadow:0 12px 40px rgba(35,85,140,.10);padding:26px 24px;
+  position:relative;overflow:hidden;cursor:pointer;transition:transform .18s;
+}
+#vw-home .cssd-feature:hover{transform:translateY(-4px)}
+#vw-home .cssd-feature::after{
+  content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(46,154,137,.10),transparent 70%);
+}
+#vw-home .cssd-feature .ficon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+#vw-home .cssd-feature h3{font-size:19px;font-weight:700;display:inline-block;margin-right:8px;color:#15324F}
+#vw-home .cssd-feature .arrow{position:absolute;top:24px;right:22px;width:30px;height:30px;border-radius:50%;background:#F0F5FB;display:flex;align-items:center;justify-content:center;color:#5B6B80}
+#vw-home .cssd-feature .en{font-size:11px;font-weight:700;letter-spacing:.16em;color:#9FB2C8;margin-top:2px}
+#vw-home .cssd-feature p{margin-top:12px;font-size:14px;color:#5B6B80;line-height:1.7}
+/* 卡片区块 */
+#vw-home .cssd-card{
+  background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(35,85,140,.10);padding:30px;margin-top:26px;
+}
+#vw-home .cssd-sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#vw-home .cssd-sec-head .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+#vw-home .cssd-sec-head h2{font-size:22px;font-weight:700;color:#15324F}
+#vw-home .cssd-sec-head .en{font-size:12px;font-weight:700;letter-spacing:.2em;color:#9FB2C8;margin-left:4px}
+#vw-home .cssd-sec-head .more{margin-left:auto;font-size:14px;color:#1E8A6D;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px}
+/* 标签页 */
+#vw-home .cssd-tabs{display:flex;gap:26px;border-bottom:1px solid #E6EEF7;margin-bottom:20px}
+#vw-home .cssd-tab{padding:0 2px 14px;font-size:16px;font-weight:600;color:#5B6B80;cursor:pointer;position:relative}
+#vw-home .cssd-tab.active{color:#1E8A6D}
+#vw-home .cssd-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#1E8A6D}
+/* 新闻列表 - 头条大卡 */
+#vw-home .cssd-news-lead{display:flex;gap:24px;padding:20px 0;border-bottom:1px solid #E6EEF7;align-items:stretch}
+#vw-home .cssd-news-lead-thumb{
+  width:280px;height:160px;border-radius:16px;flex:none;position:relative;
+  display:flex;align-items:flex-start;justify-content:flex-start;padding:12px;
+}
+#vw-home .cssd-news-badge{
+  background:#fff;color:#1E8A6D;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+#vw-home .cssd-news-lead-body{flex:1;display:flex;flex-direction:column;justify-content:center}
+#vw-home .cssd-news-lead-body h3{font-size:20px;font-weight:700;line-height:1.4;color:#15324F;margin-bottom:8px}
+#vw-home .cssd-news-summary{font-size:14px;line-height:1.7;color:#5B6B80;margin-bottom:10px}
+#vw-home .cssd-news-list-mini{margin-top:8px}
+#vw-home .cssd-news-mini{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #F0F5FB;align-items:center}
+#vw-home .cssd-news-mini:last-child{border-bottom:none}
+#vw-home .cssd-news-mini-thumb{width:80px;height:56px;border-radius:10px;flex:none}
+#vw-home .cssd-news-mini-body{flex:1}
+#vw-home .cssd-news-mini-body h4{font-size:15px;font-weight:600;line-height:1.4;color:#15324F;margin-bottom:4px}
+#vw-home .cssd-news-meta{display:flex;justify-content:space-between;font-size:13px;color:#5B6B80}
+/* 公众号精选 */
+#vw-home .wx-tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(30,138,109,.1);color:#1E8A6D;margin-right:8px}
+/* 头条：图左文右 */
+#vw-home #wechat-section .wx-lead{display:flex;gap:24px;align-items:stretch;text-decoration:none;color:inherit}
+#vw-home #wechat-section .wx-lead-media{
+  width:340px;aspect-ratio:2.35/1;border-radius:16px;flex:none;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1E8A6D,#15684F);display:flex;align-items:flex-start;padding:12px;
+}
+#vw-home #wechat-section .wx-lead-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vw-home #wechat-section .wx-lead-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+#vw-home #wechat-section .wx-hot{display:inline-block;align-self:flex-start;background:#1E8A6D;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:6px;margin-bottom:10px}
+#vw-home #wechat-section .wx-lead-body h3{font-size:21px;font-weight:700;line-height:1.4;color:#15324F;margin-bottom:10px}
+#vw-home #wechat-section .wx-lead-body p{font-size:14px;line-height:1.75;color:#5B6B80;margin-bottom:12px}
+#vw-home #wechat-section .wx-meta{display:flex;justify-content:flex-start;align-items:center;font-size:13px;color:#5B6B80;gap:10px}
+#vw-home #wechat-section .wx-tag{display:inline-block;font-size:12px;font-weight:600;color:#1E8A6D;background:rgba(30,138,109,.09);border-radius:5px;padding:2px 8px;margin-right:8px;vertical-align:1px}
+/* 阅读/点赞：有数据才出现，右对齐轻灰小字 */
+#vw-home #wechat-section .wx-stat{margin-left:auto;padding-left:10px;color:#94A3B8;font-size:12px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 中卡：两篇并排 */
+#vw-home #wechat-section .wx-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;padding-top:24px;border-top:1px solid #E6EEF7}
+#vw-home #wechat-section .wx-mid{
+  display:flex;gap:16px;align-items:center;background:#FBFDFF;border:1px solid #E6EEF7;border-radius:14px;
+  padding:14px;text-decoration:none;color:inherit;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+#vw-home #wechat-section .wx-mid:hover{border-color:#BFE3D8;box-shadow:0 8px 22px rgba(35,85,140,.10);transform:translateY(-2px)}
+#vw-home #wechat-section .wx-mid-media{width:220px;aspect-ratio:2.35/1;flex:none;border-radius:10px;background:linear-gradient(135deg,#1E8A6D,#15684F);overflow:hidden}
+#vw-home #wechat-section .wx-mid-media img{width:100%;height:100%;object-fit:cover;display:block}
+#vw-home #wechat-section .wx-mid-body{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+#vw-home #wechat-section .wx-mid-body h3{font-size:16.5px;font-weight:700;line-height:1.5;color:#15324F;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vw-home #wechat-section .wx-mid-body .wx-meta{font-size:12.5px;color:#8A9AB0;justify-content:flex-start;gap:10px}
+/* 小条：双列 */
+#vw-home #wechat-section .wx-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:20px}
+#vw-home #wechat-section .wx-item{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #F0F5FB;text-decoration:none;color:inherit;min-width:0;min-height:94px}
+#vw-home #wechat-section .wx-item:nth-last-child(-n+2){border-bottom:none}
+/* 条目为奇数时最后一条占满整行，避免单格悬空 */
+#vw-home #wechat-section .wx-item:last-child:nth-child(odd){grid-column:1/-1}
+#vw-home #wechat-section .wx-grid:has(.wx-item:last-child:nth-child(odd)) .wx-item:nth-last-child(2){border-bottom:1px solid #F0F5FB}
+#vw-home #wechat-section .wx-item-thumb{width:108px;height:64px;border-radius:8px;flex:none;overflow:hidden;background:#F4F7FB;border:1px solid #EEF3F9;display:flex;align-items:center;justify-content:center}
+#vw-home #wechat-section .wx-item-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+/* 封面图：宽高比由容器锁定（aspect-ratio / 固定尺寸），图片内在宽高取自 <img> 的 width/height；
+   图片仅填满容器，object-fit 裁切/适配，禁止按原始尺寸撑出布局 */
+#vw-home #wechat-section .wx-lead-media img,
+#vw-home #wechat-section .wx-mid-media img,
+#vw-home #wechat-section .wx-item-thumb img{max-width:100%}
+#vw-home #wechat-section .wx-item-body{flex:1;min-width:0}
+#vw-home #wechat-section .wx-item-body h4{font-size:14.5px;font-weight:600;line-height:1.45;color:#15324F;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vw-home #wechat-section .wx-item-body .wx-meta{font-size:12.5px;color:#8A9AB0;justify-content:flex-start;gap:8px}
+/* 扫码关注条 */
+#vw-home #wechat-section .wx-follow{
+  display:flex;align-items:center;gap:20px;margin-top:22px;padding:18px 20px;
+  background:#F7FAFD;border:1px solid #E6EEF7;border-radius:14px;
+}
+#vw-home #wechat-section .wx-follow-qr{
+  width:104px;height:104px;flex:none;box-sizing:border-box;padding:6px;
+  background:#fff;border:1px solid #EEF3F9;border-radius:10px;
+}
+#vw-home #wechat-section .wx-follow-qr img{width:100%;height:100%;object-fit:contain;display:block}
+#vw-home #wechat-section .wx-follow-body{flex:1;min-width:0}
+#vw-home #wechat-section .wx-follow-eyebrow{
+  display:inline-block;font-size:12px;font-weight:600;color:#1E8A6D;letter-spacing:.06em;margin-bottom:5px;
+}
+#vw-home #wechat-section .wx-follow-body h4{font-size:17px;font-weight:700;color:#15324F;line-height:1.3;margin-bottom:6px}
+#vw-home #wechat-section .wx-follow-body p{font-size:13px;line-height:1.7;color:#5B6B80}
+#vw-home #wechat-section .wx-follow-act{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#vw-home #wechat-section .wx-copy{
+  display:inline-flex;align-items:center;gap:7px;background:#1E8A6D;color:#fff;border:none;border-radius:10px;
+  padding:9px 16px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;
+  transition:background .18s ease,box-shadow .18s ease;
+}
+#vw-home #wechat-section .wx-copy:hover{background:#177A5F;box-shadow:0 6px 16px rgba(30,138,109,.20)}
+#vw-home #wechat-section .wx-copy-tip{font-size:12px;color:#1E8A6D;white-space:nowrap}
+#vw-home #wechat-section .wx-copy-tip[hidden]{display:none}
+/* 学者卡 */
+#vw-home .cssd-scholars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#vw-home .cssd-scholar{display:flex;gap:16px;align-items:center;background:#FBFDFF;border:1px solid #E6EEF7;border-radius:16px;padding:16px 18px;cursor:pointer}
+#vw-home .cssd-avatar{width:64px;height:64px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+#vw-home .cssd-scholar b{font-size:18px;font-weight:700;color:#15324F}
+#vw-home .cssd-scholar .org{font-size:13.5px;color:#5B6B80;margin-top:4px;display:flex;align-items:center;gap:6px}
+#vw-home .cssd-tag{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:20px;background:rgba(46,154,137,.12);color:#1E8A6D;font-size:13px;font-weight:600}
+/* 研究方向 */
+#vw-home .cssd-dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#vw-home .cssd-dir{background:#FBFDFF;border:1px solid #E6EEF7;border-radius:16px;padding:22px 18px;text-align:left}
+#vw-home .cssd-dir .dicon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+#vw-home .cssd-dir b{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;color:#15324F}
+#vw-home .cssd-dir b::before{content:"";width:3px;height:16px;background:#3B82F6;border-radius:2px}
+#vw-home .cssd-dir small{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;color:#5B6B80;font-weight:600}
+/* 院校圆形 */
+#vw-home .cssd-univs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#vw-home .cssd-univ{text-align:center;padding:10px}
+#vw-home .cssd-univ .circle{
+  width:130px;height:130px;border-radius:50%;margin:0 auto 12px;
+  background:linear-gradient(160deg,#DCEBFA,#C3DBF5);border:4px solid #fff;box-shadow:0 8px 20px rgba(40,90,150,.12);
+  display:flex;align-items:center;justify-content:center;color:#7A93B5;font-size:12px;font-weight:600;letter-spacing:.1em;
+}
+#vw-home .cssd-univ .city{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;color:#5B6B80;font-weight:600}
+#vw-home .cssd-univ b{display:block;margin-top:6px;font-size:16.5px;font-weight:800;color:#15324F}
+/* 期刊横幅 */
+#vw-home .cssd-journal-banner{
+  background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(35,85,140,.10);padding:34px 40px;
+  display:flex;align-items:center;gap:34px;flex-wrap:wrap;position:relative;overflow:hidden;margin-top:26px;
+}
+#vw-home .cssd-journal-banner::before{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,rgba(216,233,250,.6))}
+#vw-home .cssd-jb-icon{width:56px;height:56px;border-radius:14px;background:#FDF3E0;display:flex;align-items:center;justify-content:center;flex:none}
+#vw-home .cssd-jb-title b{font-size:24px;font-weight:800;display:block;color:#15324F}
+#vw-home .cssd-jb-title small{font-size:12px;font-weight:700;letter-spacing:.2em;color:#9FB2C8}
+#vw-home .cssd-jb-stats{display:flex;gap:0;margin-left:auto}
+#vw-home .cssd-jb-stat{padding:0 26px;border-right:1px solid #E6EEF7;text-align:center}
+#vw-home .cssd-jb-stat:last-child{border-right:none}
+#vw-home .cssd-jb-stat b{font-size:26px;font-weight:800;color:#15324F}
+#vw-home .cssd-jb-stat small{display:block;font-size:12.5px;color:#5B6B80;margin-top:4px;font-weight:600}
+#vw-home .cssd-jb-btn{margin-left:10px;padding:12px 26px;border-radius:14px;border:1.5px solid #1E8A6D;color:#1E8A6D;font-weight:700;background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+/* 响应式 */
+@media (max-width:980px){
+  #vw-home .cssd-stats{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  #vw-home .cssd-stat{border-right:none}
+  #vw-home .cssd-features{grid-template-columns:1fr}
+  #vw-home .cssd-scholars{grid-template-columns:1fr}
+  #vw-home .cssd-dirs{grid-template-columns:1fr 1fr}
+  #vw-home .cssd-univs{grid-template-columns:1fr 1fr}
+  #vw-home .cssd-jb-stats{flex-wrap:wrap;gap:14px}
+  #vw-home .cssd-hero h1{font-size:32px}
+  #vw-home #wechat-section .wx-lead{flex-direction:column;gap:16px}
+  #vw-home #wechat-section .wx-lead-media{width:100%;height:auto}
+  #vw-home #wechat-section .wx-mid-media{width:132px}
+  #vw-home #wechat-section .wx-mid{padding:12px;gap:14px}
+  #vw-home #wechat-section .wx-mid-body h3{font-size:15px;margin-bottom:8px}
+  #vw-home #wechat-section .wx-item-thumb{width:80px;height:54px}
+  #vw-home #wechat-section .wx-follow{flex-direction:column;align-items:flex-start;gap:14px;padding:16px}
+  #vw-home #wechat-section .wx-follow-qr{width:92px;height:92px}
+  #vw-home #wechat-section .wx-follow-act{align-items:flex-start}
+  #vw-home #wechat-section .cssd-sec-head .en{display:none}
+  #vw-home #wechat-section .cssd-sec-head h2{font-size:19px;white-space:nowrap}
+  #vw-home #wechat-section .cssd-sec-head .more{font-size:13px;white-space:nowrap}
+  #vw-home #wechat-section .cssd-sec-head .more svg{display:none}
+  #vw-home #wechat-section .wx-duo{grid-template-columns:1fr}
+  #vw-home #wechat-section .wx-grid{grid-template-columns:1fr}
+  #vw-home #wechat-section .wx-item:nth-last-child(-n+2){border-bottom:1px solid #F0F5FB}
+  #vw-home #wechat-section .wx-item:last-child{border-bottom:none}
+}
+
+
+/* Force 博士点院校 light hero + readable cards (survives theme hybrid) */
+#vw-phdschools .phd-hero{
+  background:#F5F7FA !important;
+  background-image:none !important;
+  border:1px solid rgba(10,42,67,.10) !important;
+  box-shadow:0 2px 10px rgba(10,42,67,.05) !important;
+  color:#0A2A43 !important;
+}
+#vw-phdschools .phd-hero::before,
+#vw-phdschools .phd-hero:before{display:none !important;content:none !important;opacity:0 !important;}
+#vw-phdschools .phd-hero h2,
+html.cssd-light #vw-phdschools .phd-hero h2{
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+}
+#vw-phdschools .phd-hero p,
+#vw-phdschools .phd-stat-lbl,
+html.cssd-light #vw-phdschools .phd-hero p,
+html.cssd-light #vw-phdschools .phd-stat-lbl{
+  color:#5A6575 !important;
+}
+#vw-phdschools .phd-stat-num,
+html.cssd-light #vw-phdschools .phd-stat-num{
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+}
+#vw-phdschools .phd-card,
+html.cssd-light #vw-phdschools .phd-card{
+  background:#FFFFFF !important;
+  border:1px solid rgba(10,42,67,.09) !important;
+  color:#0A2A43 !important;
+}
+#vw-phdschools .phd-card-name,
+#vw-phdschools .phd-card-top,
+#vw-phdschools .phd-types,
+html.cssd-light #vw-phdschools .phd-card-name,
+html.cssd-light #vw-phdschools .phd-card-top,
+html.cssd-light #vw-phdschools .phd-types{
+  color:#0A2A43 !important;
+  -webkit-text-fill-color:#0A2A43 !important;
+}
+#vw-phdschools .phd-note,
+#vw-phdschools .phd-group-hd > span,
+#vw-phdschools .phd-legend-item,
+html.cssd-light #vw-phdschools .phd-note,
+html.cssd-light #vw-phdschools .phd-group-hd > span,
+html.cssd-light #vw-phdschools .phd-legend-item{
+  color:#5A6575 !important;
+}
+#vw-phdschools .phd-group-hd{
+  background:#FFFFFF !important;
+  border-left:3px solid #1F7A6C !important;
+}
+#vw-phdschools .phd-lnk,
+html.cssd-light #vw-phdschools .phd-lnk{
+  color:#14476E !important;
+}
+#vw-phdschools .phd-tab,
+html.cssd-light #vw-phdschools .phd-tab{
+  background:#FFFFFF !important;
+  border-color:rgba(10,42,67,.12) !important;
+  color:#5A6575 !important;
+}
+#vw-phdschools .phd-tab.on,
+html.cssd-light #vw-phdschools .phd-tab.on{
+  background:#0A2A43 !important;
+  color:#FFFFFF !important;
+  border-color:#0A2A43 !important;
+}

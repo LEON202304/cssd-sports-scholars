@@ -1,0 +1,605 @@
+
+/* ═══════════════════════════════════════════════════════════════
+   v4.6-57 字体颜色与对比度修复
+   位置：文件最末尾，确保 specificity 相同时后加载获胜。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── A. 浅色主题：学者表格（列表视图） ── */
+html.cssd-light .scholar-table{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.12)!important;
+}
+html.cssd-light .scholar-table thead{
+  background:#F1F5F9!important;
+}
+html.cssd-light .scholar-table th{
+  background:#F1F5F9!important;
+  color:#33415C!important;
+  border-bottom:2px solid #CBD5E1!important;
+}
+html.cssd-light .scholar-table td{
+  color:#33415C!important;
+  border-bottom-color:rgba(10,42,67,.08)!important;
+}
+html.cssd-light .scholar-table tbody tr:hover td{
+  background:rgba(31,122,108,.06)!important;
+}
+html.cssd-light .scholar-table td[style*="color:#2E9A89"],
+html.cssd-light .scholar-table td[style*="color: #2E9A89"]{
+  color:#155E52!important;
+}
+html.cssd-light .scholar-table td[style*="color:#8A94A8"],
+html.cssd-light .scholar-table td[style*="color: #8A94A8"]{
+  color:#5A6575!important;
+}
+
+/* ── B. 浅色主题：资源总览目录卡片 ── */
+html.cssd-light .cnki-index-row:hover{
+  background:rgba(31,122,108,.06)!important;
+}
+html.cssd-light .cnki-row-code{
+  color:#1F7A6C!important;
+}
+html.cssd-light .cnki-row-title{
+  color:#0A2A43!important;
+}
+html.cssd-light .cnki-row-desc{
+  color:#33415C!important;
+}
+html.cssd-light .cnki-row-go{
+  color:#5A6575!important;
+  border-color:rgba(10,42,67,.18)!important;
+  background:rgba(10,42,67,.04)!important;
+}
+
+/* ── C. 浅色主题：资源总览右侧专题卡片与 mini-KPI ── */
+html.cssd-light .cnki-primary-index,
+html.cssd-light .cnki-topic-board{
+  background:rgba(10,42,67,.03)!important;
+  border-color:rgba(10,42,67,.08)!important;
+}
+html.cssd-light .cnki-meta-strip{
+  border-color:rgba(10,42,67,.1)!important;
+}
+html.cssd-light .cnki-meta-strip span{
+  background:#F8FAFC!important;
+  color:#5A6575!important;
+  border-color:rgba(10,42,67,.08)!important;
+}
+html.cssd-light .cnki-meta-strip b{
+  color:#1F7A6C!important;
+}
+html.cssd-light .cni-text{
+  color:#33415C!important;
+}
+html.cssd-light .cni-text b{
+  color:#0A2A43!important;
+}
+html.cssd-light .cni-icon{
+  color:#1F7A6C!important;
+}
+html.cssd-light .cni-arrow{
+  color:#7A8494!important;
+  border-color:rgba(10,42,67,.15)!important;
+  background:rgba(10,42,67,.04)!important;
+}
+
+/* ── D. 浅色主题：筛选栏与芯片 ── */
+html.cssd-light .ctlb .chip,
+html.cssd-light .ctlb button:not(.on){
+  background:#FFFFFF!important;
+  color:#33415C!important;
+  border-color:rgba(10,42,67,.15)!important;
+}
+html.cssd-light .ctlb .chip.on,
+html.cssd-light .ctlb button.on{
+  background:rgba(31,122,108,.1)!important;
+  color:#155E52!important;
+  border-color:rgba(31,122,108,.32)!important;
+}
+html.cssd-light #rinfo,
+html.cssd-light #rinfo span,
+html.cssd-light #rinfo button{
+  color:#5A6575!important;
+}
+html.cssd-light #rinfo button{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.15)!important;
+}
+
+/* ── E. 浅色主题：学者卡片文字层次 ── */
+html.cssd-light .sc2 .cn,
+html.cssd-light .sc2 .sn-link{
+  color:#0A2A43!important;
+}
+html.cssd-light .sc2 .cen,
+html.cssd-light .sc2 .cins,
+html.cssd-light .sc2 .sc-meta{
+  color:#5A6575!important;
+}
+
+/* ── F. 浅色主题：大学排名 / 课程 / 实验室等视图硬编码文字 ── */
+html.cssd-light .rk-badge,
+html.cssd-light .rk-sub,
+html.cssd-light .rk-srcline,
+html.cssd-light .rk-foot{
+  color:#5A6575!important;
+}
+html.cssd-light .rk-h2,
+html.cssd-light .rk-name{
+  color:#0A2A43!important;
+}
+html.cssd-light .rk-num{
+  color:#7A8494!important;
+  background:rgba(10,42,67,.06)!important;
+}
+html.cssd-light .rk-tab{
+  background:#FFFFFF!important;
+  color:#33415C!important;
+  border-color:rgba(10,42,67,.15)!important;
+}
+html.cssd-light .rk-tab.on{
+  background:rgba(200,162,75,.12)!important;
+  color:#8A6A26!important;
+  border-color:rgba(200,162,75,.4)!important;
+}
+html.cssd-light .crs-card{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.1)!important;
+}
+html.cssd-light .crs-card-name{
+  color:#0A2A43!important;
+}
+html.cssd-light .crs-card-sch,
+html.cssd-light .crs-card-meta,
+html.cssd-light .crs-foot{
+  color:#5A6575!important;
+}
+html.cssd-light .crs-go{
+  color:#5A6575!important;
+}
+
+/* ── G. 浅色主题：通用标签与按钮 ── */
+html.cssd-light .tag:not(.t-hat):not(.t-honor):not(.t-src){
+  color:#33415C!important;
+  background:rgba(10,42,67,.06)!important;
+  border-color:rgba(10,42,67,.12)!important;
+}
+
+/* ── H. 深色主题：提升硬编码低对比度 secondary 文字 ── */
+body.cssd-v46-40 .cni-text,
+body.cssd-v46-42 .cni-text,
+body.cssd-v46-43 .cni-text{
+  color:#d8ccf7!important;
+}
+body.cssd-v46-40 .cni-text b,
+body.cssd-v46-42 .cni-text b,
+body.cssd-v46-43 .cni-text b{
+  color:#f5f3ff!important;
+}
+body.cssd-v46-40 .cni-arrow,
+body.cssd-v46-42 .cni-arrow,
+body.cssd-v46-43 .cni-arrow{
+  color:#c4b5fd!important;
+  border-color:rgba(196,181,253,.25)!important;
+}
+
+/* ── I. 浅色主题：资源总览右侧专题卡片文字 ── */
+html.cssd-light .cnki-topic-grid button{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.12)!important;
+  color:#33415C!important;
+}
+html.cssd-light .cnki-topic-grid button:hover{
+  border-color:rgba(31,122,108,.35)!important;
+  box-shadow:0 6px 18px rgba(10,42,67,.08)!important;
+}
+html.cssd-light .cnki-topic-grid b{
+  color:#0A2A43!important;
+}
+html.cssd-light .cnki-topic-grid span{
+  color:#33415C!important;
+}
+
+/* ── J. 浅色主题：通用按钮 .bs2 / .hb-btn ── */
+html.cssd-light .bs2,
+html.cssd-light .hb-btn{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.18)!important;
+  color:#0A2A43!important;
+}
+html.cssd-light .bs2:hover,
+html.cssd-light .hb-btn:hover{
+  border-color:#1F7A6C!important;
+  color:#155E52!important;
+  background:#F8FAFC!important;
+}
+
+/* ── K. 浅色主题：层级数据表格 .tlst ── */
+html.cssd-light .tlst .tr3{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.1)!important;
+}
+html.cssd-light .tlst .tr3:hover{
+  background:#F8FAFC!important;
+  border-color:rgba(31,122,108,.25)!important;
+}
+html.cssd-light .tlst .tbw{
+  background:rgba(10,42,67,.08)!important;
+}
+html.cssd-light .tlst .trk,
+html.cssd-light .tlst .tc{
+  color:#7A8494!important;
+}
+html.cssd-light .tlst .tdn{
+  color:#0A2A43!important;
+}
+
+/* ── L. 浅色主题：筛选栏芯片与视图按钮 ── */
+html.cssd-light .cf .chip:not([style*="color"]),
+html.cssd-light .ctlb .chip:not([style*="color"]),
+html.cssd-light .cf .view-btn,
+html.cssd-light .ctlb .view-btn{
+  background:#FFFFFF!important;
+  border-color:rgba(10,42,67,.15)!important;
+  color:#33415C!important;
+}
+html.cssd-light .cf .chip.on:not([style*="color"]),
+html.cssd-light .ctlb .chip.on:not([style*="color"]),
+html.cssd-light .cf .view-btn.on,
+html.cssd-light .ctlb .view-btn.on{
+  background:rgba(31,122,108,.1)!important;
+  border-color:rgba(31,122,108,.3)!important;
+  color:#155E52!important;
+}
+
+/* ── M. 浅色主题：精选学者区块人才计划条 ── */
+html.cssd-light .sec > .inn > div[style*="border-bottom:1px solid rgba(255,255,255,.06)"]{
+  border-bottom-color:rgba(10,42,67,.08)!important;
+}
+html.cssd-light .sec > .inn > div button[style*="color:#2E9A89"],
+html.cssd-light .sec > .inn > div button[style*="color: #2E9A89"]{
+  color:#155E52!important;
+  background:rgba(31,122,108,.08)!important;
+  border-color:rgba(31,122,108,.25)!important;
+}
+html.cssd-light .sec > .inn > div button[style*="color:#C8A24B"],
+html.cssd-light .sec > .inn > div button[style*="color: #C8A24B"]{
+  color:#8A6A26!important;
+  background:rgba(200,162,75,.1)!important;
+  border-color:rgba(200,162,75,.3)!important;
+}
+html.cssd-light .sec > .inn > div button[style*="color:#A23B4E"],
+html.cssd-light .sec > .inn > div button[style*="color: #A23B4E"]{
+  color:#7C2D3A!important;
+  background:rgba(162,59,78,.08)!important;
+  border-color:rgba(162,59,78,.25)!important;
+}
+html.cssd-light .sec > .inn > div button[style*="color:#2C6E9E"],
+html.cssd-light .sec > .inn > div button[style*="color: #2C6E9E"]{
+  color:#14476E!important;
+  background:rgba(44,110,158,.08)!important;
+  border-color:rgba(44,110,158,.25)!important;
+}
+html.cssd-light .sec > .inn > div button[style*="color:#2C6E9E"],
+html.cssd-light .sec > .inn > div button[style*="color: #2C6E9E"]{
+  color:#14476E!important;
+  background:rgba(44,110,158,.08)!important;
+  border-color:rgba(44,110,158,.25)!important;
+}
+html.cssd-light .sec > .inn > div button[style*="color:#84cc16"],
+html.cssd-light .sec > .inn > div button[style*="color: #84cc16"]{
+  color:#4D7C0F!important;
+  background:rgba(132,204,22,.08)!important;
+  border-color:rgba(132,204,22,.25)!important;
+}
+
+/* ── N. 深色主题：专题卡片文字也提亮一点 ── */
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   v4.6-58 体育学人参考版 · 字体与配色精修层
+   参考：tiyuxueren 学术排版（米色纸 + 墨蓝 + 青绿 + 金）
+   特征：墨蓝方头像金字 / 薄荷青标签 / 白卡片柔和阴影 / 青绿 kicker 与链接
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── A. 浅色主题 · 区块标题与 kicker（呼应"— 院校名录"式导语）── */
+html.cssd-light .set{
+  color:#0A2A43!important;
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+  font-weight:900!important;
+  letter-spacing:.02em!important;
+}
+html.cssd-light .sed{
+  color:#5A6575!important;
+}
+html.cssd-light .sey{
+  color:#1F7A6C!important;
+  font-weight:700!important;
+  gap:10px!important;
+}
+html.cssd-light .sey::before{
+  width:22px!important;
+  height:2px!important;
+  background:#1F7A6C!important;
+}
+
+/* ── B. 浅色主题 · 学者卡片（白卡 + 柔和阴影 + 小圆角）── */
+html.cssd-light .sc2{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  border-radius:12px!important;
+  box-shadow:0 2px 10px rgba(10,42,67,.05)!important;
+}
+html.cssd-light .sc2:hover{
+  box-shadow:0 10px 26px rgba(10,42,67,.12)!important;
+  border-color:rgba(31,122,108,.35)!important;
+  transform:translateY(-2px)!important;
+}
+
+/* ── C. 浅色主题 · 头像：墨蓝方 + 金色衬线字（参考版标志性元素）── */
+html.cssd-light .sc2 .av,
+html.cssd-light .sav{
+  background:#0A2A43!important;
+  color:#C8A24B!important;
+  border:none!important;
+  border-radius:10px!important;
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+  font-weight:700!important;
+  box-shadow:0 2px 8px rgba(10,42,67,.18)!important;
+}
+
+/* ── D. 浅色主题 · 标签：薄荷青胶囊（学科）+ 淡金（人才称号）── */
+html.cssd-light .tag,
+html.cssd-light .tag:not(.t-hat):not(.t-honor):not(.t-src){
+  background:rgba(31,122,108,.07)!important;
+  color:#155E52!important;
+  border:1px solid rgba(31,122,108,.16)!important;
+  border-radius:999px!important;
+  font-weight:600!important;
+}
+html.cssd-light .tag.t-hat,
+html.cssd-light .tag.t-honor{
+  background:rgba(200,162,75,.12)!important;
+  color:#8A6D1F!important;
+  border:1px solid rgba(200,162,75,.3)!important;
+}
+html.cssd-light .tag.t-src{
+  background:rgba(10,42,67,.06)!important;
+  color:#5A6575!important;
+  border:1px solid rgba(10,42,67,.12)!important;
+}
+/* 学科 tag（.td-*）统一薄荷青 */
+html.cssd-light .tag[class*="td-"],
+html.cssd-light .tr2 .tag[class*="td-"]{
+  background:rgba(31,122,108,.07)!important;
+  color:#155E52!important;
+  border:1px solid rgba(31,122,108,.16)!important;
+}
+
+/* ── E. 浅色主题 · 链接与按钮（青绿强调）── */
+html.cssd-light .plnk{
+  color:#155E52!important;
+  font-weight:700!important;
+}
+html.cssd-light .plnk:hover{
+  color:#1F7A6C!important;
+}
+html.cssd-light .cmp-btn{
+  background:#FFFFFF!important;
+  color:#33415C!important;
+  border:1px solid rgba(10,42,67,.15)!important;
+}
+html.cssd-light .cmp-btn:hover{
+  border-color:#1F7A6C!important;
+  color:#155E52!important;
+}
+html.cssd-light .ctb{
+  color:#5A6575!important;
+}
+html.cssd-light .crt{
+  color:#33415C!important;
+}
+
+/* ── F. 浅色主题 · 学者姓名与元信息层级 ── */
+html.cssd-light .sc2 .cn{
+  color:#0A2A43!important;
+  letter-spacing:.01em!important;
+}
+html.cssd-light .sc2 .cen{
+  color:#8A94A3!important;
+}
+html.cssd-light .sc2 .cins{
+  color:#5A6575!important;
+}
+
+/* ── G. 浅色主题 · 目录行卡片（资源总览左侧）── */
+html.cssd-light .cnki-index-row{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  border-radius:10px!important;
+  box-shadow:0 1px 6px rgba(10,42,67,.04)!important;
+}
+html.cssd-light .cnki-index-row:hover{
+  border-color:rgba(31,122,108,.35)!important;
+  box-shadow:0 6px 18px rgba(10,42,67,.1)!important;
+}
+html.cssd-light .cnki-row-code{
+  color:#1F7A6C!important;
+  font-weight:700!important;
+}
+html.cssd-light .cnki-row-title{
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+}
+
+/* ── H. 深色主题 · 同步墨蓝金头像气质（微调，不破坏原暗色体系）── */
+body.cssd-v46-40 .sc2 .av,
+body.cssd-v46-42 .sc2 .av,
+body.cssd-v46-43 .sc2 .av{
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   v4.6-87 学者详情弹窗（.scholar-dossier）浅色主题全面修复
+   问题：sd-* 系列为暗色硬编码（近白文字/白色面板），浅色弹窗上不可读
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── A. Hero 区：姓名 / 元信息 / 头像 ── */
+html.cssd-light .mo .sd-name{
+  color:#0A2A43!important;
+  text-shadow:none!important;
+}
+html.cssd-light .mo .sd-meta{
+  color:#33415C!important;
+}
+html.cssd-light .mo .sd-avatar{
+  background:#0A2A43!important;
+  color:#C8A24B!important;
+  border:none!important;
+  box-shadow:0 2px 8px rgba(10,42,67,.18)!important;
+}
+
+/* ── B. Hero 操作按钮 ── */
+html.cssd-light .mo .sd-action{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.15)!important;
+  color:#33415C!important;
+}
+html.cssd-light .mo .sd-action:hover{
+  border-color:#1F7A6C!important;
+  color:#155E52!important;
+  background:#F8FAFC!important;
+}
+html.cssd-light .mo .sd-action.primary{
+  background:rgba(31,122,108,.08)!important;
+  border-color:rgba(31,122,108,.3)!important;
+  color:#155E52!important;
+}
+
+/* ── C. 内容面板：白卡 + 墨蓝文字层级 ── */
+html.cssd-light .mo .sd-panel{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  box-shadow:0 1px 6px rgba(10,42,67,.04)!important;
+}
+html.cssd-light .mo .sd-panel-title{
+  color:#0A2A43!important;
+}
+html.cssd-light .mo .sd-panel-title span{
+  color:#7A8494!important;
+}
+html.cssd-light .mo .sd-text{
+  color:#33415C!important;
+}
+html.cssd-light .mo .sd-kv b{
+  color:#5A6575!important;
+}
+html.cssd-light .mo .sd-kv span{
+  color:#0A2A43!important;
+}
+
+/* ── D. 时间线 ── */
+html.cssd-light .mo .sd-tl-year{
+  color:#1F7A6C!important;
+}
+html.cssd-light .mo .sd-tl-card{
+  color:#33415C!important;
+  border-left:2px solid rgba(31,122,108,.35)!important;
+}
+
+/* ── E. 相近学者 ── */
+html.cssd-light .mo .sd-related button{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.1)!important;
+  color:#0A2A43!important;
+}
+html.cssd-light .mo .sd-related button:hover{
+  border-color:rgba(31,122,108,.35)!important;
+  background:#F8FAFC!important;
+}
+html.cssd-light .mo .sd-related small{
+  color:#5A6575!important;
+}
+html.cssd-light .mo .sd-mini-av{
+  background:#0A2A43!important;
+  color:#C8A24B!important;
+}
+
+/* ── F. 综合画像指数条 ── */
+html.cssd-light .mo .sd-meter-row{
+  color:#5A6575!important;
+}
+html.cssd-light .mo .sd-meter-row b{
+  color:#0A2A43!important;
+}
+html.cssd-light .mo .sd-meter-track{
+  background:rgba(10,42,67,.08)!important;
+}
+
+/* ── G. 说明文字 / 底部链接按钮 ── */
+html.cssd-light .mo .sd-note{
+  color:#7A8494!important;
+  border-top:1px solid rgba(10,42,67,.08)!important;
+}
+html.cssd-light .mo .mlb,
+html.cssd-light .mo .mib{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.15)!important;
+  color:#33415C!important;
+}
+html.cssd-light .mo .mlb:hover,
+html.cssd-light .mo .mib:hover{
+  border-color:#1F7A6C!important;
+  color:#155E52!important;
+}
+
+/* ── H. 弹窗内联样式兜底：常见暗色硬编码色值转墨蓝系 ── */
+html.cssd-light .mo [style*="color:#e0f2fe"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:#dbeafe"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:#b6c4da"]{color:#33415C!important;}
+html.cssd-light .mo [style*="color:#bfdbfe"]{color:#33415C!important;}
+html.cssd-light .mo [style*="color:#8ca0bb"]{color:#5A6575!important;}
+html.cssd-light .mo [style*="color:#8A94A8"]{color:#5A6575!important;}
+html.cssd-light .mo [style*="color:#64748b"]{color:#5A6575!important;}
+html.cssd-light .mo [style*="color:#94a3b8"]{color:#5A6575!important;}
+html.cssd-light .mo [style*="color:#cbd5e1"]{color:#33415C!important;}
+html.cssd-light .mo [style*="color:#f4f8ff"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:#f8fbff"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:#e2e8f0"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:#fff"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:#ffffff"]{color:#0A2A43!important;}
+html.cssd-light .mo [style*="color:rgba(255,255,255"]{color:#33415C!important;}
+html.cssd-light .mo [style*="background:rgba(255,255,255,.03)"]{background:#F8FAFC!important;}
+html.cssd-light .mo [style*="background:rgba(255,255,255,.035)"]{background:#F8FAFC!important;}
+html.cssd-light .mo [style*="background:rgba(255,255,255,.05)"]{background:rgba(10,42,67,.04)!important;}
+html.cssd-light .mo [style*="border:1px solid rgba(255,255,255,.1)"]{border-color:rgba(10,42,67,.12)!important;}
+html.cssd-light .mo [style*="border:1px solid rgba(255,255,255,.07)"]{border-color:rgba(10,42,67,.1)!important;}
+
+/* ── I. 弹窗主体容器兜底：默认文字颜色 ── */
+html.cssd-light .mo,
+html.cssd-light .mo .mv,
+html.cssd-light .mo .mn{
+  color:#33415C!important;
+}
+html.cssd-light .mo .mb p,
+html.cssd-light .mo .msec p{
+  color:#33415C!important;
+}
+
+/* ── J. 学科分类总览视图：内联暗色文字修正 ── */
+html.cssd-light #vw-disciplines [style*="color:#8A94A8"]{color:#5A6575!important;}
+html.cssd-light #vw-disciplines [style*="color:#c7d2fe"]{color:#3730A3!important;}
+html.cssd-light #vw-disciplines [style*="color:#2C6E9E"]{color:#4338CA!important;}
+html.cssd-light #vw-disciplines [style*="color:#2C6E9E"]{color:#6D28D9!important;}
+html.cssd-light #vw-disciplines [style*="background:rgba(129,140,248,.1)"]{background:rgba(67,56,202,.08)!important;}
+html.cssd-light #vw-disciplines [style*="background:rgba(129,140,248,.06)"]{background:rgba(67,56,202,.05)!important;}
+html.cssd-light #vw-disciplines .l3-disc-card{
+  background:#FFFFFF!important;
+  border:1px solid rgba(10,42,67,.08)!important;
+  box-shadow:0 1px 6px rgba(10,42,67,.04)!important;
+}
+html.cssd-light #vw-disciplines .l3-disc-name{
+  color:#0A2A43!important;
+  font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif!important;
+}
