@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://www.tiyuxueren.com';
+const SITE = 'https://tiyuxueren.com';
 
 const SCHOLAR_PICKS = [3, 319, 784, 15, 50];
 const INST_PICKS = ['北京体育大学', '上海体育大学', '华中师范大学'];

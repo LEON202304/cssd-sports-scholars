@@ -1010,7 +1010,7 @@
       ctx.fillStyle = '#38bdf8'; ctx.font = '600 14px sans-serif'; ctx.fillText('[' + (p.year || 2026) + '] ' + (p.category || '科研项目'), 48, py);
       ctx.fillStyle = '#f4f4f5'; ctx.font = '400 16px sans-serif'; ctx.fillText((p.title || '').slice(0, 34), 48, py + 24); py += 64;
     });
-    ctx.fillStyle = '#a1a1aa'; ctx.font = '400 14px sans-serif'; ctx.fillText('中国体育学术资源数据库 · www.tiyuxueren.com', 48, 912);
+    ctx.fillStyle = '#a1a1aa'; ctx.font = '400 14px sans-serif'; ctx.fillText('中国体育学术资源数据库 · tiyuxueren.com', 48, 912);
     var a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'CSSD学术名片_' + s.n + '.png'; a.click();
     showToast('已生成并下载【' + s.n + '】学术名片海报');
   }

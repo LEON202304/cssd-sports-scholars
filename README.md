@@ -4,6 +4,7 @@
 
 - **主站（推荐，国内加速访问）**：<https://tiyuxueren.com>
 - **镜像（GitHub Pages，作为备份）**：<https://leon202304.github.io/cssd-sports-scholars/>
+- **规范化域名**：以 apex `tiyuxueren.com` 为准；`www.tiyuxueren.com` 一律 301 到 apex。站内 canonical、`og:url`、sitemap、`robots.txt`、JSON-LD 与 `manifest.json` 全部使用 apex。
 
 ---
 

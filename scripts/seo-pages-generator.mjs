@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://www.tiyuxueren.com';
+const SITE = 'https://tiyuxueren.com';
 const _now = new Date();
 const GENERATED_AT = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`; // lastmod 依据：脚本本地生成时间
 
