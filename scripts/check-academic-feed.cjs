@@ -42,8 +42,14 @@ const seminarTitle = '体育标准化发展研讨会将于11月27日至29日在�
 const standardsTitle = '学会与中国通信标准化协会联合立项运动健康数据三项团体标准';
 const officialTitle = '中国体育科学学会标准化工作委员会关于举办2026年体育标准化发展研讨会的通知';
 const autoOnly = feed.normalize(autoSources);
-assert.equal(autoOnly.filter(r => r.url === 'https://www.csss.cn/a2423.html').length, 1, 'Automatic source still contains a2423');
-assert.equal(autoOnly.find(r => r.url === 'https://www.csss.cn/a2423.html').title, officialTitle);
+assert(autoOnly.length > 0, 'Automatic snapshots still normalize');
+const rewriteRace = feed.normalize([
+  {kind:'curated', data:{items:[{title:seminarTitle, link:'https://www.csss.cn/a2423.html', date:'2026-11-09', summary:'人工改写稿', org:'中国体育科学学会'}]}},
+  {kind:'daily', data:{items:[{title:officialTitle, link:'https://www.csss.cn/a2423.html', date:'2026-11-09'}]}}
+]);
+assert.equal(rewriteRace.length, 1, 'Curated rewrite wins a same-link collision');
+assert.equal(rewriteRace[0].title, seminarTitle);
+assert.equal(rewriteRace[0].summary, '人工改写稿');
 const byLink = (url) => curated.data.items.find(i => i.link === url);
 const seminar = actual.filter(r => r.url === 'https://www.csss.cn/a2423.html');
 assert.equal(seminar.length, 1, 'Merged feed keeps a single a2423');
@@ -66,7 +72,8 @@ assert.equal(/已经发布|已经实施|正式发布|现已实施|标准已发�
 const chengguoUrl = 'https://www.nopss.gov.cn/n1/2026/1118/c431033-40836449.html';
 const consortiumUrl = 'https://www.csss.cn/a2430.html';
 const forumUrl = 'https://www.bsu.edu.cn/xyyw/c649e4c1511842c08341a16b9527a6d4.htm';
-assert.deepEqual(curated.data.items.map(i => i.link), [forumUrl, chengguoUrl, consortiumUrl, 'https://www.csss.cn/a2423.html', 'https://www.csss.cn/a2424.html'], 'Newest curated items stay ahead of the Nov 10 briefs');
+const outlineUrl = 'https://www.sport.gov.cn/n20001280/n20745751/c30229763/content.html';
+assert.deepEqual(curated.data.items.map(i => i.link), [outlineUrl, forumUrl, chengguoUrl, consortiumUrl, 'https://www.csss.cn/a2423.html', 'https://www.csss.cn/a2424.html'], 'Newest curated items stay ahead of the Nov 10 briefs');
 const chengguo = actual.filter(r => r.url === chengguoUrl);
 const consortium = actual.filter(r => r.url === consortiumUrl);
 const forum = actual.filter(r => r.url === forumUrl);
@@ -95,7 +102,22 @@ assert.match(forum[0].summary, /中国体育科学学会体育管理分会主任
 assert.equal(forum[0].summary.includes('党委常委'), false);
 assert.equal(forum[0].summary.split('\n\n').length, 2, 'Forum brief keeps its two paragraphs');
 assert.equal(consortium[0].summary.split('\n\n').length, 2, 'Consortium brief keeps its two paragraphs');
-for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png']) {
+const outline = actual.filter(r => r.url === outlineUrl);
+assert.equal(outline.length, 1, 'Outline brief is kept once');
+assert.equal(outline[0].title, '体育总局印发《奥运争光计划纲要（2026-2035年）》');
+assert.equal(outline[0].date, '2026-12-11');
+assert.equal(outline[0].summary, byLink(outlineUrl).summary);
+assert.equal(outline[0].cover, 'assets/curated/2026-12-11-01-gangyao.png');
+assert.equal(outline[0].source, '国家体育总局');
+assert.equal(outline[0].category, 'community', '印发 is outside the policy title pattern, so category() stays on community');
+assert.equal(outline[0].summary.split('\n\n').length, 1, 'Outline brief keeps its single paragraph');
+assert.match(outline[0].summary, /到2035年奥运会等世界大赛成绩稳定保持在世界前列/);
+assert.match(outline[0].summary, /提出35条举措/);
+assert.match(outline[0].summary, /“优势项目荣耀工程”“基础大项强基工程”“‘三大球’振兴工程”/);
+assert.match(outline[0].summary, /新华社12月10日已发通稿/);
+assert.match(outline[0].summary, /「通知公告」栏截至本轮扫描未见该通知原文/);
+assert.equal(feed.filter(actual, {cat:'all', q:'奥运争光计划纲要'}).length, 1, 'Outline brief is searchable');
+for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png','assets/curated/2026-12-11-01-gangyao.png']) {
   const buf = fs.readFileSync(path.join(root, file));
   assert.equal(buf.readUInt32BE(16), 1200, file + ' width');
   assert.equal(buf.readUInt32BE(20), 400, file + ' height');
