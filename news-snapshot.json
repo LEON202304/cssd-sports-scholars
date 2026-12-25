@@ -4,6 +4,15 @@
   "statusHint": "live",
   "items": [
     {
+      "journal": "Medicine & Science in Sports & Exercise",
+      "title": "Brain Network Plasticity Underlying Tai Chi–Enhanced Dynamic Postural Control in Older Adults with Mild Cognitive Impairment: A Randomized Trial",
+      "authors": "Hongen Liu, Qing Miao, Weihua He, Yifei Wang, Yan Chen",
+      "link": "https://doi.org/10.1249/mss.0000000000004245",
+      "date": "2026-12-24",
+      "journalZh": "《运动医学与科学》",
+      "titleZh": "太极拳增强轻度认知障碍老年人动态姿势控制背后的脑网络可塑性：一项随机试验"
+    },
+    {
       "journal": "Journal of Sports Sciences",
       "title": "Structural and functional brain findings in chronic ankle instability: A systematic review",
       "authors": "Shunran He, Xuemei Zhang, Issei Ogasawara",
@@ -72,15 +81,6 @@
       "date": "2026-12-18",
       "journalZh": "《运动医学》",
       "titleZh": "爱尔兰橄榄球联盟的伤病流行病学：一项针对男子职业橄榄球的六个赛季多中心队列研究"
-    },
-    {
-      "journal": "Medicine & Science in Sports & Exercise",
-      "title": "Inter-Exercise Cold Air Inhalation Mitigates Elevations in Core Temperature During Intermittent Exercise in the Heat: An Innovative Cooling Strategy",
-      "authors": "Akira Katagiri, Takeshi Nishiyasu, Koichi Watanabe, Naoto Fujii",
-      "link": "https://doi.org/10.1249/mss.0000000000004231",
-      "date": "2026-12-18",
-      "journalZh": "《运动医学与科学》",
-      "titleZh": "间歇性运动期间吸入冷空气可降低核心体温升高：一种创新的降温策略"
     },
     {
       "journal": "天津体育学院学报",
@@ -157,21 +157,21 @@
     },
     {
       "journal": "Journal of Sport and Health Science",
-      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
-      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
-      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
-      "date": "2026-12",
-      "journalZh": "《运动与健康科学》",
-      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
-    },
-    {
-      "journal": "Journal of Sport and Health Science",
       "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
       "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
       "link": "https://doi.org/10.1016/j.jshs.2025.101098",
       "date": "2026-12",
       "journalZh": "《运动与健康科学》",
       "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
+    },
+    {
+      "journal": "Journal of Sport and Health Science",
+      "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
+      "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
+      "link": "https://doi.org/10.1016/j.jshs.2026.101136",
+      "date": "2026-12",
+      "journalZh": "《运动与健康科学》",
+      "titleZh": "心力衰竭患者的力量和有氧综合训练与单独有氧训练：系统评价和荟萃分析"
     },
     {
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
