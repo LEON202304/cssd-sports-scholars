@@ -311,6 +311,8 @@
   ];
   var SUGGEST=['文献检索','Zotero','ChatGPT','开源'];
   var q='';
+  var vRoot=null;
+  var rendered=false;
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function matchTool(t,g,needle){
     if(!needle)return true;
@@ -371,7 +373,8 @@
     q=String(val||'');
     var input=root.querySelector('#at-hero-input');
     if(input && input.value!==q) input.value=q;
-    renderLists(root);
+    /* 未挂载时只记查询词；激活渲染时按当前词出结果，避免隐藏状态下提前建 DOM */
+    if(rendered) renderLists(root);
     if(opts.openFirst){
       var first=flatMatches(q.trim().toLowerCase())[0];
       if(first && first.t && first.t.u){
@@ -400,6 +403,39 @@
       if(inputEl) inputEl.focus();
     });
   }
+  function atToolsEnsureRender(){
+    if(rendered) return;
+    rendered=true;
+    renderLists(vRoot);
+    /* 补跑样式归一化：ds-normalizer 只在加载期 kick() 与 hashchange 时全量遍历，
+       惰性建成的卡片此时才进 DOM，需要和加载期基线一样吸附到字号/圆角/阴影档位。 */
+    if(typeof window.__cssdDSRun==='function') window.__cssdDSRun(vRoot);
+  }
+  window.__cssdAtToolsEnsureRender=atToolsEnsureRender;
+
+  function atToolsGo(){
+    if(typeof window.go==='function') window.go('aitools');
+  }
+
+  function atToolsPatchGo(){
+    if(window.__cssdAtToolsGoPatched) return;
+    if(typeof window.go!=='function'){
+      /* scholars-core 定义 go() 的脚本在本脚本之后加载；轮询到可用再包一层 */
+      var tries=0;
+      var iv=setInterval(function(){
+        if(typeof window.go==='function'||++tries>60){ clearInterval(iv); atToolsPatchGo(); }
+      },50);
+      return;
+    }
+    var old=window.go;
+    window.go=function(name,opts){
+      var ret=old.apply(this,arguments);
+      if(name==='aitools') atToolsEnsureRender();
+      return ret;
+    };
+    window.__cssdAtToolsGoPatched=true;
+  }
+
   function build(){
     var anchor=document.getElementById('vw-courses')||document.getElementById('vw-journals');
     if(!anchor||!anchor.parentNode||document.getElementById('vw-aitools'))return;
@@ -433,7 +469,23 @@
     v.innerHTML=html;
     anchor.parentNode.insertBefore(v, anchor.nextSibling);
     bind(v);
-    renderLists(v);
+    vRoot=v;
+    /* 惰性挂载：#at-tools-body 的 265 张卡不在加载时构建。
+       #vw-aitools 未激活时是 display:none，IntersectionObserver 不会触发；切到 AI 工具
+       视图、面板进入视口那一帧才建 DOM，首屏（首页/学者库等）不再为一份看不见的导航墙
+       付出约 2,500 个节点的解析与样式计算。go('aitools') 再兜一层同步渲染，避免首帧空白。 */
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){
+          if(es[i].isIntersecting){ io.disconnect(); atToolsEnsureRender(); return; }
+        }
+      },{rootMargin:'200px 0px'});
+      io.observe(v);
+    }else{
+      atToolsEnsureRender();
+    }
+    atToolsPatchGo();
+    if(location.hash==='#aitools'||location.search.indexOf('view=aitools')>-1) setTimeout(atToolsGo,160);
   }
   function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
   ready(build);

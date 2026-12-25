@@ -141,7 +141,7 @@
     while(tw.nextNode() && n < MAX_NODES){ normOne(tw.currentNode); n++; }
   }
 
-  function run(){ walk(document.body); }
+  function run(root){ walk(root || document.body); }
 
   /* 时序：跑在 v4.6-82 行距观察器(200/900/1800ms)之前，
      让行距观察器做最后一道修正，两者叠加而非互相打架 */
@@ -155,4 +155,7 @@
 
   /* no MutationObserver: style writes were retriggering the other walkers */
   window.__cssdDSStat = stat;
+  /* 暴露单次归一化入口：惰性挂载的视图在卡片建成后可传入自己的面板子树补跑一次，
+     与加载期 kick() 的 walk(document.body) 行为保持一致。 */
+  window.__cssdDSRun = run;
 })();
