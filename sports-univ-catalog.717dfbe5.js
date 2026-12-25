@@ -391,9 +391,14 @@ function _cssdFillProvinceOptions(){
   if(keep&&provs.indexOf(keep)>=0)fpEl.value=keep;
 }
 /* 数据就绪后补填：监听既有事件；并对晚到数据做有限轮询兜底，首次拿到非空数组后停止 */
+var _provOptsInjected=false;
 (function cssdProvFilterInit(){
-  function refill(){ _cssdFillProvinceOptions(); }
-  refill();
+  function refill(){ if(_provOptsInjected)_cssdFillProvinceOptions(); }
+  if(window.__cssdLazyOpts){
+    window.__cssdLazyOpts.register('fprov',function(){ _provOptsInjected=true; _cssdFillProvinceOptions(); });
+  }else{
+    _provOptsInjected=true; refill();
+  }
   window.addEventListener('cssd:data-updated',refill);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refill);
   window.addEventListener('load',refill);
@@ -728,12 +733,12 @@ window._ucTp='all';
   };
 
   /* ── Province init (UNIV_CATALOG 已在文件顶层定义；填充逻辑见文件顶部 _cssdFillProvinceOptions) ── */
-  _cssdFillProvinceOptions();
+  if(_provOptsInjected)_cssdFillProvinceOptions();
 
   var oldRenderSc=typeof renderSc==='function'?renderSc:null;
   renderSc=function(){
     if(oldRenderSc)oldRenderSc();
-    _cssdFillProvinceOptions();
+    if(_provOptsInjected)_cssdFillProvinceOptions();
     var inf=document.getElementById("rinfo");
     if(inf&&q){
       var presets=["运动训练学 北体大","长江学者 上海体育大学","青年 华东师大","运动康复 博士点"];

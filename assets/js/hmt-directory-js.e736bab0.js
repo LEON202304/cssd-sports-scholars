@@ -61,14 +61,29 @@
       '<div class="hmt-mask" id="hmtMask" aria-hidden="true"><div class="hmt-mbox" id="hmtMbox" role="dialog" aria-modal="true" aria-label="教师详情"></div></div>';
     document.body.appendChild(el);
 
-    var rs=document.getElementById('hmtRegion');
-    rs.innerHTML='<option value="">全部地区</option>'+Object.keys(REG).map(function(k){return '<option value="'+k+'">'+REG[k][0]+'</option>';}).join('');
-    var us=[],seen={};
-    D.units.forEach(function(u){if(!seen[u.u]){seen[u.u]=1;us.push(u.u);}});
-    var uS=document.getElementById('hmtUniv');
-    uS.innerHTML='<option value="">全部院校</option>'+us.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join('');
-    var tS=document.getElementById('hmtTier');
-    tS.innerHTML='<option value="">全部职称</option>'+['教授','副教授','助理教授','讲师/教师','其他'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('');
+    var hmtUs=[],hmtSeen={};
+    D.units.forEach(function(u){if(!hmtSeen[u.u]){hmtSeen[u.u]=1;hmtUs.push(u.u);}});
+    if(window.__cssdLazyOpts){
+      window.__cssdLazyOpts.watch('hmtRegion',function(){
+        var rs=document.getElementById('hmtRegion');
+        if(rs)rs.innerHTML='<option value="">全部地区</option>'+Object.keys(REG).map(function(k){return '<option value="'+k+'">'+REG[k][0]+'</option>';}).join('');
+      });
+      window.__cssdLazyOpts.watch('hmtUniv',function(){
+        var uS=document.getElementById('hmtUniv');
+        if(uS)uS.innerHTML='<option value="">全部院校</option>'+hmtUs.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join('');
+      });
+      window.__cssdLazyOpts.watch('hmtTier',function(){
+        var tS=document.getElementById('hmtTier');
+        if(tS)tS.innerHTML='<option value="">全部职称</option>'+['教授','副教授','助理教授','讲师/教师','其他'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('');
+      });
+    }else{
+      var rs=document.getElementById('hmtRegion');
+      rs.innerHTML='<option value="">全部地区</option>'+Object.keys(REG).map(function(k){return '<option value="'+k+'">'+REG[k][0]+'</option>';}).join('');
+      var uS=document.getElementById('hmtUniv');
+      uS.innerHTML='<option value="">全部院校</option>'+hmtUs.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join('');
+      var tS=document.getElementById('hmtTier');
+      tS.innerHTML='<option value="">全部职称</option>'+['教授','副教授','助理教授','讲师/教师','其他'].map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('');
+    }
     renderSupp();
   }
 

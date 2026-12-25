@@ -66,6 +66,7 @@ function openClaimModal(scholarId){
       var typeEl=document.getElementById('claim-type');
       if(nameEl)nameEl.value=scFound.n;
       if(instEl)instEl.value=scFound.institution;
+      if(window.__cssdLazyOpts)window.__cssdLazyOpts.ensure('claim-type');
       if(typeEl)typeEl.value='correct';
     }
   }

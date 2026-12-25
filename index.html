@@ -828,7 +828,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="stylesheet" href="home-thinktanks.2e60de61.css">
 
 
-<link rel="preload" as="script" href="sports-univ-catalog.f23b4a90.js">
+<link rel="preload" as="script" href="sports-univ-catalog.717dfbe5.js">
 <link rel="preload" as="script" href="portal.8343ac88.js">
 <link rel="preload" as="image" href="mountains-1600.2395febe.webp" type="image/webp" fetchpriority="high">
 
@@ -838,7 +838,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="preload" as="script" href="assets/js/inline-03.25bbddce.js">
 <link rel="preload" as="script" href="assets/js/home-projects-showcase.51ee31a7.js">
 <link rel="preload" as="script" href="assets/js/inline-05.b0c2fcd5.js">
-<link rel="preload" as="script" href="assets/js/consent.f50af607.js">
+<link rel="preload" as="script" href="assets/js/consent.f7abfd54.js">
 <link rel="preload" as="script" href="assets/js/inline-07.dcbf4b71.js">
 <link rel="preload" as="script" href="assets/js/inline-08.2ac13507.js">
 <link rel="preload" as="script" href="assets/js/v46-40-dark-polish-js.a36088eb.js">
@@ -849,11 +849,11 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="preload" as="script" href="assets/js/v46-44-final-override-js.f5069e12.js">
 <link rel="preload" as="script" href="assets/js/v46-45-nav-polish-js.ab139c03.js">
 <link rel="preload" as="script" href="assets/js/v46-45-final-version-js.2f26a7ce.js">
-<link rel="preload" as="script" href="assets/js/v46-46-overseas-js.56ae1098.js">
+<link rel="preload" as="script" href="assets/js/v46-46-overseas-js.7c963804.js">
 <link rel="preload" as="script" href="assets/js/v46-47-scholar-overseas-js.96a109fb.js">
 <link rel="preload" as="script" href="assets/js/v46-48-overseas-profile-js.d2cdf53e.js">
 <link rel="preload" as="script" href="assets/js/v46-49-overseas-screenshot-candidates-js.7a9b83f9.js">
-<link rel="preload" as="script" href="assets/js/v46-50-groupmap-js.3c74c432.js">
+<link rel="preload" as="script" href="assets/js/v46-50-groupmap-js.4355ab2f.js">
 <link rel="preload" as="script" href="assets/js/v46-51-aitools-js.bbd65c98.js">
 <link rel="preload" as="script" href="assets/js/v46-52-datafill.6cd2ba4f.js">
 <link rel="preload" as="script" href="assets/js/v46-53-optimization-js.69989d58.js">
@@ -869,7 +869,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="preload" as="script" href="assets/js/v46-103-cnki-author-deleg.147e0d29.js">
 <link rel="preload" as="script" href="assets/js/cf-web-analytics.777f1a8b.js">
 <link rel="preload" as="script" href="assets/js/v46-106-nav-mobile-js.74ce7808.js">
-<link rel="preload" as="script" href="assets/js/hmt-directory-js.2d3ceef2.js">
+<link rel="preload" as="script" href="assets/js/hmt-directory-js.e736bab0.js">
 <link rel="preload" as="script" href="assets/js/quick-dock-js.f497fbce.js">
 <link rel="preload" as="script" href="assets/js/inline-39.beb3b73f.js">
 
@@ -890,6 +890,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </head>
 <body>
 <script src="assets/js/inline-03.25bbddce.js"></script>
+<script src="filter-options-lazy.js"></script>
 
 
 <div class="cssd-static-entry" id="cssdStaticEntry">
@@ -906,7 +907,18 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <p class="cssd-se-kpi">6,273 位学者 · 595 家机构 · 164 种期刊 · 3,164 项项目记录 · 4 个研究生学科大类 · 18 个本科专业</p>
 </div>
 <noscript>
-<div class="cssd-noscript">当前浏览器已禁用 JavaScript：检索、筛选、详情弹窗等交互功能暂不可用。以上为静态概览，可通过主要板块链接进入；完整功能请启用 JavaScript 后访问。</div>
+<div class="cssd-noscript" style="margin:16px 0;padding:14px 16px;border:1px solid rgba(120,140,180,.25);border-radius:12px;">
+<p style="margin:0 0 10px;font-weight:700;">当前浏览器已禁用 JavaScript：检索、筛选、详情弹窗等交互功能暂不可用。以上为静态概览，可通过主要板块链接进入；完整功能请启用 JavaScript 后访问。</p>
+<fieldset style="border:1px solid rgba(120,140,180,.25);border-radius:10px;padding:10px;">
+<legend>筛选下拉（无 JS 兜底，选项已静态展开）</legend>
+<label>机构类型：<select id="fcat-ns"><option value="">全部类型</option><option value="sports">体育类院校</option><option value="normal">师范类院校</option><option value="comprehensive">综合类院校</option><option value="medical">医学院/附属医院</option><option value="gov">国家研究机构</option><option value="985">985院校</option><option value="211">211院校</option><option value="cnki">CNKI论文收录</option></select></label>
+<label>性别：<select id="fgen-ns"><option value="">全部</option><option value="male">男</option><option value="female">女</option></select></label>
+<label>省份：<select id="fprov-ns"><option value="">全部省份</option><option value="北京">北京</option><option value="天津">天津</option><option value="河北">河北</option><option value="山西">山西</option><option value="内蒙古">内蒙古</option><option value="辽宁">辽宁</option><option value="吉林">吉林</option><option value="黑龙江">黑龙江</option><option value="上海">上海</option><option value="江苏">江苏</option><option value="浙江">浙江</option><option value="安徽">安徽</option><option value="福建">福建</option><option value="江西">江西</option><option value="山东">山东</option><option value="河南">河南</option><option value="湖北">湖北</option><option value="湖南">湖南</option><option value="广东">广东</option><option value="广西">广西</option><option value="海南">海南</option><option value="重庆">重庆</option><option value="四川">四川</option><option value="贵州">贵州</option><option value="云南">云南</option><option value="西藏">西藏</option><option value="陕西">陕西</option><option value="甘肃">甘肃</option><option value="青海">青海</option><option value="宁夏">宁夏</option><option value="新疆">新疆</option></select></label>
+<label>排序：<select id="fsort-ns"><option value="">默认排序</option><option value="name">姓名 A-Z</option><option value="inst">机构(多→少)</option><option value="disc">学科分类</option><option value="hat">帽子优先</option></select></label>
+<label>项目年份：<select id="projYear-ns"><option value="all">全部年份</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option></select></label>
+<label>项目省份：<select id="projProv-ns"><option value="all">全部省份</option><option value="安徽">安徽</option><option value="北京">北京</option><option value="福建">福建</option><option value="甘肃">甘肃</option><option value="广东">广东</option><option value="广西">广西</option><option value="贵州">贵州</option><option value="海南">海南</option><option value="河北">河北</option><option value="河南">河南</option><option value="黑龙江">黑龙江</option><option value="湖北">湖北</option><option value="湖南">湖南</option><option value="吉林">吉林</option><option value="江苏">江苏</option><option value="江西">江西</option><option value="辽宁">辽宁</option><option value="内蒙古">内蒙古</option><option value="宁夏">宁夏</option><option value="青海">青海</option><option value="山东">山东</option><option value="山西">山西</option><option value="陕西">陕西</option><option value="上海">上海</option><option value="四川">四川</option><option value="天津">天津</option><option value="西藏">西藏</option><option value="新疆">新疆</option><option value="云南">云南</option><option value="浙江">浙江</option><option value="重庆">重庆</option></select></label>
+</fieldset>
+</div>
 </noscript>
 
 
@@ -1148,30 +1160,12 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <div class="cr1">
 <div class="sw"><span class="si">🔍</span><input type="text" id="qinp" class="fi" placeholder="搜索姓名/机构/方向/帽子/拼音首字母..." autocomplete="off" aria-label="搜索学者姓名、机构、方向或称号"/><button id="qsrch-btn" onclick="doScholarSearch()" title="确认搜索 (Enter)">搜索</button><div id="qsugg" class="qsugg-box"></div></div>
 <input id="fins" list="fins-dl" class="fsel" placeholder="&#x1F3DB; 搜索机构..." autocomplete="off" style="min-width:165px;padding-right:10px" oninput="inst=this.value.trim();_scholarsLimit=60;renderSc()"><datalist id="fins-dl"></datalist>
-<select id="fcat" class="fsel" style="min-width:118px">
-<option value="">全部类型</option>
-<option value="sports">体育类院校</option>
-<option value="normal">师范类院校</option>
-<option value="comprehensive">综合类院校</option>
-<option value="medical">医学院/附属医院</option>
-<option value="gov">国家研究机构</option>
-<option value="985">985院校</option>
-<option value="211">211院校</option>
-<option value="cnki">CNKI论文收录</option>
-</select>
-<select id="fgen" class="fsel" style="min-width:88px">
-<option value="">全部</option><option value="male">男</option><option value="female">女</option>
-</select>
+<select id="fcat" class="fsel" style="min-width:118px" aria-label="按机构类型筛选"><option value="">全部类型</option></select>
+<select id="fgen" class="fsel" style="min-width:88px" aria-label="按性别筛选"><option value="">全部</option></select>
 <select id="fprov" class="fsel" style="min-width:100px" onchange="prov=this.value;_scholarsLimit=60;renderSc()">
 <option value="">全部省份</option>
 </select>
-<select id="fsort" class="fsel" style="min-width:100px" onchange="sortMode=this.value;renderSc()">
-<option value="">默认排序</option>
-<option value="name">姓名 A-Z</option>
-<option value="inst">机构(多→少)</option>
-<option value="disc">学科分类</option>
-<option value="hat">帽子优先</option>
-</select>
+<select id="fsort" class="fsel" style="min-width:100px" onchange="sortMode=this.value;renderSc()" aria-label="排序方式"><option value="">默认排序</option></select>
 <button type="button" class="chip clr" onclick="clrAll()">清除筛选</button>
 </div>
 <div class="cr2">
@@ -1341,12 +1335,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <button class="view-btn on" data-v="grid" onclick="youthSetView('grid')">⊞ 卡片</button>
 <button class="view-btn" data-v="list" onclick="youthSetView('list')">☰ 列表</button>
 </div>
-<select id="youthSort" onchange="youthRender()" style="padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(240,244,255,.7);font-size:.76rem;font-family:inherit;">
-<option value="level">按人才级别</option>
-<option value="disc">按学科方向</option>
-<option value="inst">按所在机构</option>
-<option value="female">女性学者优先</option>
-</select>
+<select id="youthSort" onchange="youthRender()" aria-label="青年学者排序" style="padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(240,244,255,.7);font-size:.76rem;font-family:inherit;"></select>
 <span id="youthCount" style="font-family:'DM Mono',monospace;font-size:.72rem;color:#64748b;margin-left:auto;"></span>
 </div>
 
@@ -1976,7 +1965,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 <div class="proj-tools">
 <input id="projSearch" class="proj-search" placeholder="关键词：项目名称 / 批准号 / 姓名 / 学校单位" oninput="dProjS()">
-<select id="projYearSelect" class="proj-search" style="min-width:150px;flex:0 0 150px;" onchange="setNopssProjectYear(this.value)"><option value="all">全部年份</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option></select><select id="projProvSelect" class="proj-search" style="min-width:120px;flex:0 0 120px;" onchange="setNopssProjectProv(this.value)"><option value="all">全部省份</option><option value="安徽">安徽</option><option value="北京">北京</option><option value="福建">福建</option><option value="甘肃">甘肃</option><option value="广东">广东</option><option value="广西">广西</option><option value="贵州">贵州</option><option value="海南">海南</option><option value="河北">河北</option><option value="河南">河南</option><option value="黑龙江">黑龙江</option><option value="湖北">湖北</option><option value="湖南">湖南</option><option value="吉林">吉林</option><option value="江苏">江苏</option><option value="江西">江西</option><option value="辽宁">辽宁</option><option value="内蒙古">内蒙古</option><option value="宁夏">宁夏</option><option value="青海">青海</option><option value="山东">山东</option><option value="山西">山西</option><option value="陕西">陕西</option><option value="上海">上海</option><option value="四川">四川</option><option value="天津">天津</option><option value="西藏">西藏</option><option value="新疆">新疆</option><option value="云南">云南</option><option value="浙江">浙江</option><option value="重庆">重庆</option></select>
+<select id="projYearSelect" class="proj-search" aria-label="按年份筛选项目" style="min-width:150px;flex:0 0 150px;" onchange="setNopssProjectYear(this.value)"><option value="all">全部年份</option></select><select id="projProvSelect" class="proj-search" aria-label="按省份筛选项目" style="min-width:120px;flex:0 0 120px;" onchange="setNopssProjectProv(this.value)"><option value="all">全部省份</option></select>
 <button class="proj-chip on" data-proj-cat="all" onclick="setNopssProjectCat('all')">全部类别</button>
 <button class="proj-chip" data-proj-cat="重大项目" onclick="setNopssProjectCat('重大项目')">重大</button>
 <button class="proj-chip" data-proj-cat="重点项目" onclick="setNopssProjectCat('重点项目')">重点</button>
@@ -2332,7 +2321,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <button class="cmp-clear" onclick="clearCompare()">✕ 清空</button>
 <span style="font-size:.7rem;color:#64748b;margin-left:auto;">多选模式 · 最多5位</span>
 </div>
-<script defer src="sports-univ-catalog.f23b4a90.js"></script>
+<script defer src="sports-univ-catalog.717dfbe5.js"></script>
 
 
 <script src="assets/js/inline-05.b0c2fcd5.js"></script>
@@ -2414,14 +2403,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <p class="claim-sub">如您是本库收录学者本人，或发现信息有误，请填写以下申请表。我们将通过机构邮箱核实后处理。</p>
 <div class="claim-field">
 <label>申请类型 *</label>
-<select id="claim-type">
-<option value="">请选择…</option>
-<option value="claim">🙋 本人认领档案（我是该学者本人）</option>
-<option value="correct">✏️ 信息纠错（数据有误，需更正）</option>
-<option value="delete">🗑️ 申请删除（要求从数据库移除本人信息）</option>
-<option value="add">➕ 补充信息（补充缺失的研究方向/成果等）</option>
-<option value="other">💬 其他反馈</option>
-</select>
+<select id="claim-type" aria-label="申请类型"><option value="">请选择…</option></select>
 </div>
 <div class="claim-field">
 <label>学者姓名 *</label>
@@ -2465,7 +2447,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 </div>
 
-<script src="assets/js/consent.f50af607.js"></script>
+<script src="assets/js/consent.f7abfd54.js"></script>
 <link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"></noscript>
 
 
@@ -2512,7 +2494,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 
 
-<script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.56ae1098.js"></script>
+<script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.7c963804.js"></script>
 
 
 
@@ -2528,7 +2510,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 <link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css"></noscript>
 
-<script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.3c74c432.js"></script>
+<script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.4355ab2f.js"></script>
 
 
 <script id="cssd-v46-51-aitools-js" src="assets/js/v46-51-aitools-js.bbd65c98.js"></script>
@@ -2683,7 +2665,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 <link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css"></noscript>
 
-<script id="cssd-hmt-directory-js" src="assets/js/hmt-directory-js.2d3ceef2.js"></script>
+<script id="cssd-hmt-directory-js" src="assets/js/hmt-directory-js.e736bab0.js"></script>
 
 
 

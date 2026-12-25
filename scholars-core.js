@@ -481,6 +481,7 @@ function setNopssProjectCat(cat){
 function setNopssProjectYear(year){
   nopssProjectYear=year||'all';
   nopssProjectPage=1;
+  if(window.__cssdLazyOpts)window.__cssdLazyOpts.ensure('projYearSelect');
   var ys=document.getElementById('projYearSelect');if(ys&&ys.value!==nopssProjectYear)ys.value=nopssProjectYear;
   renderProjects();
 }
@@ -804,16 +805,16 @@ var prov='',sortMode='',_scholarsLimit=60;
 var _INST_COUNT=(function(){var m={};S.forEach(function(s){m[s.institution]=(m[s.institution]||0)+1;});return m;})();
 /* Province→institution set map — deferred until UNIV_CATALOG is defined */
 var _PROV_INST_SET={};
-/* Dynamically populate institution datalist */
-(function(){
+/* Dynamically populate institution datalist — 首次聚焦/键入时惰性注入（P2） */
+function _fillFinsDl(){
   var dl=document.getElementById('fins-dl');if(!dl)return;
   var sorted=Object.keys(_INST_COUNT).sort(function(a,b){return _INST_COUNT[b]-_INST_COUNT[a];});
   var opts='';
   sorted.forEach(function(name){opts+='<option value="'+name+'">'+name+' ('+_INST_COUNT[name]+'人)</option>';});
   dl.innerHTML=opts;
-})();
-/* Province init + dropdown — runs after full page script (UNIV_CATALOG defined) */
-setTimeout(function(){
+}
+/* Province dropdown — 首次聚焦时惰性注入（P2） */
+function _fillFprov(){
   if(typeof UNIV_CATALOG==='undefined')return;
   UNIV_CATALOG.forEach(function(u){if(u.prov&&u.n){if(!_PROV_INST_SET[u.prov])_PROV_INST_SET[u.prov]=new Set();_PROV_INST_SET[u.prov].add(u.n);}});
   var fpEl=document.getElementById('fprov');if(!fpEl)return;
@@ -821,7 +822,11 @@ setTimeout(function(){
   var opts='<option value="">全部省份</option>';
   provs.forEach(function(p){opts+='<option value="'+p+'">'+p+'</option>';});
   fpEl.innerHTML=opts;
-},0);
+}
+if(window.__cssdLazyOpts){
+  window.__cssdLazyOpts.register('fins-dl',_fillFinsDl,'fins');
+  /* fprov 选项由 sports-univ-catalog.717dfbe5.js 的惰性 builder 统一注入 */
+}
 /* ── 搜索框：确认搜索 / 回车 / 候选 ── */
 var _st=null,_qsuggIdx=-1;
 function doScholarSearch(){
@@ -2293,8 +2298,8 @@ function navCloseAll(){
   if(ov)ov.classList.remove('show');
 }
 function navGo(view){navCloseAll();go(view);}
-function navGoScholars(kind){navCloseAll();if(kind==='youth'){go('youthscholar');return;}disc='';discGroup='';hat='';inst='';gender='';q='';role='';cat='';go('scholars');setTimeout(function(){var qEl=document.getElementById('qinp');var instEl=document.getElementById('fins');var catEl=document.getElementById('fcat');var genEl=document.getElementById('fgen');if(qEl)qEl.value='';if(instEl)instEl.value='';if(catEl)catEl.value='';if(genEl)genEl.value='';scholarsViewMode='grid';if(kind==='sus'){inst='\u4e0a\u6d77\u4f53\u80b2\u5927\u5b66';if(instEl)instEl.value='\u4e0a\u6d77\u4f53\u80b2\u5927\u5b66';}else if(kind==='female'){gender='female';if(genEl)genEl.value='female';}else if(kind==='leader'){role='dean';}else if(kind==='top'){hat='\u957f\u6c5f\u5b66\u8005';}else if(kind==='table'){scholarsViewMode='table';}renderSc();document.querySelectorAll('.view-btn').forEach(function(b){b.classList.toggle('on',b.dataset.v===scholarsViewMode);});},30);}
-function navGoGradDisc(group){navCloseAll();var g=GRAD_DISC_GROUPS[group];if(!g)return;disc='';discGroup=group;hat='';inst='';gender='';q='';role='';cat='';prov='';sortMode='';_scholarsLimit=60;go('scholars');setTimeout(function(){var qEl=document.getElementById('qinp');var instEl=document.getElementById('fins');var catEl=document.getElementById('fcat');var genEl=document.getElementById('fgen');if(qEl)qEl.value='';if(instEl)instEl.value='';if(catEl)catEl.value='';if(genEl)genEl.value='';scholarsViewMode='grid';renderSc();var inf=document.getElementById('rinfo');if(inf)inf.innerHTML='\u5f53\u524d\u5b66\u79d1\uff1a<b>'+g.label+'</b> \u00b7 \u5171\u627e\u5230 <b>'+filt().length+'</b> \u4f4d\u5b66\u8005';document.querySelectorAll('.view-btn').forEach(function(b){b.classList.toggle('on',b.dataset.v===scholarsViewMode);});},30);}
+function navGoScholars(kind){navCloseAll();if(kind==='youth'){go('youthscholar');return;}disc='';discGroup='';hat='';inst='';gender='';q='';role='';cat='';go('scholars');setTimeout(function(){var qEl=document.getElementById('qinp');var instEl=document.getElementById('fins');var catEl=document.getElementById('fcat');var genEl=document.getElementById('fgen');if(qEl)qEl.value='';if(instEl)instEl.value='';if(window.__cssdLazyOpts){window.__cssdLazyOpts.ensure('fcat');window.__cssdLazyOpts.ensure('fgen');}if(catEl)catEl.value='';if(genEl)genEl.value='';scholarsViewMode='grid';if(kind==='sus'){inst='\u4e0a\u6d77\u4f53\u80b2\u5927\u5b66';if(instEl)instEl.value='\u4e0a\u6d77\u4f53\u80b2\u5927\u5b66';}else if(kind==='female'){gender='female';if(genEl)genEl.value='female';}else if(kind==='leader'){role='dean';}else if(kind==='top'){hat='\u957f\u6c5f\u5b66\u8005';}else if(kind==='table'){scholarsViewMode='table';}renderSc();document.querySelectorAll('.view-btn').forEach(function(b){b.classList.toggle('on',b.dataset.v===scholarsViewMode);});},30);}
+function navGoGradDisc(group){navCloseAll();var g=GRAD_DISC_GROUPS[group];if(!g)return;disc='';discGroup=group;hat='';inst='';gender='';q='';role='';cat='';prov='';sortMode='';_scholarsLimit=60;go('scholars');setTimeout(function(){var qEl=document.getElementById('qinp');var instEl=document.getElementById('fins');var catEl=document.getElementById('fcat');var genEl=document.getElementById('fgen');if(qEl)qEl.value='';if(instEl)instEl.value='';if(window.__cssdLazyOpts){window.__cssdLazyOpts.ensure('fcat');window.__cssdLazyOpts.ensure('fgen');}if(catEl)catEl.value='';if(genEl)genEl.value='';scholarsViewMode='grid';renderSc();var inf=document.getElementById('rinfo');if(inf)inf.innerHTML='\u5f53\u524d\u5b66\u79d1\uff1a<b>'+g.label+'</b> \u00b7 \u5171\u627e\u5230 <b>'+filt().length+'</b> \u4f4d\u5b66\u8005';document.querySelectorAll('.view-btn').forEach(function(b){b.classList.toggle('on',b.dataset.v===scholarsViewMode);});},30);}
 function navGoInstCat(cat){
   navCloseAll();
   go('institutions');
@@ -2704,7 +2709,7 @@ function mcClose(){
 }
 function mcJumpDisc(disc){
   go('scholars');
-  setTimeout(function(){var el=document.getElementById('fcat');if(el){el.value=disc;cat=disc;renderSc();}},150);
+  setTimeout(function(){if(window.__cssdLazyOpts)window.__cssdLazyOpts.ensure('fcat');var el=document.getElementById('fcat');if(el){el.value=disc;cat=disc;renderSc();}},150);
 }
 function mcRenderGrid(list){
   var grid=document.getElementById('mcGrid');
@@ -2813,6 +2818,7 @@ function mcBuildDetail(major,scholars,instMap){
 function filterDisc(disc){
   go('scholars');
   setTimeout(function(){
+    if(window.__cssdLazyOpts)window.__cssdLazyOpts.ensure('fcat');
     var catEl=document.getElementById('fcat');
     if(catEl){catEl.value=disc;cat=disc;renderSc();}
   },100);

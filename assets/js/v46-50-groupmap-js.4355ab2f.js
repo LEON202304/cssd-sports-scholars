@@ -42,8 +42,8 @@
       '<div class="gm-privacy"><b>隐私规则：</b><span>隐藏成员不会出现在公开预览和公开导出中；完整备份会包含隐藏成员，请妥善保存。</span></div></div>'+
       '<div class="gm-grid"><div class="gm-panel"><h3>添加成员</h3>'+
       '<div class="gm-field"><label>姓名</label><input class="gm-input" id="gmName" placeholder="例如：张三"></div>'+
-      '<div class="gm-row"><div class="gm-field"><label>届别</label><input class="gm-input" id="gmCohort" placeholder="2024级"></div><div class="gm-field"><label>身份</label><select class="gm-select" id="gmDegree"><option>硕士</option><option>博士</option><option>本科生</option><option>访问学生</option><option>合作成员</option></select></div></div>'+
-      '<div class="gm-row"><div class="gm-field"><label>状态</label><select class="gm-select" id="gmStatus"><option>在读</option><option>已毕业</option><option>联合培养</option><option>合作中</option></select></div><div class="gm-field"><label>可见性</label><select class="gm-select" id="gmVisibility"><option value="hidden">隐藏</option><option value="public">公开</option></select></div></div>'+
+      '<div class="gm-row"><div class="gm-field"><label>届别</label><input class="gm-input" id="gmCohort" placeholder="2024级"></div><div class="gm-field"><label>身份</label><select class="gm-select" id="gmDegree" aria-label="身份"></select></div></div>'+
+      '<div class="gm-row"><div class="gm-field"><label>状态</label><select class="gm-select" id="gmStatus" aria-label="状态"></select></div><div class="gm-field"><label>可见性</label><select class="gm-select" id="gmVisibility" aria-label="可见性"></select></div></div>'+
       '<div class="gm-field"><label>研究方向</label><input class="gm-input" id="gmDirection" placeholder="运动干预与健康促进"></div>'+
       '<div class="gm-field"><label>成长路线 / 备注</label><textarea class="gm-textarea" id="gmNote" placeholder="例如：2024入组；2025开题；参与省部级项目；论文投稿中"></textarea></div>'+
       '<div class="gm-actions"><button class="gm-btn primary" id="gmAddBtn">添加到组谱</button><button class="gm-btn" id="gmClearForm">清空表单</button></div>'+
@@ -56,6 +56,7 @@
   }
   function clearForm(){
     ['gmName','gmCohort','gmDirection','gmNote'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    if(window.__cssdLazyOpts)window.__cssdLazyOpts.ensure('gmVisibility');
     var vis=document.getElementById('gmVisibility');if(vis)vis.value='hidden';
   }
   function addMember(){
@@ -136,6 +137,11 @@
   }
   function install(){
     patchVersion();buildView();addNav();bind();render();patchGo();
+    if(window.__cssdLazyOpts){
+      window.__cssdLazyOpts.watch('gmDegree',function(){var el=document.getElementById('gmDegree');if(el)el.innerHTML=['硕士','博士','本科生','访问学生','合作成员'].map(function(v){return '<option>'+v+'</option>';}).join('');});
+      window.__cssdLazyOpts.watch('gmStatus',function(){var el=document.getElementById('gmStatus');if(el)el.innerHTML=['在读','已毕业','联合培养','合作中'].map(function(v){return '<option>'+v+'</option>';}).join('');});
+      window.__cssdLazyOpts.watch('gmVisibility',function(){var el=document.getElementById('gmVisibility');if(el)el.innerHTML='<option value="hidden">隐藏</option><option value="public">公开</option>';});
+    }
     if(location.hash==='#groupmap'||location.search.indexOf('view=groupmap')>-1)setTimeout(function(){if(window.go)window.go('groupmap');},80);
   }
   ready(function(){

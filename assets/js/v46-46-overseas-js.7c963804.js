@@ -30,6 +30,11 @@
     {"id":"A037","cn":"陈森林","en":"Senlin Chen","title":"Professor","univ":"Louisiana State University","role":"社群核心成员(王宝福博导)","field":"体育教学、体育素养","source":"2023 Newsletter; LSU","cred":"B-社群确认"}
   ];
   window.CSSD_OVERSEAS_SCHOLARS=DATA;
+  /* 快照首批名单的高校/方向/可信度：晚到脚本（v46-49）会向共享数组 push 追加记录，
+     下拉选项需保持与开机首帧一致，不能在首次聚焦时读到被扩充后的合并名单。 */
+  var _OV_UNIV_SNAP=unique(DATA.map(function(d){return d.univ;}));
+  var _OV_FIELD_SNAP=unique(DATA.map(function(d){return fieldBucket(d.field);}));
+  var _OV_CRED_SNAP=['A','B','C'];
   function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function norm(s){return String(s||'').toLowerCase();}
@@ -82,9 +87,15 @@
     }).join('');
   }
   function initFilters(){
-    fillSelect('ovUniv','全部高校/机构',unique(DATA.map(function(d){return d.univ;})));
-    fillSelect('ovField','全部研究方向',unique(DATA.map(function(d){return fieldBucket(d.field);})));
-    fillSelect('ovCred','全部可信度',['A','B','C']);
+    if(window.__cssdLazyOpts){
+      window.__cssdLazyOpts.watch('ovUniv',function(){fillSelect('ovUniv','全部高校/机构',_OV_UNIV_SNAP);});
+      window.__cssdLazyOpts.watch('ovField',function(){fillSelect('ovField','全部研究方向',_OV_FIELD_SNAP);});
+      window.__cssdLazyOpts.watch('ovCred',function(){fillSelect('ovCred','全部可信度',_OV_CRED_SNAP);});
+    }else{
+      fillSelect('ovUniv','全部高校/机构',_OV_UNIV_SNAP);
+      fillSelect('ovField','全部研究方向',_OV_FIELD_SNAP);
+      fillSelect('ovCred','全部可信度',_OV_CRED_SNAP);
+    }
     ['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener(id==='ovQ'?'input':'change',render);});
     var reset=document.getElementById('ovReset');
     if(reset)reset.addEventListener('click',function(){['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});render();});
