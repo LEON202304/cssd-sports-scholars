@@ -114,7 +114,6 @@
     });
     var reset=document.getElementById('ovReset');
     if(reset&&!reset.__cssdV48Bound){reset.addEventListener('click',function(){setTimeout(renderEnhanced,0);});reset.__cssdV48Bound=true;}
-    renderEnhanced();
   }
   ready(function(){
     /* v4.6-53: 移除原10个setTimeout + setInterval，仅执行一次 */

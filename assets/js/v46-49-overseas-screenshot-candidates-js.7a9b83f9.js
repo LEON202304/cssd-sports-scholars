@@ -224,9 +224,26 @@
         '<div class="ov-source"><div class="ov-cred-row"><span class="ov-cred '+cc+'">'+esc(String(d.cred).charAt(0))+'</span><span class="ov-cred-label">'+esc(d.cred)+'</span></div><div class="ov-src-line">信源：'+esc(d.source)+'</div><div class="ov-actions">'+btn+'</div>'+note+'</div></article>';
     }).join('');
   }
+  var ovRendered=false;
+  function ovEnsureRender(){
+    if(ovRendered)return;
+    ovRendered=true;
+    render();
+  }
+  window.__cssdOvEnsureRender=ovEnsureRender;
+  function ovPatchGo(){
+    if(window.__cssdOvGoPatched||typeof window.go!=='function')return;
+    var old=window.go;
+    window.go=function(name,opts){
+      var ret=old.apply(this,arguments);
+      if(name==='overseas')ovEnsureRender();
+      return ret;
+    };
+    window.__cssdOvGoPatched=true;
+  }
   function install(){
     patchVersion();
-    render();
+    patchData();
     try{
       if(window.cssdFillOverseasKpis) window.cssdFillOverseasKpis();
       else if(window.cssdFillSiteKpis) window.cssdFillSiteKpis();
@@ -237,6 +254,24 @@
     });
     var reset=document.getElementById('ovReset');
     if(reset&&!reset.__cssdV49Bound){reset.addEventListener('click',function(){setTimeout(render,0);});reset.__cssdV49Bound=true;}
+    /* 惰性挂载：#ovList 的卡片不在加载时构建。
+       #vw-overseas 未激活时是 display:none，IntersectionObserver 不会触发；切到海外分栏、
+       面板进入视口的那一帧才建 DOM，首屏（首页/学者库）不再为一份看不见的名录付出约
+       3,200 个节点的解析与样式计算。go('overseas') 再兜一层同步渲染，避免首帧空白。
+       patchData() 在加载时就地扩充数据，保证学者库右上角「海外华人」计数与分栏数与改前一致。 */
+    var ovListEl=document.getElementById('ovList');
+    if(ovListEl&&'IntersectionObserver' in window){
+      var ovPanel=document.querySelector('#vw-overseas .ov-panel')||ovListEl;
+      var ovIo=new IntersectionObserver(function(es){
+        for(var i=0;i<es.length;i++){
+          if(es[i].isIntersecting){ovIo.disconnect();ovEnsureRender();return;}
+        }
+      },{rootMargin:'200px 0px'});
+      ovIo.observe(ovPanel);
+    }else{
+      ovEnsureRender();
+    }
+    ovPatchGo();
   }
   ready(function(){
     /* v4.6-53: 移除原11个setTimeout + 每20ms持续70秒的setInterval + MutationObserver，仅执行一次 */

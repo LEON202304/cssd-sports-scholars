@@ -88,7 +88,6 @@
     ['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener(id==='ovQ'?'input':'change',render);});
     var reset=document.getElementById('ovReset');
     if(reset)reset.addEventListener('click',function(){['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});render();});
-    render();
   }
   function addNav(){
     if(document.getElementById('nb-overseas'))return;
