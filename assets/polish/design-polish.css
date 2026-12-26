@@ -1,0 +1,347 @@
+/* ==========================================================================
+   体育学人 · 设计优化（2026-12-26 上线版）
+   由预览层 assets/preview/design-preview.css 收敛而来，作用域 html.pv-on。
+   已移除：预览开关样式、预览页专用的 CLS 占位高度（留给性能线单独处理）。
+   ========================================================================== */
+
+html.pv-on{
+  --pv-ink:#0A2A43;
+  --pv-ink-2:#1F3350;
+  --pv-muted:#4B5C74;      /* 次要文字：原 #5B6575/#8A93A3 偏淡 */
+  --pv-muted-2:#5E6E85;
+  --pv-teal:#1E8A6D;       /* 青绿，加深以保证白底对比 ≥ 4.5:1 */
+  --pv-line:rgba(10,42,67,.12);
+  --pv-line-soft:rgba(10,42,67,.08);
+  --pv-surface:#FFFFFF;
+  --pv-focus:#1E8A6D;
+}
+
+/* ---------- 0. 焦点可见 & 点击目标 ---------- */
+html.pv-on :focus-visible{
+  outline:2.5px solid var(--pv-focus) !important;
+  outline-offset:2px !important;
+  border-radius:6px;
+}
+html.pv-on .sp-header button:focus-visible,
+html.pv-on .sp-quick-card:focus-visible{box-shadow:0 0 0 4px rgba(30,138,109,.18) !important;}
+
+/* ---------- 1. 首页：搜索成为主入口 ---------- */
+html.pv-on .sp-search{
+  width:min(820px,94%);
+  height:58px;
+  border-radius:14px;
+  border:1.5px solid rgba(10,42,67,.16);
+  box-shadow:0 10px 30px rgba(10,42,67,.12);
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+html.pv-on .sp-search:focus-within{
+  border-color:rgba(30,138,109,.75);
+  box-shadow:0 12px 34px rgba(10,42,67,.16),0 0 0 4px rgba(30,138,109,.12);
+}
+html.pv-on .sp-search span{
+  font-size:13.5px;color:var(--pv-muted);font-weight:600;
+  padding:0 16px;
+}
+html.pv-on .sp-search input{font-size:16.5px;padding:0 16px;color:var(--pv-ink);}
+html.pv-on .sp-search input::placeholder{color:#6B7A90;}
+html.pv-on .sp-search button,
+html.pv-on .sp-search .sp-btn--primary{
+  height:46px;padding:0 26px;font-size:15px;font-weight:700;
+  border-radius:10px;background:var(--pv-teal);
+}
+html.pv-on .sp-hot{margin-top:14px;gap:7px;}
+html.pv-on .sp-hot button{
+  font-size:12.5px;padding:6px 13px;min-height:32px;
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(10,42,67,.10);
+  color:var(--pv-muted-2);
+}
+html.pv-on .sp-hot button:hover{color:var(--pv-teal);border-color:rgba(30,138,109,.35);}
+/* 搜索框内的快捷键提示 */
+html.pv-on .pv-kbd{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:22px;margin-left:8px;padding:0 6px;
+  font:600 11.5px/1 var(--sp-mono,monospace);
+  color:#5C6C82;background:#F2F5F9;border:1px solid rgba(10,42,67,.14);
+  border-radius:6px;
+}
+
+/* ---------- 2. 首页：入口分组 ---------- */
+html.pv-on .pv-groups{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;margin:24px 0 20px;min-height:186px;
+}
+html.pv-on .pv-group{
+  background:var(--pv-surface);
+  border:1px solid var(--pv-line-soft);
+  border-radius:14px;padding:11px 12px 8px;
+  box-shadow:0 3px 12px rgba(10,42,67,.04);
+}
+html.pv-on .pv-group > h3{
+  margin:0 0 6px;display:flex;align-items:baseline;gap:8px;
+  font-size:13.5px;font-weight:800;letter-spacing:.03em;color:var(--pv-ink);
+}
+html.pv-on .pv-group > h3 span{
+  font-family:var(--sp-mono,monospace);font-size:10.5px;font-weight:700;
+  letter-spacing:.12em;color:#7A8AA0;
+}
+html.pv-on .pv-group .sp-quick-card{
+  width:100%;padding:9px 4px;border:0;border-bottom:1px dashed rgba(10,42,67,.08);
+  border-radius:8px;box-shadow:none;background:transparent;
+  gap:10px;
+}
+html.pv-on .pv-group .sp-quick-card:last-child{border-bottom:0;}
+html.pv-on .pv-group .sp-quick-card:hover{
+  background:rgba(30,138,109,.05);transform:none;box-shadow:none;border-color:transparent;
+}
+html.pv-on .pv-group .sp-logo-wrap{
+  width:32px;height:32px;border-radius:8px;background:rgba(44,110,158,.09);
+}
+html.pv-on .pv-group .sp-logo,
+html.pv-on .pv-group .sp-logo svg{width:20px;height:20px;}
+html.pv-on .pv-group .sp-quick b{font-size:13.5px;font-weight:700;color:var(--pv-ink);}
+html.pv-on .pv-group .sp-quick small{font-size:12px;color:var(--pv-muted);}
+html.pv-on .pv-group .sp-quick-card::after{
+  content:'›';margin-left:auto;color:#9AA8BC;font-size:16px;line-height:1;
+}
+
+/* ---------- 3. 首页：项目动态降噪 ---------- */
+html.pv-on #cssd-home-projects-showcase .hm-u-pill,
+html.pv-on #cssd-home-projects-showcase .hm-t-pill,
+html.pv-on #cssd-home-projects-showcase .cssd-unit-chip{
+  background:#F4F6F9 !important;
+  color:#43536B !important;
+  border:1px solid rgba(10,42,67,.08) !important;
+  font-weight:500 !important;
+  box-shadow:none !important;
+}
+/* ---------- 4. 学者目录：筛选默认收起 ---------- */
+html.pv-on #vw-scholars > .ph{
+  padding:18px 24px 16px !important;
+  margin-bottom:12px;
+}
+html.pv-on #vw-scholars > .ph .sey{font-size:10.5px;letter-spacing:.16em;}
+html.pv-on #vw-scholars > .ph h2{font-size:30px !important;line-height:1.15;}
+html.pv-on #vw-scholars > .ph p{font-size:13px !important;margin-top:4px;}
+html.pv-on #vw-scholars .sch-hero-kpi b{font-size:26px;}
+html.pv-on #vw-scholars .sch-hero-kpi small{font-size:12px;color:var(--pv-muted);}
+
+html.pv-on #vw-scholars .ctlb{padding:10px 24px 8px;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .cr1 > .fsel,
+html.pv-on #vw-scholars .ctlb.pv-collapsed .cr1 > .chip.clr,
+html.pv-on #vw-scholars .ctlb.pv-collapsed .cr2,
+html.pv-on #vw-scholars .ctlb.pv-collapsed #moreFiltersBtn,
+html.pv-on #vw-scholars .ctlb.pv-collapsed #scholarsMoreFilters{display:none !important;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .cr4{margin-top:4px !important;gap:8px !important;}
+
+html.pv-on #vw-scholars .ctlb.pv-collapsed{padding:10px 20px 8px !important;min-height:0 !important;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .ci{width:100%;max-width:none;margin:0;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .cr1{gap:10px;margin-bottom:0;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .sw{flex:1 1 auto;width:100% !important;max-width:none !important;}
+html.pv-on #vw-scholars #qinp{font-size:14.5px !important;height:42px !important;}
+
+/* 收起态摘要条 */
+html.pv-on .pv-fbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:nowrap;
+  padding:8px 0 2px;overflow:hidden;
+}
+html.pv-on .pv-fbar .pv-active{overflow-x:auto;scrollbar-width:none;flex:1 1 auto;}
+html.pv-on .pv-fbar .pv-active::-webkit-scrollbar{display:none;}
+html.pv-on .pv-fbar .pv-toggle{
+  flex:0 0 auto;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:36px;padding:0 14px;border-radius:9px;
+  border:1px solid rgba(30,138,109,.35);
+  background:rgba(30,138,109,.07);
+  color:#17715A;font-weight:700;font-size:13.5px;
+  cursor:pointer;font-family:inherit;
+}
+html.pv-on .pv-fbar .pv-toggle:hover{background:rgba(30,138,109,.12);}
+html.pv-on .pv-fbar .pv-count{
+  font-size:14px;color:var(--pv-muted);
+}
+html.pv-on .pv-fbar .pv-count b{color:var(--pv-ink);font-size:16px;font-weight:800;}
+html.pv-on .pv-fbar .pv-active{display:flex;gap:6px;flex-wrap:wrap;margin-left:2px;}
+html.pv-on .pv-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:30px;padding:0 10px;border-radius:999px;
+  background:rgba(44,110,158,.08);border:1px solid rgba(44,110,158,.18);
+  color:#1F4E72;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+}
+html.pv-on .pv-chip:hover{background:rgba(44,110,158,.14);}
+html.pv-on .pv-chip i{font-style:normal;color:#7A8AA0;}
+html.pv-on .pv-fbar .pv-clear{
+  flex:0 0 auto;margin-left:auto;min-height:36px;padding:0 14px;border-radius:9px;
+  border:1px solid rgba(10,42,67,.16);background:#fff;color:#3C4C63;
+  font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+}
+html.pv-on .pv-fbar .pv-clear:disabled{opacity:.45;cursor:default;}
+/* 展开态：原筛选面板完整回归，只做排版微调 */
+html.pv-on #vw-scholars .ctlb:not(.pv-collapsed) .cr1,
+html.pv-on #vw-scholars .ctlb:not(.pv-collapsed) .cr2,
+html.pv-on #vw-scholars .ctlb:not(.pv-collapsed) .cr4{gap:8px;}
+html.pv-on #vw-scholars .ctlb .chip{font-size:12.5px;min-height:32px;}
+html.pv-on #vw-scholars #rinfo{font-size:14px;color:var(--pv-muted);}
+html.pv-on #fltToggle{display:none !important;}   /* 与预览摘要条的“筛选”重复 */
+html.pv-on #vw-scholars #rinfo b{color:var(--pv-ink);}
+
+/* ---------- 5. 学者详情弹窗 ---------- */
+@media (min-width:900px){
+  html.pv-on #ov .mo.scholar-dossier{
+    max-width:1000px !important;width:min(1000px,94vw) !important;
+    max-height:90vh;border-radius:18px !important;
+  }
+  html.pv-on .sd-hero{grid-template-columns:auto minmax(0,1fr) auto;gap:18px;padding-bottom:14px;}
+  html.pv-on .sd-avatar{width:84px !important;height:84px !important;font-size:32px !important;border-radius:16px !important;}
+  html.pv-on .sd-name{font-size:1.72rem;}
+  html.pv-on .sd-meta{font-size:.86rem;line-height:1.7;color:#54657D;}
+  html.pv-on #mtp .sd-bio{font-size:14px;line-height:1.75;color:#42536B;}
+  html.pv-on .sd-body{gap:22px;}
+  html.pv-on .sd-kv{grid-template-columns:92px minmax(0,1fr);gap:9px 14px;font-size:14px;}
+  html.pv-on .sd-kv b{color:#5A6C84;font-weight:700;}
+  html.pv-on .sd-kv span{color:#1F3350;}
+  html.pv-on .sd-text{font-size:15px;line-height:1.8;color:#37485F;}
+  html.pv-on .sd-tl-card{font-size:14px;line-height:1.7;color:#37485F;}
+  html.pv-on .sd-tl-year{font-size:12.5px;}
+  html.pv-on .sd-panel-title{font-size:15px;}
+  html.pv-on .sd-actions{min-width:190px;gap:9px;margin-top:26px;}
+  html.pv-on .mo .mtp{padding-right:52px;}
+  html.pv-on .sd-actions button,
+  html.pv-on .sd-actions a{min-height:42px;font-size:14px !important;justify-content:center;}
+}
+@media (max-width:899px){
+  html.pv-on #ov{padding:0 !important;align-items:flex-end;}
+  html.pv-on #ov .mo.scholar-dossier{
+    width:100vw !important;max-width:100vw !important;
+    height:100dvh !important;max-height:100dvh !important;
+    border-radius:0 !important;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  html.pv-on .mo .mtp{position:sticky;top:0;z-index:4;background:inherit;padding-top:14px;}
+  html.pv-on .mo #mb{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+  html.pv-on .mcl{width:44px !important;height:44px !important;top:10px !important;right:10px !important;font-size:18px !important;}
+  html.pv-on .mo .mtp{padding-right:56px !important;}
+  html.pv-on .sd-hero{grid-template-columns:auto minmax(0,1fr);gap:12px;}
+  html.pv-on .sd-avatar{width:56px !important;height:56px !important;font-size:22px !important;border-radius:12px !important;}
+  html.pv-on .sd-name{font-size:1.32rem;}
+  html.pv-on .sd-meta{font-size:.82rem;}
+  html.pv-on .sd-kv{grid-template-columns:80px minmax(0,1fr);font-size:14px;}
+  html.pv-on .sd-text{font-size:14.5px;line-height:1.78;}
+  html.pv-on .sd-tl-card{font-size:14px;}
+  html.pv-on .sd-actions{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;min-width:0;}
+  html.pv-on .sd-actions button,
+  html.pv-on .sd-actions a{min-height:44px;flex:1 1 46%;font-size:13.5px !important;}
+}
+
+/* ---------- 6. 正文/次要文字可读性 ---------- */
+html.pv-on .sp-quick small{font-size:12px;color:var(--pv-muted);}
+html.pv-on .sp-metrics .sp-metric::after{font-size:12.5px;color:var(--pv-muted);}
+html.pv-on #cssd-home-projects-showcase [style*="font-size: 12px"],
+html.pv-on #cssd-home-projects-showcase [style*="font-size:12px"]{font-size:12.5px !important;}
+html.pv-on .af.af-home{font-size:14px;}
+
+/* ---------- 7. 移动端点击目标 ---------- */
+@media (max-width:768px){
+  /* 学者目录：首屏让出空间给结果 */
+  html.pv-on #vw-scholars > .ph{padding:14px 16px 12px !important;min-height:0 !important;margin-bottom:10px;}
+  html.pv-on #vw-scholars > .ph .sey{display:none !important;}
+  html.pv-on #vw-scholars > .ph h2{font-size:23px !important;margin-bottom:2px !important;}
+  html.pv-on #vw-scholars > .ph p{font-size:12px !important;line-height:1.55 !important;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  html.pv-on #vw-scholars .sch-hero-kpis{display:none !important;}
+  html.pv-on #vw-scholars .sch-hero-tabs{gap:6px;margin-top:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:0;}
+  html.pv-on #scholarBranchTabs{display:flex !important;flex-flow:row nowrap !important;gap:6px !important;overflow-x:auto !important;padding:0 !important;height:auto !important;}
+  html.pv-on #scholarBranchTabs .sch-branch-tab{flex:0 0 auto !important;font-size:12.5px !important;padding:6px 11px !important;min-height:36px !important;}
+  html.pv-on #vw-scholars > .ph .phi p{display:none !important;}
+  html.pv-on #vw-scholars .sch-hero-tabs > *{flex:0 0 auto;font-size:12.5px;padding:6px 10px;}
+  html.pv-on .pv-fbar .pv-toggle{padding:0 12px;font-size:13px;}
+  html.pv-on .pv-fbar{gap:8px;padding:6px 0 0;}
+  html.pv-on .pv-fbar #rinfo{font-size:12.5px !important;}
+  html.pv-on .pv-fbar #rinfo b{font-size:14px;}
+  html.pv-on .pv-fbar .pv-clear{display:none;}   /* 移动端清除放进展开面板，避免挤压 */
+  html.pv-on .pv-fbar{flex-wrap:nowrap;overflow:hidden;}
+  /* 移动端：副标题说明与工具条让位给结果 */
+  html.pv-on #vw-scholars > .ph .phi > p{display:none !important;}
+  html.pv-on #vw-scholars #rinfo .cssd-tb-btn,
+  html.pv-on #vw-scholars #rinfo > button{display:none !important;}
+  html.pv-on #vw-scholars #rinfo > span[style*="margin-left:10px"]{margin-left:8px !important;}
+  html.pv-on .pv-fbar .pv-active{flex:1 1 auto;overflow-x:auto;flex-wrap:nowrap;}
+  html.pv-on .sp-hot button{min-height:36px;padding:8px 14px;}
+  html.pv-on .pv-fbar .pv-toggle,
+  html.pv-on .pv-fbar .pv-clear{min-height:44px;}
+  html.pv-on .pv-chip{min-height:36px;}
+  html.pv-on #vw-scholars .ctlb .chip{min-height:38px;padding:8px 12px;}
+  html.pv-on .pv-groups{grid-template-columns:1fr;gap:10px;}
+  html.pv-on #vw-scholars > .ph{padding:14px 16px 12px !important;}
+  html.pv-on #vw-scholars > .ph h2{font-size:24px !important;}
+  html.pv-on #vw-scholars .ctlb{padding:8px 14px 6px;}
+  html.pv-on .sp-quick,.pv-groups{min-height:0;}
+}
+
+/* 手机：分栏 tab 加边缘渐隐提示，分栏 tab 加边缘渐隐提示 */
+@media (max-width:700px){
+  html.pv-on .cr4 .hint,html.pv-on .cr4 [class*="hint"]{display:none !important;}
+  html.pv-on #scholarBranchTabs{
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);
+            mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);
+  }
+  html.pv-on .sp-quick-card small,html.pv-on .pv-group .sub{font-size:12.5px;}
+}
+
+/* 学者库：压缩折叠态上下留白，让结果更早出现 */
+html.pv-on #vw-scholars .ctlb.pv-collapsed{padding:12px 20px 10px !important;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .cr1{margin-bottom:6px;}
+html.pv-on #vw-scholars .ctlb.pv-collapsed .sw .sbtn,
+html.pv-on #vw-scholars .ctlb.pv-collapsed .sw button{min-height:42px !important;}
+
+html.pv-on #ov .mcl{width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;font-size:18px !important;}
+
+/* ---------- 8. 修正：重复的“清除筛选” ---------- */
+/* 桌面/平板：摘要条已提供清除入口，隐藏面板里同名的 .chip.clr，避免同屏两个清除 */
+@media (min-width:769px){
+  html.pv-on #vw-scholars .ctlb[data-pv-bar="1"] .cr1 > .chip.clr{display:none !important;}
+}
+/* 手机：摘要条清除按钮让位（见上），保留面板内的清除，二者仍只出现一个 */
+
+/* ---------- 9. 修正：手机弹窗头部对齐 ---------- */
+/* 站点 .mtp 在窄屏整体居中，导致“学科带头人”徽章浮在头像右侧、姓名与标签居中 */
+@media (max-width:899px){
+  html.pv-on #ov .mo.scholar-dossier #mtp{
+    text-align:left !important;align-items:stretch !important;
+    padding:14px 18px 12px !important;
+  }
+  html.pv-on #ov .mo.scholar-dossier #mtp .sd-hero{text-align:left !important;}
+  html.pv-on #ov .mo.scholar-dossier #mtp .rbadge{align-self:flex-start;margin-bottom:6px;}
+  html.pv-on #ov .mo.scholar-dossier #mtp .sd-tags,
+  html.pv-on #ov .mo.scholar-dossier #mtp .sp-rank-row{justify-content:flex-start !important;}
+  html.pv-on #ov .mo.scholar-dossier #mtp .sd-name{text-align:left;}
+  html.pv-on #ov .mo.scholar-dossier #mtp .sd-meta{text-align:left;}
+}
+
+
+/* ---------- 10. 手机：让首屏结果更早出现 ---------- */
+@media (max-width:768px){
+  /* 触屏没有右键，隐藏“右键卡片可加入对比” */
+  html.pv-on #compareHint{display:none !important;}
+  /* 分栏说明长句在窄屏被截断，改为隐藏（分栏本身仍可见） */
+  html.pv-on .sch-branch-note{display:none !important;}
+  html.pv-on .sch-hero-tabs,
+  html.pv-on .sch-branch-tabs{
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+            mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+  }
+}
+
+/* ---------- 11. 手机首页：快捷键提示与标题换行 ---------- */
+@media (max-width:768px){
+  /* 触屏没有实体键盘，隐藏 / 快捷键提示（原样式在竖排搜索框里会被拉成一条空条） */
+  html.pv-on .sp-search .pv-kbd{display:none !important;}
+}
+@media (max-width:430px){
+  /* 避免“数据库”被拆成孤字：窄屏收紧字号，整句落在两行内 */
+  html.pv-on .sp-banner h1,
+  html.pv-on #vw-home .cssd-hero h1{font-size:25px !important;letter-spacing:0 !important;line-height:1.35 !important;word-break:keep-all;}
+  html.pv-on .sp-banner .desc,
+  html.pv-on #vw-home .cssd-hero .desc{font-size:13.5px !important;line-height:1.75 !important;}
+}
