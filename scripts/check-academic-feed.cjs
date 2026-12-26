@@ -73,10 +73,12 @@ const chengguoUrl = 'https://www.nopss.gov.cn/n1/2026/1118/c431033-40836449.html
 const consortiumUrl = 'https://www.csss.cn/a2430.html';
 const forumUrl = 'https://www.bsu.edu.cn/xyyw/c649e4c1511842c08341a16b9527a6d4.htm';
 const marathonUrl = 'https://www.sport.gov.cn/n20001280/n20067662/n20067613/c30263557/content.html';
+const climbingUrl = 'https://www.csss.cn/a2447.html';
 const sociologyUrl = 'http://www.csss.cn/a2446.html';
+const rouliqiuUrl = 'https://www.csss.cn/a2444.html';
 const pickleballUrl = 'https://www.sdpei.edu.cn/2026/1223/c469a103098/page.htm';
 assert.equal(curated.data.generatedAt, '2026-12-25');
-assert.deepEqual(curated.data.items.map(i => i.link), [marathonUrl, sociologyUrl, pickleballUrl, forumUrl, chengguoUrl, consortiumUrl, 'https://www.csss.cn/a2423.html', 'https://www.csss.cn/a2424.html'], 'Newest curated items stay ahead of the Nov 10 briefs');
+assert.deepEqual(curated.data.items.map(i => i.link), [marathonUrl, climbingUrl, sociologyUrl, rouliqiuUrl, pickleballUrl, forumUrl, chengguoUrl, consortiumUrl, 'https://www.csss.cn/a2423.html', 'https://www.csss.cn/a2424.html'], 'Newest curated items stay ahead of the Nov 10 briefs');
 const chengguo = actual.filter(r => r.url === chengguoUrl);
 const consortium = actual.filter(r => r.url === consortiumUrl);
 const forum = actual.filter(r => r.url === forumUrl);
@@ -146,7 +148,30 @@ assert.equal(actual.filter(r => r.title === '体育院校通用教材《匹克�
 assert.equal(feed.filter(actual, {cat:'all', q:'三级责任'}).length, 1, 'Marathon brief is searchable');
 assert.equal(feed.filter(actual, {cat:'all', q:'限额80人'}).length, 1, 'Sociology brief is searchable');
 assert.equal(feed.filter(actual, {cat:'all', q:'尚未出版'}).length, 1, 'Pickleball brief is searchable');
-for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png','assets/curated/2026-12-25-01-sociology.png','assets/curated/2026-12-25-02-marathon.png','assets/curated/2026-12-25-03-pickleball.png']) {
+const climbing = actual.filter(r => r.url === climbingUrl);
+const rouliqiu = actual.filter(r => r.url === rouliqiuUrl);
+assert.equal(climbing.length, 1, 'Climbing standard brief is kept once');
+assert.equal(rouliqiu.length, 1, 'Rouliqiu review brief is kept once');
+assert.equal(climbing[0].title, '中国体育科学学会发布《难度攀岩和攀石运动员体能评价方法》团体标准立项公告');
+assert.equal(climbing[0].date, '2026-12-25');
+assert.equal(climbing[0].source, '中国体育科学学会');
+assert.equal(climbing[0].summary, byLink(climbingUrl).summary);
+assert.equal(climbing[0].cover, 'assets/curated/2026-12-25-04-panyan.png');
+assert.equal(climbing[0].category, 'policy', '立项 maps to policy');
+assert.match(climbing[0].summary, /立项公告/);
+assert.match(climbing[0].summary, /尚未发布或实施/);
+assert.equal(/已经发布|已经实施|正式发布|现已实施|标准已发布|标准已实施/.test(climbing[0].title + climbing[0].summary), false);
+assert.equal(rouliqiu[0].title, '中国体育科学学会公告团体标准《柔力球规范动作指南》复审继续有效');
+assert.equal(rouliqiu[0].date, '2026-12-22');
+assert.equal(rouliqiu[0].source, '中国体育科学学会');
+assert.equal(rouliqiu[0].summary, byLink(rouliqiuUrl).summary);
+assert.equal(rouliqiu[0].cover, 'assets/curated/2026-12-22-01-rouliqiu.png');
+assert.equal(rouliqiu[0].category, 'community');
+assert.match(rouliqiu[0].summary, /继续有效/);
+assert.match(rouliqiu[0].summary, /不是新标准发布/);
+assert.equal(feed.filter(actual, {cat:'all', q:'难度攀岩和攀石'}).length, 1, 'Climbing brief is searchable');
+assert.equal(feed.filter(actual, {cat:'all', q:'柔力球规范动作指南'}).length, 1, 'Rouliqiu brief is searchable');
+for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png','assets/curated/2026-12-25-01-sociology.png','assets/curated/2026-12-25-02-marathon.png','assets/curated/2026-12-25-03-pickleball.png','assets/curated/2026-12-25-04-panyan.png','assets/curated/2026-12-22-01-rouliqiu.png']) {
   const buf = fs.readFileSync(path.join(root, file));
   assert.equal(buf.readUInt32BE(16), 1200, file + ' width');
   assert.equal(buf.readUInt32BE(20), 400, file + ' height');
