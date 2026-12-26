@@ -1,0 +1,39 @@
+/* ============================================================
+   无障碍 / 键盘可用性轨道 · 触控目标与键盘焦点补充（P2）
+   - 仅抬高可点热区（min-height / 对齐），不改字号、颜色、横向内边距，避免布局位移
+   - 不改动对比度（颜色复测属另一轨道，未采样前不盲改色）
+   - 本文件为附加覆盖，加载顺序置于既有样式之后，便于整体回退
+   ============================================================ */
+
+/* 项目库负责人姓名链接：原 padding:0，行高约 18–20px，低于 WCAG 2.5.8 AA 24px 下限 */
+#vw-projects .proj-scholar-link,
+#vw-projects .proj-guest-link{
+  min-height:24px;
+  display:inline-flex;
+  align-items:center;
+  padding:4px 2px;
+  line-height:1.4;
+}
+
+/* 学者库筛选 chip / 视图切换 / 搜索按钮：补足 24px 最小触控高度，不收紧横向点击区 */
+#vw-scholars .chip,
+#vw-scholars .view-btn,
+#qsrch-btn{
+  min-height:24px;
+}
+
+/* 详情弹窗关闭按钮：28px 已达 AA 下限，保留尺寸，保证键盘焦点环可见 */
+.mcl{
+  min-width:28px;
+  min-height:28px;
+}
+
+/* 键盘可见焦点环（非鼠标点击时）：与既有主题色一致，不改动控件配色 */
+.sp-cmd-item:focus-visible,
+.proj-scholar-link:focus-visible,
+.proj-guest-link:focus-visible,
+.chip:focus-visible,
+.view-btn:focus-visible{
+  outline:2px solid #2E9A89;
+  outline-offset:2px;
+}

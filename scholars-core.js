@@ -475,7 +475,7 @@ function setNopssProjectProv(p){nopssProjectProv=p;renderProjects();}
 function setNopssProjectCat(cat){
   nopssProjectCat=cat||'all';
   nopssProjectPage=1;
-  document.querySelectorAll('.proj-chip[data-proj-cat]').forEach(function(b){b.classList.toggle('on',b.dataset.projCat===nopssProjectCat);});
+  document.querySelectorAll('.proj-chip[data-proj-cat]').forEach(function(b){const on=b.dataset.projCat===nopssProjectCat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
   renderProjects();
 }
 function setNopssProjectYear(year){
@@ -2287,13 +2287,13 @@ function navToggle(id){
   navCloseAll();
   if(!alreadyOpen&&panel){
     panel.classList.add('open');
-    if(trigger)trigger.classList.add('open');
+    if(trigger){trigger.classList.add('open');trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',panel.id);}
     if(ov)ov.classList.add('show');
   }
 }
 function navCloseAll(){
   document.querySelectorAll('.ndd-p').forEach(function(p){p.classList.remove('open');});
-  document.querySelectorAll('.ndd-t').forEach(function(t){t.classList.remove('open');});
+  document.querySelectorAll('.ndd-t').forEach(function(t){t.classList.remove('open');t.setAttribute('aria-expanded','false');});
   var ov=document.getElementById('navOverlay');
   if(ov)ov.classList.remove('show');
 }
@@ -4788,3 +4788,17 @@ function getInstRank(name){
   }catch(e){return 99999;}
 }
 window.getInstRank=getInstRank;
+
+/* ── 导航下拉按钮初始展开态（aria-expanded） ── */
+(function initNdToggles(){
+  function init(){
+    document.querySelectorAll('.ndd-p').forEach(function(panel){
+      var trigger=panel.previousElementSibling;
+      if(trigger&&trigger.classList.contains('ndd-t')){
+        if(!trigger.getAttribute('aria-expanded'))trigger.setAttribute('aria-expanded','false');
+        trigger.setAttribute('aria-controls',panel.id);
+      }
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

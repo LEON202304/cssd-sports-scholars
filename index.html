@@ -888,8 +888,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <link rel="stylesheet" href="academic-feed.c8ee4c61.css">
 
 
-<link rel="stylesheet" href="assets/polish/design-polish.css">
-</head>
+<link rel="stylesheet" href="assets/polish/design-polish.css"><link rel="stylesheet" href="assets/css/a11y-tap-targets.css"></head>
 <body>
 <script src="assets/js/inline-03.25bbddce.js"></script>
 <script src="filter-options-lazy.js"></script>
@@ -1266,7 +1265,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <div class="inn" style="padding:26px 24px 68px">
 <div class="ri" id="rinfo"></div>
 <div class="sg" id="scgrid"></div>
-<div class="empty" id="scempty" style="display:none"><div class="emico">🔍</div><h3>未找到相关学者</h3><p style="margin-top:5px">请调整搜索词或筛选条件</p></div>
+<div class="empty" id="scempty" role="status" aria-live="polite" style="display:none"><div class="emico">🔍</div><h3>未找到相关学者</h3><p style="margin-top:5px">请调整搜索词或筛选条件</p></div>
 </div>
 <footer class="ft"><div class="fti"><div class="ftn">中国体育学人数据库</div><button class="bs2" style="padding:6px 13px;font-size:.78rem" onclick="go('home')">← 首页</button></div></footer>
 </div>
@@ -1477,7 +1476,7 @@ oninput="mcFilter()">
 <div class="ov" id="ov" onclick="handleOv(event)" data-upgraded="1">
 <div class="mo">
 <div id="claim-notice-bar" onclick="if(window._claimNoticeId)openClaimModal(window._claimNoticeId)"></div>
-<button class="mcl" onclick="closeMod()">✕</button>
+<button type="button" class="mcl" aria-label="关闭学者详情" title="关闭学者详情" onclick="closeMod()">✕</button>
 <div class="mtp" id="mtp"></div>
 <div class="mb" id="mb"></div>
 </div>
@@ -1990,7 +1989,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h3>立项查询</h3>
 <p>可按姓名、年份、学校/单位、批准号、项目名称进行组合查询；每页显示 40 条。</p>
 </div>
-<div id="projCount" style="color:#0A2A43;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div>
+<div id="projCount" role="status" aria-live="polite" style="color:#0A2A43;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div>
 </div>
 <div class="proj-tools">
 <input id="projSearch" class="proj-search" placeholder="关键词：项目名称 / 批准号 / 姓名 / 学校单位" oninput="dProjS()">

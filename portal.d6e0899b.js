@@ -528,13 +528,15 @@ function spCmdRender(query){
     return;
   }
   list.innerHTML=_cmdItems.map((it,i)=>
-    '<button type="button" role="option" aria-selected="false" class="sp-cmd-item'+(i===_cmdIndex?' active':'')+'" data-i="'+i+'">'+
+    '<button type="button" id="sp-cmd-opt-'+i+'" role="option" aria-selected="false" class="sp-cmd-item'+(i===_cmdIndex?' active':'')+'" data-i="'+i+'">'+
       '<strong>'+safe(it.label)+'</strong><small>'+safe(it.sub||'')+'</small></button>'
   ).join('');
   list.querySelectorAll('.sp-cmd-item').forEach(btn=>{
     btn.addEventListener('click',()=>spCmdRun(Number(btn.dataset.i)));
   });
   spCmdHighlight();
+  const _qr=document.getElementById('sp-cmd-q');
+  if(_qr)_qr.setAttribute('aria-activedescendant',_cmdItems.length?('sp-cmd-opt-'+_cmdIndex):'');
 }
 function spCmdRun(i){
   const it=_cmdItems[i];
@@ -557,7 +559,7 @@ function spEnsureCmd(){
   wrap.setAttribute('aria-hidden','true');
   wrap.innerHTML=
     '<div class="sp-cmd-panel">'+
-      '<input id="sp-cmd-q" class="sp-cmd-input" type="search" placeholder="搜索学者或跳转页面…" aria-label="命令面板搜索" autocomplete="off"/>'+
+      '<input id="sp-cmd-q" class="sp-cmd-input" type="search" placeholder="搜索学者或跳转页面…" aria-label="命令面板搜索" aria-activedescendant="" autocomplete="off"/>'+
       '<div id="sp-cmd-list" class="sp-cmd-list"></div>'+
       '<div class="sp-cmd-foot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>'+
     '</div>';
@@ -571,6 +573,22 @@ function spEnsureCmd(){
     else if(e.key==='Enter'){e.preventDefault();spCmdRun(_cmdIndex);}
     else if(e.key==='Escape'){e.preventDefault();spCloseCmd();}
   });
+  spTrapFocus(wrap);
+}
+function spTrapFocus(container){
+  if(!container||container.__spTrap)return;
+  const SEL='a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  container.__spTrap=true;
+  container.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    const f=Array.prototype.slice.call(container.querySelectorAll(SEL)).filter(function(el){
+      return el.offsetParent!==null||el===document.activeElement;
+    });
+    if(!f.length){e.preventDefault();return;}
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!container.contains(document.activeElement))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&(document.activeElement===last||!container.contains(document.activeElement))){e.preventDefault();first.focus();}
+  });
 }
 function spCmdHighlight(){
   const list=document.getElementById('sp-cmd-list');
@@ -582,6 +600,8 @@ function spCmdHighlight(){
   });
   const active=list.querySelector('.sp-cmd-item.active');
   if(active)active.scrollIntoView({block:'nearest'});
+  const _qh=document.getElementById('sp-cmd-q');
+  if(_qh)_qh.setAttribute('aria-activedescendant',active?active.id:'');
 }
 
 /* —— Modal a11y (non-invasive wrap) —— */
@@ -594,9 +614,10 @@ function spEnhanceModalA11y(){
     mo.setAttribute('aria-modal','true');
     if(!mo.getAttribute('aria-label'))mo.setAttribute('aria-label','学者详情');
   }
-  if(typeof openMod==='function' && !openMod.__spWrapped){
-    const orig=openMod;
+  if(typeof window.openMod==='function' && !window.openMod.__spWrapped){
+    const orig=window.openMod;
     window.openMod=function(s){
+      try{window.__moLastFocused=document.activeElement;}catch(e){window.__moLastFocused=null;}
       const r=orig.apply(this,arguments);
       try{
         const dialog=document.querySelector('#ov .mo')||document.getElementById('ov');
@@ -609,8 +630,21 @@ function spEnhanceModalA11y(){
       }catch(e){}
       return r;
     };
-    openMod.__spWrapped=true;
+    window.openMod.__spWrapped=true;
   }
+  if(typeof window.closeMod==='function' && !window.closeMod.__spRestored){
+    const origClose=window.closeMod;
+    window.closeMod=function(){
+      const r=origClose.apply(this,arguments);
+      let tgt=null;
+      try{tgt=window.__moLastFocused;}catch(e){tgt=null;}
+      window.__moLastFocused=null;
+      if(tgt&&typeof tgt.focus==='function'&&tgt.isConnected)tgt.focus();
+      return r;
+    };
+    window.closeMod.__spRestored=true;
+  }
+  spTrapFocus(mo||ov);
 }
 
 function spOnKeydown(e){
