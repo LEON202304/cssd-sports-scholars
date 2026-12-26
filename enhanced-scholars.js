@@ -328,7 +328,7 @@
   function showCommandPalette() {
     tryEnrichDatasets();
     var html = '<div style="margin-bottom:16px;">' +
-      '<input type="search" id="cmd-q" class="c-inp" style="width:100%;font-size:16px!important;line-height:24px!important;padding:12px 16px;" placeholder="输入学者姓名、拼音首字母、高校名称、2026国家社科/教育部课题关键词或学术会议...">' +
+      '<input type="search" id="cmd-q" class="c-inp" aria-label="命令面板搜索" style="width:100%;font-size:16px!important;line-height:24px!important;padding:12px 16px;" placeholder="输入学者姓名、拼音首字母、高校名称、2026国家社科/教育部课题关键词或学术会议...">' +
       '<div class="c-fx" style="margin-top:8px;">' +
         '<span style="font-size:12px;line-height:16px;color:#52525b!important;">快捷直达：</span>' +
         '<button type="button" class="cssd-cite-btn cmd-quick" data-act="nssfc">🇨🇳 2026国家社科专刊</button>' +
@@ -337,7 +337,7 @@
         '<button type="button" class="cssd-cite-btn cmd-quick" data-act="rank">🏆 全国高校立项榜 TOP25</button>' +
         '<button type="button" class="cssd-cite-btn cmd-quick" data-act="ana">📊 中国体育学学科全景看板</button>' +
       '</div></div>' +
-      '<div id="cmd-results" style="max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;"></div>';
+      '<div id="cmd-results" role="listbox" aria-label="命令面板结果" style="max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;"></div>';
 
     openModal('🔍 全站学术快搜指挥台 (Command Palette · 快捷键 Ctrl+K / ⌘K)', html, function(body) {
       var inp = body.querySelector('#cmd-q'), resBox = body.querySelector('#cmd-results');
@@ -841,10 +841,12 @@
   function openModal(title, html, onMount) {
     var m = document.getElementById('cssd-custom-modal');
     if (!m) { m = document.createElement('div'); m.id = 'cssd-custom-modal'; document.body.appendChild(m); }
+    m._a11yOpener = document.activeElement;
     m.className = 'active';
-    m.innerHTML = '<div class="cssd-c-content" style="background:#ffffff!important;color:#0f172a!important;"><div class="cssd-c-hd"><h3 style="color:#0f172a!important;font-size:18px!important;line-height:28px!important;font-weight:600!important;">' + title + '</h3><button type="button" class="cssd-c-close" id="cssd-c-close" style="color:#334155!important;">✕</button></div><div class="cssd-c-body" id="cssd-c-body" style="color:#0f172a!important;">' + html + '</div></div>';
-    document.getElementById('cssd-c-close').onclick = function() { m.className = ''; };
-    m.onclick = function(e) { if (e.target === m) m.className = ''; };
+    m.innerHTML = '<div class="cssd-c-content" role="dialog" aria-modal="true" aria-label="' + title + '" style="background:#ffffff!important;color:#0f172a!important;"><div class="cssd-c-hd"><h3 style="color:#0f172a!important;font-size:18px!important;line-height:28px!important;font-weight:600!important;">' + title + '</h3><button type="button" class="cssd-c-close" id="cssd-c-close" aria-label="关闭" style="color:#334155!important;">✕</button></div><div class="cssd-c-body" id="cssd-c-body" style="color:#0f172a!important;">' + html + '</div></div>';
+    var closeModal = function() { m.className = ''; if (m._a11yOpener && typeof m._a11yOpener.focus === 'function') { m._a11yOpener.focus(); } };
+    document.getElementById('cssd-c-close').onclick = closeModal;
+    m.onclick = function(e) { if (e.target === m) closeModal(); };
     if (onMount) onMount(document.getElementById('cssd-c-body'));
   }
 
@@ -1132,7 +1134,7 @@
         '<div class="c-card" style="background:#ffffff!important;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#0f172a!important;margin-bottom:8px;">🏛️ 2026立项领跑院校 (点击筛选本屏课题)</div><div class="c-fx">' + unitChipsHtml + '</div></div>' +
         '<div class="c-card" style="background:#ffffff!important;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#0f172a!important;margin-bottom:8px;">🔥 2026研究热点风向标 (点击过滤课题)</div><div class="c-fx">' + themeChipsHtml + '</div></div></div>' +
       '<div class="c-fxb" style="margin-bottom:16px;">' +
-        '<div class="c-fx" style="flex:1;min-width:260px;"><input type="search" id="hm-proj-q" class="c-inp" style="max-width:480px;color:#0f172a!important;background:#ffffff!important;" placeholder="在首页大屏实时搜索 2026 国家社科 / 教育部立项课题名称、学者姓名、高校..."><button type="button" class="cssd-cite-btn" id="hm-proj-reset" style="display:none;color:#dc2626!important;">✕ 清除筛选</button></div>' +
+        '<div class="c-fx" style="flex:1;min-width:260px;"><input type="search" id="hm-proj-q" aria-label="搜索课题名称、学者姓名或高校" class="c-inp" style="max-width:480px;color:#0f172a!important;background:#ffffff!important;" placeholder="在首页大屏实时搜索 2026 国家社科 / 教育部立项课题名称、学者姓名、高校..."><button type="button" class="cssd-cite-btn" id="hm-proj-reset" style="display:none;color:#dc2626!important;">✕ 清除筛选</button></div>' +
         '<div id="hm-proj-status" style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">左右分栏同步展示 2026 最新立项动态 · 点击课题负责人或院校可直达详情</div></div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;">' +
         '<div class="c-col" style="background:#ffffff!important;"><div><div class="c-fxb" style="border-bottom:1px solid #e4e4e7;padding-bottom:12px;margin-bottom:8px;"><div class="c-fx"><span style="width:8px;height:8px;background:#dc2626;border-radius:9999px;"></span><h3 style="margin:0;font-size:18px!important;line-height:28px!important;font-weight:600!important;color:#0f172a!important;">2026国家社科基金·体育学立项动态</h3></div>' +
@@ -1370,7 +1372,7 @@
         var q = document.getElementById('sp-scholars-q') || document.getElementById('q') || document.getElementById('hm-proj-q');
         if (q) { e.preventDefault(); q.focus(); q.select(); }
       } else if (e.key === 'Escape') {
-        var cm = document.getElementById('cssd-custom-modal'); if (cm) cm.className = '';
+        var cm = document.getElementById('cssd-custom-modal'); if (cm) { cm.className = ''; if (cm._a11yOpener && typeof cm._a11yOpener.focus === 'function') cm._a11yOpener.focus(); }
         var ov = document.getElementById('ov'); if (ov && ov.classList.contains('on')) ov.classList.remove('on');
       }
     });

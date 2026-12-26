@@ -47,10 +47,10 @@
       '<p class="hmt-foot">人像取自各院系官网原图，统一裁切为 4:5，版权归各校院系，此处仅作学术名录索引。</p>'+'</div>'+
       '<div class="hmt-panel">'+
         '<div class="hmt-tools">'+
-          '<input class="hmt-input" id="hmtQ" type="search" placeholder="搜索姓名 / 拼音 / 院校 / 方向 / 职称">'+
-          '<select class="hmt-select" id="hmtRegion"></select>'+
-          '<select class="hmt-select" id="hmtUniv"></select>'+
-          '<select class="hmt-select" id="hmtTier"></select>'+
+          '<input class="hmt-input" id="hmtQ" type="search" aria-label="搜索姓名、拼音、院校或方向" placeholder="搜索姓名 / 拼音 / 院校 / 方向 / 职称">'+
+          '<select class="hmt-select" id="hmtRegion" aria-label="按地区筛选"></select>'+
+          '<select class="hmt-select" id="hmtUniv" aria-label="按院校筛选"></select>'+
+          '<select class="hmt-select" id="hmtTier" aria-label="按职称筛选"></select>'+
         '</div>'+
         '<div class="hmt-meta"><span id="hmtInfo"></span><button class="hmt-reset" id="hmtReset" type="button">重置筛选</button></div>'+
         '<div class="hmt-list" id="hmtList"></div>'+
@@ -308,6 +308,7 @@
     var b=document.createElement('button');
     b.className='sch-branch-tab';b.id='hmtBranchTab';b.type='button';
     b.setAttribute('data-branch','hmt');
+    b.setAttribute('aria-pressed','false');
     b.innerHTML='<span>港澳台师资名录</span><small>'+TOTAL+'</small>';
     b.addEventListener('click',goHmt);
     var note=tabs.querySelector('.sch-branch-note');
@@ -326,7 +327,9 @@
   }
   function setActive(name){
     document.querySelectorAll('.sch-branch-tab').forEach(function(b){
-      b.classList.toggle('on',b.getAttribute('data-branch')===name);
+      const on=b.getAttribute('data-branch')===name;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
     });
   }
   function patchGo(){

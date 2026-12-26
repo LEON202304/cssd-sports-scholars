@@ -466,6 +466,7 @@ function spEnsureScholarsTools(){
 /* —— Command palette —— */
 let _cmdIndex=0;
 let _cmdItems=[];
+let _cmdOpener=null;
 function spCmdIsOpen(){
   const el=document.getElementById('sp-cmd');
   return el&&el.classList.contains('open');
@@ -473,6 +474,7 @@ function spCmdIsOpen(){
 window.spOpenCmd=function(){
   const el=document.getElementById('sp-cmd');
   if(!el)return;
+  _cmdOpener=document.activeElement;
   el.classList.add('open');
   el.setAttribute('aria-hidden','false');
   const input=document.getElementById('sp-cmd-q');
@@ -484,6 +486,11 @@ window.spCloseCmd=function(){
   if(!el)return;
   el.classList.remove('open');
   el.setAttribute('aria-hidden','true');
+  if(_cmdOpener&&typeof _cmdOpener.focus==='function'){
+    const opener=_cmdOpener;
+    _cmdOpener=null;
+    opener.focus();
+  }
 };
 function spCmdBuild(query){
   const q=(query||'').trim().toLowerCase();
@@ -514,17 +521,20 @@ function spCmdRender(query){
   _cmdIndex=0;
   const list=document.getElementById('sp-cmd-list');
   if(!list)return;
+  list.setAttribute('role','listbox');
+  list.setAttribute('aria-label','命令面板结果');
   if(!_cmdItems.length){
     list.innerHTML='<div class="sp-cmd-empty">无匹配结果</div>';
     return;
   }
   list.innerHTML=_cmdItems.map((it,i)=>
-    '<button type="button" class="sp-cmd-item'+(i===_cmdIndex?' active':'')+'" data-i="'+i+'">'+
+    '<button type="button" role="option" aria-selected="false" class="sp-cmd-item'+(i===_cmdIndex?' active':'')+'" data-i="'+i+'">'+
       '<strong>'+safe(it.label)+'</strong><small>'+safe(it.sub||'')+'</small></button>'
   ).join('');
   list.querySelectorAll('.sp-cmd-item').forEach(btn=>{
     btn.addEventListener('click',()=>spCmdRun(Number(btn.dataset.i)));
   });
+  spCmdHighlight();
 }
 function spCmdRun(i){
   const it=_cmdItems[i];
@@ -565,7 +575,11 @@ function spEnsureCmd(){
 function spCmdHighlight(){
   const list=document.getElementById('sp-cmd-list');
   if(!list)return;
-  list.querySelectorAll('.sp-cmd-item').forEach((el,i)=>el.classList.toggle('active',i===_cmdIndex));
+  list.querySelectorAll('.sp-cmd-item').forEach((el,i)=>{
+    const on=i===_cmdIndex;
+    el.classList.toggle('active',on);
+    el.setAttribute('aria-selected',on?'true':'false');
+  });
   const active=list.querySelector('.sp-cmd-item.active');
   if(active)active.scrollIntoView({block:'nearest'});
 }

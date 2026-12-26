@@ -753,21 +753,23 @@ window._ucTp='all';
     var scholars=typeof S!=='undefined'?S:[];
     if(!qv||qv.length<1){
       var hot=scholars.filter(function(s){return (s.hats&&s.hats.length)||(s.hon&&s.hon.length);}).slice(0,8);
-      _gsr_results=hot;_gsr_idx=-1;
+      _gsr_results=hot;_gsr_idx=hot.length?0:-1;
       var hotTerms=["北体大 长江","运动心理学","青年 优青","博士生导师","运动康复","华东师大","体育管理"];
       list.innerHTML='<div class="gsr-hot"><div class="gsr-hot-title">热门组合检索</div><div class="gsr-hot-row">'+hotTerms.map(function(t){return '<button onclick="cssdApplySearchPreset(this.textContent)">'+t+'</button>';}).join('')+'</div></div>'+hot.map(function(s,i){return gsrItem(s,i,'');}).join('');
       if(empty)empty.style.display='none';
+      if(hot.length)updateGSRActive();
       return;
     }
     var ranked=scholars.map(function(s){var r=cssdSearchRank(s,qv);return {s:s,r:r};}).filter(function(x){return x.r.ok;}).sort(function(a,b){return b.r.score-a.r.score;}).slice(0,12);
     _gsr_results=ranked.map(function(x){x.s._cssdReason=x.r.reason;x.s._cssdScore=x.r.score;return x.s;});
-    _gsr_idx=-1;
+    _gsr_idx=0;
     if(!ranked.length){
       list.innerHTML='';
       if(empty)empty.style.display='block';
     }else{
       if(empty)empty.style.display='none';
       list.innerHTML=_gsr_results.map(function(s,i){return gsrItem(s,i,qv);}).join('');
+      updateGSRActive();
     }
   };
 
@@ -782,7 +784,7 @@ window._ucTp='all';
     var hat=s.hats&&s.hats.length?s.hats[0]:'';
     var reason=s._cssdReason||'智能检索匹配';
     var score=s._cssdScore?'<div class="gsr-score">'+Math.round(s._cssdScore)+'</div>':'';
-    return '<div class="gsr-item" data-idx="'+i+'" onmouseenter="_gsr_idx='+i+';updateGSRActive()" onclick="gsrOpen('+i+')">'+
+    return '<div class="gsr-item" role="option" tabindex="0" aria-selected="false" data-idx="'+i+'" onmouseenter="_gsr_idx='+i+';updateGSRActive()" onclick="gsrOpen('+i+')">'+
       '<div class="gsr-av" style="background:'+s.c+'22;color:'+s.c+'">'+s.i+'</div>'+
       '<div style="flex:1;min-width:0"><div class="gsr-name">'+name+'</div><div class="gsr-sub">'+s.s+(hat?' · ⭐ '+hat:'')+'</div><div class="gsr-reason">'+reason+'</div></div>'+
       '<div><div class="gsr-disc-tag" style="background:'+dc+'15;color:'+dc+';border:1px solid '+dc+'25;">'+s.dL+'</div>'+score+'</div>'+

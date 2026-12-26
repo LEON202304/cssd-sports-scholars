@@ -46,7 +46,9 @@
   }
   function setBranchActive(active){
     document.querySelectorAll('.sch-branch-tab').forEach(function(b){
-      b.classList.toggle('on',b.getAttribute('data-branch')===active);
+      const on=b.getAttribute('data-branch')===active;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
     });
   }
   function addScholarBranchTabs(){
@@ -55,7 +57,7 @@
     var tabs=document.createElement('div');
     tabs.className='sch-branch-tabs';
     tabs.id='scholarBranchTabs';
-    tabs.innerHTML='<button class="sch-branch-tab on" data-branch="main" type="button"><span>国内学者目录</span><small id="schBranchDomesticCnt">—</small></button><button class="sch-branch-tab" data-branch="overseas" type="button"><span>海外华人学者</span><small id="schBranchOverseasCnt">—</small></button><span class="sch-branch-note">海外板块作为学者目录下的独立分栏，不并入国内主库统计</span>';
+    tabs.innerHTML='<button class="sch-branch-tab on" aria-pressed="true" data-branch="main" type="button"><span>国内学者目录</span><small id="schBranchDomesticCnt">—</small></button><button class="sch-branch-tab" aria-pressed="false" data-branch="overseas" type="button"><span>海外华人学者</span><small id="schBranchOverseasCnt">—</small></button><span class="sch-branch-note">海外板块作为学者目录下的独立分栏，不并入国内主库统计</span>';
     host.appendChild(tabs);
     var main=tabs.querySelector('[data-branch="main"]');
     var overseas=tabs.querySelector('[data-branch="overseas"]');

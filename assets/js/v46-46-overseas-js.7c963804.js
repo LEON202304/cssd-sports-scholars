@@ -58,7 +58,7 @@
       '<h2 class="ov-title cssd-h2v">海外华人体育学者</h2>'+
       '<p class="ov-lead">基于 ICSPAH 可信名单整理海外华人体育学者、任职高校、学术角色、研究方向与信源可信度。该专题作为国际学术网络观察板块独立呈现，暂不并入国内 5,000+ 学者主库统计。</p>'+
       '<div class="ov-stats"><div class="ov-stat"><b>'+DATA.length+'</b><span>已导入学者</span></div><div class="ov-stat"><b>'+unique(DATA.map(function(d){return d.univ;})).length+'</b><span>海外高校/机构</span></div><div class="ov-stat"><b>'+DATA.filter(function(d){return /^A/.test(d.cred);}).length+'</b><span>A级官方文件确认</span></div><div class="ov-stat"><b>'+unique(DATA.map(function(d){return fieldBucket(d.field);})).length+'</b><span>研究方向聚类</span></div></div></div>'+
-      '<div class="ov-panel"><div class="ov-tools"><input class="ov-input" id="ovQ" placeholder="搜索中文名、英文名、大学、方向、ICSPAH角色"><select class="ov-select" id="ovUniv"></select><select class="ov-select" id="ovField"></select><select class="ov-select" id="ovCred"></select></div>'+
+      '<div class="ov-panel"><div class="ov-tools"><input class="ov-input" id="ovQ" aria-label="搜索海外学者姓名、英文名、高校或方向" placeholder="搜索中文名、英文名、大学、方向、ICSPAH角色"><select class="ov-select" id="ovUniv" aria-label="按高校或机构筛选"></select><select class="ov-select" id="ovField" aria-label="按研究方向筛选"></select><select class="ov-select" id="ovCred" aria-label="按可信度筛选"></select></div>'+
       '<div class="ov-meta"><span id="ovInfo"></span><button class="ov-reset" id="ovReset" type="button">重置筛选</button></div><div class="ov-list" id="ovList"></div><div class="ov-note">数据来源：E:\\桌面\\ICSPAH_可信版_v1.xlsx；本页按原表字段导入，仅做展示、筛选与可信度标记。姓名含“待核”和 C 级记录应在对外发布前继续核验。</div></div>'+
       '</div></section>';
     document.body.appendChild(el);

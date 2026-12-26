@@ -943,13 +943,13 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </button>
 
 
-<div id="globalSearchOverlay" onclick="if(event.target===this)closeGlobalSearch()">
+<div id="globalSearchOverlay" role="dialog" aria-modal="true" aria-label="全站搜索" onclick="if(event.target===this)closeGlobalSearch()">
 <div id="globalSearchBox">
 <div style="position:relative;">
-<span id="globalSearchIcon">🔍</span>
-<input id="globalSearchInput" type="text" placeholder="搜索学者姓名、机构、研究方向…" autocomplete="off" spellcheck="false"/>
+<span id="globalSearchIcon" aria-hidden="true">🔍</span>
+<input id="globalSearchInput" type="search" aria-label="搜索学者姓名、机构、研究方向" placeholder="搜索学者姓名、机构、研究方向…" autocomplete="off" spellcheck="false"/>
 </div>
-<div id="gsrList"></div>
+<div id="gsrList" role="listbox" aria-label="搜索结果" aria-live="polite"></div>
 <div id="gsrEmpty" style="display:none;">未找到相关学者，请换个关键词试试</div>
 <div id="gsrFooter">
 <span><span class="gsrk">↑↓</span> 选择</span>
@@ -1187,10 +1187,10 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <div class="ctlb"><div class="ci">
 <div class="cr1">
 <div class="sw"><span class="si">🔍</span><input type="text" id="qinp" class="fi" placeholder="搜索姓名/机构/方向/帽子/拼音首字母..." autocomplete="off" aria-label="搜索学者姓名、机构、方向或称号"/><button id="qsrch-btn" onclick="doScholarSearch()" title="确认搜索 (Enter)">搜索</button><div id="qsugg" class="qsugg-box"></div></div>
-<input id="fins" list="fins-dl" class="fsel" placeholder="&#x1F3DB; 搜索机构..." autocomplete="off" style="min-width:165px;padding-right:10px" oninput="inst=this.value.trim();_scholarsLimit=60;renderSc()"><datalist id="fins-dl"></datalist>
+<input id="fins" list="fins-dl" class="fsel" aria-label="机构名称" placeholder="&#x1F3DB; 搜索机构..." autocomplete="off" style="min-width:165px;padding-right:10px" oninput="inst=this.value.trim();_scholarsLimit=60;renderSc()"><datalist id="fins-dl"></datalist>
 <select id="fcat" class="fsel" style="min-width:118px" aria-label="按机构类型筛选"><option value="">全部类型</option></select>
 <select id="fgen" class="fsel" style="min-width:88px" aria-label="按性别筛选"><option value="">全部</option></select>
-<select id="fprov" class="fsel" style="min-width:100px" onchange="prov=this.value;_scholarsLimit=60;renderSc()">
+<select id="fprov" class="fsel" aria-label="按省份筛选" style="min-width:100px" onchange="prov=this.value;_scholarsLimit=60;renderSc()">
 <option value="">全部省份</option>
 </select>
 <select id="fsort" class="fsel" style="min-width:100px" onchange="sortMode=this.value;renderSc()" aria-label="排序方式"><option value="">默认排序</option></select>
@@ -1205,7 +1205,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </div>
 <div class="cr2">
 <span style="font-size:.68rem;color:var(--mu);align-self:center;font-family:'DM Mono',monospace;margin-right:2px">学科：</span>
-<button class="chip on" data-disc="" onclick="sD(this,'')">全部</button>
+<button class="chip on" aria-pressed="true" data-disc="" onclick="sD(this,'')">全部</button>
 <button class="chip" data-disc="psych" onclick="sD(this,'psych')">运动心理学</button>
 <button class="chip" data-disc="sci" onclick="sD(this,'sci')">运动人体科学</button>
 <button class="chip" data-disc="hu" onclick="sD(this,'hu')">体育人文社会学</button>
@@ -1220,7 +1220,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <button type="button" id="moreFiltersBtn" aria-expanded="false" aria-controls="scholarsMoreFilters" onclick="(function(btn){var c=document.querySelector('#vw-scholars .ctlb');if(!c)return;var open=c.classList.toggle('more-open');btn.setAttribute('aria-expanded',open?'true':'false');btn.textContent=open?'▴ 收起筛选':'▾ 更多筛选（称号 / 省级 / 角色）';})(this)">▾ 更多筛选（称号 / 省级 / 角色）</button>
 <div class="cr3" id="scholarsMoreFilters">
 <span style="font-size:.68rem;color:var(--mu);align-self:center;font-family:'DM Mono',monospace;margin-right:2px"><span class="sp-star" aria-hidden="true">★</span>称号：</span>
-<button class="chip hat on" data-hat="" onclick="sH(this,'')">全部</button>
+<button class="chip hat on" aria-pressed="true" data-hat="" onclick="sH(this,'')">全部</button>
 <button class="chip hat" data-hat="长江学者" onclick="sH(this,'长江学者')">长江学者</button>
 <button class="chip hat" data-hat="万人计划" onclick="sH(this,'万人计划')">万人计划</button>
 <button class="chip hat" data-hat="国家杰出" onclick="sH(this,'国家杰出')">国家杰青</button>
@@ -1247,7 +1247,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <button class="chip hat" data-hat="巴渝学者" onclick="sH(this,'巴渝学者')">巴渝学者</button>
 <span class="cdiv"></span>
 <span style="font-size:.68rem;color:var(--mu);align-self:center;font-family:'DM Mono',monospace;margin-right:2px">角色：</span>
-<button class="chip role on" data-role="" onclick="sR(this,'')">全部</button>
+<button class="chip role on" aria-pressed="true" data-role="" onclick="sR(this,'')">全部</button>
 <button class="chip role" data-role="dean" onclick="sR(this,'dean')">院长/系主任</button>
 <button class="chip role" data-role="vdean" onclick="sR(this,'vdean')">副院长/副主任</button>
 <button class="chip role" data-role="lead" onclick="sR(this,'lead')">学科带头人</button>
@@ -1255,7 +1255,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 </div>
 <div class="cr4" style="display:flex;align-items:center;gap:8px;padding:8px 0 4px;flex-wrap:wrap;">
 <div class="view-toggle">
-<button class="view-btn on" data-v="grid" onclick="setScholarView('grid')">⊞ 网格</button>
+<button class="view-btn on" aria-pressed="true" data-v="grid" onclick="setScholarView('grid')">⊞ 网格</button>
 <button class="view-btn" data-v="table" onclick="setScholarView('table')">☰ 列表</button>
 </div>
 <button class="export-btn" onclick="exportCSV()">📥 导出CSV</button>
@@ -1360,7 +1360,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
 <div class="view-toggle" style="flex-shrink:0;">
-<button class="view-btn on" data-v="grid" onclick="youthSetView('grid')">⊞ 卡片</button>
+<button class="view-btn on" aria-pressed="true" data-v="grid" onclick="youthSetView('grid')">⊞ 卡片</button>
 <button class="view-btn" data-v="list" onclick="youthSetView('list')">☰ 列表</button>
 </div>
 <select id="youthSort" onchange="youthRender()" aria-label="青年学者排序" style="padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(240,244,255,.7);font-size:.76rem;font-family:inherit;"></select>
@@ -1943,10 +1943,10 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <span class="jnl-search-ico">🔍</span>
 <input class="jnl-search" id="cnkiSearch" type="text" placeholder="搜索标题、作者…" oninput="cnkiFilter()"/>
 </div>
-<select id="cnkiJnlSel" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
+<select id="cnkiJnlSel" aria-label="按期刊筛选" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
 <option value="">全部期刊</option>
 </select>
-<select id="cnkiYearSel" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
+<select id="cnkiYearSel" aria-label="按年份筛选期刊" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
 <option value="">全部年份</option>
 </select>
 </div>
