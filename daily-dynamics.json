@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-27",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
@@ -31,6 +31,22 @@
       "cat": "院校",
       "source": "广州体育学院",
       "section": "广体要闻",
+      "title": "▸ 党委书记米银俊率团赴西班牙、葡萄牙访问交流",
+      "date": "2026-12-25",
+      "link": "http://news.gzsport.edu.cn:80/info/18596"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "广体要闻",
+      "title": "▸ 副校长李裕和一行到国家体育总局武术运动管理中心调研交流",
+      "date": "2026-12-25",
+      "link": "http://news.gzsport.edu.cn:80/info/18595"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "广体要闻",
       "title": "▸ “奔跑吧・少年”中国体育彩票2026年广东省青少年羽毛球锦标赛在广州体育学院开幕",
       "date": "2026-12-25",
       "link": "http://news.gzsport.edu.cn:80/info/18588"
@@ -42,14 +58,6 @@
       "title": "▸ 喜讯！广体教师在广东省第八届高校（本科）青年教师教学大赛中斩获佳绩",
       "date": "2026-12-25",
       "link": "http://news.gzsport.edu.cn:80/info/18587"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 广州体育学院师生在2026年广东省校园优秀艺术剧目培育及交流活动中斩获佳绩",
-      "date": "2026-12-25",
-      "link": "http://news.gzsport.edu.cn:80/info/18577"
     },
     {
       "cat": "院校",
@@ -82,6 +90,46 @@
       "title": "《沈阳体育学院学报》荣获第二届辽宁省出版政府奖期刊奖",
       "date": "2026-12-25",
       "link": "https://www.syty.edu.cn/info/1061/20823.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "我校6项案例入选全国体育专业学位研究生教育教学案例库 本网讯…",
+      "date": "2026-12-25",
+      "link": "https://www.xaipe.edu.cn/info/1081/137134.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "校领导带队赴西安工程大学开展调研交流 本网讯…",
+      "date": "2026-12-25",
+      "link": "https://www.xaipe.edu.cn/info/1081/137124.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "学校召开第十九次学生代表大会暨第六次研究生代表大会 本网讯…",
+      "date": "2026-12-25",
+      "link": "https://www.xaipe.edu.cn/info/1081/137104.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "12.25 我校开展消防安全专题培训 扎实推进消防“八个一”专项活动",
+      "date": "2026-12-25",
+      "link": "https://www.xaipe.edu.cn/info/1125/137144.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "广体要闻",
+      "title": "▸ 广州体育学院师生在2026年广东省校园优秀艺术剧目培育及交流活动中斩获佳绩",
+      "date": "2026-12-25",
+      "link": "http://news.gzsport.edu.cn:80/info/18577"
     },
     {
       "cat": "院校",
@@ -165,22 +213,6 @@
     },
     {
       "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 校长胡敏讲授“思政第一课”：溯源体育概念发展，把握体育产业时代呼唤",
-      "date": "2026-12-24",
-      "link": "http://news.gzsport.edu.cn:80/info/18575"
-    },
-    {
-      "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "竞赛训练处召开校队教练员、运动员“从我做起，争做西体竞技体育好榜样”专题学习教育会",
-      "date": "2026-12-24",
-      "link": "https://www.xaipe.edu.cn/info/1007/137094.htm"
-    },
-    {
-      "cat": "院校",
       "source": "首都体育学院",
       "section": "通知公告",
       "title": "首都体育学院18平米通讯基站场地租赁项目比选结果公示",
@@ -197,11 +229,11 @@
     },
     {
       "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 冬至书香暖校园 2015届校友徐维杰向清远校区捐赠3000余册图书",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "竞赛训练处召开校队教练员、运动员“从我做起，争做西体竞技体育好榜样”专题学习教育会",
       "date": "2026-12-24",
-      "link": "http://news.gzsport.edu.cn:80/info/18574"
+      "link": "https://www.xaipe.edu.cn/info/1007/137094.htm"
     },
     {
       "cat": "院校",
@@ -242,14 +274,6 @@
       "title": "关于举办2027年教职工迎新春趣味游园会的通知",
       "date": "2026-12-23",
       "link": "https://www.whsu.edu.cn/xwzx/info/1055/159491.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "运城市体育局来我校调研交流 本网讯 12月21日…",
-      "date": "2026-12-23",
-      "link": "https://www.xaipe.edu.cn/info/1081/137084.htm"
     },
     {
       "cat": "院校",
@@ -325,22 +349,6 @@
     },
     {
       "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "2026年度教师教育改革与教师发展研究项目拟推荐结果公示",
-      "date": "2026-12-22",
-      "link": "https://www.xaipe.edu.cn/info/1006/137064.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "关于公布西安体育学院2026年度校级智慧课程建设项目立项结果的通知",
-      "date": "2026-12-22",
-      "link": "https://www.xaipe.edu.cn/info/1006/137054.htm"
-    },
-    {
-      "cat": "院校",
       "source": "首都体育学院",
       "section": "通知公告",
       "title": "首都体育学院2027年英文期刊制作和托管项目比选结果公示",
@@ -394,14 +402,6 @@
       "title": "2026- 年学校述职述责述廉大会工作方案",
       "date": "2026-12-21",
       "link": "https://www.whsu.edu.cn/xwzx/info/1055/159441.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "我为师生办实事｜我校举办“冬启新程-逐梦西体”2027届毕业生校园招聘会 本网讯…",
-      "date": "2026-12-21",
-      "link": "https://www.xaipe.edu.cn/info/1081/137074.htm"
     },
     {
       "cat": "期刊",
