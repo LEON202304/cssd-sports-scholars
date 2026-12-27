@@ -204,10 +204,11 @@
     var host = document.getElementById('wechat-feed')
       || document.getElementById('wechat-section')
       || document.body;
-    new MutationObserver(schedule).observe(host, { childList: true, subtree: true });
+    new MutationObserver(function () { schedule(); buildSections(); })
+      .observe(host, { childList: true, subtree: true });
     setTimeout(schedule, 800);
     setTimeout(schedule, 2500);
-    [600, 1200, 2000, 3200].forEach(function (t) { setTimeout(buildSections, t); });
+    [600, 1200, 2000, 3200, 5000, 8000, 12000].forEach(function (t) { setTimeout(buildSections, t); });
   }
 
   if (document.readyState === 'loading') {
