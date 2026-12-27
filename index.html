@@ -3089,7 +3089,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 
 <div id="consent-banner" role="dialog" aria-label="隐私与数据说明">
-<p>本平台数据来自高校及医院<strong>官方公开网站</strong>，仅供学术研究与师资参考，不用于商业目的。本站使用无 cookie 的匿名访问统计（Cloudflare Web Analytics）。
+<p>本平台数据来自高校及医院<strong>官方公开网站</strong>，仅供学术研究与师资参考，不用于商业目的。经您同意后，本站使用百度统计以匿名方式收集访问量、来源渠道、访问时长等站点使用信息，用于改进内容与服务；不用于商业用途，也不用于识别您的个人身份。
 <a class="consent-more" onclick="openPrivacyModal()">了解更多</a>
 </p>
 <button type="button" class="consent-reject" onclick="dismissConsent()">仅浏览</button>
@@ -3143,7 +3143,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <p>未经上述双向授权，本平台不向任何第三方提供学者联系方式。</p>
 
 <h3>五、Cookie 与本地存储</h3>
-<p>本平台仅使用 <code>localStorage</code> 记录您的访问偏好（如是否已确认数据使用说明），不使用追踪 Cookie，不向第三方传输任何用户行为数据。</p>
+<p>本平台使用 <code>localStorage</code> 记录您的访问偏好（如是否已确认数据使用说明）。在您同意后，启用百度统计以匿名方式收集访问量、来源渠道、访问时长等站点使用信息，用于改进内容与服务；相关信息不用于商业用途，不用于识别您的个人身份。您选择“仅浏览”时，不加载上述统计脚本。</p>
 
 <h3>六、联系方式</h3>
 <p>如对数据使用有异议，或需要行使上述个人权利，请通过「信息纠错/认领」通道提交申请，我们将在 <b>15个工作日内</b>响应。</p>
@@ -3418,6 +3418,8 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <!-- Cloudflare Web Analytics（无 cookie）。token 由用户在 Cloudflare 后台生成后替换占位；占位期间不注入。
 等价于 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>-->
 <script id="cssd-cf-web-analytics" src="assets/js/cf-web-analytics.777f1a8b.js"></script>
+<!-- 访问统计（百度统计）。站点 ID 已内置；仅在用户同意后由 analytics-consent.js 加载，未同意不注入。 -->
+<script id="cssd-analytics-consent" src="assets/js/analytics-consent.js"></script>
 
 
 <script id="cssd-v46-106-nav-mobile-js" src="assets/js/v46-106-nav-mobile-js.e2966781.js"></script>
