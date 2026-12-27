@@ -1,0 +1,381 @@
+/* ==========================================================================
+   体育学人 · 顶栏与首屏 2.0（2026-12-27）
+   作用域 html.pv-on，加载于 design-polish.css 与 a11y-tap-targets.css 之后。
+   目标：品牌—导航—工具三段式对齐；导航项胶囊 hover + 贴底青绿指示条；
+        工具区「搜索 / 全部导航」做成同款胶囊按钮；修复 900–1199px 导航压住工具区；
+        首屏标题、搜索、KPI、入口卡的字号与留白归一到同一套尺度。
+   约束：只做视觉层，不改 DOM、不改任何既有文件；不依赖 JS。
+   ========================================================================== */
+
+html.pv-on{
+  --nh-ink:#0A2A43;
+  --nh-ink2:#22374F;
+  --nh-muted:#4B5C74;
+  --nh-muted2:#5E6E85;
+  --nh-teal:#1E8A6D;
+  --nh-teal-deep:#0F5B4F;
+  --nh-line:#E3E8EF;
+  --nh-line-soft:#EDF1F5;
+  --nh-soft:#F5F8FB;
+  --nh-pad:12px;
+}
+
+/* ---------- 1. 顶栏骨架 ---------- */
+html.pv-on.cssd-light body header.sp-header{
+  gap:26px;
+  align-items:center;
+  /* 关键修复：既有 header 的 backdrop-filter 会让内部 absolute 的「全部导航」
+     下拉面板不可见（线上同样复现，面板只剩一块白框、文字不渲染）。
+     去掉滤镜改实底白，面板恢复；顺带省掉每帧模糊合成开销。 */
+  background:#FFFFFF !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  border-bottom:1px solid var(--nh-line);
+  box-shadow:0 1px 0 rgba(10,42,67,.02),0 6px 18px rgba(10,42,67,.05);
+}
+html.pv-on.cssd-light body header.sp-header .sp-brand{
+  padding:0;border:0;background:none;border-radius:10px;
+  gap:11px;flex:0 0 auto;
+}
+html.pv-on.cssd-light body header.sp-header .sp-brandmark{
+  width:34px;height:34px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#2E9A89 0%,#157263 62%,#12594F 100%);
+  box-shadow:0 2px 8px rgba(16,86,74,.28),0 0 0 1px rgba(255,255,255,.55) inset;
+  overflow:hidden;
+}
+html.pv-on.cssd-light body header.sp-header .sp-brandmark svg{width:20px;height:20px;}
+/* 2026-12-27 起品牌位改为 assets/logo/emblem-192.png 图形标识 */
+html.pv-on.cssd-light body header.sp-header .sp-brandmark img{
+  width:100% !important;height:100% !important;object-fit:cover;display:block;
+  border-radius:50% !important;
+}
+html.pv-on.cssd-light body header.sp-header .sp-brand strong{
+  font-size:18px;font-weight:700;letter-spacing:.07em;color:var(--nh-ink);
+}
+html.pv-on.cssd-light body header.sp-header .sp-brand small{
+  font-size:9.5px;font-weight:600;letter-spacing:.2em;color:var(--nh-muted2);
+}
+html.pv-on.cssd-light body header.sp-header .sp-brand:hover strong{color:var(--nh-teal-deep);}
+html.pv-on.cssd-light body header.sp-header .sp-brand:focus-visible{
+  outline:2.5px solid var(--nh-teal);outline-offset:3px;
+}
+
+/* ---------- 2. 主导航：胶囊项 + 贴底指示条 ---------- */
+html.pv-on.cssd-light body header.sp-header nav.sp-links{
+  gap:2px;align-items:stretch;min-width:0;flex:1 1 auto;
+}
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button{
+  position:relative;
+  height:68px;padding:0 var(--nh-pad) !important;
+  border:0;border-radius:0;background:transparent;
+  font-size:13.5px;font-weight:600;letter-spacing:.02em;
+  color:var(--nh-ink2);white-space:nowrap;
+  transition:color .18s ease,background .18s ease;
+}
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button:hover{
+  color:var(--nh-ink);
+  background:linear-gradient(180deg,rgba(30,138,109,0) 58%,rgba(30,138,109,.07) 100%);
+}
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button.active,
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button[aria-current="page"]{
+  color:var(--nh-teal-deep);font-weight:700;box-shadow:none !important;
+}
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button.active::after,
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button[aria-current="page"]::after{
+  content:"";position:absolute;left:var(--nh-pad);right:var(--nh-pad);bottom:0;
+  height:3px;border-radius:3px 3px 0 0;background:var(--nh-teal);
+}
+html.pv-on.cssd-light body header.sp-header nav.sp-links > button:focus-visible{
+  outline:2.5px solid var(--nh-teal);outline-offset:-6px;border-radius:6px;
+}
+
+/* ---------- 3. 工具区：搜索 / 全部导航 同款胶囊 ---------- */
+html.pv-on.cssd-light body header.sp-header .sp-tools{
+  gap:8px;align-items:center;flex:0 0 auto;margin-left:auto;
+}
+html.pv-on.cssd-light body header.sp-header .sp-tools > .sp-msearch{
+  order:-2;height:36px;padding:0 12px 0 11px;gap:7px;
+  border:1px solid #DCE3EB;border-radius:999px;background:#F6F8FA;color:var(--nh-ink2);
+  display:inline-flex;align-items:center;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease;
+}
+html.pv-on.cssd-light body header.sp-header .sp-tools > .sp-msearch:hover{
+  background:#EDF2F7;border-color:#CFD9E4;
+}
+html.pv-on.cssd-light body header.sp-header .sp-msearch svg{
+  width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+html.pv-on.cssd-light body header.sp-header .sp-msearch::after{
+  content:"搜索";font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--nh-ink2);
+}
+html.pv-on.cssd-light body header.sp-header .sp-msearch kbd.sp-kbd{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;margin-left:1px;padding:0 4px;
+  border:1px solid #D6DEE7;border-radius:5px;background:#fff;
+  font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#63748C;
+}
+html.pv-on.cssd-light body header.sp-header .sp-msearch:focus-visible{
+  outline:2.5px solid var(--nh-teal);outline-offset:2px;
+}
+
+html.pv-on.cssd-light body header.sp-header details.sp-more{position:relative;}
+html.pv-on.cssd-light body header.sp-header details.sp-more > summary{
+  height:36px;padding:0 13px 0 14px;
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid #DCE3EB;border-radius:999px;background:#fff;
+  font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--nh-ink2);
+  cursor:pointer;list-style:none;white-space:nowrap;
+  transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > summary::-webkit-details-marker{display:none;}
+html.pv-on.cssd-light body header.sp-header details.sp-more > summary::marker{content:"";}
+html.pv-on.cssd-light body header.sp-header details.sp-more > summary::after{
+  content:"";width:7px;height:7px;margin:-3px 0 0 1px;
+  border-right:1.6px solid #6E7F97;border-bottom:1.6px solid #6E7F97;
+  transform:rotate(45deg);transition:transform .18s ease;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more[open] > summary,
+html.pv-on.cssd-light body header.sp-header details.sp-more > summary:hover{
+  background:#F6F8FA;border-color:#CFD9E4;color:var(--nh-ink);
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more[open] > summary{
+  border-color:rgba(30,138,109,.45);color:var(--nh-teal-deep);
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more[open] > summary::after{
+  transform:rotate(-135deg);margin-top:2px;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > summary:focus-visible{
+  outline:2.5px solid var(--nh-teal);outline-offset:2px;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div{
+  position:absolute;right:0;top:calc(100% + 10px);z-index:1300;
+  width:min(460px,calc(100vw - 24px));max-height:min(72vh,540px);overflow:auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;
+  padding:12px 14px 14px;
+  background:#fff;border:1px solid var(--nh-line);border-radius:16px;
+  box-shadow:0 18px 44px rgba(10,42,67,.16),0 2px 6px rgba(10,42,67,.06);
+  font-family:inherit;
+}
+html.pv-on.cssd-light body details.sp-more .sp-more-group-label{
+  grid-column:1 / -1;
+  padding:10px 8px 4px !important;margin:2px 0 0 !important;
+  border:0 !important;border-top:1px solid var(--nh-line-soft) !important;
+  font-size:10.5px !important;font-weight:700 !important;letter-spacing:.14em !important;
+  color:#5E6E85 !important;text-transform:uppercase;
+}
+html.pv-on.cssd-light body details.sp-more .sp-more-group-label:first-child{
+  border-top:0 !important;padding-top:2px !important;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > button{
+  border:0;background:none;border-radius:8px;
+  padding:8px 9px;text-align:left;
+  font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--nh-ink2);
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > button:hover{
+  background:#F2F6F9;color:var(--nh-teal-deep);
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > button:focus-visible{
+  outline:2.5px solid var(--nh-teal);outline-offset:-2px;
+}
+/* 面板首行「搜索」原来只是普通按钮，视觉上像分组标题、点不到的感觉。
+   改成整行伪输入框：左侧「站内搜索」，右侧「按 /」提示。 */
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > .sp-more-search{
+  grid-column:1 / -1;
+  display:flex;align-items:center;justify-content:space-between;
+  height:38px;margin:0 0 4px;padding:0 12px;
+  border:1px solid var(--nh-line) !important;border-radius:11px;
+  background:var(--nh-soft);
+  font-size:0 !important;letter-spacing:0;cursor:pointer;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > .sp-more-search::before{
+  content:"站内搜索";font-size:13px;font-weight:600;letter-spacing:.02em;color:#3E5468;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > .sp-more-search::after{
+  content:"按 /";font-size:11px;font-weight:600;color:#6E7F97;
+  padding:1px 6px;border:1px solid #D6DEE7;border-radius:5px;background:#fff;
+}
+html.pv-on.cssd-light body header.sp-header details.sp-more > div > .sp-more-search:hover{
+  background:#EDF2F7;border-color:#CFD9E4 !important;
+}
+
+/* ---------- 4. 断点收敛：不靠 overflow 藏项 ---------- */
+/* 顶栏内容容器固定 1240px，≥1440 各宽度可用导航宽度实际相同（≈800px），统一按 10 项 + 胶囊间距排布 */
+@media (min-width:1440px){
+  html.pv-on.cssd-light body header.sp-header nav.sp-links{--nh-pad:9px;gap:6px !important;}
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button{letter-spacing:.02em !important;}
+}
+@media (min-width:1200px) and (max-width:1439px){
+  html.pv-on.cssd-light body header.sp-header nav.sp-links{--nh-pad:7px;gap:2px !important;}
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button{
+    font-size:13px !important;letter-spacing:.01em !important;
+  }
+}
+@media (min-width:1024px) and (max-width:1199px){
+  html.pv-on.cssd-light body header.sp-header nav.sp-links{--nh-pad:8px;gap:2px !important;}
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button{
+    font-size:12.5px !important;letter-spacing:0 !important;
+  }
+  /* 院校机构 / 体育智库 / 学科分类 收进「全部导航」（首页首屏亦有同名入口卡） */
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="institutions"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="thinktanks"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="disciplines"]{
+    display:none !important;
+  }
+}
+/* 平板（721–1023）：只留高频入口，其余收进「全部导航」。
+   注意：既有 CSS 在 ≤900 用 :nth-child(n+6) 藏项、≤1023 单独藏「会议日历」，这里显式接管。 */
+@media (min-width:721px) and (max-width:1023px){
+  html.pv-on.cssd-light body header.sp-header nav.sp-links{--nh-pad:6px;gap:0 !important;}
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button{
+    font-size:12.5px !important;letter-spacing:0 !important;display:none !important;
+  }
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="home"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="scholars"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="journals"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="papers"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="academicnews"],
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="confcal"]{
+    display:inline-flex !important;align-items:center;
+  }
+}
+@media (min-width:721px) and (max-width:899px){
+  /* 这一档工具区占位较大，学术动态回落「全部导航」 */
+  html.pv-on.cssd-light body header.sp-header nav.sp-links > button[data-route="academicnews"]{
+    display:none !important;
+  }
+}
+
+/* ---------- 5. 首屏：标题 / 搜索 / 主题词 ---------- */
+@media (min-width:721px){
+  html.pv-on.cssd-light body #sportsPortal .sp-banner h1{
+    font-size:clamp(34px,3.15vw,52px) !important;
+    letter-spacing:.055em !important;line-height:1.22;
+    font-weight:600;color:var(--nh-ink);
+    text-wrap:balance;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-banner .sp-slogan{
+    font-size:14.5px !important;letter-spacing:.09em;color:#33475C;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search{
+    width:min(780px,94%);height:64px;
+    padding:7px 7px 7px 20px;border-radius:18px;
+    background:rgba(255,255,255,.92);
+    border:1px solid rgba(10,42,67,.10);
+    box-shadow:0 14px 40px rgba(10,42,67,.13);
+    transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search:focus-within{
+    border-color:rgba(30,138,109,.55);
+    box-shadow:0 16px 44px rgba(10,42,67,.15),0 0 0 4px rgba(30,138,109,.12);
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search > span{
+    font-size:12.5px;font-weight:600;color:var(--nh-muted);
+    padding:0 14px 0 0;margin-right:2px;
+    border-right:1px solid #E6EBF1;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search input{
+    font-size:15.5px;height:48px;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search button,
+  html.pv-on.cssd-light body #sportsPortal .sp-search .sp-btn--primary{
+    height:50px;padding:0 28px;font-size:14.5px;letter-spacing:.06em;
+    border-radius:12px;background:var(--nh-teal);
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search button:hover{
+    background:#187A60;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-hot{margin-top:18px;}
+  html.pv-on.cssd-light body #sportsPortal .sp-hot button{
+    height:34px;padding:0 15px;border-radius:999px;
+    font-size:12.5px;font-weight:600;color:#2A4059;
+    background:rgba(255,255,255,.9);border:1px solid rgba(10,42,67,.10);
+    transition:border-color .18s ease,color .18s ease;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-hot button:hover{
+    border-color:rgba(30,138,109,.42);color:var(--nh-teal-deep);
+  }
+}
+
+/* ---------- 6. KPI 条：数字对齐、标签收紧 ---------- */
+html.pv-on.cssd-light body #sportsPortal .sp-metrics{
+  border-radius:18px;padding:22px 10px 18px;
+  border-color:#E6EBF1;
+  box-shadow:0 10px 28px rgba(10,42,67,.07);
+}
+html.pv-on.cssd-light body #sportsPortal .sp-metrics button{padding:4px 10px;}
+html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-metric{
+  font-size:30px;font-weight:700;letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+  color:var(--nh-ink);
+}
+html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-metric::after{
+  font-size:12px;letter-spacing:.04em;color:var(--nh-muted);
+}
+html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-icon{color:rgba(30,138,109,.75);}
+
+/* ---------- 7. 入口三卡：等高、行距匀、悬浮反馈 ---------- */
+html.pv-on .pv-groups{gap:16px;}
+html.pv-on .pv-group{
+  display:flex;flex-direction:column;
+  padding:12px 14px 10px;border-radius:16px;
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+html.pv-on .pv-group:hover{
+  box-shadow:0 8px 22px rgba(10,42,67,.08);
+  border-color:rgba(30,138,109,.22);
+}
+html.pv-on .pv-group > h3{
+  margin:0 0 8px;font-size:13.5px;font-weight:800;letter-spacing:.03em;
+}
+html.pv-on .pv-group > h3 span{
+  font-size:10.5px;letter-spacing:.14em;color:#8A98AC;
+}
+html.pv-on .pv-group .sp-quick-card{
+  flex:1 1 0;min-height:52px;
+  padding:8px 6px;gap:11px;
+  border-bottom:1px dashed rgba(10,42,67,.07);
+}
+html.pv-on .pv-group .sp-quick-card:last-child{border-bottom:0;}
+html.pv-on .pv-group .sp-logo-wrap{
+  width:30px;height:30px;border-radius:9px;
+  background:rgba(30,138,109,.08);color:var(--nh-teal-deep);
+}
+html.pv-on .pv-group .sp-logo,
+html.pv-on .pv-group .sp-logo svg{width:19px;height:19px;}
+html.pv-on .pv-group .sp-quick b{font-size:13.5px;font-weight:700;color:var(--nh-ink);}
+html.pv-on .pv-group .sp-quick small{font-size:12px;color:var(--nh-muted2);}
+html.pv-on .pv-group .sp-quick-card::after{color:#A9B6C6;font-size:15px;}
+
+/* ---------- 8. 手机：保持 56px 顶栏，只收紧首屏尺度 ---------- */
+@media (max-width:720px){
+  html.pv-on.cssd-light body #sportsPortal .sp-banner h1{
+    font-size:27px !important;letter-spacing:.05em !important;line-height:1.3;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-banner .sp-slogan{font-size:12.5px !important;letter-spacing:.06em;}
+  /* 手机端既有 .sp-search 为 flex 纵向（输入在上、按钮整行在下），
+     不能锁 54px 高，否则按钮被裁；这里给自适应高度。 */
+  html.pv-on.cssd-light body #sportsPortal .sp-search{
+    height:auto !important;flex-direction:column;gap:8px;
+    padding:10px 10px 8px;border-radius:16px;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-search > span{display:none;}
+  html.pv-on.cssd-light body #sportsPortal .sp-search input{font-size:15px;height:40px;width:100%;}
+  html.pv-on.cssd-light body #sportsPortal .sp-search button{
+    height:44px;width:100%;padding:0 18px;font-size:14px;border-radius:11px;
+  }
+  html.pv-on.cssd-light body #sportsPortal .sp-hot{gap:6px;}
+  html.pv-on.cssd-light body #sportsPortal .sp-hot button{height:32px;padding:0 12px;font-size:12px;}
+  html.pv-on.cssd-light body #sportsPortal .sp-metrics{padding:16px 8px;border-radius:14px;}
+  html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-metric{font-size:24px;}
+  html.pv-on .pv-groups{gap:12px;}
+  html.pv-on .pv-group{padding:11px 12px 8px;}
+}
+
+/* ---------- 9. 搜索框内「/」键提示：贴合胶囊，不要飘成独立控件 ---------- */
+html.pv-on .sp-search .pv-kbd{
+  background:transparent;border-color:rgba(10,42,67,.10);
+  color:#6E7F97;margin-left:6px;min-width:24px;height:20px;
+}
