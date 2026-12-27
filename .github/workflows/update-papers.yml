@@ -56,13 +56,15 @@ jobs:
         continue-on-error: true
 
       - name: Rebuild static homepage (首页学界/立项/人物志)
-        run: python scripts/build-home.py
+        run: |
+          pip install fonttools brotli pillow
+          python scripts/build-home.py
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest_papers.json news-snapshot.json xuejie-snapshot.json daily-dynamics.json index.html
+          git add latest_papers.json news-snapshot.json xuejie-snapshot.json daily-dynamics.json index.html assets/fonts assets/wechat/thumb
           if git diff --cached --quiet; then
             echo "数据无变化，跳过提交"
             exit 0

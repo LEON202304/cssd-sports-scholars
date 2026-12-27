@@ -8,19 +8,24 @@
   - 学者/机构/期刊/立项总数：data/stats.json（运行时快照，见 dump-runtime-stats.py）
   - 学科版图：data/stats.json 的 byDisc（运行时 window.S 按 disc 计数）
   - 人物志：wechat-articles.json 中 column=人物志 的最新 4 篇
-  - 立项：nssf2026.html 内 DATA（2026 年国家社科基金体育学立项）
-  - 学界：curated-dynamics.json / news-snapshot.json / xuejie-snapshot.json 各取最新 1 条
-  - 学脉：db.html 中「体育院校源流」状态为「已核定」的单位，按年份排序
+  - 立项：nssf2026.html 重点项目 2 条 + enhanced-scholars.js 教育部项目 1 条
+  - 学界：curated-dynamics.json、news-snapshot.json（中译取 latest_papers.json）、daily-dynamics.json 院校动态各 1 条；
+          data/home-titles.json 可按链接指定首页短标题
+  - 学脉：data/home-lineage.json（人工核定）
 
+依赖：pip install fonttools brotli pillow（仅生成时需要，--check 不需要）
 用法：
   python3 scripts/dump-runtime-stats.py --base http://localhost:8811/db.html   # 先刷新统计
   python3 scripts/build-home.py
 """
+import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import sys
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = html.escape
@@ -56,37 +61,30 @@ lead, side = arts[0], arts[1:4]
 # ── 立项（2026 国家社科基金） ──
 nssf = json.loads(re.search(r"const DATA = (\[.*?\]);", (ROOT / "nssf2026.html").read_text(encoding="utf-8"), re.S).group(1))
 order = {"重点项目": 0, "青年项目": 1, "西部项目": 2, "一般项目": 3}
-proj = sorted([x for x in nssf if not x.get("cross")], key=lambda x: (order.get(x["cat"], 9), int(x["no"])))
-proj = proj[:2] + [x for x in proj if x["cat"] == "青年项目"][:1]
-CAT = {"重点项目": "国社科·重点", "青年项目": "国社科·青年", "西部项目": "国社科·西部", "一般项目": "国社科·一般"}
+proj = sorted([x for x in nssf if not x.get("cross")], key=lambda x: (order.get(x["cat"], 9), int(x["no"])))[:2]
+items = [{"tag": "国社科·" + x["cat"].replace("项目", ""), "who": x["who"], "org": x["org"], "title": x["title"], "link": "nssf2026.html"} for x in proj]
+# 教育部项目：enhanced-scholars.js 的 MOE_RAW [序号, 是否青年, 课题, 申请人, 单位, …]，序号 ≤90 为西部和边疆项目
+m = re.search(r"var MOE_RAW = \[\[(\d+),([01]),\"(.*?)\",\"(.*?)\",\"(.*?)\"", (ROOT / "enhanced-scholars.js").read_text(encoding="utf-8"))
+items.append({"tag": "教育部" + ("西部" if int(m[1]) <= 90 else "") + ("·青年" if m[2] == "1" else "·规划"), "who": m[4], "org": m[5], "title": m[3], "link": "db.html#projects"})
+proj = items
 
 # ── 学界 ──
+TITLES = load("data/home-titles.json")  # 首页用的精简/中译标题（键为原文链接）
 cur = sorted(load("curated-dynamics.json")["items"], key=lambda x: x["date"], reverse=True)
-paper = sorted(load("news-snapshot.json")["items"], key=lambda x: x.get("date", ""), reverse=True)
-xj = sorted(load("xuejie-snapshot.json")["items"], key=lambda x: x.get("date", ""), reverse=True)
+paper = sorted(load("news-snapshot.json")["items"], key=lambda x: x.get("date", ""), reverse=True)[0]
+zh = {p["link"]: p.get("titleZh") for p in load("latest_papers.json")}
+school = sorted([x for x in load("daily-dynamics.json")["items"] if x.get("cat") == "院校" and x.get("source") != cur[0].get("org")],
+                key=lambda x: x.get("date", ""), reverse=True)[0]
+quote = lambda t: t.replace("「", "“").replace("」", "”")
 news = [
-    {"tag": cur[0].get("org", ""), "title": cur[0]["title"], "link": cur[0].get("link", ""), "date": cur[0]["date"]},
-    {"tag": "研究成果", "sub": paper[0]["journal"], "title": paper[0]["title"], "link": paper[0].get("link", ""), "date": paper[0].get("date", "")},
+    {"tag": cur[0].get("org", ""), "title": quote(cur[0]["title"]), "link": cur[0].get("link", ""), "date": cur[0]["date"]},
+    {"tag": "研究成果", "sub": paper["journal"], "title": TITLES.get(paper["link"]) or zh.get(paper["link"]) or paper["title"], "link": paper["link"], "date": paper.get("date", "")},
+    {"tag": school["source"], "title": TITLES.get(school["link"]) or school["title"], "link": school["link"], "date": school.get("date", "")},
 ]
-for x in xj:
-    if x.get("org") != cur[0].get("org"):
-        news.append({"tag": x.get("org", ""), "title": x["title"].lstrip("▸ ").strip(), "link": x.get("link", ""), "date": x.get("date", "")})
-        break
-news_date = max(n["date"] for n in news)
+news_date = cur[0]["date"]
 
-# ── 学脉 ──
-db = (ROOT / "db.html").read_text(encoding="utf-8")
-origins = []
-for card in re.findall(r'<article class="school-origin-card">(.*?)</article>', db, re.S):
-    g = lambda c: (re.search(rf'class="{c}[^"]*">(.*?)</', card, re.S) or [None, ""])[1].strip()
-    if g("school-origin-status") != "已核定":
-        continue
-    note = re.sub(r"<[^>]+>", "", g("school-origin-note"))
-    m = re.match(r"([^首；，]{2,10}?)(首任|前身)", note)
-    origins.append({"inst": g("school-origin-name"), "year": g("school-origin-year"), "person": g("school-origin-person"),
-                    "then": m.group(1) if m and m.group(2) == "首任" else "",
-                    "link": (re.search(r'href="([^"]+)"', card) or [None, ""])[1]})
-origins = sorted({o["inst"]: o for o in origins}.values(), key=lambda o: o["year"])[:5]
+# ── 学脉（人工核定的史实，年份为首任院长/所长到任或任命时间） ──
+origins = load("data/home-lineage.json")
 
 # ── 学科版图 ──
 DISC = [("pe", "体育教育学"), ("mgmt", "体育管理学"), ("hu", "体育人文社会学"), ("train", "运动训练学"),
@@ -96,17 +94,43 @@ dmax = max(v for *_, v in disc) or 1
 dsum = sum(v for *_, v in disc)
 
 fmt = lambda n: f"{n:,}"
-updated = max(stats["generated_at"][:10], news_date, lead["date"])
+updated = max(stats["generated_at"][:10], lead["date"], *[n["date"] for n in news])
+
+
+def thumb(a):
+    """有人像图时用 200px 方形缩略图，否则退回封面。"""
+    portrait = ROOT / f'assets/wechat/{a["id"].replace("-story", "")}-portrait.jpg'
+    if not portrait.exists():
+        return cover(a["cover"])
+    out = f'assets/wechat/thumb/{portrait.stem}.webp'
+    if not (ROOT / out).exists() and "--check" not in sys.argv:
+        from PIL import Image
+        (ROOT / out).parent.mkdir(exist_ok=True)
+        im = Image.open(portrait).convert("RGB")
+        w = min(im.size)
+        x = (im.width - w) // 2
+        im.crop((x, 0, x + w, w)).resize((200, 200), Image.LANCZOS).save(ROOT / out, quality=82)
+    return out
+
+
+def clip(text, limit=52):
+    """按分句截断导语。"""
+    out = ""
+    for part in re.findall(r"[^，。]+[，。]", text):
+        if out and len(out) + len(part) > limit:
+            break
+        out += part
+    return out.rstrip("，。") + "。"
 
 
 def tpl():
     side_html = "".join(f'''
         <li><a href="{E(a["url"])}" target="_blank" rel="noopener">
-          <img src="{E(cover(a["cover"]))}" alt="" width="104" height="70" loading="lazy" decoding="async">
+          <img src="{E(thumb(a))}" alt="" width="92" height="92" loading="lazy" decoding="async">
           <span><b>{E(a["title"])}</b><time datetime="{a["date"]}">{md(a["date"])}</time></span></a></li>''' for a in side)
     proj_html = "".join(f'''
-        <li><p class="meta"><em>{E(CAT.get(p["cat"], p["cat"]))}</em>{E(p["who"])}<span>{E(p["org"])}</span></p>
-          <a href="nssf2026.html">{E(p["title"])}</a></li>''' for p in proj)
+        <li><p class="meta"><em>{E(p["tag"])}</em>{E(p["who"])}<span>{E(p["org"])}</span></p>
+          <a href="{p["link"]}">{E(p["title"])}</a></li>''' for p in proj)
     news_html = "".join(f'''
         <li><p class="meta">{'<em>研究成果</em>' + E(n["sub"]) if n.get("sub") else E(n["tag"])}</p>
           <a href="{E(n["link"]) or 'db.html#academicnews'}" target="_blank" rel="noopener">{E(n["title"])}</a></li>''' for n in news)
@@ -114,8 +138,8 @@ def tpl():
         <a class="cell" href="db.html?disc={k}#scholars"><b>{fmt(v)}</b><span>{E(n)}</span>
           <i style="--w:{v / dmax * 100:.1f}%"></i></a>''' for k, n, v in disc)
     orig_html = "".join(f'''
-        <li><a href="{E(o["link"])}" target="_blank" rel="noopener"><b class="yr">{E(o["year"])}</b><i class="dot"></i>
-          <strong>{E(o["person"])}</strong><span>{E(o["inst"])}</span>{f'<span>时称{E(o["then"])}</span>' if o["then"] else ''}</a></li>''' for o in origins)
+        <li><a href="{E(o["link"])}" target="_blank" rel="noopener"><b class="yr">{o["year"]}</b><i class="dot"></i>
+          <strong>{E(o["person"])}</strong><span>{E(o["inst"])}</span><span>时称{E(o["then"])}</span></a></li>''' for o in origins)
     desc = f"收录 {fmt(C['scholars'])} 位体育学领域学者，覆盖 {fmt(C['institutions'])} 家高校、医院与科研机构，汇总 {fmt(C['nopss_projects'])} 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。"
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -179,8 +203,8 @@ def tpl():
       <div><dt>家机构</dt><dd>{fmt(C["institutions"])}</dd></div>
       <div><dt>种期刊</dt><dd>{fmt(C["journals"])}</dd></div>
       <div><dt>条国社科立项记录</dt><dd>{fmt(C["nopss_projects"])}</dd></div>
+      <p class="upd">动态更新至 <time datetime="{updated}">{updated}</time></p>
     </dl>
-    <p class="upd">数据更新至 <time datetime="{updated}">{updated}</time></p>
   </div>
 </header>
 
@@ -190,7 +214,7 @@ def tpl():
     <div class="rwz">
       <a class="lead" href="{E(lead["url"])}" target="_blank" rel="noopener">
         <img src="{E(cover(lead["cover"]))}" alt="{E(lead["title"])}" width="{lead.get("coverW", 1280)}" height="{lead.get("coverH", 544)}" fetchpriority="high" decoding="async">
-        <p>{E(lead["summary"].split("。")[0] + "。" + (lead["summary"].split("。")[1] + "。" if len(lead["summary"].split("。")) > 2 else ""))}</p>
+        <p>{E(clip(lead["summary"]))}</p>
         <time datetime="{lead["date"]}">{md(lead["date"])}</time>
       </a>
       <ul class="side">{side_html}
@@ -209,21 +233,21 @@ def tpl():
     <div class="sh"><h2 id="h-xk">学科版图</h2><a href="db.html#disciplines">分类总览 →</a></div>
     <div class="grid">{disc_html}
     </div>
-    <p class="note">八个主要研究方向合计 {fmt(dsum)} 人，其他方向未列 · 不构成学术排名</p>
+    <p class="note">八个主要研究方向合计 {fmt(dsum)} 人，其他方向未列 · 不构成学术排名 <a href="db.html#home">统计口径说明 →</a></p>
   </section>
 
   <section class="dark" aria-labelledby="h-xm"><div class="wrap">
     <div class="sh"><h2 id="h-xm">学脉</h2><a href="db.html#founders">学科溯源 →</a></div>
     <ol class="tl">{orig_html}
     </ol>
-    <p class="note">年份为首任院长（所长）到任或任命时间，依据各校官网历任领导页</p>
+    <p class="note">年份为首任院长（所长）到任或任命时间</p>
   </div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
   <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="76" height="76" loading="lazy" onerror="this.remove()">
     <p><b>体育学人前沿</b>微信扫码关注，接收最新论文、学界动态与院校资讯</p></div>
-  <p class="r">数据来自高校、医院、科研机构官网及主管部门与期刊等公开信息，仅供学术参考<br><a href="db.html#privacy">隐私政策</a> · <a href="db.html">进入完整数据库</a></p>
+  <p class="r">数据来自高校、医院、科研机构官网及主管部门及期刊等公开信息，仅供学术参考<br><a href="db.html#privacy">隐私政策</a></p>
 </div></footer>
 <div class="consent" id="consent" role="region" aria-label="隐私与数据说明" hidden>
   <p>本平台数据来自高校及医院官方公开网站，仅供学术研究与师资参考。经您同意后，本站使用百度统计以匿名方式收集访问量、来源渠道、访问时长等信息，用于改进内容与服务，不用于识别个人身份。<a href="db.html#privacy">了解更多</a></p>
@@ -237,11 +261,43 @@ def tpl():
 '''
 
 
-out = tpl()
+def with_font(page):
+    """首页自带 Noto Serif SC 子集（只含本页用到的字），保证各系统字形一致。"""
+    text = re.sub(r"<script.*?</script>|<style.*?</style>|<head>.*?</head>|<[^>]+>", " ", page, flags=re.S)
+    text += "".join(re.findall(r'(?:placeholder|content)="([^"]*)"', page))
+    chars = "".join(sorted(set(html.unescape(text)) | set("0123456789-→·，。：“”")))
+    name = f"assets/fonts/home-serif.{hashlib.sha1(chars.encode()).hexdigest()[:8]}.woff2"
+    if "--check" not in sys.argv and not (ROOT / name).exists():
+        subset_font(chars, ROOT / name)
+    face = f'<link rel="preload" as="font" type="font/woff2" href="{name}" crossorigin>\n<style>@font-face{{font-family:"HomeSerif";src:url({name}) format("woff2");font-weight:400 700;font-display:swap}}</style>\n'
+    return page.replace("</head>", face + "</head>")
+
+
+def subset_font(chars, target):
+    from fontTools import subset
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    src = pathlib.Path(os.environ.get("HOME_FONT_SRC", "/tmp/NotoSerifSC.ttf"))
+    if not src.exists():
+        urllib.request.urlretrieve("https://github.com/google/fonts/raw/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf", src)
+    font = TTFont(src)
+    opts = subset.Options()
+    sub = subset.Subsetter(opts)
+    sub.populate(text=chars)
+    sub.subset(font)
+    font = instantiateVariableFont(font, {"wght": (400, 400, 700)})
+    font.flavor = "woff2"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    for old in target.parent.glob("home-serif.*.woff2"):
+        old.unlink()
+    font.save(target)
+
+
+out = with_font(tpl())
 if "--check" in sys.argv:
     if (ROOT / "index.html").read_text(encoding="utf-8") != out:
         sys.exit("index.html 与生成结果不一致：index.html 禁止手改。请改 scripts/build-home.py 后运行 python3 scripts/build-home.py（见 AGENTS.md）")
     print("index.html 与生成结果一致")
 else:
     (ROOT / "index.html").write_text(out, encoding="utf-8")
-    print("index.html written:", len(out.encode()), "bytes; origins", [o["inst"] for o in origins])
+    print("index.html written:", len(out.encode()), "bytes")
