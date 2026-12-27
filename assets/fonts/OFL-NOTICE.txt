@@ -1,0 +1,1 @@
+assets/fonts/home-serif.*.woff2 是 Noto Serif SC 的子集（SIL Open Font License 1.1，https://openfontlicense.org）。

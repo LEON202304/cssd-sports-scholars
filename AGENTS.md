@@ -20,3 +20,5 @@ python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一�
 4. `assets/theme/editorial.*` 只服务 `db.html`；改名换哈希时同步改 `db.html` 的引用。
 5. 旧深链（`/#view`、`/?q=`、`/?scholar=`）由首页自动转到 `db.html`，不要删掉那段跳转脚本。
 6. 文档与脚本里历史遗留的“index.html”（拆包、预算、加载链、渲染门禁）均指现在的 `db.html`。
+
+7. 首页短标题在 `data/home-titles.json`，学脉在 `data/home-lineage.json`，缩略图在 `assets/wechat/thumb/`（可手工替换裁切）。生成依赖 `pip install fonttools brotli pillow`。
