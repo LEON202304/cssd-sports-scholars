@@ -664,3 +664,14 @@ html.theme-editorial #vw-home #confcal .cssd-cal-count h4{
 html.theme-editorial #vw-home #confcal #cal-act-cfp small{
   color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;
 }
+
+/* 立项区按钮/芯片的文字填充（基础层用 -webkit-text-fill-color 定死，需按底色分别回填） */
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn.nssfc-active,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-cite-btn.hm-mcat.active{
+  background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;
+  color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-cite-btn.hm-ncat.active{
+  background:transparent !important;border:0 !important;border-bottom:2px solid var(--sp-gold) !important;
+  color:#16212C !important;-webkit-text-fill-color:#16212C !important;
+}
