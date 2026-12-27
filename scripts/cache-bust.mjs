@@ -11,6 +11,10 @@
  * - 带内容哈希的资产（immutable / 长缓存）内容变了必须换新文件名，禁止同名覆盖。
  * - portal.polish.css / home-daily.js 故意固定名 + 短缓存，本脚本不碰。
  * - 不改 portal.editorial_* / 编辑内容。
+ * - 只处理 HASHED 名单内的命名模式（根目录白名单 + assets/polish 目录通配），
+ *   不做「根目录所有 *.8hex.css/js」的无差别扫描，避免误改历史遗留文件。
+ * - 引用同步：扫描仓库根目录全部 *.html（含 papers.html / nssf2026.html / thinktanks.html 等），
+ *   把旧相对路径整体替换为新名，路径含目录前缀时一并替换。
  *
  * 发布步骤见 README「缓存与发布（cache-bust）」一节。
  */
@@ -38,7 +42,10 @@ if (CHECK) {
   }
 }
 
-/** @type {{ pattern: RegExp, kind: string }[]} */
+/**
+ * dir: 相对仓库根的目录（默认根目录）；pattern 匹配文件名，其中包含 8 位内容哈希段。
+ * @type {{ dir?: string, pattern: RegExp, kind: string }[]}
+ */
 const HASHED = [
   { pattern: /^portal\.([0-9a-f]{8})\.js$/, kind: 'portal.js' },
   { pattern: /^portal\.([0-9a-f]{8})\.css$/, kind: 'portal.css' },
@@ -48,59 +55,78 @@ const HASHED = [
   { pattern: /^sports-cnki-data\.([0-9a-f]{8})\.js$/, kind: 'sports-cnki-data.js' },
   { pattern: /^home-news\.([0-9a-f]{8})\.js$/, kind: 'home-news.js' },
   { pattern: /^home-xuejie\.([0-9a-f]{8})\.js$/, kind: 'home-xuejie.js' },
+  // 论文库独立页样式：papers.css → papers.<hash>.css
+  { pattern: /^papers\.([0-9a-f]{8})\.css$/, kind: 'papers.css' },
+  // assets/polish/ 目录内所有带哈希的样式层与脚本（nav-hero-3.<hash>.css、design-polish.<hash>.css 等）
+  { dir: 'assets/polish', pattern: /^([a-z][a-z0-9-]*)\.([0-9a-f]{8})\.(css|js)$/, kind: 'polish.*' },
 ];
 
-/** 尚未带哈希、但 EdgeOne 可能按 portal.*.css 长缓存的固定名 → 首次纳入哈希 */
+/** 尚未带哈希、但可能按长缓存下发的固定名 → 首次纳入哈希 */
 const PROMOTE = [
   { file: 'portal.premium.css', to: (h) => `portal.premium.${h}.css` },
+  { file: 'papers.css', to: (h) => `papers.${h}.css` },
 ];
 
-const HTML_FILES = ['index.html', 'nssf2026.html', '404.html', 'redesign-home.html'];
+const HTML_FILES = fs
+  .readdirSync(ROOT)
+  .filter((n) => n.endsWith('.html') && fs.statSync(path.join(ROOT, n)).isFile());
 
 function sha8(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
 }
 
-function listRootFiles() {
-  return fs.readdirSync(ROOT).filter((n) => fs.statSync(path.join(ROOT, n)).isFile());
+function listFiles(dir) {
+  const abs = path.join(ROOT, dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs.readdirSync(abs).filter((n) => fs.statSync(path.join(abs, n)).isFile());
 }
 
 function rebuildName(oldName, hash) {
   return oldName.replace(/\.[0-9a-f]{8}\.(js|css)$/i, `.${hash}.$1`);
 }
 
-function main() {
-  const files = listRootFiles();
-  /** @type {{ from: string, to: string, kind: string }[]} */
-  const renames = [];
-  const seenKinds = new Set();
+function posixJoin(dir, name) {
+  return dir ? `${dir}/${name}` : name;
+}
 
-  for (const name of files) {
-    for (const { pattern, kind } of HASHED) {
-      const m = name.match(pattern);
-      if (!m) continue;
-      seenKinds.add(kind);
-      const buf = fs.readFileSync(path.join(ROOT, name));
-      const hash = sha8(buf);
+function main() {
+  /** @type {{ from: string, to: string, relFrom: string, relTo: string, kind: string }[] } */
+  const renames = [];
+
+  for (const entry of HASHED) {
+    const dir = entry.dir || '';
+    for (const name of listFiles(dir)) {
+      if (!entry.pattern.test(name)) continue;
+      const abs = path.join(ROOT, dir, name);
+      const hash = sha8(fs.readFileSync(abs));
       const next = rebuildName(name, hash);
+      const relFrom = posixJoin(dir, name);
+      const relTo = posixJoin(dir, next);
       if (next !== name) {
-        renames.push({ from: name, to: next, kind });
+        renames.push({ from: abs, to: path.join(ROOT, dir, next), relFrom, relTo, kind: entry.kind });
       } else {
-        console.log(`ok  ${name}`);
+        console.log(`ok  ${relFrom}`);
       }
     }
   }
 
+  const rootFiles = listFiles('');
   for (const { file, to } of PROMOTE) {
     if (!fs.existsSync(path.join(ROOT, file))) continue;
     // 已有 hashed 版则跳过 promote
-    if (files.some((n) => n.startsWith('portal.premium.') && n.endsWith('.css') && n !== file)) {
-      continue;
-    }
-    const buf = fs.readFileSync(path.join(ROOT, file));
-    const hash = sha8(buf);
-    const next = to(hash);
-    renames.push({ from: file, to: next, kind: 'portal.premium.css' });
+    const base = file.replace(/\.[^.]+$/, '');
+    const hasHashed = rootFiles.some(
+      (n) => n.startsWith(base + '.') && /\.[0-9a-f]{8}\.(css|js)$/.test(n)
+    );
+    if (hasHashed) continue;
+    const hash = sha8(fs.readFileSync(path.join(ROOT, file)));
+    renames.push({
+      from: path.join(ROOT, file),
+      to: path.join(ROOT, to(hash)),
+      relFrom: file,
+      relTo: to(hash),
+      kind: file,
+    });
   }
 
   if (renames.length === 0) {
@@ -110,7 +136,7 @@ function main() {
 
   console.log(CHECK || DRY ? 'Planned renames:' : 'Applying renames:');
   for (const r of renames) {
-    console.log(`  ${r.from}  →  ${r.to}`);
+    console.log(`  ${r.relFrom}  →  ${r.relTo}`);
   }
 
   if (CHECK) {
@@ -121,21 +147,19 @@ function main() {
 
   // 避免 to 已存在冲突
   for (const r of renames) {
-    const dest = path.join(ROOT, r.to);
-    if (fs.existsSync(dest) && r.from !== r.to) {
-      console.error(`Refusing to overwrite existing ${r.to}`);
+    if (fs.existsSync(r.to) && r.from !== r.to) {
+      console.error(`Refusing to overwrite existing ${r.relTo}`);
       process.exit(1);
     }
   }
 
   for (const r of renames) {
-    fs.renameSync(path.join(ROOT, r.from), path.join(ROOT, r.to));
+    fs.renameSync(r.from, r.to);
   }
 
-  const replaceMap = new Map(renames.map((r) => [r.from, r.to]));
+  const replaceMap = new Map(renames.map((r) => [r.relFrom, r.relTo]));
   for (const html of HTML_FILES) {
     const p = path.join(ROOT, html);
-    if (!fs.existsSync(p)) continue;
     let text = fs.readFileSync(p, 'utf8');
     let changed = false;
     for (const [from, to] of replaceMap) {

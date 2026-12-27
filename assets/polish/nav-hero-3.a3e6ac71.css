@@ -36,6 +36,11 @@ html.pv-on.cssd-light body header.sp-header{
 html.pv-on.cssd-light body header.sp-header .sp-brand{
   padding:0;border:0;background:none;border-radius:10px;
   gap:11px;flex:0 0 auto;
+  /* 品牌由 <button> 改为 <a href="./">：清掉链接默认下划线/配色，焦点环沿用站点青绿 */
+  text-decoration:none;color:inherit;cursor:pointer;
+}
+html.pv-on.cssd-light body header.sp-header .sp-brand:focus-visible{
+  outline:2.5px solid var(--nh-teal);outline-offset:2px;
 }
 html.pv-on.cssd-light body header.sp-header .sp-brandmark{
   width:34px;height:34px;border-radius:50%;
@@ -311,8 +316,10 @@ html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-metric{
   font-variant-numeric:tabular-nums;
   color:var(--nh-ink);
 }
-html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-metric::after{
+html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-metric-label{
   font-size:12px;letter-spacing:.04em;color:var(--nh-muted);
+  font-family:"Manrope","Geist",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-weight:500;
 }
 html.pv-on.cssd-light body #sportsPortal .sp-metrics .sp-icon{color:rgba(30,138,109,.75);}
 

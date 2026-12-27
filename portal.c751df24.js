@@ -35,6 +35,7 @@ const nav=[
   ['scholars','学者库'],
   ['institutions','院校机构'],
   ['journals','期刊数据库'],
+  ['papers','论文库'],
   ['projects','科研项目'],
   ['thinktanks','体育智库'],
   ['disciplines','学科分类'],
@@ -207,6 +208,10 @@ function spSyncShell(route){
 }
 
 window.spNavigate=function(route){
+  if(route==='papers'){
+    window.location.assign(new URL('papers.html', window.location.href).href);
+    return;
+  }
   if(route==='thinktanks'){
     window.location.assign(new URL('thinktanks.html', window.location.href).href);
     return;
@@ -293,6 +298,16 @@ window.spPeople=function(type){
   spSet('sp-people',list.map(person).join(''));
   document.querySelectorAll('.sp-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.kind===type));
 };
+/* 副标题口径：学科名称优先。索引级数据（CSSD_SCHOLAR_INDEX）只有 disc 代码、没有 dL，
+ * 这里用代码映射到中文，绝不回落到职称（职称≠学科，回落会让推荐卡显示"教授"）。 */
+const DISC_CN={sci:'运动人体科学',psych:'运动心理学',pe:'体育教育训练学',train:'运动训练学',hu:'体育人文社会学',mgmt:'体育管理',trad:'民族传统体育学',rehab:'运动康复学',eng:'体育工程',outdoor:'户外运动'};
+function personSub(s){
+  var dL=String(s.dL||'').trim();
+  if(dL)return dL;
+  var byDisc=DISC_CN[s.disc];
+  if(byDisc)return byDisc;
+  return '体育学';
+}
 function person(s){
   const nm=String(s.n||'').trim();
   let av='学';
@@ -302,7 +317,7 @@ function person(s){
     if(/^\d$/.test(av))av='学';
   }
   const inst=String(s.institution||'');
-  return '<button class="sp-person" onclick="spOpen('+Number(s.id)+')"><span class="sp-avatar" aria-hidden="true">'+safe(av)+'</span><span class="sp-person-body"><strong title="'+safe(nm)+'">'+safe(nm)+'</strong><small title="'+safe(inst)+'">'+safe(inst)+'</small><em>'+safe(s.dL||s.title||'体育学')+'</em></span></button>';
+  return '<button class="sp-person" data-sid="'+Number(s.id)+'" onclick="spOpen('+Number(s.id)+')"><span class="sp-avatar" aria-hidden="true">'+safe(av)+'</span><span class="sp-person-body"><strong title="'+safe(nm)+'">'+safe(nm)+'</strong><small title="'+safe(inst)+'">'+safe(inst)+'</small><em>'+safe(personSub(s))+'</em></span></button>';
 }
 function panel(title,route,content,eyebrow){
   const eye=eyebrow?'<p class="sp-eyebrow">'+eyebrow+'</p>':'';
@@ -330,7 +345,7 @@ function spRefresh(){
     [4,'研究生学科大类','layers','disciplines'],
     [18,'本科专业目录','cap','majorcat']
   ];
-  spSet('sp-metrics',metrics.map(m=>'<button onclick="spNavigate(\''+m[3]+'\')">'+strokeIcon(m[2])+'<span><b>'+window.cssdFormatNumber(m[0])+'</b><small>'+m[1]+'</small></span></button>').join(''));
+  spSet('sp-metrics',metrics.map(m=>'<button onclick="spNavigate(\''+m[3]+'\')">'+strokeIcon(m[2])+'<span class="sp-metric-wrap"><span class="sp-metric">'+window.cssdFormatNumber(m[0])+'</span><span class="sp-metric-label">'+m[1]+'</span></span></button>').join(''));
   spPeople('all');
   const ds=[
     ['sci','运动人体科学','flask'],['psych','运动心理学','user'],['pe','体育教育学','cap'],['hu','体育人文社会学','book'],
@@ -456,6 +471,7 @@ function spEnsureScholarsTools(){
 /* —— Command palette —— */
 let _cmdIndex=0;
 let _cmdItems=[];
+let _cmdOpener=null;
 function spCmdIsOpen(){
   const el=document.getElementById('sp-cmd');
   return el&&el.classList.contains('open');
@@ -463,6 +479,7 @@ function spCmdIsOpen(){
 window.spOpenCmd=function(){
   const el=document.getElementById('sp-cmd');
   if(!el)return;
+  _cmdOpener=document.activeElement;
   el.classList.add('open');
   el.setAttribute('aria-hidden','false');
   const input=document.getElementById('sp-cmd-q');
@@ -474,6 +491,11 @@ window.spCloseCmd=function(){
   if(!el)return;
   el.classList.remove('open');
   el.setAttribute('aria-hidden','true');
+  if(_cmdOpener&&typeof _cmdOpener.focus==='function'){
+    const opener=_cmdOpener;
+    _cmdOpener=null;
+    opener.focus();
+  }
 };
 function spCmdBuild(query){
   const q=(query||'').trim().toLowerCase();
@@ -504,17 +526,22 @@ function spCmdRender(query){
   _cmdIndex=0;
   const list=document.getElementById('sp-cmd-list');
   if(!list)return;
+  list.setAttribute('role','listbox');
+  list.setAttribute('aria-label','命令面板结果');
   if(!_cmdItems.length){
     list.innerHTML='<div class="sp-cmd-empty">无匹配结果</div>';
     return;
   }
   list.innerHTML=_cmdItems.map((it,i)=>
-    '<button type="button" class="sp-cmd-item'+(i===_cmdIndex?' active':'')+'" data-i="'+i+'">'+
+    '<button type="button" id="sp-cmd-opt-'+i+'" role="option" aria-selected="false" class="sp-cmd-item'+(i===_cmdIndex?' active':'')+'" data-i="'+i+'">'+
       '<strong>'+safe(it.label)+'</strong><small>'+safe(it.sub||'')+'</small></button>'
   ).join('');
   list.querySelectorAll('.sp-cmd-item').forEach(btn=>{
     btn.addEventListener('click',()=>spCmdRun(Number(btn.dataset.i)));
   });
+  spCmdHighlight();
+  const _qr=document.getElementById('sp-cmd-q');
+  if(_qr)_qr.setAttribute('aria-activedescendant',_cmdItems.length?('sp-cmd-opt-'+_cmdIndex):'');
 }
 function spCmdRun(i){
   const it=_cmdItems[i];
@@ -537,7 +564,7 @@ function spEnsureCmd(){
   wrap.setAttribute('aria-hidden','true');
   wrap.innerHTML=
     '<div class="sp-cmd-panel">'+
-      '<input id="sp-cmd-q" class="sp-cmd-input" type="search" placeholder="搜索学者或跳转页面…" aria-label="命令面板搜索" autocomplete="off"/>'+
+      '<input id="sp-cmd-q" class="sp-cmd-input" type="search" placeholder="搜索学者或跳转页面…" aria-label="命令面板搜索" aria-activedescendant="" autocomplete="off"/>'+
       '<div id="sp-cmd-list" class="sp-cmd-list"></div>'+
       '<div class="sp-cmd-foot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>'+
     '</div>';
@@ -551,13 +578,35 @@ function spEnsureCmd(){
     else if(e.key==='Enter'){e.preventDefault();spCmdRun(_cmdIndex);}
     else if(e.key==='Escape'){e.preventDefault();spCloseCmd();}
   });
+  spTrapFocus(wrap);
+}
+function spTrapFocus(container){
+  if(!container||container.__spTrap)return;
+  const SEL='a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  container.__spTrap=true;
+  container.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    const f=Array.prototype.slice.call(container.querySelectorAll(SEL)).filter(function(el){
+      return el.offsetParent!==null||el===document.activeElement;
+    });
+    if(!f.length){e.preventDefault();return;}
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!container.contains(document.activeElement))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&(document.activeElement===last||!container.contains(document.activeElement))){e.preventDefault();first.focus();}
+  });
 }
 function spCmdHighlight(){
   const list=document.getElementById('sp-cmd-list');
   if(!list)return;
-  list.querySelectorAll('.sp-cmd-item').forEach((el,i)=>el.classList.toggle('active',i===_cmdIndex));
+  list.querySelectorAll('.sp-cmd-item').forEach((el,i)=>{
+    const on=i===_cmdIndex;
+    el.classList.toggle('active',on);
+    el.setAttribute('aria-selected',on?'true':'false');
+  });
   const active=list.querySelector('.sp-cmd-item.active');
   if(active)active.scrollIntoView({block:'nearest'});
+  const _qh=document.getElementById('sp-cmd-q');
+  if(_qh)_qh.setAttribute('aria-activedescendant',active?active.id:'');
 }
 
 /* —— Modal a11y (non-invasive wrap) —— */
@@ -570,9 +619,10 @@ function spEnhanceModalA11y(){
     mo.setAttribute('aria-modal','true');
     if(!mo.getAttribute('aria-label'))mo.setAttribute('aria-label','学者详情');
   }
-  if(typeof openMod==='function' && !openMod.__spWrapped){
-    const orig=openMod;
+  if(typeof window.openMod==='function' && !window.openMod.__spWrapped){
+    const orig=window.openMod;
     window.openMod=function(s){
+      try{window.__moLastFocused=document.activeElement;}catch(e){window.__moLastFocused=null;}
       const r=orig.apply(this,arguments);
       try{
         const dialog=document.querySelector('#ov .mo')||document.getElementById('ov');
@@ -585,8 +635,21 @@ function spEnhanceModalA11y(){
       }catch(e){}
       return r;
     };
-    openMod.__spWrapped=true;
+    window.openMod.__spWrapped=true;
   }
+  if(typeof window.closeMod==='function' && !window.closeMod.__spRestored){
+    const origClose=window.closeMod;
+    window.closeMod=function(){
+      const r=origClose.apply(this,arguments);
+      let tgt=null;
+      try{tgt=window.__moLastFocused;}catch(e){tgt=null;}
+      window.__moLastFocused=null;
+      if(tgt&&typeof tgt.focus==='function'&&tgt.isConnected)tgt.focus();
+      return r;
+    };
+    window.closeMod.__spRestored=true;
+  }
+  spTrapFocus(mo||ov);
 }
 
 function spOnKeydown(e){
@@ -658,10 +721,10 @@ function start(){
     '</details>';
   }).join('');
   head.innerHTML=
-    '<button class="sp-brand" onclick="spNavigate(\'home\')" aria-label="体育学人首页">'+
-      '<span class="sp-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="22" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle cx="24" cy="24" r="15" stroke="rgba(255,255,255,.5)" stroke-width="1.25"/><path d="M24 8.5v3.2M24 36.3v3.2M8.5 24h3.2M36.3 24h3.2" stroke="rgba(255,255,255,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M24 11L28.5 24.5 24 22.2 19.5 24.5Z" fill="#F6C453"/><path d="M24 37L19.5 23.5 24 25.8 28.5 23.5Z" fill="#FFFFFF" opacity=".92"/><path d="M37 24L24 20.8 24 27.2Z" fill="rgba(255,255,255,.45)"/><path d="M11 24L24 20.8 24 27.2Z" fill="rgba(255,255,255,.45)"/><circle cx="24" cy="24" r="3.2" fill="#FFFFFF"/><circle cx="24" cy="24" r="1.4" fill="#0A2A43"/></svg></span>'+
+    '<a class="sp-brand" href="./" aria-label="体育学人 首页">'+
+      '<span class="sp-brandmark" aria-hidden="true"><img src="assets/logo/emblem-192.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span>'+
       '<span><strong>体育学人</strong><small>SPORTS SCHOLARS</small></span>'+
-    '</button>'+
+    '</a>'+
     '<nav class="sp-links" aria-label="主要导航">'+
       nav.map(n=>{
         const promo=navPromoteIds.has(n[0])?' sp-nav-promoted':'';
@@ -705,8 +768,8 @@ function start(){
   })();
 
 
-  const portal=document.createElement('main');
-  portal.id='sportsPortal';
+  let portal=document.getElementById('sportsPortal');
+  if(!portal){portal=document.createElement('main');portal.id='sportsPortal';}
   portal.tabIndex=-1;
   portal.innerHTML=
     '<section class="sp-banner"><div class="sp-wrap">'+

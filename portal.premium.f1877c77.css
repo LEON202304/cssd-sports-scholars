@@ -236,8 +236,8 @@ html.cssd-light body #sportsPortal .sp-metrics .sp-metric,
   -webkit-text-fill-color:transparent;
   background-clip:text;
 }
-html.cssd-light body #sportsPortal .sp-metrics .sp-metric::after,
-#sportsPortal .sp-metrics .sp-metric::after{
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric-label,
+#sportsPortal .sp-metrics .sp-metric-label{
   font-size:11px !important;
   letter-spacing:.18em !important;
   color:var(--sp-muted) !important;
@@ -579,7 +579,7 @@ footer a:hover{
     border-radius:16px !important;
   }
   html.cssd-light body #sportsPortal .sp-metrics .sp-metric{font-size:24px !important}
-  html.cssd-light body #sportsPortal .sp-metrics .sp-metric::after{letter-spacing:.1em !important;font-size:10px !important}
+  html.cssd-light body #sportsPortal .sp-metrics .sp-metric-label{letter-spacing:.1em !important;font-size:10px !important}
   #sportsPortal .sp-quick{gap:12px !important;margin:24px 0 18px !important}
   html.cssd-light body #sportsPortal .sp-quick-card{padding:14px !important;border-radius:14px !important}
 }
@@ -902,7 +902,7 @@ html.cssd-light body .proj-kpi b{
 #sportsPortal .sp-metrics .sp-metric{
   font-size:36px !important;
 }
-#sportsPortal .sp-metrics .sp-metric::after{
+#sportsPortal .sp-metrics .sp-metric-label{
   margin-top:4px;
   letter-spacing:.2em !important;
 }
