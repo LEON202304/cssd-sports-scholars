@@ -180,6 +180,16 @@
     }
     if (proj.parentNode !== two) two.appendChild(proj);
     if (news.parentNode !== two) two.appendChild(news);
+    // 设计稿里没有「快捷入口」与三张分组卡：把它们整体下沉到学脉之后，
+    // 顶部只保留 首屏 → 人物志 → 立项/学界 → 学科版图 → 学脉 的设计稿段序。
+    var edge = document.getElementById('ed-lineage');
+    if (edge && edge.parentNode) {
+      var tail = edge.nextSibling;
+      ['.sp-quick', '.pv-groups'].forEach(function (sel) {
+        var b = document.querySelector('#vw-home ' + sel);
+        if (b && b.parentNode === host) host.insertBefore(b, edge.nextSibling);
+      });
+    }
   }
 
   function buildSections() {

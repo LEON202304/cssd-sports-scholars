@@ -979,3 +979,69 @@ html.theme-editorial.cssd-light body #vw-home #homeNews.af.af-home .af-item{back
     left:0 !important;transform:none !important;width:auto !important;max-width:none !important;
   }
 }
+
+/* 27. 收尾对齐：正文 15、学脉年份取金色、页脚深底压过 pv-on 覆盖 */
+html.theme-editorial.cssd-light body #vw-home.vw.on{font-size:15px !important;}
+html.theme-editorial.cssd-light body #vw-home #ed-lineage .ed-lin-year{color:var(--sp-gold) !important;-webkit-text-fill-color:var(--sp-gold) !important;}
+html.theme-editorial.pv-on.cssd-light body #vw-home footer.sp-footer{
+  background:var(--sp-navy) !important;background-color:var(--sp-navy) !important;
+}
+
+/* 28. 三张分组入口卡 / 公众号精选 与编辑部风格统一；返回顶部让位 */
+html.theme-editorial #vw-home .pv-groups{gap:20px !important;margin-top:28px !important;}
+html.theme-editorial #vw-home .pv-group{
+  background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  box-shadow:none !important;padding:20px 20px 16px !important;
+}
+html.theme-editorial #vw-home .pv-group h3{
+  font-family:var(--sp-serif) !important;font-size:19px !important;font-weight:600 !important;
+  color:var(--sp-ink) !important;letter-spacing:.02em;
+}
+html.theme-editorial #vw-home .pv-group h3 span,
+html.theme-editorial #vw-home .pv-group .en{
+  font-family:"Manrope",system-ui,sans-serif !important;font-size:11px !important;letter-spacing:.16em !important;
+  color:#A5761F !important;-webkit-text-fill-color:#A5761F !important;font-weight:600 !important;
+}
+html.theme-editorial #vw-home .pv-group p,
+html.theme-editorial #vw-home .pv-group li,
+html.theme-editorial #vw-home .pv-group a{font-size:13px !important;color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial #vw-home .pv-group .ico,
+html.theme-editorial #vw-home .pv-group svg{color:var(--sp-gold-ink) !important;}
+html.theme-editorial #vw-home .pv-group li{border-bottom:1px solid var(--sp-rule) !important;}
+
+html.theme-editorial #vw-home #wechat-section{background:#FFFFFF !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;}
+html.theme-editorial #vw-home #wechat-section .cssd-sec-head .en{display:none !important;}
+html.theme-editorial #vw-home #wechat-section .cssd-sec-head .ico{
+  background:transparent !important;color:var(--sp-gold) !important;border:1px solid var(--sp-gold-line) !important;border-radius:0 !important;
+}
+
+html.theme-editorial #cssd-top.sp-backtop,
+html.theme-editorial #backToTop.sp-backtop{
+  width:34px !important;height:34px !important;min-width:34px !important;border-radius:0 !important;
+  right:max(8px,calc((100vw - 1240px)/2 - 42px)) !important;bottom:18px !important;
+  background:var(--sp-navy) !important;color:#C6A76C !important;border:1px solid rgba(184,151,90,.5) !important;
+  box-shadow:none !important;font-size:13px !important;
+}
+
+/* 29. 下沉区三面板与编辑部风格统一（纸白 + 细金线 + 宋体标题 + 13px 灰字） */
+html.theme-editorial #vw-home .sp-panel{
+  background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  box-shadow:none !important;
+}
+html.theme-editorial #vw-home .sp-panel h2,
+html.theme-editorial #vw-home .sp-panel h3{
+  font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;font-weight:600 !important;
+}
+html.theme-editorial #vw-home .sp-panel p,
+html.theme-editorial #vw-home .sp-panel small,
+html.theme-editorial #vw-home .sp-panel .mi{
+  font-size:13px !important;color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;
+}
+html.theme-editorial #vw-home .sp-panel .m,
+html.theme-editorial #vw-home .sp-panel .sp-dir,
+html.theme-editorial #vw-home .sp-panel li{
+  border-color:var(--sp-rule) !important;border-radius:0 !important;
+}
+html.theme-editorial #vw-home .ed-tail{
+  display:block !important;max-width:1240px;margin:0 auto;
+}
