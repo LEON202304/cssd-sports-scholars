@@ -229,8 +229,8 @@ def tpl():
   <button type="button" class="consent-reject">仅浏览</button>
   <button type="button" class="consent-accept">我已了解，继续</button>
 </div>
-<script src="assets/js/analytics-consent.js" defer></script>
 <script src="assets/js/home-consent.js" defer></script>
+<script src="assets/js/analytics-consent.js" defer></script>
 </body>
 </html>
 '''
