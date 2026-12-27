@@ -639,3 +639,28 @@ html.theme-editorial .vw .cssd-card{
   background:var(--sp-paper-3) !important;border:1px solid var(--sp-rule) !important;
   border-radius:4px !important;box-shadow:none !important;
 }
+
+/* ==========================================================================
+   17. 深底文字回填若干（基础层用 -webkit-text-fill-color 定死，需同步覆盖）
+   ========================================================================== */
+html.theme-editorial #vw-home #homeNews .af-tabs button,
+html.theme-editorial #vw-home #homeNews .af-bar button{-webkit-text-fill-color:currentColor !important;}
+html.theme-editorial #vw-home #homeNews .af-tabs button[aria-pressed="true"],
+html.theme-editorial #vw-home #homeNews .af-tabs button.active{-webkit-text-fill-color:#16212C !important;}
+/* 立项区「展开全部…」与同类次要按钮统一为纸白细边 */
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn{
+  background:transparent !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  color:#22303D !important;-webkit-text-fill-color:#22303D !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn:hover{
+  background:var(--sp-paper-2) !important;border-color:var(--sp-gold-line) !important;
+}
+/* 会议日历：进行中标题回到墨色，深底主行动卡内的说明文字提亮 */
+html.theme-editorial #vw-home #confcal .cssd-cal-state,
+html.theme-editorial #vw-home #confcal .cssd-cal-count-kicker + .cssd-cal-state h4,
+html.theme-editorial #vw-home #confcal .cssd-cal-count h4{
+  color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;font-family:var(--sp-serif) !important;
+}
+html.theme-editorial #vw-home #confcal #cal-act-cfp small{
+  color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;
+}
