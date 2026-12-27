@@ -21,4 +21,5 @@ python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一�
 5. 旧深链（`/#view`、`/?q=`、`/?scholar=`）由首页自动转到 `db.html`，不要删掉那段跳转脚本。
 6. 文档与脚本里历史遗留的“index.html”（拆包、预算、加载链、渲染门禁）均指现在的 `db.html`。
 
-7. 首页短标题在 `data/home-titles.json`，学脉在 `data/home-lineage.json`，缩略图在 `assets/wechat/thumb/`（可手工替换裁切）。生成依赖 `pip install fonttools brotli pillow`。
+7. 首页短标题在 `data/home-titles.json`，学脉在 `data/home-lineage.json`，人物志右侧缩略图由文章封面自动生成到 `assets/wechat/thumb/`（完整封面，不裁切）。生成依赖 `pip install fonttools brotli pillow`。
+8. 首页顶部“全部栏目”由 `data/home-menu.json` 生成；db.html 导航增删栏目时要同步更新。改 `db-deeplinks.js` 时递增 db.html 里的 `?v=`。

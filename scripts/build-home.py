@@ -25,6 +25,7 @@ import os
 import pathlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -98,18 +99,14 @@ updated = max(stats["generated_at"][:10], lead["date"], *[n["date"] for n in new
 
 
 def thumb(a):
-    """有人像图时用 200px 方形缩略图，否则退回封面。"""
-    portrait = ROOT / f'assets/wechat/{a["id"].replace("-story", "")}-portrait.jpg'
-    if not portrait.exists():
-        return cover(a["cover"])
-    out = f'assets/wechat/thumb/{portrait.stem}.webp'
+    """文章封面的 360px 宽缩略图（保持原比例，不裁切）。"""
+    out = f'assets/wechat/thumb/{a["id"]}.webp'
     if not (ROOT / out).exists() and "--check" not in sys.argv:
         from PIL import Image
         (ROOT / out).parent.mkdir(exist_ok=True)
-        im = Image.open(portrait).convert("RGB")
-        w = min(im.size)
-        x = (im.width - w) // 2
-        im.crop((x, 0, x + w, w)).resize((200, 200), Image.LANCZOS).save(ROOT / out, quality=82)
+        im = Image.open(ROOT / a["cover"]).convert("RGB")
+        im.thumbnail((360, 360), Image.LANCZOS)
+        im.save(ROOT / out, quality=84)
     return out
 
 
@@ -123,10 +120,25 @@ def clip(text, limit=52):
     return out.rstrip("，。") + "。"
 
 
+def menu():
+    """“全部栏目”面板（data/home-menu.json）。分组项链接 db.html?menu=<组>&item=<名称>，由 db-deeplinks.js 代为点击。"""
+    m = load("data/home-menu.json")
+    col = lambda title, links: f'<div><h3>{E(title)}</h3>' + "".join(f'<a href="{E(h)}">{E(n)}</a>' for n, h in links) + "</div>"
+    cols = [col("常用", m["links"])]
+    for g in m["groups"]:
+        cols.append(col(g["title"], [(n, f'db.html?menu={g["id"]}&item={urllib.parse.quote(n)}') for n in g["items"]]))
+    return "".join(cols)
+
+
+def ver(path):
+    """静态资源带内容指纹，避免浏览器沿用长缓存的旧文件。"""
+    return f"{path}?v={hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]}"
+
+
 def tpl():
     side_html = "".join(f'''
         <li><a href="{E(a["url"])}" target="_blank" rel="noopener">
-          <img src="{E(thumb(a))}" alt="" width="92" height="92" loading="lazy" decoding="async">
+          <img src="{E(thumb(a))}" alt="" width="168" height="71" loading="lazy" decoding="async">
           <span><b>{E(a["title"])}</b><time datetime="{a["date"]}">{md(a["date"])}</time></span></a></li>''' for a in side)
     proj_html = "".join(f'''
         <li><p class="meta"><em>{E(p["tag"])}</em>{E(p["who"])}<span>{E(p["org"])}</span></p>
@@ -173,14 +185,18 @@ def tpl():
      "license": "https://creativecommons.org/licenses/by-nc/4.0/", "dateModified": updated, "creator": {"@type": "Organization", "name": "体育学人"}}]}, ensure_ascii=False)}
 </script>
 <link rel="preload" as="image" href="{E(cover(lead["cover"]))}" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/home-editorial.css">
+<link rel="stylesheet" href="{ver("assets/css/home-editorial.css")}">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="hero">
+<header class="top" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="主导航">
       <a class="brand" href="./"><img src="icon-192.png" alt="" width="40" height="40"><span><b>体育学人</b><small>SPORTS SCHOLARS</small></span></a>
+      <details class="all" id="all">
+        <summary><i aria-hidden="true"></i>全部栏目</summary>
+        <div class="panel"><div class="wrap">{menu()}</div></div>
+      </details>
       <ul>
         <li><a href="db.html#scholars">学者</a></li>
         <li><a href="db.html#institutions">院校</a></li>
@@ -191,6 +207,10 @@ def tpl():
       </ul>
       <a class="claim" href="db.html#claim">认领 · 纠错</a>
     </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
     <h1>中国体育学术资源数据库</h1>
     <form class="search" action="db.html" method="get" role="search">
       <label class="sr" for="q">检索</label>
@@ -206,7 +226,7 @@ def tpl():
       <p class="upd">动态更新至 <time datetime="{updated}">{updated}</time></p>
     </dl>
   </div>
-</header>
+</div>
 
 <main id="main">
   <section class="sec wrap" aria-labelledby="h-rwz">
@@ -254,7 +274,8 @@ def tpl():
   <button type="button" class="consent-reject">仅浏览</button>
   <button type="button" class="consent-accept">我已了解，继续</button>
 </div>
-<script src="assets/js/home-consent.js" defer></script>
+<script src="{ver("assets/js/home-consent.js")}" defer></script>
+<script src="{ver("assets/js/home-menu.js")}" defer></script>
 <script src="assets/js/analytics-consent.js" defer></script>
 </body>
 </html>
