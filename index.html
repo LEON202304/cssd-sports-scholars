@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="cssd-light pv-on" data-build="v4.6-124">
+<html lang="zh-CN" class="cssd-light pv-on" data-build="v4.6-125">
 <head><!-- SEO & 规范链接（合并去重后的唯一一套） -->
 <link rel="canonical" href="https://tiyuxueren.com/">
 <meta name="description" content="收录 6,273 位体育学领域学者与运动医学专家，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。">
@@ -820,12 +820,724 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
   --gh:radial-gradient(circle at 17% 8%,rgba(46,154,137,.18),transparent 30%),radial-gradient(circle at 80% 12%,rgba(44,110,158,.16),transparent 36%),linear-gradient(160deg,#06121C 0%,#0C2236 48%,#06121C 100%);
 }
 :where(html.cssd-light)html:not(.cssd-light){--cssd-row-alt:rgba(10,42,67,.04);--cssd-row-hover:rgba(10,42,67,.08);--cssd-list-bg:#0F172A;--cssd-cnki-title:#BFD4F2;--cssd-cnki-meta:#94A3B8;--cssd-cnki-author:#8CB8E0;--cssd-cnki-jnl:#6FC7B8;--cssd-link-hover:#5EC4B3;}
-</style>
-<link rel="stylesheet" href="portal.8c6fc1d2.css">
+/* === P2 首屏关键补充（portal 三文件 + 两个路由样式；4 视口首屏实测命中；同选择器仅保留层叠末条） === */
+/* === portal.8c6fc1d2.css 内联关键规则（41 条） ===
+:root{
+  /* 鈥斺€?鏇存矇绋崇殑鍝佺墝鑹查樁 鈥斺€?*/
+  --sp-brand-900:#081C2E;
+  --sp-brand-800:#0C2A42;
+  --sp-brand-700:#14476E;
+  --sp-brand-500:#2A6B9A;
+  --sp-brand-300:#4A8FBE;
+  --sp-accent:#1F8A7A;
+  --sp-accent-2:#3BAF9C;
+  --sp-gold:#B8923A;
+  --sp-gold-ink:#8A6A1A;
+  --sp-gold-soft:rgba(184,146,58,.14);
+  --sp-gold-line:rgba(184,146,58,.35);
+  --sp-bg:#F3F5F8;
+  --sp-bg-deep:#EAEFF4;
+  --sp-card:#FFFFFF;
+  --sp-title:#081C2E;
+  --sp-text:#1B2733;
+  --sp-muted:#5A6675;
+  --sp-muted2:#8B95A4;
+  --sp-line:#E2E7EE;
+  --sp-line-soft:rgba(8,28,46,.08);
+  --sp-hero-shadow:0 2px 12px rgba(8,28,46,.06);
 
-<link rel="stylesheet" href="portal.polish.css">
-<link rel="stylesheet" href="portal.premium.dff1431e.css">
-<link rel="stylesheet" href="home-thinktanks.2e60de61.css">
+  /* 鈥斺€?澶氬眰绮捐嚧闃村奖 鈥斺€?*/
+  --sp-shadow-xs:0 1px 2px rgba(8,28,46,.04);
+  --sp-shadow-sm:0 1px 3px rgba(8,28,46,.05), 0 4px 12px rgba(8,28,46,.04);
+  --sp-shadow-md:0 2px 6px rgba(8,28,46,.05), 0 8px 24px rgba(8,28,46,.06);
+  --sp-shadow-lg:0 4px 12px rgba(8,28,46,.06), 0 16px 40px rgba(8,28,46,.08);
+  --sp-shadow-xl:0 8px 24px rgba(8,28,46,.08), 0 24px 56px rgba(8,28,46,.10);
+  --sp-shadow-teal:0 4px 16px rgba(31,138,122,.12), 0 12px 32px rgba(31,138,122,.08);
+  --sp-shadow-gold:0 4px 16px rgba(184,146,58,.12);
+
+  /* 鈥斺€?鎺掔増 鈥斺€?*/
+  --sp-font:"Inter","SF Pro Text",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --sp-serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,Georgia,serif;
+  --sp-mono:"SF Mono","DM Mono","JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sp-tracking-wide:.08em;
+  --sp-tracking-wider:.14em;
+  --sp-tracking-widest:.22em;
+}
+body:before{display:none!important}
+html.cssd-light{
+  --ink:var(--sp-bg)!important;--ink2:#fff!important;--tx:var(--sp-text)!important;
+  --mu:var(--sp-muted)!important;--cyan:var(--sp-accent)!important;
+  --sur:#fff!important;--bdr:var(--sp-line)!important;
+  --accent:var(--sp-accent)!important;
+}
+html body{
+  background:var(--sp-bg)!important;
+  font-family:var(--sp-font)!important;
+  color:var(--sp-text)!important;
+  -webkit-font-smoothing:antialiased;
+}
+#sportsPortal,
+#vw-home{
+  background:var(--sp-bg);
+  color:var(--sp-text);
+}
+#sportsPortal{
+  font-size:15px;
+  line-height:1.7;
+  letter-spacing:.01em;
+}
+#sportsPortal *,
+.sp-header *,
+#sp-cmd *,
+.sp-skip{box-sizing:border-box}
+#sportsPortal button,
+.sp-header button,
+#sp-cmd button{
+  font:inherit;cursor:pointer;border:0;background:none;color:inherit;
+}
+header.sp-header,
+.sp-header{
+  background:rgba(255,255,255,.92) !important;
+  backdrop-filter:saturate(180%) blur(16px) !important;
+  -webkit-backdrop-filter:saturate(180%) blur(16px) !important;
+  border-bottom:1px solid var(--sp-line) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 4px 20px rgba(8,28,46,.04) !important;
+  height:68px !important;
+}
+.sp-brand{
+  display:flex;align-items:center;gap:10px;flex-shrink:0;text-align:left;
+}
+.sp-brandmark{
+  background:linear-gradient(145deg,var(--sp-brand-800) 0%,var(--sp-brand-500) 55%,var(--sp-accent) 100%) !important;
+  box-shadow:0 2px 8px rgba(8,28,46,.18), 0 0 0 3px rgba(31,138,122,.12) !important;
+  width:38px !important;
+  height:38px !important;
+}
+.sp-brandmark svg{display:block}
+.sp-brand strong{
+  font-family:var(--sp-serif) !important;
+  font-weight:700 !important;
+  font-size:19px !important;
+  letter-spacing:.06em !important;
+  color:var(--sp-title) !important;
+  background:linear-gradient(135deg,var(--sp-brand-900) 0%,var(--sp-brand-700) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.sp-brand > span > small{
+  letter-spacing:.18em !important;
+  font-size:9px !important;
+  color:var(--sp-muted2) !important;
+  font-weight:600 !important;
+  text-transform:uppercase;
+}
+nav.sp-links,
+.sp-header nav.sp-links,
+header.sp-header nav.sp-links{
+  gap:6px !important;
+}
+.sp-links button{
+  height:68px !important;
+  padding:0 14px !important;
+  font-size:13.5px !important;
+  font-weight:500 !important;
+  letter-spacing:.03em !important;
+  border-bottom:2px solid transparent !important;
+  border-radius:0 !important;
+  color:var(--sp-muted) !important;
+  transition:color .22s var(--ease), background .22s var(--ease), border-color .22s var(--ease) !important;
+}
+.sp-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;line-height:1;
+  border-radius:var(--r-sm);padding:8px 16px;
+  transition:filter var(--dur) var(--ease),background var(--dur) var(--ease),opacity var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.sp-btn--primary,
+.sp-register{
+  background:linear-gradient(145deg,var(--sp-accent) 0%,#177A6C 100%) !important;
+  border-radius:10px !important;
+  padding:10px 20px !important;
+  font-size:13px !important;
+  font-weight:650 !important;
+  letter-spacing:.06em !important;
+  box-shadow:0 2px 8px rgba(31,138,122,.22), 0 0 0 1px rgba(31,138,122,.15) inset !important;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease) !important;
+}
+.sp-wrap{max-width:var(--sp-max);margin:auto;padding:0 24px}
+#sportsPortal .sp-wrap{background:transparent}
+.sp-banner{
+  min-height:380px !important;
+}
+.sp-banner .sp-wrap{
+  padding-top:88px !important;
+  padding-bottom:64px !important;
+}
+.sp-banner h1{
+  font-size:clamp(36px,4vw,52px) !important;
+  letter-spacing:.12em !important;
+  line-height:1.2 !important;
+}
+.sp-slogan{
+  font-family:var(--sp-serif) !important;
+  letter-spacing:.28em !important;
+  font-size:clamp(13px,1.2vw,15px) !important;
+  color:var(--sp-muted) !important;
+  margin:14px 0 28px !important;
+  text-transform:none;
+}
+.sp-search{
+  display:flex;align-items:center;
+  width:min(720px,92%);height:50px;margin:0 auto;padding:4px;
+  background:#fff;border:1px solid var(--sp-line);border-radius:var(--sp-radius-md);
+  box-shadow:0 8px 28px rgba(10,42,67,.10);
+}
+.sp-search input{
+  flex:1;min-width:0;height:100%;
+  background:transparent;border:0;outline:none;
+  font:inherit;padding:0 14px;color:var(--sp-text);font-size:14px;
+}
+.sp-search button,
+.sp-search .sp-btn--primary,
+.sp-search .sp-btn-primary{
+  height:42px;padding:0 22px;
+  background:var(--sp-accent);border-radius:9px;
+  color:#fff;font-weight:600;font-size:14px;white-space:nowrap;
+  border:0;
+}
+.sp-hot{
+  justify-content:center;
+  gap:8px !important;
+}
+.sp-hot button{
+  background:rgba(255,255,255,.72) !important;
+  backdrop-filter:blur(8px) !important;
+  border-color:rgba(8,28,46,.08) !important;
+  padding:6px 14px !important;
+  font-size:12px !important;
+  letter-spacing:.06em !important;
+  color:var(--sp-brand-700) !important;
+}
+.sp-metrics{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  background:var(--sp-bg);color:var(--sp-text);
+  padding:16px 14px;border-radius:var(--sp-radius-md);
+  border:1px solid var(--sp-line);box-shadow:var(--sp-shadow);
+  margin-bottom:0;
+}
+.sp-metrics button{
+  border-right:1px solid var(--sp-line);
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  text-align:left;color:var(--sp-text);padding:4px 8px;
+}
+.sp-metrics button:last-child{border:0}
+.sp-metrics .sp-metric{
+  font:700 30px/1.15 system-ui,Arial,sans-serif;display:block;
+  color:var(--sp-brand-900);letter-spacing:.01em;
+}
+#sportsPortal .sp-metrics{
+  padding:32px 16px 26px !important;
+}
+#sportsPortal .sp-quick{
+  margin:42px 0 32px !important;
+  gap:18px !important;
+}
+.sp-quick button,
+.sp-quick .sp-quick-card{
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+  text-align:left;gap:12px;padding:12px 14px;
+  background:var(--sp-card);border:1px solid var(--sp-line);
+  border-radius:10px;box-shadow:var(--sp-shadow);
+  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease),filter var(--dur) var(--ease);
+  min-height:0;
+}
+.sp-logo-wrap{
+  color:var(--sp-brand-500) !important;
+  background:rgba(44,110,158,.10) !important;
+}
+.sp-logo,.sp-logo svg{width:26px;height:26px;display:block}
+.sp-quick-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}
+html.cssd-light,
+html.cssd-light body{
+  background:var(--sp-bg)!important;
+  color:var(--sp-text)!important;
+}
+html.cssd-light input,
+html.cssd-light select,
+html.cssd-light textarea,
+.vw input, .vw select, .vw textarea{
+  background:#fff!important;
+  color:var(--sp-text)!important;
+  border-color:var(--sp-line)!important;
+}
+/* === portal.polish.css 内联关键规则（43 条） ===
+html:not(.cssd-light){--cssd-chip-honor-bg:rgba(200,162,75,.08)}
+html.cssd-light #consent-banner{
+  z-index:1100 !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  padding:12px 20px !important;
+  gap:12px !important;
+  border-radius:0 !important;
+  border:0 !important;
+  border-top:1px solid var(--sp-line) !important;
+  background:#FFFFFF !important;
+  box-shadow:0 -8px 28px rgba(10,42,67,.08) !important;
+  backdrop-filter:none !important;
+  align-items:center !important;
+}
+html.cssd-light #consent-banner p{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0 !important;
+  font-size:.78rem !important;
+  line-height:1.55 !important;
+  color:var(--sp-muted) !important;
+  max-height:none !important;
+  overflow:visible !important;
+}
+html.cssd-light #consent-banner a,
+html.cssd-light #consent-banner .consent-more{
+  color:var(--sp-brand-500) !important;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+html.cssd-light .consent-accept,
+.consent-accept{
+  background:var(--sp-brand-900) !important;
+  background-image:none !important;
+  color:#fff !important;
+  border:0 !important;
+  font-weight:700 !important;
+  min-height:36px;
+  padding:8px 20px !important;
+  border-radius:8px !important;
+  box-shadow:0 1px 0 rgba(10,42,67,.12);
+}
+html.cssd-light .consent-reject,
+.consent-reject{
+  background:transparent !important;
+  border:1px solid var(--sp-line) !important;
+  color:var(--sp-muted) !important;
+  min-height:36px;
+  padding:8px 14px !important;
+  border-radius:8px !important;
+}
+#sportsPortal .sp-quick-card{
+  min-height:0;
+  padding:12px 14px;
+}
+html.cssd-light body{
+  font-family:var(--sp-sans) !important;
+  line-height:1.7;
+}
+html.cssd-light body #sportsPortal .sp-banner h1,
+html.cssd-light body #sportsPortal .sp-slogan,
+html.cssd-light body .sp-brand strong,
+html.cssd-light body #sportsPortal .sp-panel h2,
+html.cssd-light body .cssd-h2v,
+html.cssd-light body #vw-projects .proj-title,
+html.cssd-light body #vw-academicnews .an-hero h1,
+html.cssd-light body #vw-academicnews .an-section-head h2,
+html.cssd-light body #vw-academicnews .an-news h3,
+html.cssd-light body #vw-academicnews .an-card h3,
+html.cssd-light body #vw-projects .proj-title-cell,
+html.cssd-light body #vw-scholars .scholar-table td:first-child{
+  font-family:var(--sp-serif) !important;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1.28;
+}
+html.cssd-light body header.sp-header{
+  height:68px;
+  gap:36px;
+  padding:0 max(28px,calc((100vw - var(--sp-max))/2));
+  background:rgba(255,255,255,.96) !important;
+  backdrop-filter:saturate(1.4) blur(16px) !important;
+  -webkit-backdrop-filter:saturate(1.4) blur(16px) !important;
+  border-bottom:1px solid var(--sp-hair) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.85) inset, 0 4px 18px rgba(10,42,67,.06) !important;
+  z-index:1200 !important;
+}
+html.cssd-light body #sportsPortal{padding-top:68px !important;}
+html.cssd-light body .sp-brand{gap:12px;}
+html.cssd-light body .sp-brand strong{
+  font-size:18px;
+  letter-spacing:.12em;
+  font-weight:600;
+}
+html.cssd-light body .sp-brand > span > small{
+  letter-spacing:.18em;
+  font-size:9px;
+  color:#5B6575;
+}
+html.cssd-light body header.sp-header nav.sp-links{
+  align-items:center;
+}
+html.cssd-light body .sp-links button{
+  height:68px;
+  padding:0 2px;
+  font-size:14.5px;
+  font-weight:500;
+  letter-spacing:.08em;
+  color:#1A2332;
+  border-bottom-color:transparent !important;
+  background:transparent !important;
+}
+html.cssd-light body #sportsPortal .sp-banner{
+  min-height:0;
+  margin-bottom:0;
+  background-color:#F5F7FA;
+}
+html.cssd-light body #sportsPortal .sp-banner .sp-wrap{
+  padding-top:72px;
+  padding-bottom:88px;
+}
+html.cssd-light body #sportsPortal .sp-banner h1{
+  font-size:clamp(36px,4.4vw,56px) !important;
+  font-weight:600 !important;
+  letter-spacing:.08em !important;
+  line-height:1.2 !important;
+  color:#0A2A43 !important;
+}
+html.cssd-light body #sportsPortal .sp-slogan{
+  margin:18px 0 28px;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:.32em;
+  color:#5B6575;
+}
+html.cssd-light body #sportsPortal .sp-search{
+  height:56px;
+  width:min(760px,92%);
+  border-radius:14px;
+  border:1px solid var(--sp-hair);
+  box-shadow:0 10px 30px rgba(10,42,67,.06);
+  background:#FFFFFF;
+}
+html.cssd-light body #sportsPortal .sp-search input{font-size:15px;}
+html.cssd-light body #sportsPortal .sp-search .sp-btn--primary{
+  height:46px;
+  padding:0 22px;
+  border-radius:10px;
+  letter-spacing:.06em;
+  flex:0 0 auto;
+  background:#2E9A89 !important;
+  color:#FFFFFF !important;
+  font-weight:700 !important;
+  font-size:15px !important;
+}
+html.cssd-light body #sportsPortal .sp-hot{margin-top:16px;gap:8px;}
+html.cssd-light body #sportsPortal .sp-hot button{
+  background:#FFFFFF;
+  border:1px solid var(--sp-hair);
+  color:#1A2332;
+  padding:6px 12px;
+  font-size:12.5px;
+}
+html.cssd-light body #sportsPortal .sp-metrics{
+  position:relative;
+  z-index:2;
+  margin-top:-48px;
+  margin-bottom:8px;
+  padding:22px 8px 18px;
+  background:#FFFFFF;
+  border:1px solid var(--sp-hair);
+  border-radius:16px;
+  box-shadow:var(--sp-shadow-soft);
+}
+html.cssd-light body #sportsPortal .sp-metrics button{
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+  border-right:1px solid rgba(10,42,67,.08);
+  padding:6px 4px;
+}
+html.cssd-light body #sportsPortal .sp-metrics button:last-child{
+  border-right:0 !important;
+}
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric{
+  font-family:var(--sp-serif) !important;
+  font-weight:600 !important;
+  font-size:32px !important;
+  line-height:1 !important;
+  letter-spacing:.02em !important;
+  color:#0A2A43 !important;
+  font-variant-numeric:tabular-nums;
+}
+html.cssd-light body #sportsPortal .sp-quick{
+  margin:36px 0 28px;
+  gap:14px;
+}
+html.cssd-light body #sportsPortal .sp-quick-card,
+html.cssd-light body #sportsPortal .sp-panel,
+html.cssd-light body #vw-projects .proj-panel,
+html.cssd-light body #vw-academicnews .an-card,
+html.cssd-light body #vw-academicnews .an-side-block{
+  background:#FFFFFF !important;
+  border:1px solid var(--sp-hair) !important;
+  border-radius:14px !important;
+  box-shadow:0 1px 2px rgba(10,42,67,.035) !important;
+}
+html.cssd-light body #sportsPortal .sp-quick-card{
+  padding:20px 20px !important;
+  border-radius:16px !important;
+}
+html.cssd-light body header.sp-header,
+html.cssd-light body .sp-header{
+  background:rgba(255,255,255,.96) !important;
+  background-image:none !important;
+  z-index:1200 !important;
+}
+html.cssd-light body #sportsPortal,
+html.cssd-light body #vw-home,
+html.cssd-light body .vw{
+  /* 主内容避开固定顶栏；#sportsPortal 已有 padding-top，.vw 补齐 */
+}
+html.cssd-light body .vw.on{scroll-margin-top:68px;}
+html.cssd-light body #sportsPortal#sportsPortal .sp-metrics{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  background:var(--cssd-card-bg) !important;
+  border:1px solid rgba(10,42,67,.06) !important;
+  border-radius:var(--cssd-card-radius) !important;
+  box-shadow:var(--cssd-card-shadow) !important;
+  padding:26px 8px 22px !important;
+  overflow:visible;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:0;
+  margin:0 !important;
+  padding:8px 10px !important;
+  border:0 !important;
+  border-right:1px solid rgba(10,42,67,.08) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  text-align:center;
+  transform:none !important;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-metrics .sp-metric{
+  display:block;
+  max-width:100%;
+  margin:0;
+  background:none !important;
+  background-image:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:var(--cssd-ink) !important;
+  color:var(--cssd-ink) !important;
+  font-family:var(--sp-serif, "Noto Serif SC", "Songti SC", serif) !important;
+  font-weight:700 !important;
+  font-size:clamp(26px, 2.2vw, 36px) !important;
+  line-height:1.15 !important;
+  letter-spacing:0 !important;
+  font-variant-numeric:tabular-nums;
+  white-space:normal !important;
+  overflow-wrap:anywhere;
+  text-transform:none !important;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-quick{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px !important;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-quick-card{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  padding:16px 16px !important;
+  text-align:left;
+  background:var(--cssd-card-bg) !important;
+  border:1px solid rgba(10,42,67,.06) !important;
+  border-radius:var(--cssd-card-radius) !important;
+  box-shadow:var(--cssd-card-shadow) !important;
+  transform:none !important;
+  overflow:visible !important;
+  filter:none !important;
+  transition:box-shadow .22s ease !important;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-quick .sp-logo-wrap{
+  width:44px !important;
+  height:44px !important;
+  margin:0 !important;
+  border-radius:50% !important;
+  flex:0 0 44px;
+  display:grid;
+  place-items:center;
+  background:var(--cssd-icon-tint) !important;
+  background-image:none !important;
+  color:#2C6E9E !important;
+  box-shadow:none !important;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-quick .sp-logo,
+html.cssd-light body #sportsPortal#sportsPortal .sp-quick .sp-logo svg{
+  width:24px !important;
+  height:24px !important;
+}
+html.cssd-light body #sportsPortal#sportsPortal .sp-quick-text{
+  min-width:0;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  text-align:left;
+}
+/* === portal.premium.dff1431e.css 内联关键规则（14 条） ===
+html body,
+html.cssd-light body{
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(42,107,154,.06) 0%, transparent 55%),
+    radial-gradient(900px 420px at 8% 100%, rgba(31,138,122,.05) 0%, transparent 50%),
+    var(--sp-bg) !important;
+  color:var(--sp-text) !important;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+html.cssd-light body #sportsPortal .sp-metrics,
+#sportsPortal .sp-metrics{
+  position:relative;
+  z-index:2;
+  margin-top:-56px !important;
+  margin-bottom:10px !important;
+  padding:28px 12px 22px !important;
+  background:rgba(255,255,255,.96) !important;
+  border:1px solid var(--sp-line) !important;
+  border-radius:20px !important;
+  box-shadow:var(--sp-shadow-lg) !important;
+  overflow:hidden;
+}
+html.cssd-light body #sportsPortal .sp-metrics .sp-metric,
+#sportsPortal .sp-metrics .sp-metric{
+  font-family:var(--sp-serif) !important;
+  font-weight:700 !important;
+  font-size:34px !important;
+  line-height:1.05 !important;
+  letter-spacing:.02em !important;
+  color:var(--sp-brand-900) !important;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,var(--sp-brand-900) 30%,var(--sp-brand-700) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+html.cssd-light body #sportsPortal .sp-metrics button,
+#sportsPortal .sp-metrics button{
+  border-right:1px solid var(--sp-line-soft) !important;
+  padding:8px 6px !important;
+  gap:10px !important;
+  transition:background .2s var(--ease) !important;
+}
+html.cssd-light body #sportsPortal .sp-quick-card,
+html.cssd-light body #sportsPortal .sp-quick button.sp-quick-card,
+#sportsPortal .sp-quick .sp-quick-card{
+  background:var(--sp-card) !important;
+  border:1px solid var(--sp-line) !important;
+  border-radius:16px !important;
+  padding:18px 18px !important;
+  box-shadow:var(--sp-shadow-sm) !important;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),
+              box-shadow .28s cubic-bezier(.22,1,.36,1),
+              border-color .28s ease !important;
+  position:relative;
+  overflow:hidden;
+}
+#sportsPortal .sp-logo-wrap,
+.sp-logo-wrap{
+  width:46px !important;
+  height:46px !important;
+  border-radius:12px !important;
+  background:linear-gradient(145deg,rgba(31,138,122,.12),rgba(42,107,154,.10)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(8,28,46,.05) !important;
+}
+html.cssd-light body #sportsPortal .sp-panel,
+html.cssd-light body #sportsPortal .sp-quick-card,
+html.cssd-light body #vw-projects .proj-panel,
+html.cssd-light body #vw-academicnews .an-card,
+html.cssd-light body #vw-academicnews .an-side-block{
+  background:var(--sp-card) !important;
+  border:1px solid var(--sp-line) !important;
+  border-radius:18px !important;
+  box-shadow:var(--sp-shadow-sm) !important;
+}
+.sp-banner .sp-search,
+#sportsPortal .sp-search{
+  max-width:720px;
+  margin:0 auto 18px;
+  background:rgba(255,255,255,.78) !important;
+  backdrop-filter:blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%) !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+  border-radius:14px !important;
+  box-shadow:0 8px 32px rgba(8,28,46,.10), 0 1px 0 rgba(255,255,255,.8) inset !important;
+  padding:6px 6px 6px 18px !important;
+}
+.sp-banner .sp-search input,
+#sportsPortal .sp-search input{
+  font-size:14.5px !important;
+  letter-spacing:.02em;
+}
+.sp-banner .sp-search button,
+#sportsPortal .sp-search button.sp-btn--primary{
+  border-radius:10px !important;
+  padding:10px 22px !important;
+  font-size:13.5px !important;
+  letter-spacing:.08em !important;
+}
+#sportsPortal .sp-metrics button{
+  position:relative;
+  border-radius:12px;
+  margin:0 4px;
+  padding:10px 6px !important;
+}
+#sportsPortal .sp-metrics .sp-metric{
+  font-size:36px !important;
+}
+#sportsPortal .sp-logo-wrap{
+  width:50px !important;
+  height:50px !important;
+  border-radius:14px !important;
+  background:linear-gradient(145deg,rgba(31,138,122,.16),rgba(42,107,154,.12)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px rgba(8,28,46,.06) !important;
+}
+html.cssd-light body .sp-btn--primary,
+html.cssd-light body .sp-register,
+html.cssd-light body .jnl-visit-btn,
+html.cssd-light body .proj-link{
+  letter-spacing:.06em !important;
+}
+/* === home-thinktanks.2e60de61.css 内联关键规则（1 条） ===
+body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp-font,system-ui,"PingFang SC","Microsoft YaHei",sans-serif)}
+/* === academic-feed.c8ee4c61.css 内联关键规则（0 条） ===
+</style>
+<link rel="stylesheet" href="portal.8c6fc1d2.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="portal.8c6fc1d2.css"></noscript>
+
+<link rel="stylesheet" href="portal.polish.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="portal.polish.css"></noscript>
+<link rel="stylesheet" href="portal.premium.dff1431e.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="portal.premium.dff1431e.css"></noscript>
+<link rel="stylesheet" href="home-thinktanks.2e60de61.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="home-thinktanks.2e60de61.css"></noscript>
 
 
 <link rel="preload" as="script" href="sports-univ-catalog.0b975a96.js">
@@ -885,7 +1597,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 <script src="assets/js/theme.1e4f6aed.js"></script>
 
 <script id="cssd-theme-lock-light" src="assets/js/theme-lock-light.9aafa663.js"></script>
-<link rel="stylesheet" href="academic-feed.c8ee4c61.css">
+<link rel="stylesheet" href="academic-feed.c8ee4c61.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="academic-feed.c8ee4c61.css"></noscript>
 
 
 <link rel="stylesheet" href="assets/polish/design-polish.css"><link rel="stylesheet" href="assets/css/a11y-tap-targets.css">

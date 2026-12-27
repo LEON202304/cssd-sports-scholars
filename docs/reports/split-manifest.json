@@ -2,8 +2,8 @@
   "generated_at": "2026-12-25T00:15:16.963Z",
   "css": {
     "total_inline_before": 552926,
-    "critical_bytes": 36471,
-    "critical_rules": 180,
+    "critical_bytes": 59738,
+    "critical_rules": 367,
     "segments": [
       {
         "name": "seg-foucguard-01.d13bcef2.css",
@@ -262,5 +262,12 @@
       }
     ]
   },
-  "html_bytes_after": 206827
+  "html_bytes_after": 198632,
+  "p2": {
+    "note": "P2：5 个 portal/路由样式外链改为 media=print 异步加载 + noscript 兜底；首屏关键规则追加进 #cssd-critical。基于改名批次 5745d1f 重放；未跑 --build，segments 名称/尺寸未变；critical_bytes/rule 数按磁盘内联 <style> 实测对齐（braced blocks 口径）。",
+    "inline_bytes": 59738,
+    "blocking_external_bytes": 0,
+    "addition_bytes": 23266,
+    "p2_added_rules": 99
+  }
 }
