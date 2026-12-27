@@ -59,12 +59,19 @@ const HASHED = [
   { pattern: /^papers\.([0-9a-f]{8})\.css$/, kind: 'papers.css' },
   // assets/polish/ 目录内所有带哈希的样式层与脚本（nav-hero-3.<hash>.css、design-polish.<hash>.css 等）
   { dir: 'assets/polish', pattern: /^([a-z][a-z0-9-]*)\.([0-9a-f]{8})\.(css|js)$/, kind: 'polish.*' },
+  // 编辑部主题层（assets/theme/editorial.<hash>.css|js）
+  { dir: 'assets/theme', pattern: /^([a-z][a-z0-9-]*)\.([0-9a-f]{8})\.(css|js)$/, kind: 'theme.*' },
+  // 智库页（此前文件名哈希与内容不符：e3f8e29a ≠ 实际内容）
+  { pattern: /^home-thinktanks\.([0-9a-f]{8})\.js$/, kind: 'home-thinktanks.js' },
+  { pattern: /^home-thinktanks\.([0-9a-f]{8})\.css$/, kind: 'home-thinktanks.css' },
 ];
 
 /** 尚未带哈希、但可能按长缓存下发的固定名 → 首次纳入哈希 */
 const PROMOTE = [
   { file: 'portal.premium.css', to: (h) => `portal.premium.${h}.css` },
   { file: 'papers.css', to: (h) => `papers.${h}.css` },
+  { dir: 'assets/theme', file: 'editorial.css', to: (h) => `editorial.${h}.css` },
+  { dir: 'assets/theme', file: 'editorial.js', to: (h) => `editorial.${h}.js` },
 ];
 
 const HTML_FILES = fs
@@ -110,21 +117,21 @@ function main() {
     }
   }
 
-  const rootFiles = listFiles('');
-  for (const { file, to } of PROMOTE) {
-    if (!fs.existsSync(path.join(ROOT, file))) continue;
-    // 已有 hashed 版则跳过 promote
+  for (const { dir = '', file, to } of PROMOTE) {
+    const abs = path.join(ROOT, dir, file);
+    if (!fs.existsSync(abs)) continue;
+    // 同目录已有 hashed 版则跳过 promote
     const base = file.replace(/\.[^.]+$/, '');
-    const hasHashed = rootFiles.some(
+    const hasHashed = listFiles(dir).some(
       (n) => n.startsWith(base + '.') && /\.[0-9a-f]{8}\.(css|js)$/.test(n)
     );
     if (hasHashed) continue;
-    const hash = sha8(fs.readFileSync(path.join(ROOT, file)));
+    const hash = sha8(fs.readFileSync(abs));
     renames.push({
-      from: path.join(ROOT, file),
-      to: path.join(ROOT, to(hash)),
-      relFrom: file,
-      relTo: to(hash),
+      from: abs,
+      to: path.join(ROOT, dir, to(hash)),
+      relFrom: posixJoin(dir, file),
+      relTo: posixJoin(dir, to(hash)),
       kind: file,
     });
   }

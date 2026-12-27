@@ -1,0 +1,641 @@
+/* ==========================================================================
+   editorial.css — 编辑部风格主题层（可开关：<html class="theme-editorial">）
+   --------------------------------------------------------------------------
+   · 只在 html.theme-editorial 生效；去掉该 class 即回到原视觉，无需 revert 提交。
+   · 只做视觉层：颜色 / 字体 / 边框 / 间距；不改任何数据加载、路由、筛选、弹窗逻辑。
+   · 全部 token 复用站点既有 --sp-* 命名，不新增第二套体系：
+       --sp-navy*（新增，同族）为深藏青底面；--sp-gold* 为金色强调；
+       --sp-paper*（新增，同族）为纸白分区；正文沿用 --sp-title/--sp-text/--sp-muted。
+   · 金色只用于 1px 细线与装饰；可读文字用 --sp-gold-ink(#7A5D12) 以保证对比度。
+   ========================================================================== */
+
+html.theme-editorial{
+  /* 深藏青 */
+  --sp-navy:#0F2436;
+  --sp-navy-2:#0B1A28;
+  --sp-navy-3:#132B3E;
+  /* 纸白 */
+  --sp-paper:#FAF8F3;
+  --sp-paper-2:#F2EEE5;
+  --sp-paper-3:#FFFDF8;
+  /* 墨色 */
+  --sp-ink:#16212C;
+  --sp-ink-2:#22303D;
+  /* 金色 */
+  --sp-gold:#C9A227;
+  --sp-gold-ink:#7A5D12;
+  --sp-gold-soft:rgba(201,162,39,.16);
+  --sp-gold-line:rgba(201,162,39,.38);
+  /* 线与底：覆盖既有语义 token，令既有组件自动跟随 */
+  --sp-brand-900:#0F2436;
+  --sp-brand-800:#132B3E;
+  --sp-brand-700:#1B3B52;
+  --sp-bg:#FAF8F3;
+  --sp-bg-deep:#F2EEE5;
+  --sp-card:#FFFDF8;
+  --sp-title:#16212C;
+  --sp-text:#22303D;
+  --sp-muted:#5B6673;
+  --sp-muted2:#606B73;
+  --sp-line:#DCE1E6;
+  --sp-line-soft:rgba(22,33,44,.08);
+  --sp-radius-md:4px;
+  --sp-radius-lg:4px;
+  /* 发丝线：paper 面用中性灰，深底用金色低透明 */
+  --sp-rule:#D9DEE4;
+  --sp-rule-2:#E6E9ED;
+  --ed-fcw:300px;
+}
+
+/* ---------- 0. 底 ---------- */
+html.theme-editorial body{background:var(--sp-paper) !important;color:var(--sp-text) !important;}
+html.theme-editorial ::selection{background:rgba(201,162,39,.28);color:var(--sp-ink);}
+
+/* ---------- 1. 顶栏 ---------- */
+html.theme-editorial body header.sp-header{
+  background:var(--sp-navy) !important;
+  border-bottom:1px solid var(--sp-gold-line) !important;
+  box-shadow:none !important;
+}
+html.theme-editorial body header.sp-header .sp-brand strong,
+html.theme-editorial body header.sp-header .sp-brand > span > small{color:#FBF7EC !important;}
+html.theme-editorial body header.sp-header .sp-brand > span > small{color:rgba(233,240,244,.62) !important;letter-spacing:.28em;}
+html.theme-editorial body header.sp-header nav.sp-links > button,
+html.theme-editorial body header.sp-header nav.sp-links > a{
+  color:#DCE5EC !important;letter-spacing:.02em;
+}
+html.theme-editorial body header.sp-header nav.sp-links > button:hover,
+html.theme-editorial body header.sp-header nav.sp-links > a:hover{color:#F4E6BE !important;}
+html.theme-editorial body header.sp-header nav.sp-links > button.is-active,
+html.theme-editorial body header.sp-header nav.sp-links > button[aria-current],
+html.theme-editorial body header.sp-header nav.sp-links > a[aria-current]{
+  color:#F8F5EC !important;
+}
+html.theme-editorial body header.sp-header nav.sp-links > button.is-active::after{
+  background:var(--sp-gold) !important;height:1.5px !important;
+}
+html.theme-editorial body header.sp-header .sp-tools > button,
+html.theme-editorial body header.sp-header .sp-tools > a{
+  border-color:var(--sp-gold-line) !important;color:#F0E4C2 !important;background:transparent !important;
+}
+html.theme-editorial body header.sp-header .sp-tools > button:hover{background:rgba(201,162,39,.12) !important;}
+/* 全部导航面板 / 手机抽屉 */
+html.theme-editorial body .sp-mega,
+html.theme-editorial body .sp-drawer,
+html.theme-editorial body .sp-navpanel{
+  background:var(--sp-paper-3) !important;color:var(--sp-ink) !important;
+  border:1px solid var(--sp-rule-2) !important;box-shadow:0 24px 60px rgba(9,24,37,.28) !important;
+}
+html.theme-editorial body .sp-mega a,
+html.theme-editorial body .sp-drawer a{color:var(--sp-ink) !important;border-bottom:1px solid var(--sp-line) !important;}
+html.theme-editorial body .sp-mega a:hover,
+html.theme-editorial body .sp-drawer a:hover{color:var(--sp-gold-ink) !important;background:#FFF8E6 !important;}
+
+/* ---------- 2. 首屏 ---------- */
+html.theme-editorial body #sportsPortal .sp-banner{
+  background-color:var(--sp-navy) !important;
+  background-image:none !important;
+  border-bottom:0 !important;
+}
+html.theme-editorial body #sportsPortal .sp-banner::before{
+  background:
+    radial-gradient(closest-side at 100% 0%,rgba(201,162,39,.13),transparent 72%),
+    radial-gradient(closest-side at 92% 10%,rgba(201,162,39,.08),transparent 66%),
+    linear-gradient(168deg,#132B3E 0%,#0F2436 52%,#0B1A28 100%) !important;
+}
+html.theme-editorial body #sportsPortal .sp-banner h1{
+  font-family:var(--sp-serif) !important;
+  font-weight:600 !important;
+  font-size:clamp(34px,3.4vw,52px) !important;
+  line-height:1.15 !important;
+  letter-spacing:.1em !important;
+  color:#FBF7EC !important;
+  text-wrap:balance;
+}
+html.theme-editorial body #sportsPortal .sp-banner .sp-slogan{
+  font-family:var(--sp-serif) !important;
+  color:rgba(226,235,241,.72) !important;
+  letter-spacing:.3em !important;
+}
+html.theme-editorial body #sportsPortal .sp-search{
+  background:#FCFAF4 !important;
+  border:1px solid var(--sp-gold-line) !important;
+  border-radius:0 !important;
+  box-shadow:0 12px 34px rgba(6,18,29,.34) !important;
+}
+html.theme-editorial body #sportsPortal .sp-search > span{
+  color:var(--sp-ink-2) !important;border-right:1px solid var(--sp-rule-2) !important;letter-spacing:.08em;
+}
+html.theme-editorial body #sportsPortal .sp-search input{color:var(--sp-ink) !important;}
+html.theme-editorial body #sportsPortal .sp-search input::placeholder{color:#8A929B !important;}
+html.theme-editorial body #sportsPortal .sp-search button,
+html.theme-editorial body #sportsPortal .sp-search .sp-btn--primary{
+  background:var(--sp-gold-soft) !important;
+  color:#3A2E10 !important;
+  border-left:1px solid var(--sp-gold-line) !important;
+  border-radius:0 !important;
+  font-weight:600 !important;letter-spacing:.16em;
+}
+html.theme-editorial body #sportsPortal .sp-search button:hover{background:rgba(201,162,39,.34) !important;}
+html.theme-editorial body #sportsPortal .sp-hot{color:rgba(226,235,241,.75) !important;}
+html.theme-editorial body #sportsPortal .sp-hot button{
+  background:transparent !important;border:1px solid rgba(201,162,39,.28) !important;
+  color:#E4EBF1 !important;border-radius:0 !important;
+}
+html.theme-editorial body #sportsPortal .sp-hot button:hover{border-color:var(--sp-gold-line) !important;color:#F6E9C4 !important;}
+
+/* ---------- 3. KPI 数据页 ---------- */
+html.theme-editorial body #sportsPortal .sp-metrics{
+  background:var(--sp-paper-3) !important;
+  border:1px solid var(--sp-rule) !important;
+  border-top:2px solid rgba(201,162,39,.55) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  color:var(--sp-text) !important;
+}
+html.theme-editorial body #sportsPortal .sp-metrics button{border-right:1px solid var(--sp-rule) !important;}
+html.theme-editorial body #sportsPortal .sp-metrics .sp-metric{
+  font-family:var(--sp-serif) !important;
+  font-weight:600 !important;
+  color:var(--sp-ink) !important;
+  letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+html.theme-editorial body #sportsPortal .sp-metrics .sp-metric-label{
+  color:var(--sp-muted) !important;letter-spacing:.06em;
+}
+html.theme-editorial body #sportsPortal .sp-metrics .sp-icon{color:var(--sp-gold-ink) !important;}
+html.theme-editorial body #sportsPortal .sp-metrics-scope{color:var(--sp-muted) !important;}
+
+/* ---------- 4. 快捷入口 ---------- */
+html.theme-editorial body .pv-group{
+  background:var(--sp-paper-3) !important;
+  border:1px solid var(--sp-rule) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+html.theme-editorial body .pv-group h3{font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;letter-spacing:.06em;}
+html.theme-editorial body .pv-group .sp-quick-card{border-bottom:1px solid var(--sp-line) !important;}
+html.theme-editorial body .pv-group .sp-quick-card:hover{background:#FFF8E6 !important;}
+html.theme-editorial body .pv-group .sp-quick b{color:var(--sp-ink) !important;}
+
+/* ---------- 5. 区块头（公众号/立项/学界/会议通用） ---------- */
+html.theme-editorial body .cssd-sec-head h2{
+  font-family:var(--sp-serif) !important;
+  font-size:26px !important;
+  letter-spacing:.08em !important;
+  color:var(--sp-ink) !important;
+  position:relative;
+}
+html.theme-editorial body .cssd-sec-head h2::after{
+  content:"";display:block;width:46px;height:2px;background:var(--sp-gold);
+  margin-top:10px;
+}
+html.theme-editorial body .cssd-sec-head .en{color:var(--sp-muted2) !important;letter-spacing:.2em;}
+html.theme-editorial body .cssd-sec-head .ico{background:rgba(201,162,39,.12) !important;color:var(--sp-gold-ink) !important;border-radius:0 !important;}
+html.theme-editorial body .cssd-sec-head .more{color:var(--sp-muted) !important;}
+html.theme-editorial body .cssd-sec-head .more:hover{color:var(--sp-gold-ink) !important;}
+
+/* ---------- 6. 立项（科研项目动态） ---------- */
+html.theme-editorial #vw-home #cssd-home-projects-showcase{background:var(--sp-paper-2) !important;}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .c-card{
+  background:var(--sp-paper-3) !important;
+  border:1px solid var(--sp-rule) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-num-row,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-num-row *{
+  font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;font-variant-numeric:tabular-nums;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-scope-note{color:var(--sp-muted) !important;}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn{
+  background:transparent !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  color:var(--sp-muted) !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn.nssfc-active,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn.active{
+  background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;color:#F8F5EC !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-tabrow .hm-ncat{
+  background:transparent !important;border:0 !important;border-bottom:2px solid transparent !important;
+  border-radius:0 !important;color:var(--sp-muted) !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-tabrow .hm-ncat.active{
+  color:var(--sp-ink) !important;border-bottom-color:var(--sp-gold) !important;background:transparent !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .c-it{border-bottom:1px solid var(--sp-line) !important;}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .c-tit{
+  font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;letter-spacing:.01em;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .c-bdg,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-u-pill,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-t-pill,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-unit-chip{
+  background:transparent !important;border:1px solid var(--sp-gold-line) !important;color:var(--sp-gold-ink) !important;border-radius:0 !important;
+}
+html.theme-editorial #vw-home #cssd-home-projects-showcase .hm-scope,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .b-my,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .b-mp,
+html.theme-editorial #vw-home #cssd-home-projects-showcase .b-key{color:var(--sp-muted) !important;}
+
+/* ---------- 7. 学界（学术动态） ---------- */
+html.theme-editorial #vw-home #homeNews{background:var(--sp-paper) !important;}
+html.theme-editorial #vw-home #homeNews .af-item{
+  background:transparent !important;border:0 !important;border-bottom:1px solid var(--sp-line) !important;
+  border-radius:0 !important;box-shadow:none !important;padding:18px 0 !important;
+}
+html.theme-editorial #vw-home #homeNews .af-cover{display:none !important;}
+html.theme-editorial #vw-home #homeNews .af-item h3,
+html.theme-editorial #vw-home #homeNews .af-item h4,
+html.theme-editorial #vw-home #homeNews .af-item .af-tit{
+  font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;font-size:16.5px !important;line-height:1.6 !important;
+}
+html.theme-editorial #vw-home #homeNews .af-meta{color:var(--sp-muted) !important;font-size:12.5px !important;}
+html.theme-editorial #vw-home #homeNews .af-summary,
+html.theme-editorial #vw-home #homeNews .af-translation{color:var(--sp-muted) !important;font-size:13.5px !important;}
+/* 学界分类：改成「文字 + 底部金线」，不做胶囊/描边盒 */
+html.theme-editorial #vw-home #homeNews .af-tabs button,
+html.theme-editorial #vw-home #homeNews .af-bar button{
+  background:transparent !important;border:0 !important;border-radius:0 !important;
+  border-bottom:2px solid transparent !important;
+  padding:0 2px 8px !important;color:var(--sp-muted) !important;
+  font-size:13.5px !important;font-weight:600 !important;letter-spacing:.02em;
+}
+html.theme-editorial #vw-home #homeNews .af-tabs button:hover,
+html.theme-editorial #vw-home #homeNews .af-bar button:hover{color:var(--sp-ink) !important;}
+html.theme-editorial #vw-home #homeNews .af-tabs button.active,
+html.theme-editorial #vw-home #homeNews .af-tabs button[aria-pressed="true"],
+html.theme-editorial #vw-home #homeNews .af-bar button.active,
+html.theme-editorial #vw-home #homeNews .af-bar button[aria-pressed="true"]{
+  background:transparent !important;color:var(--sp-ink) !important;
+  border-bottom:2px solid var(--sp-gold) !important;
+}
+
+/* ---------- 8. 人物志（公众号精选） ---------- */
+html.theme-editorial #vw-home #wechat-section{background:var(--sp-paper) !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 360px !important;
+  gap:26px 34px !important;
+  align-items:start !important;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead{
+  grid-column:1 !important;grid-row:1 / span 2 !important;
+  display:grid !important;grid-template-columns:minmax(0,1fr) var(--ed-fcw) !important;
+  background:var(--sp-navy) !important;color:#fff !important;
+  border-radius:0 !important;box-shadow:none !important;overflow:hidden;text-decoration:none !important;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-media{
+  order:2;position:relative;align-self:start;
+  width:100% !important;aspect-ratio:4/5 !important;height:auto !important;
+  flex:0 0 auto !important;max-height:none !important;padding:0 !important;
+  background:var(--sp-navy-2) !important;overflow:hidden;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-media picture{display:block;width:100%;height:100%;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-media img{
+  width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 22% !important;
+  display:block;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(15,36,54,.55),rgba(15,36,54,0) 14%);
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-body{order:1;padding:32px 34px !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-body h3{
+  font-family:var(--sp-serif) !important;font-size:32px !important;line-height:1.4 !important;
+  color:#FBF7EC !important;letter-spacing:.02em;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-body p{color:#D8E0E7 !important;font-size:14.5px !important;line-height:1.75 !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead .wx-meta{color:rgba(226,235,241,.7) !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-hot{
+  background:transparent !important;border:1px solid var(--sp-gold-line) !important;
+  color:#F1E4BC !important;border-radius:0 !important;letter-spacing:.18em;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-tag{
+  background:transparent !important;border:1px solid rgba(201,162,39,.45) !important;
+  color:#F1E4BC !important;
+}
+
+/* 侧列：纯文字行（标题 + 日期 + 发丝线），不塞缩略图 */
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-duo,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-grid{
+  display:flex !important;flex-direction:column !important;gap:0 !important;
+  border-top:1px solid var(--sp-rule) !important;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-duo{grid-column:2 !important;grid-row:1 !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-grid{grid-column:2 !important;grid-row:2 !important;border-top:0 !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid{
+  display:block !important;background:transparent !important;border:0 !important;
+  border-bottom:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  box-shadow:none !important;padding:18px 0 !important;min-height:0 !important;
+  text-decoration:none !important;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item-thumb,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid-media{display:none !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item-body,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid-body{padding:0 !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item-body h4,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid-body h4,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item-body h3,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid-body h3{
+  font-family:var(--sp-serif) !important;font-size:16.5px !important;line-height:1.5 !important;color:var(--sp-ink) !important;
+}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item:hover h4,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid:hover h4{color:var(--sp-gold-ink) !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item .wx-meta,
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid .wx-meta{color:var(--sp-muted2) !important;font-size:12.5px !important;}
+/* 侧列只保留三条：duo 2 条 + grid 首条 */
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-grid .wx-item:nth-child(n+2){display:none !important;}
+/* 关注公众号条 */
+html.theme-editorial #vw-home #wechat-section .wx-follow{
+  background:var(--sp-paper-2) !important;border:1px solid var(--sp-rule-2) !important;border-radius:0 !important;
+}
+html.theme-editorial #vw-home #wechat-section .wx-follow-body h4{font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;}
+html.theme-editorial #vw-home #wechat-section .wx-copy{
+  background:transparent !important;border:1px solid var(--sp-gold-line) !important;color:var(--sp-gold-ink) !important;border-radius:0 !important;
+}
+
+/* ---------- 9. 会议日历 ---------- */
+/* 注意：基础层用 -webkit-text-fill-color !important 定死了文字色，
+   主题层必须同步覆盖，否则深底上会出现「同色文字看不见」。 */
+html.theme-editorial #vw-home #confcal{background:transparent !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-eye{
+  color:var(--sp-gold-ink) !important;-webkit-text-fill-color:#7A5D12 !important;letter-spacing:.3em;
+}
+html.theme-editorial #vw-home #confcal #confcalTitle{
+  font-family:var(--sp-serif) !important;font-size:26px !important;font-weight:600 !important;
+  color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;
+  border-bottom:2px solid var(--sp-gold);display:inline-block;padding-bottom:6px;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-bar{
+  background:var(--sp-paper-3) !important;border:1px solid var(--sp-rule) !important;
+  border-radius:0 !important;box-shadow:none !important;padding:24px 26px !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-hero{
+  background:var(--sp-navy) !important;color:#F8F5EC !important;
+  border-top:0 !important;border-radius:0 !important;box-shadow:none !important;
+  padding:20px 24px !important;min-height:0;gap:14px 18px !important;
+  display:flex !important;flex-wrap:wrap !important;align-items:flex-end !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-hero-main{min-width:0;flex:1 1 320px;}
+html.theme-editorial #vw-home #confcal .cssd-cal-badge{
+  background:transparent !important;color:#E9C86A !important;-webkit-text-fill-color:#E9C86A !important;
+  border:0 !important;margin:0 0 6px !important;letter-spacing:.14em !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-hero-title{
+  font-family:var(--sp-serif) !important;font-size:21px !important;line-height:1.5 !important;font-weight:600 !important;
+  color:#FBF7EC !important;-webkit-text-fill-color:#FBF7EC !important;margin:0 0 6px !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-host{
+  color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;font-size:12.5px !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-navbtn{
+  background:transparent !important;border:1px solid rgba(201,162,39,.45) !important;border-radius:0 !important;
+  color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;min-height:34px;padding:6px 12px !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-navbtn:hover{background:rgba(201,162,39,.14) !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-tab{
+  background:transparent !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;padding:8px 12px !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-tab:hover{background:var(--sp-paper-2) !important;border-color:var(--sp-gold-line) !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-tab.active,
+html.theme-editorial #vw-home #confcal .cssd-cal-tab[aria-selected="true"]{
+  background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;
+  color:#F8F5EC !important;-webkit-text-fill-color:#F8F5EC !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-all{
+  color:var(--sp-gold-ink) !important;-webkit-text-fill-color:#7A5D12 !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-meta{margin:14px 0 20px !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-meta-item{
+  color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-count{background:var(--sp-paper-2) !important;border-radius:0 !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-count-kicker{
+  background:var(--sp-navy) !important;color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-count-kicker span{display:none !important;}
+html.theme-editorial #vw-home #confcal .cal-digit,
+html.theme-editorial #vw-home #confcal .cssd-cal-digits{
+  font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;
+}
+html.theme-editorial #vw-home #confcal .cal-unit{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-nodes{background:transparent !important;}
+html.theme-editorial #vw-home #confcal .cal-node{border-left:1px solid rgba(201,162,39,.45) !important;border-radius:0 !important;}
+html.theme-editorial #vw-home #confcal .cal-node::before{
+  background:var(--sp-gold) !important;border-color:#FAF8F3 !important;box-shadow:0 0 0 1px var(--sp-gold) !important;
+}
+html.theme-editorial #vw-home #confcal .cal-node .t{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial #vw-home #confcal .cssd-cal-node-date{
+  color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;font-family:var(--sp-serif) !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-act{
+  background:transparent !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  color:#22303D !important;-webkit-text-fill-color:#22303D !important;
+}
+html.theme-editorial #vw-home #confcal .cssd-cal-act b{font-weight:600;}
+html.theme-editorial #vw-home #confcal #cal-act-cfp{background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;}
+html.theme-editorial #vw-home #confcal #cal-act-cfp b{color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;}
+html.theme-editorial #vw-home #confcal button:focus-visible{outline:2.5px solid var(--sp-gold) !important;outline-offset:2px !important;}
+
+/* ---------- 10. 页脚 ---------- */
+html.theme-editorial body footer.ft{
+  background:var(--sp-navy) !important;color:#D8E0E7 !important;
+  border-top:1px solid var(--sp-gold-line) !important;
+}
+html.theme-editorial body footer.ft .ftn{font-family:var(--sp-serif) !important;color:#FBF7EC !important;letter-spacing:.08em;}
+html.theme-editorial body footer.ft a{color:#E4EBF1 !important;}
+html.theme-editorial body footer.ft a:hover{color:#F4E6BE !important;}
+html.theme-editorial body footer.ft .bs2,
+html.theme-editorial body footer.ft button{
+  background:transparent !important;border:1px solid var(--sp-gold-line) !important;color:#F0E4C2 !important;border-radius:0 !important;
+}
+
+/* ---------- 11. 焦点可见（沿用第三批 2.5px 规范，改金色） ---------- */
+html.theme-editorial body :focus-visible{
+  outline:2.5px solid var(--sp-gold) !important;outline-offset:2px !important;
+}
+html.theme-editorial body header.sp-header :focus-visible,
+html.theme-editorial body #sportsPortal :focus-visible{
+  outline-color:#F1E4BC !important;
+}
+
+/* ---------- 12. 窄屏 ---------- */
+@media (max-width:1024px){
+  html.theme-editorial{--ed-fcw:260px;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed{grid-template-columns:minmax(0,1fr) !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead{grid-column:1 !important;grid-row:auto !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-duo{grid-column:1 !important;grid-row:auto !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-grid{grid-column:1 !important;grid-row:auto !important;}
+}
+@media (max-width:720px){
+  html.theme-editorial body #sportsPortal .sp-banner h1{
+    font-size:29px !important;line-height:1.32 !important;letter-spacing:.06em !important;
+  }
+  html.theme-editorial body #sportsPortal .sp-banner .sp-slogan{letter-spacing:.16em !important;font-size:12.5px !important;}
+  html.theme-editorial body #sportsPortal .sp-metrics{grid-template-columns:repeat(2,1fr) !important;border-top-width:2px;}
+  html.theme-editorial body #sportsPortal .sp-metrics button{border-right:0 !important;border-bottom:1px solid var(--sp-rule) !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed{display:block !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead{display:block !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-media{width:100% !important;aspect-ratio:4/5 !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-media::after{
+    background:linear-gradient(180deg,rgba(15,36,54,0) 64%,rgba(15,36,54,.9)) !important;
+  }
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-body{padding:22px 20px !important;}
+  html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-lead-body h3{font-size:23px !important;line-height:1.45 !important;}
+  html.theme-editorial body .cssd-sec-head h2{font-size:22px !important;}
+}
+
+/* ==========================================================================
+   13. 硬覆盖（针对 nav-hero-3 层里以 html.pv-on.cssd-light body … 定死并加
+   !important 的属性）。选择器都带 .theme-editorial.pv-on.cssd-light，
+   类数 ≥ 既有规则，且加载在最后，因此可稳定压过它们。
+   ========================================================================== */
+html.theme-editorial{
+  /* nav-hero-3 的 --nh-* 一套直接改语义，避免逐条改顶栏颜色 */
+  --nh-ink:#F7F3E8;
+  --nh-ink2:#E7E1D2;
+  --nh-muted:#B6C0C9;
+  --nh-muted2:#93A0AC;
+  --nh-teal:#C9A227;
+  --nh-teal-deep:#D9B54B;
+  --nh-line:rgba(201,162,39,.26);
+  --nh-line-soft:rgba(201,162,39,.15);
+  --nh-soft:rgba(255,255,255,.06);
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header{
+  background:#0F2436 !important;
+  border-bottom:1px solid rgba(201,162,39,.30);
+  box-shadow:0 1px 0 rgba(0,0,0,.18);
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brandmark{
+  background:linear-gradient(140deg,#D9B54B 0%,#C9A227 62%,#8E6F12 100%);
+  box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.18) inset;
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brand strong,
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brand small{color:#F7F3E8;}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brand:hover strong{color:#D9B54B;}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-msearch,
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > summary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(201,162,39,.30);
+  color:#E7E1D2;
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-msearch:hover,
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more[open] > summary,
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > summary:hover{
+  background:rgba(201,162,39,.12);border-color:rgba(201,162,39,.48);color:#F7F3E8;
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-msearch kbd.sp-kbd{
+  background:rgba(255,255,255,.08);border-color:rgba(201,162,39,.32);color:#D9B54B;
+}
+/* 「全部导航」面板＝纸白面，内部文字必须回到深墨，不能跟着顶栏翻白 */
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > div{
+  background:#FFFDF8;border:1px solid rgba(201,162,39,.30);
+  box-shadow:0 22px 50px rgba(10,20,32,.35);
+}
+html.theme-editorial.pv-on.cssd-light body details.sp-more .sp-more-group-label{color:#5B6673 !important;border-top-color:rgba(15,36,54,.12) !important;}
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > div > button{color:#22303D;}
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > div > button:hover{background:#F2EEE5;color:#0F2436;}
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > div > .sp-more-search{
+  background:#F2EEE5;border-color:rgba(15,36,54,.14) !important;
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header details.sp-more > div > .sp-more-search::before{color:#22303D;}
+/* 首屏搜索条内的快捷键角标：深底上会被挤成白块，收掉 */
+html.theme-editorial .sp-search .sp-kbd{display:none;}
+/* 快捷入口图标的底色由青绿改金 */
+html.theme-editorial.pv-on .pv-group .sp-logo-wrap{background:rgba(201,162,39,.12);}
+html.theme-editorial.pv-on .pv-group:hover{border-color:rgba(201,162,39,.30);}
+/* 区块标题下金线 & 细分隔在纸白底上的对比 */
+html.theme-editorial #sportsPortal .cssd-sec-head h2{color:#16212C;}
+
+/* ==========================================================================
+   14. 收口小件：区块「更多」、图标底座、回顶按钮、提示气泡
+   ========================================================================== */
+html.theme-editorial #vw-home .cssd-sec-head .more,
+html.theme-editorial #vw-home .af-heading .more{
+  color:var(--sp-gold-ink) !important;font-weight:600 !important;letter-spacing:.02em;
+}
+html.theme-editorial #vw-home .cssd-sec-head .ico{
+  background:var(--sp-gold-soft) !important;border-radius:0 !important;color:var(--sp-gold-ink) !important;
+}
+html.theme-editorial #vw-home .cssd-sec-head .en{
+  color:#9AA48F !important;letter-spacing:.24em !important;
+}
+html.theme-editorial #vw-home .cssd-sec-head h2{
+  font-family:var(--sp-serif) !important;font-size:26px !important;font-weight:600 !important;
+  color:var(--sp-ink) !important;letter-spacing:.02em;
+}
+html.theme-editorial .sp-backtop{
+  background:var(--sp-navy) !important;border:1px solid var(--sp-gold-line) !important;
+  border-radius:0 !important;color:#F1E4BC !important;box-shadow:0 6px 18px rgba(9,24,37,.28) !important;
+}
+html.theme-editorial .sp-backtop:hover{background:#173249 !important;}
+
+/* 品牌字：基础层用渐变文字（-webkit-text-fill-color:transparent），深底上要显式回填 */
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brand strong,
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brand small{
+  -webkit-text-fill-color:#FBF7EC !important;
+  background:none !important;
+}
+html.theme-editorial.pv-on.cssd-light body header.sp-header .sp-brand small{-webkit-text-fill-color:rgba(233,240,244,.62) !important;}
+/* 首屏搜索按钮：实心金 + 深墨字，别用半透明淡金 */
+html.theme-editorial #sportsPortal .sp-search button.sp-btn--primary,
+html.theme-editorial #sportsPortal .sp-search button{
+  background:var(--sp-gold) !important;border:1px solid var(--sp-gold) !important;
+  color:#15202B !important;-webkit-text-fill-color:#15202B !important;border-radius:11px !important;
+}
+html.theme-editorial #sportsPortal .sp-search button:hover{background:#B8901F !important;border-color:#B8901F !important;}
+html.theme-editorial #sportsPortal .sp-hot > span,
+html.theme-editorial #sportsPortal .sp-hot-label{color:#B9C6D1 !important;}
+
+/* ==========================================================================
+   15. 页脚（.sp-footer）与隐私提示条（#consent-banner）
+   ========================================================================== */
+html.theme-editorial body #sportsPortal footer.sp-footer{
+  background:#0F2436 !important;color:#B9C6D1 !important;
+  border-top:1px solid rgba(201,162,39,.30) !important;padding:34px 0 24px !important;
+}
+html.theme-editorial body #sportsPortal footer.sp-footer strong{
+  font-family:var(--sp-serif) !important;font-size:22px !important;color:#FBF7EC !important;letter-spacing:.10em;
+}
+html.theme-editorial body #sportsPortal footer.sp-footer .sp-footer-desc,
+html.theme-editorial body #sportsPortal footer.sp-footer p{
+  color:#9FB0BE !important;-webkit-text-fill-color:#9FB0BE !important;letter-spacing:.06em !important;
+}
+html.theme-editorial body #sportsPortal footer.sp-footer button{
+  color:#CFD9E3 !important;-webkit-text-fill-color:#CFD9E3 !important;
+}
+html.theme-editorial body #sportsPortal footer.sp-footer button:hover{color:#F4E6BE !important;-webkit-text-fill-color:#F4E6BE !important;}
+html.theme-editorial body #sportsPortal footer.sp-footer small,
+html.theme-editorial body #sportsPortal footer.sp-footer .sp-footer-copy{
+  color:#8FA0AE !important;-webkit-text-fill-color:#8FA0AE !important;
+}
+html.theme-editorial #consent-banner{
+  background:#FFFDF8 !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
+  box-shadow:0 12px 32px rgba(9,24,37,.16) !important;color:#22303D !important;
+}
+html.theme-editorial #consent-banner p{color:#22303D !important;-webkit-text-fill-color:#22303D !important;}
+html.theme-editorial #consent-banner .consent-accept{
+  background:#0F2436 !important;color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;border-radius:0 !important;
+}
+html.theme-editorial #consent-banner .consent-reject{
+  background:transparent !important;border:1px solid var(--sp-rule) !important;color:#22303D !important;-webkit-text-fill-color:#22303D !important;border-radius:0 !important;
+}
+
+/* ==========================================================================
+   16. 跨视图轻量对齐（只换底/线/字，不动结构与数据）
+   ========================================================================== */
+html.theme-editorial{--gh:linear-gradient(180deg,#F4F0E7 0%,#FAF8F3 100%);}
+html.theme-editorial .ph{background:var(--gh) !important;}
+html.theme-editorial .ph .hbg,
+html.theme-editorial .ph .orb{opacity:.18 !important;}
+html.theme-editorial .ph .sey{color:var(--sp-gold-ink) !important;letter-spacing:.32em !important;}
+html.theme-editorial .ph h2,
+html.theme-editorial .vw .cssd-h2v{font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;letter-spacing:.02em;}
+html.theme-editorial .vw .cssd-card{
+  background:var(--sp-paper-3) !important;border:1px solid var(--sp-rule) !important;
+  border-radius:4px !important;box-shadow:none !important;
+}
