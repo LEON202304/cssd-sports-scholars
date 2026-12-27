@@ -1,5 +1,7 @@
 # 团队协作与发布标准（Team Operating Standard）
 
+> **首页结构已变更（PR #88）**：原应用现为 `db.html`；`index.html` 由 `scripts/build-home.py` 生成，禁止手改。下文提到的应用 `index.html` 一律指 `db.html`。详见 [AGENTS.md](../AGENTS.md)。
+
 > 适用范围：`tiyuxueren.com`（体育学人 CSSD 静态站）全部代码、数据、内容变更。
 > 制定依据：2026-12-24 两次线上中断事故（并发推送覆盖 + 误删引擎文件）复盘。
 > 地位：本文件优先级高于任何个人习惯；与 `README.md` 冲突时以本文件为准。

@@ -1,0 +1,15 @@
+name: home-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  home:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: index.html must be generated (see AGENTS.md)
+        run: python scripts/build-home.py --check

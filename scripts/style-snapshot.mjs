@@ -3,8 +3,8 @@
  * 计算样式快照 / 差分：证明「拆包前后样式与布局无损」的独立 QA 证据。
  *
  * 用法：
- *   node scripts/style-snapshot.mjs --base http://localhost:8831/index.html --out /tmp/before.json
- *   node scripts/style-snapshot.mjs --base http://localhost:8831/index.html --out /tmp/after.json
+ *   node scripts/style-snapshot.mjs --base http://localhost:8831/db.html --out /tmp/before.json
+ *   node scripts/style-snapshot.mjs --base http://localhost:8831/db.html --out /tmp/after.json
  *   node scripts/style-snapshot.mjs --diff /tmp/before.json /tmp/after.json
  *
  * 口径：
@@ -178,7 +178,7 @@ if (argv.includes('--diff')) {
   for (const s of r.samples) console.log(`  · ${s}`);
   process.exit(r.styleDiff || r.rectDiff ? 1 : 0);
 } else {
-  const base = argOf('--base', 'http://localhost:8831/index.html');
+  const base = argOf('--base', 'http://localhost:8831/db.html');
   const outFile = argOf('--out', '/tmp/style-snapshot.json');
   const snap = await snapshot(base);
   fs.writeFileSync(outFile, JSON.stringify(snap));

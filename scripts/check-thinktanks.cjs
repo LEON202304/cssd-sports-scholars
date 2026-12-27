@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const root = process.env.CSSD_CHECK_ROOT || path.resolve(__dirname, '..');
-const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const homepage = fs.readFileSync(path.join(root, 'db.html'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'thinktanks.html'), 'utf8');
 assert(!/src="home-thinktanks\./.test(homepage), 'Full directory is loaded on its dedicated page');
 assert(homepage.includes("'journals','thinktanks','academicnews'"), 'Mobile common navigation contains thinktanks');

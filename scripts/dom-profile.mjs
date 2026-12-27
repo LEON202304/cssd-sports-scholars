@@ -4,7 +4,7 @@
  *
  * 用法：
  *   python3 -m http.server 8831 &      # 仓库根目录
- *   node scripts/dom-profile.mjs --base http://localhost:8831/index.html --out docs/reports/dom-profile.json
+ *   node scripts/dom-profile.mjs --base http://localhost:8831/db.html --out docs/reports/dom-profile.json
  *
  * 口径：document.getElementsByTagName('*').length（元素节点，不含文本/注释），
  *       在 window.load 后 3.5s（等懒加载与异步渲染稳定）取样一次。
@@ -17,7 +17,7 @@ function arg(name, fallback) {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const base = arg('--base', 'http://localhost:8831/index.html');
+const base = arg('--base', 'http://localhost:8831/db.html');
 const out = arg('--out', '');
 const browser = await chromium.launch({ executablePath: CHROMIUM_PATH, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

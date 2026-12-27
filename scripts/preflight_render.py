@@ -69,7 +69,7 @@ def probe(pg, base):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="http://localhost:8811/index.html")
+    ap.add_argument("--base", default="http://localhost:8811/db.html")
     ap.add_argument("--chromium", default="/usr/local/bin/chromium")
     args = ap.parse_args()
 
