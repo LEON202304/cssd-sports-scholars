@@ -4,3 +4,7 @@ window.addEventListener('load',function(){var h=location.hash;if(h==='#privacy'&
 (function(){var d=new URLSearchParams(location.search).get('disc');if(!d)return;var n=0;
 var t=setInterval(function(){var b=document.querySelector('button.chip[data-disc="'+d.replace(/[^a-z-]/g,'')+'"]');
 if(b&&typeof window.sD==='function'){clearInterval(t);b.click();}else if(++n>80)clearInterval(t);},150);})();
+/* 首页“全部栏目”深链：db.html?menu=scholar&item=青年学者 → 代为点击对应导航项（部分项由脚本稍后插入，故轮询） */
+window.addEventListener('load',function(){var q=new URLSearchParams(location.search),m=q.get('menu'),item=q.get('item');if(!m||!item)return;var n=0;
+var t=setInterval(function(){var el=Array.prototype.find.call(document.querySelectorAll('#ndd-'+m.replace(/\W/g,'')+' .ndd-p button'),function(b){return (b.querySelector('b')||b).textContent.indexOf(item)>-1;});
+if(el){clearInterval(t);el.click();}else if(++n>60)clearInterval(t);},250);});
