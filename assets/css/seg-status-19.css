@@ -1,0 +1,163 @@
+/* ==========================================================================
+   seg-status-19.css · 站内“结构化状态标记”统一组件（原型层，仅本机隔离副本）
+   作用域：display-guard v4 生成的 data-cssd-guarded 标记 + .cssd-legend 图例
+   不改数据、不改文案，只统一视觉：三族颜色 / 统一尺寸 / 虚线“待定”语义
+   依赖：无（自带 token，var() 均带兜底值）
+   ========================================================================== */
+
+:root {
+  /* —— 状态标记 token（可在合并时映射到站点既有变量） —— */
+  --cssd-st-todo-fg: #8A6A1A;              /* 待核实：金 */
+  --cssd-st-todo-bg: rgba(200, 162, 75, .12);
+  --cssd-st-todo-line: rgba(200, 162, 75, .55);
+
+  --cssd-st-miss-fg: #5B6575;              /* 未登记：石板灰 */
+  --cssd-st-miss-bg: rgba(10, 42, 67, .045);
+  --cssd-st-miss-line: rgba(10, 42, 67, .20);
+
+  --cssd-st-src-fg: #2C6E9E;               /* 来源待补：品牌蓝 */
+  --cssd-st-src-bg: rgba(44, 110, 158, .08);
+  --cssd-st-src-line: rgba(44, 110, 158, .34);
+
+  --cssd-st-h: 20px;
+  --cssd-st-fs: 11.5px;
+  --cssd-st-r: 4px;
+  --cssd-st-pad: 0 7px;
+  --cssd-st-gap: 6px;
+  --cssd-legend-line: rgba(10, 42, 67, .10);
+}
+
+/* ---------- 基础形态 ---------- */
+.cssd-st {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cssd-st-gap, 5px);
+  height: var(--cssd-st-h, 20px);
+  padding: var(--cssd-st-pad, 0 7px);
+  border: 1px dashed currentColor;
+  border-radius: var(--cssd-st-r, 4px);
+  font-family: var(--sp-font, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: var(--cssd-st-fs, 11.5px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-decoration: none;
+  cursor: help;
+  opacity: 1 !important;         /* 覆盖 guard v3 写入的内联 opacity:.62 */
+  flex: 0 0 auto;
+}
+
+.cssd-st::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .85;
+  flex: 0 0 auto;
+}
+
+/* ---------- 三族变体 ---------- */
+.cssd-st--todo {
+  color: var(--cssd-st-todo-fg, #8A6A1A);
+  background: var(--cssd-st-todo-bg, rgba(200, 162, 75, .12));
+  border-color: var(--cssd-st-todo-line, rgba(200, 162, 75, .55));
+}
+
+.cssd-st--miss {
+  color: var(--cssd-st-miss-fg, #5B6575);
+  background: var(--cssd-st-miss-bg, rgba(10, 42, 67, .045));
+  border-color: var(--cssd-st-miss-line, rgba(10, 42, 67, .20));
+}
+
+.cssd-st--src {
+  color: var(--cssd-st-src-fg, #2C6E9E);
+  background: var(--cssd-st-src-bg, rgba(44, 110, 158, .08));
+  border-color: var(--cssd-st-src-line, rgba(44, 110, 158, .34));
+}
+
+/* 表格内：不要撑高行、不要参与换行 */
+.proj-table .cssd-st,
+.scholar-table .cssd-st { margin: -1px 0; }
+
+/* 年份列是等宽数字列，标记不需要等宽 */
+.proj-table td[data-cssd-guarded="year"] {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+/* 弹层 kv 里的标记（学术档案 职称 / 相近学者） */
+.sd-kv .cssd-st,
+.sd-meta .cssd-st,
+.cssd-st--inline { vertical-align: middle; }
+
+/* 标记不可点击：确保指针语义一致 */
+.cssd-st:hover { filter: brightness(.985); }
+
+/* 打印/无样式时仍可读 */
+@media print {
+  .cssd-st { border-style: solid; }
+}
+
+/* ---------- 图例（放在列表上方，一次即可） ---------- */
+.cssd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--cssd-legend-line, rgba(10, 42, 67, .10));
+  border-radius: 8px;
+  background: rgba(245, 247, 250, .55);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--sp-muted, #5B6575);
+}
+
+.cssd-legend__t {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--sp-brand-900, #0A2A43);
+  opacity: .8;
+  margin-right: 2px;
+}
+
+.cssd-legend__i {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.cssd-legend__i > span:last-child {
+  color: var(--sp-muted, #5B6575);
+}
+
+@media (max-width: 900px) {
+  .cssd-legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px 12px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cssd-legend::-webkit-scrollbar { display: none; }
+  .cssd-legend__t,
+  .cssd-legend__i { flex: 0 0 auto; }
+}
+
+/* 移动端把标记整体压小半档，避免挤占窄列 */
+@media (max-width: 640px) {
+  .cssd-st {
+    --cssd-st-h: 18px;
+    --cssd-st-fs: 10.5px;
+    --cssd-st-pad: 0 6px;
+    --cssd-st-gap: 4px;
+  }
+}

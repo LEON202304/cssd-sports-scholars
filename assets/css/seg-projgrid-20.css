@@ -1,0 +1,577 @@
+/* ==========================================================================
+   seg-projgrid-20.css · 科研项目查询页版式重构（#vw-projects）
+   作用域：仅 #vw-projects（两张表 / 面板 / 工具条 / 分页器 / 提示条）
+   铁律：纯 CSS；不改 HTML / JS / 数据；不重定义 .cssd-st 外观；
+         不影响 #vw-home、#vw-scholars 及其它视图。
+   说明：既有 polish/premium 规则以 `html.cssd-light body #vw-projects ...`
+         高特异性 + !important 落地，本文件同前缀并在被覆盖属性上使用 !important。
+   结构锚点：面板 A 明细表 :has(#projRows)（7 列）；
+             面板 B 汇总表 :has(#projSourceRows)（6 列）。
+   ========================================================================== */
+
+/* ── 0.1 站点级兼容（例外，单独记录）─────────────────────────────────────────
+   既有 seg-core-02 在 body 上设置 `overflow-x:hidden`，computed 为 `hidden auto`，
+   使 body 成为最近的滚动容器，导致后代 `position:sticky` 无法相对视口吸顶。
+   改用 `overflow-x: clip`：不创建滚动容器（sticky 可吸顶），同时保留“横向溢出剪裁”守卫，
+   比 `visible` 更安全；自测 1440/1024/768/390 全站各视图 scrollWidth 均 = innerWidth。 */
+html.cssd-light body {
+  overflow-x: clip !important;
+}
+
+/* ============================ 1. 面板与滚动容器 ============================ */
+
+html.cssd-light body #vw-projects .proj-panel {
+  border-radius: 16px;
+}
+
+html.cssd-light body #vw-projects .proj-scroll {
+  overflow-x: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============================ 2. 表格基础（桌面） ============================ */
+
+html.cssd-light body #vw-projects .proj-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed !important;
+}
+
+html.cssd-light body #vw-projects .proj-table th,
+html.cssd-light body #vw-projects .proj-table td {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* 表头：单行不折行、收紧纵向留白 */
+html.cssd-light body #vw-projects .proj-table th {
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  padding: 10px 12px 8px !important;
+  color: #5B6575;
+  background: #F7F9FB !important;
+  border-bottom: 1px solid #E6EAF0;
+}
+
+/* 表体：收紧行距与内边距，细分隔线代替重描边 */
+html.cssd-light body #vw-projects .proj-table td {
+  padding: 11px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.5;
+  color: #1A2332;
+  background: #FFFFFF;
+  border: 0;
+  border-bottom: 1px solid rgba(10, 42, 67, .08) !important;
+  vertical-align: middle;
+}
+
+/* 年份列：保留等宽数字风格 */
+html.cssd-light body #vw-projects .proj-table td:first-child {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: #2C6E9E;
+}
+
+/* 批准号：不换行，超长省略，不撑宽列 */
+html.cssd-light body #vw-projects .proj-table td:nth-child(2) {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #5B6575;
+}
+
+/* 类别芯片：不换行、居中 */
+html.cssd-light body #vw-projects .proj-table td:nth-child(4) {
+  text-align: center;
+}
+html.cssd-light body #vw-projects .proj-table .proj-tag {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+/* 项目名称：两行列数兜底，标题字略重 */
+html.cssd-light body #vw-projects .proj-title-cell {
+  font-size: 13.5px !important;
+  font-weight: 600;
+  line-height: 1.5 !important;
+  color: #0A2A43;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* 单位 / 来源单元格不撑宽；负责人单元格保留可见，避免裁切状态芯片 */
+html.cssd-light body #vw-projects .proj-table td:nth-child(6),
+html.cssd-light body #vw-projects .proj-table td:nth-child(7) {
+  overflow: hidden;
+}
+html.cssd-light body #vw-projects .proj-table td:nth-child(5) {
+  overflow: visible;
+}
+html.cssd-light body #vw-projects .proj-table td:nth-child(5) .proj-scholar-link,
+html.cssd-light body #vw-projects .proj-table td:nth-child(5) .proj-guest-link,
+html.cssd-light body #vw-projects .proj-table td:nth-child(6) .proj-unit-lnk {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* 适配：main 既有 a11y-tap-targets 给负责人链接加了 4px 纵向 padding（行高被顶到 49）。
+   保留 24px 最小触控高度，仅收回纵向 padding，使项目表行高回到 45±2 区间。 */
+html.cssd-light body #vw-projects .proj-table td:nth-child(5) .proj-scholar-link,
+html.cssd-light body #vw-projects .proj-table td:nth-child(5) .proj-guest-link {
+  padding: 0 2px;
+  min-height: 24px;
+}
+
+/* 行态：整行浅蓝青底，透明度 ≤ .04 */
+html.cssd-light body #vw-projects .proj-table tbody tr {
+  background: #FFFFFF !important;
+}
+html.cssd-light body #vw-projects .proj-table tbody tr:hover td {
+  background: rgba(44, 110, 158, .04) !important;
+}
+
+/* ── 2.1 明细表（面板 A，7 列）显式列宽 ── */
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(1) { width: 72px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(2) { width: 138px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(3) { width: 320px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(4) { width: 92px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(5) { width: 96px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(6) { width: 150px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(7) { width: 72px !important; }
+
+/* 负责人、单位列文本不强制竖排 */
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(5),
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(6) {
+  white-space: nowrap;
+}
+
+/* ── 2.2 汇总表（面板 B，6 列）独立列宽，不与明细表互相污染 ── */
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table th:nth-child(1) { width: 84px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table th:nth-child(2) { width: 150px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table th:nth-child(3) { width: 110px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table th:nth-child(4) { width: 110px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table th:nth-child(5) { width: 120px !important; }
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table th:nth-child(6) { width: 150px !important; }
+
+html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table td {
+  white-space: normal;
+}
+
+/* ============================ 3. 表头吸顶（桌面 ≥900px） ============================ */
+
+@media (min-width: 900px) {
+  html.cssd-light body #vw-projects .proj-table thead th {
+    position: sticky;
+    top: 68px;              /* 与站点固定导航高度一致（实测 68px） */
+    z-index: 15;
+    background: #F7F9FB !important;
+    box-shadow: 0 1px 0 rgba(10, 42, 67, .08);
+  }
+}
+
+/* ============================ 4. 工具条 ============================ */
+
+html.cssd-light body #vw-projects .proj-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 8px 0 10px;
+}
+
+html.cssd-light body #vw-projects .proj-tools .proj-search {
+  flex: 1 1 260px;
+  min-width: 180px;
+  min-height: 38px;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+html.cssd-light body #vw-projects .proj-tools select.proj-search {
+  flex: 0 0 auto;
+  min-width: 130px;
+}
+
+html.cssd-light body #vw-projects .proj-tools .proj-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html.cssd-light body #vw-projects .cssd-legend {
+  margin: 0 0 8px;
+}
+
+/* ============================ 5. 分页器 ============================ */
+
+html.cssd-light body #vw-projects .proj-pager {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 4px 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.cssd-light body #vw-projects .proj-pager span {
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: #5B6575;
+}
+
+html.cssd-light body #vw-projects .proj-pager button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+html.cssd-light body #vw-projects .proj-pager input {
+  min-height: 36px;
+  width: 56px;
+  border-radius: 8px;
+  text-align: center;
+  font-family: 'DM Mono', ui-monospace, monospace;
+}
+
+html.cssd-light body #vw-projects .proj-pager button:focus-visible,
+html.cssd-light body #vw-projects .proj-pager input:focus-visible,
+html.cssd-light body #vw-projects .proj-tools select:focus-visible {
+  outline: 2px solid #2E9A89;
+  outline-offset: 2px;
+}
+
+/* ============================ 6. 提示条 ============================ */
+
+html.cssd-light body #vw-projects .proj-note {
+  margin-top: 12px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* ============================ 7. 移动端 ≤640px ============================ */
+
+@media (max-width: 640px) {
+
+  /* ── 7.1 工具条：整行搜索框 + 两列筛选 + 均匀换行的芯片 ── */
+  html.cssd-light body #vw-projects .proj-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  html.cssd-light body #vw-projects #projSearch {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  html.cssd-light body #vw-projects .proj-tools select.proj-search {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+  }
+
+  html.cssd-light body #vw-projects .proj-tools .proj-search {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  html.cssd-light body #vw-projects .proj-tools .proj-chip {
+    min-height: 36px;
+    font-size: 12.5px;
+    padding: 6px 12px;
+  }
+
+  /* ── 7.2 明细表（面板 A）：表格 → 卡片行 ── */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table,
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table thead,
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  /* 隐藏表头，信息由卡片内各行承载 */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table thead {
+    display: none;
+  }
+
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table {
+    border: 0;
+    table-layout: auto;
+  }
+
+  /* 数据行：三列网格卡片 */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table tbody tr.proj-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 7px;
+    align-items: center;
+    background: #FFFFFF !important;
+    border: 1px solid #E6EAF0;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(10, 42, 67, .04);
+    padding: 11px 14px;
+    margin: 0 0 10px;
+  }
+
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table tbody tr.proj-row td {
+    border: 0;
+    background: transparent !important;
+    padding: 0 !important;
+    min-width: 0;
+    line-height: 1.45;
+  }
+
+  /* 第 1 行：年份 + 批准号（等宽小字）……类别芯片 */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 12.5px;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  /* 第 2 行：项目名称整行 */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-title-cell {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    -webkit-line-clamp: 2;
+  }
+
+  /* 第 3 行：负责人 · 责任单位（次要）……来源右对齐 */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(5) {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 12.5px;
+    color: #1A2332;
+    white-space: nowrap;
+    overflow: visible;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(6) {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 12.5px;
+    color: #5B6575;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table td:nth-child(7) {
+    grid-column: 3;
+    grid-row: 3;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  /* 空结果行（colspan=7，无 .proj-row）保持普通块，不套卡片样式 */
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table tbody tr:not(.proj-row) {
+    display: block;
+    padding: 18px 12px;
+    text-align: center;
+    color: #5B6575;
+  }
+
+  /* ── 7.3 汇总表（面板 B）：不卡片化，横向滚动 + 最小宽度 ── */
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table {
+    min-width: 560px;
+    table-layout: fixed;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table td {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* ── 7.4 分页器：移动端触摸高度 ≥40px，摘要文本折叠避免挤压 ── */
+  html.cssd-light body #vw-projects .proj-pager button,
+  html.cssd-light body #vw-projects .proj-pager input {
+    min-height: 40px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  html.cssd-light body #vw-projects .proj-pager span {
+    display: none;
+  }
+
+  /* 图例在移动端不占首屏（与 status-19 既有响应式意图一致，作用域限本视图） */
+  html.cssd-light body #vw-projects .cssd-legend {
+    display: none;
+  }
+
+  /* hero KPI 两列兜底 */
+  html.cssd-light body #vw-projects .proj-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ====================== 7.5 平板区间 641–899px ======================
+   不做卡片化，但明细表在面板容器内横向滚动，避免撑破页面。 */
+@media (min-width: 641px) and (max-width: 899px) {
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table {
+    min-width: 720px;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-scroll {
+    overflow-x: auto;
+  }
+}
+
+/* ============================ 8. 动效兜底 ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html.cssd-light body #vw-projects .proj-table tbody tr,
+  html.cssd-light body #vw-projects .proj-tools .proj-chip,
+  html.cssd-light body #vw-projects .proj-pager button {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   9. 合入修订（Organizer 统一收口，2026-12-26）
+   逐条说明为什么改，便于回滚：
+   9.1 body 的 overflow-x 用 clip 而不是 visible——既保留既有“横向溢出剪裁”守卫，
+       又不让 body 变成滚动容器（sticky 仍可吸顶）；兼容性 Safari 16+/Chrome 90+。
+   9.2 卡片模式下 td 的 1px 底边来自上一段全局规则里的 !important，
+       这里必须同样用 !important 才会被清掉（否则卡片每行都有一条下划线）。
+   9.3 移动端 11 个类别 chip 由 2 列 6 行（占 366px）改 3 列 4 行、行高 32px，
+       首个数据卡片上移约 110px；两个下拉改为整行，避免 2 列时右侧留白。
+   9.4 hero 的 4 个 KPI 在移动端压成一行（数字 15px / 标签 10px），
+       与标题、副文一起收紧，首屏给数据让位。
+   9.5 恢复移动端图例（组件自带横向滑动形态），否则移动端芯片“无人解释”。
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  html.cssd-light body {
+    overflow-x: clip !important;
+  }
+
+  html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table tbody tr.proj-row td {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html.cssd-light body #vw-projects .proj-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  html.cssd-light body #vw-projects .proj-tools select.proj-search {
+    grid-column: 1 / -1;
+    min-height: 38px;
+  }
+
+  html.cssd-light body #vw-projects .proj-tools .proj-chip {
+    min-height: 32px !important;
+    height: 32px;
+    padding: 0 6px !important;
+    font-size: 11.5px !important;
+    line-height: 30px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* hero 收紧：标题 / 副文 / KPI 一行 */
+  html.cssd-light body #vw-projects .proj-hero {
+    padding-top: 14px !important;
+    padding-bottom: 12px !important;
+  }
+  html.cssd-light body #vw-projects .proj-title {
+    font-size: 22px !important;
+    margin: 2px 0 6px !important;
+  }
+  html.cssd-light body #vw-projects .proj-sub {
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 10px !important;
+  }
+  html.cssd-light body #vw-projects .proj-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 4px !important;
+  }
+  html.cssd-light body #vw-projects .proj-kpi {
+    padding: 7px 8px !important;
+    border-radius: 8px !important;
+  }
+  html.cssd-light body #vw-projects .proj-kpi b {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  html.cssd-light body #vw-projects .proj-kpi span {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  html.cssd-light body #vw-projects .proj-hd {
+    padding-bottom: 6px !important;
+  }
+  html.cssd-light body #vw-projects .proj-hd h3 {
+    font-size: 16px !important;
+    margin-bottom: 2px !important;
+  }
+  html.cssd-light body #vw-projects .proj-hd p {
+    font-size: 11.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* 9.5 图例恢复（横向滑动、单行、不占首屏） */
+  html.cssd-light body #vw-projects .cssd-legend {
+    display: flex !important;
+    margin-bottom: 8px !important;
+    padding: 6px 8px !important;
+  }
+}

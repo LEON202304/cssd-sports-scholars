@@ -1602,6 +1602,9 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 
 <link rel="stylesheet" href="assets/polish/design-polish.css"><link rel="stylesheet" href="assets/css/a11y-tap-targets.css">
 <link rel="stylesheet" href="assets/polish/nav-hero-2.css">
+<link rel="stylesheet" href="assets/css/seg-status-19.css">
+<link rel="stylesheet" href="assets/css/seg-projgrid-20.css">
+<link rel="stylesheet" href="assets/css/seg-scholargrid-21.css">
 </head>
 <body>
 <script src="assets/js/inline-03.25bbddce.js"></script>
@@ -1979,6 +1982,11 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 </div></div>
 <div class="inn" style="padding:26px 24px 68px">
 <div class="ri" id="rinfo"></div>
+<div class="cssd-legend" role="note" aria-label="站内数据结构化标记说明">
+<span class="cssd-legend__t">数据结构化标记</span>
+<span class="cssd-legend__i"><span class="cssd-st cssd-st--todo" aria-hidden="true">职称待核实</span><span>原值为占位职称，未作推定</span></span>
+<span class="cssd-legend__i"><span class="cssd-st cssd-st--miss" aria-hidden="true">职称未登记</span><span>字段为空，不补写</span></span>
+</div>
 <div class="sg" id="scgrid"></div>
 <div class="empty" id="scempty" role="status" aria-live="polite" style="display:none"><div class="emico">🔍</div><h3>未找到相关学者</h3><p style="margin-top:5px">请调整搜索词或筛选条件</p></div>
 </div>
@@ -2720,6 +2728,13 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <button class="proj-chip" data-proj-cat="中华学术外译项目" onclick="setNopssProjectCat('中华学术外译项目')">中华学术外译</button>
 <button class="proj-chip" data-proj-cat="成果文库" onclick="setNopssProjectCat('成果文库')">成果文库</button>
 <button class="proj-chip" data-proj-cat="体育学" onclick="setNopssProjectCat('体育学')">体育学</button>
+</div>
+<div class="cssd-legend" role="note" aria-label="站内数据结构化标记说明">
+<span class="cssd-legend__t">数据结构化标记</span>
+<span class="cssd-legend__i"><span class="cssd-st cssd-st--todo" aria-hidden="true">待核实</span><span>原值不合规（如年份非四位）</span></span>
+<span class="cssd-legend__i"><span class="cssd-st cssd-st--miss" aria-hidden="true">未登记</span><span>字段为空，不补写、不推断</span></span>
+<span class="cssd-legend__i"><span class="cssd-st cssd-st--todo" aria-hidden="true">档案待核实</span><span>负责人无对应学者档案</span></span>
+<span class="cssd-legend__i"><span class="cssd-st cssd-st--src" aria-hidden="true">来源待补</span><span>原链接为空或不可用</span></span>
 </div>
 <div class="proj-scroll">
 <table class="proj-table">
