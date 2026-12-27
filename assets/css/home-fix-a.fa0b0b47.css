@@ -1,0 +1,199 @@
+/* ==========================================================================
+   首页 A 批修复（2026-12-27）
+   1) 会议看板：已结束 / 进行中 / 未来 三态展示（倒计时只在真正未来出现）
+   2) 计数口径：169 / 108 等数字显式标注“体育学口径”，并给出统计范围说明
+   3) 移动端：标签与按钮单行横向滑动，不再层层换行
+   4) 隐私提示：底部条可关闭，且不再压住正文
+   5) 人物志缩略图：统一 16:9 容器 + object-fit:cover，消除上下留白
+   本文件只做展示层，不改任何数据字段与会议事实。
+   ========================================================================== */
+
+/* —— 1. 会议看板三态：左侧深色面板改成状态词，右侧数字区换成日期说明 —— */
+#confcal #cal-cd-digits[hidden],
+#confcal #cal-cd-state[hidden]{display:none !important}
+#confcal .cssd-cal-state{
+  grid-column:2;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding:24px clamp(10px,4cqi,22px);min-width:0;text-align:left;
+}
+#confcal .cssd-cal-state-label{
+  font-size:clamp(20px,4.6cqi,30px);line-height:1.25;font-weight:700;letter-spacing:.02em;
+  color:#16364a;
+}
+#confcal .cssd-cal-state-sub{
+  font-size:13px;line-height:1.7;color:#617480;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#confcal #cal-count-block.is-ended .cssd-cal-state-label{color:#6b7f8b}
+#confcal #cal-count-block.is-live .cssd-cal-state-label{color:#176E60}
+@media (max-width:600px){
+  #confcal .cssd-cal-state{padding:18px 10px;gap:4px}
+  #confcal .cssd-cal-state-label{font-size:clamp(18px,5vw,22px)}
+}
+
+/* —— 2. 计数口径标签 —— */
+#cssd-home-projects-showcase .hm-num-row{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+}
+#cssd-home-projects-showcase .hm-scope{
+  font-size:11px;line-height:1;font-weight:600;letter-spacing:.02em;
+  color:#3f5a6b;background:#eef3f7;border:1px solid #dde7ef;border-radius:999px;
+  padding:3px 8px;white-space:nowrap;
+}
+#cssd-home-projects-showcase .hm-scope-note{
+  font-size:11px;line-height:1.65;color:#6b7f8b;margin-top:6px;
+}
+#cssd-home-projects-showcase .hm-scope-legend{
+  font-size:12px;line-height:1.75;color:#4f6273;
+  background:#f6faf9;border-left:3px solid #246c63;border-radius:8px;
+  padding:10px 14px;margin:0 0 16px;
+}
+#vw-home .sp-metrics-scope{
+  font-size:12px;line-height:1.7;color:#6b7f8b;margin:10px 2px 0;
+}
+#wechat-feed .wx-scope{
+  display:block;font-size:12px;line-height:1.6;font-weight:500;color:#3f5a6b;
+  background:#f2f6f9;border:1px solid #e3ebf2;border-radius:6px;
+  padding:4px 8px;margin:6px 0 2px;
+}
+
+/* —— 3. 移动端：单行横向滑动，不裁掉入口 —— */
+@media (max-width:760px){
+  #vw-home .sp-hot,
+  #vw-home .cssd-hottags,
+  #cssd-home-projects-showcase .hm-chiprow{
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    max-width:100%;
+    padding-bottom:2px;
+  }
+  #vw-home .sp-hot::-webkit-scrollbar,
+  #vw-home .cssd-hottags::-webkit-scrollbar,
+  #cssd-home-projects-showcase .hm-chiprow::-webkit-scrollbar{display:none;width:0;height:0}
+  #vw-home .sp-hot > *,
+  #vw-home .cssd-hottags > *,
+  #cssd-home-projects-showcase .hm-chiprow > *{flex:0 0 auto}
+  #cssd-home-projects-showcase .hm-chiprow.hm-tabrow > *{min-height:34px}
+}
+
+/* —— 4. 隐私提示条：不遮挡正文、可关闭 ——
+   注：站内 seg-core-05 / seg-focusedfixes-06 / seg-mobile-22 在后加载的样式里对
+   #consent-banner 用了 body.cssd-v46-4x 前缀 + !important，这里统一加 html 前缀提高一级特异性。 */
+html #consent-banner .consent-close,
+html body.cssd-v46-40 #consent-banner .consent-close,
+html body.cssd-v46-42 #consent-banner .consent-close,
+html body.cssd-v46-43 #consent-banner .consent-close{
+  position:absolute !important;
+  top:8px !important;right:8px !important;
+  width:26px !important;height:26px !important;min-height:0 !important;
+  grid-column:auto !important;justify-self:auto !important;flex:0 0 auto !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  padding:0 !important;border:none !important;border-radius:6px !important;
+  background:transparent !important;
+  color:#93A2B8 !important;font-size:13px !important;line-height:1 !important;
+  cursor:pointer;font-family:inherit;opacity:1 !important;
+}
+html #consent-banner .consent-close:hover,
+html body.cssd-v46-43 #consent-banner .consent-close:hover{
+  background:rgba(255,255,255,.1) !important;color:#e8f1fb !important;
+}
+html #consent-banner,
+html body.cssd-v46-40 #consent-banner,
+html body.cssd-v46-42 #consent-banner,
+html body.cssd-v46-43 #consent-banner{padding-right:42px !important}
+html body.consent-open{padding-bottom:var(--consent-h,96px)}
+
+/* 桌面端收成一行：说明文字 + 两个按钮 + 关闭键 */
+@media (min-width:761px){
+  html #consent-banner,
+  html body.cssd-v46-40 #consent-banner,
+  html body.cssd-v46-42 #consent-banner,
+  html body.cssd-v46-43 #consent-banner{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto auto !important;
+    align-items:center !important;
+    gap:8px 10px !important;
+    padding:12px 44px 12px 20px !important;
+  }
+  html #consent-banner p,
+  html body.cssd-v46-40 #consent-banner p,
+  html body.cssd-v46-42 #consent-banner p,
+  html body.cssd-v46-43 #consent-banner p{
+    grid-column:1 !important;margin:0 !important;max-height:none !important;overflow:hidden !important;
+    display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  html #consent-banner button,
+  html body.cssd-v46-40 #consent-banner button,
+  html body.cssd-v46-42 #consent-banner button,
+  html body.cssd-v46-43 #consent-banner button{width:auto !important;white-space:nowrap !important}
+  html #consent-banner .consent-reject,
+  html body.cssd-v46-42 #consent-banner .consent-reject,
+  html body.cssd-v46-43 #consent-banner .consent-reject{grid-column:2 !important}
+  html #consent-banner .consent-accept,
+  html body.cssd-v46-42 #consent-banner .consent-accept,
+  html body.cssd-v46-43 #consent-banner .consent-accept{grid-column:3 !important}
+}
+
+/* 移动端：贴底单行说明 + 一行按钮 + 右上角关闭键，高度压到 80px 内 */
+@media (max-width:760px){
+  html #consent-banner,
+  html body.cssd-v46-40 #consent-banner,
+  html body.cssd-v46-42 #consent-banner,
+  html body.cssd-v46-43 #consent-banner{
+    left:8px !important;right:8px !important;bottom:8px !important;
+    width:auto !important;max-width:none !important;max-height:none !important;
+    display:grid !important;
+    grid-template-columns:1fr auto !important;
+    align-items:end !important;
+    gap:6px 8px !important;
+    padding:8px 36px 8px 10px !important;
+    border-radius:12px !important;
+    overflow:visible !important;
+  }
+  html #consent-banner p,
+  html body.cssd-v46-40 #consent-banner p,
+  html body.cssd-v46-42 #consent-banner p,
+  html body.cssd-v46-43 #consent-banner p{
+    grid-column:1 / -1 !important;
+    display:-webkit-box !important;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    max-height:none !important;overflow:hidden !important;
+    margin:0 !important;font-size:.65rem !important;line-height:1.5 !important;
+  }
+  html #consent-banner button,
+  html body.cssd-v46-40 #consent-banner button,
+  html body.cssd-v46-42 #consent-banner button,
+  html body.cssd-v46-43 #consent-banner button{
+    width:auto !important;min-height:30px !important;
+    padding:6px 10px !important;flex:0 0 auto !important;
+  }
+  html #consent-banner .consent-reject,
+  html body.cssd-v46-42 #consent-banner .consent-reject,
+  html body.cssd-v46-43 #consent-banner .consent-reject{grid-column:1 !important;justify-self:start !important}
+  html #consent-banner .consent-accept,
+  html body.cssd-v46-42 #consent-banner .consent-accept,
+  html body.cssd-v46-43 #consent-banner .consent-accept{grid-column:2 !important;justify-self:end !important}
+  html #consent-banner .consent-close,
+  html body.cssd-v46-43 #consent-banner .consent-close{top:5px !important;right:5px !important}
+}
+
+/* —— 5. 人物志缩略图：16:9 + cover，桌面与手机都不留白 —— */
+html body #vw-home #wechat-section .wx-item-thumb{
+  width:108px;height:auto !important;aspect-ratio:16/9;
+  padding:0;display:block;background:#F4F7FB;
+}
+html body #vw-home #wechat-section .wx-item-thumb picture{display:block;width:100%;height:100%}
+html body #vw-home #wechat-section .wx-item-thumb img{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+}
+@media (max-width:980px){
+  html body #vw-home #wechat-section .wx-item-thumb{
+    width:84px;height:auto !important;aspect-ratio:16/9;
+  }
+}
+
+/* 兜底：dismissConsent()/acceptConsent() 会把 display 写成内联 none，别让上面的 grid !important 挡住它 */
+html body #consent-banner[style*="display: none"],
+html body #consent-banner[style*="display:none"]{display:none !important}
