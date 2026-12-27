@@ -13,3 +13,5 @@ jobs:
           python-version: '3.11'
       - name: index.html must be generated (see AGENTS.md)
         run: python scripts/build-home.py --check
+      - name: subpages must share the homepage header and theme
+        run: python scripts/build-site-theme.py --check
