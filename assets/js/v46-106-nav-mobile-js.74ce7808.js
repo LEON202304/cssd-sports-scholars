@@ -7,7 +7,7 @@
   if(!EN_ENABLED)document.documentElement.setAttribute('data-en-off','');
   var AUTH_ENABLED=false; /* 登录/注册入口开关；false=隐藏，true=显示 */
   if(!AUTH_ENABLED)document.documentElement.setAttribute('data-auth-off','');
-  var COMMON=['scholars','journals','thinktanks','academicnews','confcal','disciplines']; /* 常用：学者 / 论文·期刊库 / 学术动态 / 会议日历 / 学科分类 */
+  var COMMON=['scholars','journals','papers','thinktanks','academicnews','confcal','disciplines']; /* 常用：学者 / 论文·期刊库 / 学术动态 / 会议日历 / 学科分类 */
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function item(n){return '<button type="button" class="sp-mnav-item" data-route="'+esc(n[0])+'">'+esc(n[1])+'</button>';}
   function init(){
@@ -29,7 +29,7 @@
       if(el.classList.contains('sp-more-group-label')){cur={label:el.textContent.trim(),items:[]};groups.push(cur);return;}
       var r=el.getAttribute('data-route');if(!r||seen[r]||!cur)return;seen[r]=1;cur.items.push([r,el.textContent.trim()]);
     });
-    var COMMON_LABEL={journals:'期刊/论文库'}; /* 仅手机抽屉内改名 */
+    var COMMON_LABEL={journals:'期刊数据库',papers:'论文库'}; /* 仅手机抽屉内改名 */
     var common=COMMON.map(function(r){var n=main.filter(function(n){return n[0]===r;})[0];return n&&[n[0],COMMON_LABEL[r]||n[1]];}).filter(Boolean);
     var rest=main.filter(function(n){return COMMON.indexOf(n[0])<0;});
     var s=document.createElement('button');s.type='button';s.className='sp-msearch';s.setAttribute('aria-label','搜索');

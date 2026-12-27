@@ -35,6 +35,7 @@ const nav=[
   ['scholars','学者库'],
   ['institutions','院校机构'],
   ['journals','期刊数据库'],
+  ['papers','论文库'],
   ['projects','科研项目'],
   ['thinktanks','体育智库'],
   ['disciplines','学科分类'],
@@ -207,6 +208,10 @@ function spSyncShell(route){
 }
 
 window.spNavigate=function(route){
+  if(route==='papers'){
+    window.location.assign(new URL('papers.html', window.location.href).href);
+    return;
+  }
   if(route==='thinktanks'){
     window.location.assign(new URL('thinktanks.html', window.location.href).href);
     return;
