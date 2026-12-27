@@ -2,17 +2,22 @@
  * 只做一件事：把公众号精选大卡的封面从「1280×544 含标题字海报」换成同一张官方海报
  * 右侧人像的干净裁图（4:5），避免卡片里再叠一遍海报标题字、也避免裁切放大失真。
  * 不改任何数据加载 / 路由 / 筛选 / 弹窗逻辑；去掉 theme-editorial 时本补丁不动作。
+ *
+ * 注意：公众号精选卡片由首页脚本运行时注入，注入可能晚于 DOMContentLoaded，
+ * 也会在同一会话里重渲染覆盖，因此观察器常驻并按帧节流，不做一次性断开。
  */
 (function () {
   var THEME_CLASS = 'theme-editorial';
   var PORTRAIT = 'assets/wechat/wx-20261222-wangjian-portrait.jpg';
+  var ALT = '王健：从田径少年到长江学者的学校体育之路（人物照片）';
+  var pending = false;
 
   function active() {
     return document.documentElement.classList.contains(THEME_CLASS);
   }
 
   function swap() {
-    if (!active()) return false;
+    if (!active()) return true;
     var media = document.querySelector('#wechat-feed .wx-lead-media');
     if (!media) return false;
     var img = media.querySelector('img');
@@ -28,21 +33,27 @@
     img.setAttribute('src', PORTRAIT);
     img.setAttribute('width', '1090');
     img.setAttribute('height', '1251');
-    img.setAttribute('alt', '王健：从田径少年到长江学者的学校体育之路（人物照片）');
+    img.setAttribute('alt', ALT);
     return true;
   }
 
-  function boot() {
-    if (swap()) return;
-    // 公众号精选由 home-projects-showcase.js 运行时注入，用观察器兜底，成功后即断开
-    var feed = document.getElementById('wechat-feed');
-    if (!feed) return;
-    var obs = new MutationObserver(function () {
-      if (swap()) obs.disconnect();
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    (window.requestAnimationFrame || setTimeout)(function () {
+      pending = false;
+      swap();
     });
-    obs.observe(feed, { childList: true, subtree: true });
-    // 保险：首屏后再试一次
-    setTimeout(function () { if (swap()) obs.disconnect(); }, 1500);
+  }
+
+  function boot() {
+    schedule();
+    var host = document.getElementById('wechat-feed')
+      || document.getElementById('wechat-section')
+      || document.body;
+    new MutationObserver(schedule).observe(host, { childList: true, subtree: true });
+    setTimeout(schedule, 800);
+    setTimeout(schedule, 2500);
   }
 
   if (document.readyState === 'loading') {
