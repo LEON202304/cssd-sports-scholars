@@ -2,7 +2,7 @@
  * 门禁脚本：把 docs/team-operating-standard.md §4 的检查一次跑完。
  *
  * 用法：
- *   node scripts/preflight.mjs                       # 默认 http://localhost:8811/index.html
+ *   node scripts/preflight.mjs                       # 默认 http://localhost:8811/db.html
  *   node scripts/preflight.mjs --base https://tiyuxueren.com/index.html
  *
  * 退出码：0 = 全绿可推送；非 0 = 有检查未通过，禁止推送。
@@ -18,7 +18,7 @@ function arg(name, fallback) {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const base = arg('--base', 'http://localhost:8811/index.html');
+const base = arg('--base', 'http://localhost:8811/db.html');
 const results = [];
 
 function step(title, cmd, cmdArgs) {

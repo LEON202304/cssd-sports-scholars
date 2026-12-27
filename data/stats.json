@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T00:31:17+08:00",
-  "source": "http://localhost:8811/index.html",
+  "generated_at": "2026-12-27T23:40:31+08:00",
+  "source": "http://localhost:8811/db.html",
   "method": "headless Chromium 读取运行时全局量（window.S / NOPSS_SPORTS_PROJECTS / JNL_CN / JNL_INT）",
   "counts": {
     "scholars": 6273,
@@ -12,7 +12,7 @@
     "disc_groups": 4,
     "undergrad_majors": 18
   },
-  "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录 4 研究生学科大类 18 本科专业目录",
+  "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录",
   "legacy_monolith": {
     "files": [
       {
@@ -24,5 +24,20 @@
     "checked_by": "scripts/check-legacy-refs.mjs（已串入 scripts/preflight.mjs 与 CI render-gate）",
     "policy": "保留在仓库仅作回滚备份；零引用为硬约束，出现引用即门禁失败",
     "checked_at": "2026-12-25T08:27:26+08:00"
+  },
+  "byDisc": {
+    "sci": 645,
+    "psych": 111,
+    "rehab": 422,
+    "pe": 1633,
+    "mgmt": 959,
+    "trad": 475,
+    "train": 768,
+    "hu": 782,
+    "eng": 37,
+    "outdoor": 41,
+    "": 327,
+    "soc": 36,
+    "hum-sci": 37
   }
 }

@@ -5,7 +5,7 @@
 不在运行时现算；快照写清生成时间、来源 URL/文件与各计数字段。
 
 用法：
-  python3 scripts/dump-runtime-stats.py --base http://localhost:8811/index.html
+  python3 scripts/dump-runtime-stats.py --base http://localhost:8811/db.html
   python3 scripts/dump-runtime-stats.py --base https://tiyuxueren.com/index.html --out data/stats.json
 """
 import argparse
@@ -20,15 +20,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="http://localhost:8811/index.html")
+    ap.add_argument("--base", default="http://localhost:8811/db.html")
     ap.add_argument("--out", default="data/stats.json")
     ap.add_argument("--chromium", default="/usr/local/bin/chromium")
     args = ap.parse_args()
 
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"])
+        b = p.chromium.launch(executable_path=args.chromium, args=["--no-sandbox"]) if pathlib.Path(args.chromium).exists() else p.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 900})
         pg.goto(args.base, wait_until="load")
+        pg.wait_for_function("window.S && window.S.length > 6000", timeout=60000)
         pg.wait_for_timeout(3500)
         data = pg.evaluate(
             """() => {
@@ -45,6 +46,7 @@ def main():
               journals_cn: jc,
               journals_intl: ji,
               nopss_projects: nopss,
+              by_disc: S.reduce((m, s) => { const k = s.disc || ''; m[k] = (m[k] || 0) + 1; return m; }, {}),
               kpi_text: (document.querySelector('#sp-metrics') || {}).innerText || ''
             };
           }"""
@@ -65,8 +67,13 @@ def main():
             "disc_groups": 4,
             "undergrad_majors": 18,
         },
+        "byDisc": data["by_disc"],
         "kpi_text": " ".join(data["kpi_text"].split()),
     }
+    out_prev = ROOT / args.out
+    if out_prev.exists():  # 保留快照中其他工具写入的字段（如 legacy_monolith）
+        prev = json.loads(out_prev.read_text(encoding="utf-8"))
+        snap = {**prev, **snap}
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
