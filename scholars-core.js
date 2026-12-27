@@ -669,7 +669,7 @@ function renderSc(){
       +'<th>\u4eba\u624d\u79f0\u53f7</th><th>\u804c\u79f0</th><th>\u5bf9\u6bd4</th>'
       +'</tr></thead><tbody>';
     displayList.forEach(function(s){
-      th+='<tr data-id="'+s.id+'" style="cursor:pointer">'
+      th+='<tr data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(orgFull(s)):'')+'，查看学者详情" style="cursor:pointer">'
         +'<td style="color:#2E9A89;" data-id="'+s.id+'">'+s.n+'</td>'
         +'<td class="cssd-org-trunc" style="color:#8A94A8;max-width:12em" title="'+esc(orgFull(s))+'">'+esc(orgFull(s))+'</td>'
         +'<td><span class="sp-disc-pill">'+s.dL+'</span></td>'
@@ -690,6 +690,16 @@ function renderSc(){
   }else{
     g.innerHTML=displayList.map(s=>bCard(s)).join('');
   }
+  g.onkeydown=function(ev){
+    if(ev.target.closest('button,a,input,select,textarea,summary'))return;
+    var row=ev.target.closest('tr[data-id]');
+    var card=!row?ev.target.closest('.sc2[data-sid]'):null;
+    var id=row?row.dataset.id:(card?card.dataset.sid:null);
+    if(id==null)return;
+    if(ev.key!=='Enter'&&ev.key!==' ')return;
+    ev.preventDefault();
+    openCardById(id);
+  };
   // Pagination footer (grid + table)
   var existingLM=document.getElementById('sc-load-more');
   if(existingLM)existingLM.remove();
@@ -748,7 +758,8 @@ function bCard(s){
   const catBadge=(s.cat==='985'?'<span class="cb985">985</span>':(s.cat==='211'?'<span class="cb211">211</span>':''));
   const place=cardPlaceLine(s);
   const cins=place?'<div class="cins cins-place">'+esc(place)+'</div>':((s.institution||s.dept)?'<div class="cins">\uD83C\uDFDB '+orgTruncHl(s)+(s.dept?(' \u00b7 '+esc(s.dept)):'')+'</div>':(s.sourceName?'<div class="cins">'+esc(s.sourceName)+'</div>':''));
-  return`<div class="sc2" id="scholar-${s.id}" data-sid="${s.id}" onclick="openCardById(this.dataset.sid)"
+  const _lab=esc(s.n)+(s.institution?'，'+esc(orgFull(s)):'')+'，查看学者详情';
+  return`<div class="sc2" id="scholar-${s.id}" data-sid="${s.id}" tabindex="0" role="button" aria-label="${_lab}" onclick="openCardById(this.dataset.sid)"
     oncontextmenu="showCtxMenu(event,${s.id})" title="${s.n} | 右键查看更多">
     <div class="ct${s.ph?' ct-ph':''}">
       ${s.ph?'':'<div class="av sch-av" style="background:#F5F7FA;color:#0A2A43;border:1px solid #E3E8EF">'+s.i+'</div>'}
@@ -2996,6 +3007,14 @@ function youthRender(list){
   } else {
     youthRenderGrid(grid,filtered);
   }
+  grid.onkeydown=function(ev){
+    if(ev.target.closest('button,a,input,select,textarea,summary'))return;
+    var card=ev.target.closest('.youth-card,.youth-list-row');
+    if(!card||card.dataset.id==null)return;
+    if(ev.key!=='Enter'&&ev.key!==' ')return;
+    ev.preventDefault();
+    openCardById(card.dataset.id);
+  };
 }
 
 function youthRenderGrid(grid,list){
@@ -3007,7 +3026,7 @@ function youthRenderGrid(grid,list){
     var levelClass='youth-level-'+(s.youthLevel||'C');
     var _hats=Array.isArray(s.hats)?s.hats:(s.hats?[s.hats]:[]);var _hon=Array.isArray(s.hon)?s.hon:(s.hon?[s.hon]:[]);var allTags=_hats.concat(_hon);
     var youthTag=allTags.find(function(t){return YOUTH_KEYWORDS.some(function(k){return t.includes(k);});})||'';
-    H+='<div class="youth-card '+levelClass+'" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(!f){f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});}if(f)openMod(f);">';
+    H+='<div class="youth-card '+levelClass+'" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(!f){f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});}if(f)openMod(f);">';
     // 顶部：头像 + 姓名 + 级别
     H+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">';
     H+='<div class="youth-av" style="width:38px;height:38px;border-radius:10px;background:#F5F7FA;color:#0A2A43;border:1px solid #E3E8EF;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;flex-shrink:0;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
@@ -3046,7 +3065,7 @@ function youthRenderList(grid,list){
   list.forEach(function(s){
     var _hats=Array.isArray(s.hats)?s.hats:(s.hats?[s.hats]:[]);var _hon=Array.isArray(s.hon)?s.hon:(s.hon?[s.hon]:[]);var allTags=_hats.concat(_hon);
     var youthTag=allTags.find(function(t){return YOUTH_KEYWORDS.some(function(k){return t.includes(k);});})||'—';
-    H+='<div class="youth-list-row" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(!f){f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});}if(f)openMod(f);">';
+    H+='<div class="youth-list-row" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(!f){f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});}if(f)openMod(f);">';
     H+='<div class="youth-av" style="width:28px;height:28px;border-radius:7px;background:#F5F7FA;color:#0A2A43;border:1px solid #E3E8EF;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
     var youthMeta=[String(orgFull(s)||'').trim()?'<span class="cssd-org-trunc">'+esc(orgFull(s))+'</span>':'', String((s.title||'').split('、')[0]||'').trim()?esc(String(s.title).split('、')[0].trim()):''].filter(Boolean).join(' · ');
     H+='<div><div style="font-size:.82rem;font-weight:600;color:#e2e8f0;">'+s.n+(s.g==='female'?'<span style="color:#ec4899;margin-left:3px;font-size:.62rem;">♀</span>':'')+'</div>'+(youthMeta?'<div style="font-size:.65rem;color:#64748b;margin-top:1px;" title="'+esc(orgFull(s))+'">'+youthMeta+'</div>':'')+'</div>';
