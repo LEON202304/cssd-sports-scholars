@@ -166,36 +166,66 @@ function trimText(s, n = 160) {
   return t.length > n ? t.slice(0, n - 1) + '…' : t;
 }
 
+// 自包含样式：与主站设计令牌同源（brand-900 #0A2A43 / brand-700 #14476E / gold #C8A24B），
+// 不引用任何外部 CSS、字体或图片，避免新增网络请求；只做展示层。
 const CSS = `
-:root{--blue:#2563eb;--navy:#0A2A43;--ink:#1C2A44;--gray:#5C6B84;--line:#E4EAF2;--bg:#F4F7FA;--panel:#fff;}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-.wrap{max-width:960px;margin:0 auto;padding:0 18px 56px}
-header.site{background:linear-gradient(135deg,var(--navy),#14486f);color:#fff;padding:18px 0}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{color:#fff;text-decoration:none;font-weight:700}
-.brand small{display:block;font-size:11px;opacity:.8}
-nav.crumb{font-size:13px;opacity:.92}
-nav.crumb a{color:#cfe0f5;text-decoration:none}
-nav.crumb a:hover{text-decoration:underline}
-main{padding-top:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 3px 12px rgba(10,42,67,.08)}
-h1{font-size:26px;color:var(--navy);margin-bottom:10px}
-.sub{color:var(--gray);font-size:14px;margin-bottom:16px}
-.tag{display:inline-block;background:#EEF3FB;color:var(--blue);border-radius:8px;padding:3px 10px;font-size:12px;margin:2px 6px 2px 0}
-dl.facts{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:14px 0;font-size:14px}
-dl.facts dt{color:var(--gray)}
-dl.facts dd{color:var(--ink)}
-.section{margin-top:22px}
-.section h2{font-size:16px;color:var(--navy);margin-bottom:10px;border-left:3px solid var(--blue);padding-left:10px}
-ul.linklist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-ul.linklist a{color:var(--blue);text-decoration:none}
-ul.linklist a:hover{text-decoration:underline}
-ul.linklist .meta{color:var(--gray);font-size:12px}
-.back{display:inline-block;margin-top:22px;font-size:13px;color:var(--blue);text-decoration:none}
+:root{
+--navy:#0A2A43;--navy-700:#14476E;--blue:#2C6E9E;--gold:#C8A24B;--gold-soft:#E4C88A;
+--ink:#1A2332;--gray:#5B6575;--line:#E6EAF0;--hairline:#F0F3F7;--bg:#F5F7FA;--panel:#FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
+a{color:var(--navy-700)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+.wrap{width:100%;max-width:1000px;margin:0 auto;padding:0 24px}
+header.site{background:linear-gradient(135deg,#0A2A43 0%,#14476E 74%,#1B5673 100%);color:#fff;border-bottom:2px solid var(--gold);padding:16px 0}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;min-height:46px}
+.brand{display:inline-flex;flex-direction:column;color:#fff;text-decoration:none;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:.02em}
+.brand small{margin-top:2px;font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--gold-soft)}
+nav.crumb{font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);min-width:0}
+nav.crumb a{color:rgba(255,255,255,.92);text-decoration:none}
+nav.crumb a:hover{color:#fff;text-decoration:underline}
+main.wrap{padding-top:30px;padding-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 40px 32px;box-shadow:0 6px 22px rgba(10,42,67,.07)}
+h1{margin:0 0 10px;font-size:30px;line-height:1.38;letter-spacing:.01em;color:var(--navy)}
+h1 .meta{font-weight:400}
+.sub{margin:0 0 18px;color:var(--gray);font-size:14px}
+.tag{display:inline-block;margin:4px 8px 4px 0;padding:4px 12px;border-radius:999px;background:rgba(44,110,158,.08);border:1px solid rgba(44,110,158,.18);color:var(--navy-700);font-size:12.5px;line-height:1.5}
+dl.facts{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 20px;margin:24px 0 4px;font-size:14.5px}
+dl.facts dt{padding:10px 0;color:var(--gray);border-top:1px solid var(--hairline)}
+dl.facts dd{min-width:0;margin:0;padding:10px 0;border-top:1px solid var(--hairline);overflow-wrap:anywhere}
+dl.facts dd a{color:var(--navy-700);text-decoration:none;border-bottom:1px solid rgba(44,110,158,.38)}
+dl.facts dd a:hover{border-bottom-color:var(--navy-700)}
+.section{margin-top:28px}
+.section h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;color:var(--navy);letter-spacing:.01em}
+.section h2::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:var(--gold)}
+ul.linklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+ul.linklist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;padding:12px 14px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px}
+ul.linklist a{font-weight:600;color:var(--navy-700);text-decoration:none;overflow-wrap:anywhere}
+ul.linklist a:hover{color:var(--blue);text-decoration:underline}
+ul.linklist .meta{font-size:12px;line-height:1.6;color:var(--gray)}
+.back{display:block;margin-top:28px;padding-top:18px;border-top:1px solid var(--hairline);font-size:13.5px;color:var(--navy-700);text-decoration:none}
 .back:hover{text-decoration:underline}
-footer{margin-top:30px;font-size:12px;color:var(--gray);text-align:center}
-@media(max-width:600px){dl.facts{grid-template-columns:1fr}h1{font-size:21px}}
+footer{margin-top:34px;padding:22px 0 0;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--gray);text-align:center}
+@media(max-width:640px){
+.wrap{padding:0 16px}
+header.site{padding:14px 0}
+header.site .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+.brand{font-size:18px}
+nav.crumb{font-size:12.5px}
+main.wrap{padding-top:20px}
+.card{padding:22px 18px 20px;border-radius:14px}
+h1{font-size:23px;line-height:1.4}
+.sub{margin-bottom:14px;font-size:13.5px}
+dl.facts{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px;font-size:14px}
+dl.facts dt{padding:12px 0 2px;font-size:12.5px;border-top:1px solid var(--hairline)}
+dl.facts dt:first-of-type{border-top:0;padding-top:4px}
+dl.facts dd{padding:0 0 12px;border-top:0}
+ul.linklist{grid-template-columns:minmax(0,1fr)}
+.back{margin-top:22px}
+footer{margin-top:26px}
+}
 `;
 
 function head({ title, description, canonical, ogType, ogTitle, breadcrumb }) {
@@ -223,6 +253,7 @@ function head({ title, description, canonical, ogType, ogTitle, breadcrumb }) {
 <meta name="twitter:title" content="${esc(ogTitle)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
+<style>${CSS}</style>
 </head>`;
 }
 
