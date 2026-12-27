@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * index.html 体积构成度量（同口径可复现）。
+ * db.html 体积构成度量（同口径可复现）。
  *
  * 用法：
- *   node scripts/measure-html.mjs                 # 默认量 index.html
- *   node scripts/measure-html.mjs --file index.html --json out.json
+ *   node scripts/measure-html.mjs                 # 默认量 db.html
+ *   node scripts/measure-html.mjs --file db.html --json out.json
  *   node scripts/measure-html.mjs --file index.before.html --label 改前
  *
  * 口径：
@@ -23,7 +23,7 @@ function arg(name, fallback) {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const file = arg('--file', 'index.html');
+const file = arg('--file', 'db.html');
 const label = arg('--label', '');
 const jsonOut = arg('--json', '');
 const html = fs.readFileSync(file, 'utf8');

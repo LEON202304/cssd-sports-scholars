@@ -3447,11 +3447,6 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <script src="assets/js/home-fix-a.812b9da4.js"></script>
 <script src="assets/js/home-fix-b.43fed4c0.js"></script>
 <script src="assets/theme/editorial.c3217770.js" defer></script>
-<script>/* 首页深链：#privacy / #claim 打开对应弹窗 */
-window.addEventListener('load',function(){var h=location.hash;if(h==='#privacy'&&window.openPrivacyModal)openPrivacyModal();if(h==='#claim'&&window.openClaimModal)openClaimModal();});
-/* 首页学科版图深链：db.html?disc=pe#scholars → 自动点选对应学科筛选 */
-(function(){var d=new URLSearchParams(location.search).get('disc');if(!d)return;var n=0;
-var t=setInterval(function(){var b=document.querySelector('button.chip[data-disc="'+d.replace(/[^a-z-]/g,'')+'"]');
-if(b&&typeof window.sD==='function'){clearInterval(t);b.click();}else if(++n>80)clearInterval(t);},150);})();</script>
+<script src="assets/js/db-deeplinks.js"></script>
 </body>
 </html>

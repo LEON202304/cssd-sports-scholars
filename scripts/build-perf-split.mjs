@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * index.html 拆包构建器：内联 CSS / 内联 JS → 内容哈希外链资产，首屏关键 CSS 内联保留。
+ * db.html 拆包构建器：内联 CSS / 内联 JS → 内容哈希外链资产，首屏关键 CSS 内联保留。
  *
  * 用法：
  *   node scripts/build-perf-split.mjs --analyze                 # 只分析（需本地服务）
- *   node scripts/build-perf-split.mjs --build                   # 改写 index.html + 产出 assets/{css,js}
+ *   node scripts/build-perf-split.mjs --build                   # 改写 db.html + 产出 assets/{css,js}
  *   node scripts/build-perf-split.mjs --check                   # 校验哈希与引用（CI 可跑，不需浏览器）
  *
  * 设计约束（四条，避免「压体积压出视觉回退」）：
@@ -34,14 +34,14 @@ const MODE = process.argv.includes('--build')
     : process.argv.includes('--minify')
       ? 'minify'
       : 'analyze';
-const HTML = path.join(ROOT, 'index.html');
+const HTML = path.join(ROOT, 'db.html');
 const CSS_DIR = path.join(ROOT, 'assets/css');
 const JS_DIR = path.join(ROOT, 'assets/js');
 const argOf = (n, d) => {
   const i = process.argv.indexOf(n);
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : d;
 };
-const BASE = argOf('--base', 'http://localhost:8831/index.html');
+const BASE = argOf('--base', 'http://localhost:8831/db.html');
 const sha8 = (b) => crypto.createHash('sha256').update(b).digest('hex').slice(0, 8);
 const bytes = (s) => Buffer.byteLength(s);
 const HTML_BUDGET = 200 * 1024; // 200KB 硬预算（raw 与 gzip 分列报告）
@@ -290,14 +290,14 @@ const scriptBlocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi
 
 if (MODE === 'minify') {
   if (!/assets\/css\/seg-/.test(html)) {
-    console.error('✗ 当前 index.html 看起来还没有拆包（找不到 assets/css/seg-* 引用），拒绝压缩');
+    console.error('✗ 当前 db.html 看起来还没有拆包（找不到 assets/css/seg-* 引用），拒绝压缩');
     process.exit(1);
   }
   const before = bytes(html);
   const after = minifyHtml(html);
   fs.writeFileSync(HTML, after);
   console.log(
-    `压缩完成：index.html ${before} → ${bytes(after)} 字节（-${before - bytes(after)}），预算 ${HTML_BUDGET} 字节`
+    `压缩完成：db.html ${before} → ${bytes(after)} 字节（-${before - bytes(after)}），预算 ${HTML_BUDGET} 字节`
   );
   process.exit(0);
 }
@@ -322,7 +322,7 @@ if (MODE === 'check') {
   }
   const restStyles = styleBlocks.filter((b) => !/cssd-critical/.test(b.attrs));
   if (!/id="cssd-critical"/.test(html)) {
-    console.error('✗ index.html 缺少 #cssd-critical 内联关键样式（拆包未落地或被回退）');
+    console.error('✗ db.html 缺少 #cssd-critical 内联关键样式（拆包未落地或被回退）');
     bad++;
   }
   if (restStyles.length) {
@@ -336,12 +336,12 @@ if (MODE === 'check') {
   const rawBytes = bytes(html);
   const gzipBytes = zlib.gzipSync(Buffer.from(html, 'utf8'), { level: 9 }).length;
   if (rawBytes > HTML_BUDGET) {
-    console.error(`✗ index.html raw ${rawBytes} 字节 > 预算 ${HTML_BUDGET}（200KB）`);
+    console.error(`✗ db.html raw ${rawBytes} 字节 > 预算 ${HTML_BUDGET}（200KB）`);
     bad++;
   }
   if (bad) process.exit(1);
   console.log(
-    `✓ 拆包校验通过：资产哈希一致、关键样式就位、内联样式/脚本清零；index.html raw ${rawBytes} B / gzip ${gzipBytes} B（预算 ${HTML_BUDGET} B）`
+    `✓ 拆包校验通过：资产哈希一致、关键样式就位、内联样式/脚本清零；db.html raw ${rawBytes} B / gzip ${gzipBytes} B（预算 ${HTML_BUDGET} B）`
   );
   process.exit(0);
 }
@@ -631,4 +631,4 @@ const report = {
   html_bytes_after: bytes(out),
 };
 fs.writeFileSync(path.join(ROOT, 'docs/reports/split-manifest.json'), JSON.stringify(report, null, 2));
-console.log(`构建完成：CSS ${cssOut.length} 段 + 浅色反转 1 个；JS ${jsOut.length} 个文件；index.html ${bytes(out)} 字节`);
+console.log(`构建完成：CSS ${cssOut.length} 段 + 浅色反转 1 个；JS ${jsOut.length} 个文件；db.html ${bytes(out)} 字节`);

@@ -3,7 +3,7 @@
  *
  * 用法：
  *   node scripts/preflight.mjs                       # 默认 http://localhost:8811/db.html
- *   node scripts/preflight.mjs --base https://tiyuxueren.com/index.html
+ *   node scripts/preflight.mjs --base https://tiyuxueren.com/db.html
  *
  * 退出码：0 = 全绿可推送；非 0 = 有检查未通过，禁止推送。
  */

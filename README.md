@@ -1,5 +1,7 @@
 # 中国体育学人才综合数据库（CSSD）
 
+> **首页结构已变更（PR #88）**：原应用现为 `db.html`；`index.html` 由 `scripts/build-home.py` 生成，禁止手改。下文提到的应用 `index.html` 一律指 `db.html`。详见 [AGENTS.md](AGENTS.md)。
+
 **China Sports Scholars Database** · 面向体育学学科建设、师资分析、院校对标与人才评价的开放数据平台。
 
 - **主站（推荐，国内加速访问）**：<https://tiyuxueren.com>

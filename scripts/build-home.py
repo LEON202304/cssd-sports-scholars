@@ -20,6 +20,7 @@ import html
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = html.escape
@@ -236,5 +237,11 @@ def tpl():
 '''
 
 
-(ROOT / "index.html").write_text(tpl(), encoding="utf-8")
-print("index.html written:", len(tpl().encode()), "bytes; origins", [o["inst"] for o in origins])
+out = tpl()
+if "--check" in sys.argv:
+    if (ROOT / "index.html").read_text(encoding="utf-8") != out:
+        sys.exit("index.html 与生成结果不一致：index.html 禁止手改。请改 scripts/build-home.py 后运行 python3 scripts/build-home.py（见 AGENTS.md）")
+    print("index.html 与生成结果一致")
+else:
+    (ROOT / "index.html").write_text(out, encoding="utf-8")
+    print("index.html written:", len(out.encode()), "bytes; origins", [o["inst"] for o in origins])

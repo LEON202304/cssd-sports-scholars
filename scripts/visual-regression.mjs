@@ -3,7 +3,7 @@
  * 视觉回归：七路由 × 两视口截图（首屏 + 整页），供逐像素比对。
  *
  * 用法：
- *   node scripts/visual-regression.mjs --base http://localhost:8831/index.html --out /tmp/shot-after
+ *   node scripts/visual-regression.mjs --base http://localhost:8831/db.html --out /tmp/shot-after
  *   python3 scripts/pixel-diff.py /tmp/shot-before /tmp/shot-after --out docs/reports/visual-diff.md
  *
  * 口径：等待 DOM 静默 800ms 后再截图；关闭动画/过渡（注入一次 CSS），减少相位噪声。
@@ -17,7 +17,7 @@ const argOf = (n, d) => {
   const i = argv.indexOf(n);
   return i > -1 && argv[i + 1] ? argv[i + 1] : d;
 };
-const BASE = argOf('--base', 'http://localhost:8831/index.html');
+const BASE = argOf('--base', 'http://localhost:8831/db.html');
 const OUT = argOf('--out', '/tmp/shots');
 const ROUTES = ['home', 'scholars', 'institutions', 'projects', 'journals', 'classify', 'hats'];
 const VIEWPORTS = [
