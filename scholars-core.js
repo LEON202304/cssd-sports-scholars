@@ -836,7 +836,7 @@ function _fillFprov(){
 }
 if(window.__cssdLazyOpts){
   window.__cssdLazyOpts.register('fins-dl',_fillFinsDl,'fins');
-  /* fprov 选项由 sports-univ-catalog.b0d7cbe1.js 的惰性 builder 统一注入 */
+  /* fprov 选项由 sports-univ-catalog.0b975a96.js 的惰性 builder 统一注入 */
 }
 /* ── 搜索框：确认搜索 / 回车 / 候选 ── */
 var _st=null,_qsuggIdx=-1;
