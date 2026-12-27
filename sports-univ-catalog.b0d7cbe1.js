@@ -518,7 +518,7 @@ H+='<div style="background:linear-gradient(135deg,rgba(46,154,137,.065) 0%,rgba(
 H+='<div style="margin-bottom:14px;">'
 +'<div style="position:relative;margin-bottom:9px;">'
 +'<span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#64748b;font-size:.84rem;pointer-events:none;">🔍</span>'
-+'<input id="ucSearch" type="text" placeholder="搜索院校名称、省份…" oninput="filterCatalog(this.value,window._ucTp||\'all\')" style="width:100%;padding:9px 12px 9px 34px;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:9px;font-size:.84rem;color:#0A2A43;outline:none;font-family:inherit;transition:border-color .2s;" onfocus="this.style.borderColor=\'rgba(46,154,137,.4)\'" onblur="this.style.borderColor=\'#E6EAF0\'">'
++'<input id="ucSearch" type="text" aria-label="搜索院校名称或省份" placeholder="搜索院校名称、省份…" oninput="filterCatalog(this.value,window._ucTp||\'all\')" style="width:100%;padding:9px 12px 9px 34px;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:9px;font-size:.84rem;color:#0A2A43;outline:none;font-family:inherit;transition:border-color .2s;" onfocus="this.style.borderColor=\'rgba(46,154,137,.4)\'" onblur="this.style.borderColor=\'#E6EAF0\'">'
 +'</div>'
 +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">'
 +'<span style="font-size:.67rem;color:#475569;flex-shrink:0;">筛选：</span>'

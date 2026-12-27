@@ -1446,7 +1446,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 
 
 <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;">
-<input id="mcSearch" type="text" placeholder="🔍 搜索专业名称或代码..." 
+<input id="mcSearch" type="text" aria-label="搜索专业名称或代码" placeholder="🔍 搜索专业名称或代码..." 
 style="flex:1;min-width:200px;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#0A2A43;font-size:.8rem;font-family:inherit;"
 oninput="mcFilter()">
 <div style="display:flex;gap:4px;flex-wrap:wrap;" id="mcTagFilter">
@@ -1903,7 +1903,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;margin-top:20px;">
 <div class="jnl-search-wrap" style="margin-bottom:0;flex:1;min-width:200px;">
 <span class="jnl-search-ico">🔍</span>
-<input class="jnl-search" id="jnlCnSearch" type="text" placeholder="搜索期刊名称、主办单位、研究领域…" oninput="jnlCnFilter()"/>
+<input class="jnl-search" id="jnlCnSearch" type="text" aria-label="搜索中文期刊" placeholder="搜索期刊名称、主办单位、研究领域…" oninput="jnlCnFilter()"/>
 </div>
 <div style="display:flex;gap:5px;flex-wrap:wrap;">
 <button class="jnl-chip on" data-f="all" onclick="jnlCnChip(this,'all')">全部</button>
@@ -1923,7 +1923,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;margin-top:20px;">
 <div class="jnl-search-wrap" style="margin-bottom:0;flex:1;min-width:200px;">
 <span class="jnl-search-ico">🔍</span>
-<input class="jnl-search" id="jnlIntSearch" type="text" placeholder="搜索期刊名称、出版机构、研究方向…" oninput="jnlIntFilter()"/>
+<input class="jnl-search" id="jnlIntSearch" type="text" aria-label="搜索国际期刊" placeholder="搜索期刊名称、出版机构、研究方向…" oninput="jnlIntFilter()"/>
 </div>
 <div style="display:flex;gap:5px;flex-wrap:wrap;">
 <button class="jnl-chip on" data-f="all" onclick="jnlIntChip(this,'all')">全部</button>
@@ -1943,7 +1943,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;margin-top:20px;">
 <div class="jnl-search-wrap" style="margin-bottom:0;flex:1;min-width:200px;">
 <span class="jnl-search-ico">🔍</span>
-<input class="jnl-search" id="cnkiSearch" type="text" placeholder="搜索标题、作者…" oninput="cnkiFilter()"/>
+<input class="jnl-search" id="cnkiSearch" type="text" aria-label="搜索论文标题或作者" placeholder="搜索标题、作者…" oninput="cnkiFilter()"/>
 </div>
 <select id="cnkiJnlSel" aria-label="按期刊筛选" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
 <option value="">全部期刊</option>
@@ -1994,7 +1994,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div id="projCount" role="status" aria-live="polite" style="color:#0A2A43;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div>
 </div>
 <div class="proj-tools">
-<input id="projSearch" class="proj-search" placeholder="关键词：项目名称 / 批准号 / 姓名 / 学校单位" oninput="dProjS()">
+<input id="projSearch" class="proj-search" aria-label="搜索项目名称、批准号、负责人或单位" placeholder="关键词：项目名称 / 批准号 / 姓名 / 学校单位" oninput="dProjS()">
 <select id="projYearSelect" class="proj-search" aria-label="按年份筛选项目" style="min-width:150px;flex:0 0 150px;" onchange="setNopssProjectYear(this.value)"><option value="all">全部年份</option></select><select id="projProvSelect" class="proj-search" aria-label="按省份筛选项目" style="min-width:120px;flex:0 0 120px;" onchange="setNopssProjectProv(this.value)"><option value="all">全部省份</option></select>
 <button class="proj-chip on" data-proj-cat="all" onclick="setNopssProjectCat('all')">全部类别</button>
 <button class="proj-chip" data-proj-cat="重大项目" onclick="setNopssProjectCat('重大项目')">重大</button>
@@ -2322,7 +2322,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
 <div class="fdr-search-wrap">
 <span class="fdr-search-ico">🔍</span>
-<input class="fdr-search" id="fdrSearch" type="text" placeholder="搜索姓名、机构、贡献领域…" oninput="fdrFilter()"/>
+<input class="fdr-search" id="fdrSearch" type="text" aria-label="搜索姓名、机构或贡献领域" placeholder="搜索姓名、机构、贡献领域…" oninput="fdrFilter()"/>
 </div>
 <div style="display:flex;gap:5px;flex-wrap:wrap;">
 <button class="fdr-chip on" data-era="all" onclick="fdrChipClick(this)">全部</button>
@@ -2437,15 +2437,15 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 <div class="claim-field">
 <label>学者姓名 *</label>
-<input type="text" id="claim-name" placeholder="请填写档案中的学者姓名"/>
+<input type="text" id="claim-name" placeholder="请填写档案中的学者姓名" aria-label="学者姓名"/>
 </div>
 <div class="claim-field">
 <label>所在机构 *</label>
-<input type="text" id="claim-inst" placeholder="如：北京体育大学"/>
+<input type="text" id="claim-inst" placeholder="如：北京体育大学" aria-label="所在机构"/>
 </div>
 <div class="claim-field">
 <label>机构邮箱（用于身份核实）*</label>
-<input type="email" id="claim-email" placeholder="xxx@bsu.edu.cn（需为 .edu.cn 或官方域名）"/>
+<input type="email" id="claim-email" placeholder="xxx@bsu.edu.cn（需为 .edu.cn 或官方域名）" aria-label="机构邮箱（用于身份核实）"/>
 </div>
 <div class="claim-field">
 <label>具体说明 *</label>
@@ -2455,15 +2455,15 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div class="contact-pref-ttl">🔒 认领后的联系偏好设置（可随时修改）</div>
 <div class="contact-pref-opts">
 <label class="contact-pref-opt">
-<input type="checkbox" id="pref-academic" checked/>
+<input type="checkbox" id="pref-academic" checked aria-label="允许学术合作邀请"/>
 <span><b>允许学术合作邀请</b> — 其他学者可通过平台发起合作请求</span>
 </label>
 <label class="contact-pref-opt">
-<input type="checkbox" id="pref-biz"/>
+<input type="checkbox" id="pref-biz" aria-label="允许企业咨询邀请"/>
 <span><b>允许企业咨询邀请</b> — 企业可通过平台发送顾问合作意向（您审核后决定是否接受）</span>
 </label>
 <label class="contact-pref-opt">
-<input type="checkbox" id="pref-student" checked/>
+<input type="checkbox" id="pref-student" checked aria-label="允许研究生报考咨询"/>
 <span><b>允许研究生报考咨询</b> — 有意报考的学生可通过平台联系</span>
 </label>
 </div>

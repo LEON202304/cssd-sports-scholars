@@ -41,10 +41,10 @@
       '<p class="gm-lead">用于记录自己的学生、成员关系、培养阶段和成长路线。当前版本为本机私有 MVP：数据只保存在本浏览器，不上传服务器；每条记录可设置为公开或隐藏。</p>'+
       '<div class="gm-privacy"><b>隐私规则：</b><span>隐藏成员不会出现在公开预览和公开导出中；完整备份会包含隐藏成员，请妥善保存。</span></div></div>'+
       '<div class="gm-grid"><div class="gm-panel"><h3>添加成员</h3>'+
-      '<div class="gm-field"><label>姓名</label><input class="gm-input" id="gmName" placeholder="例如：张三"></div>'+
-      '<div class="gm-row"><div class="gm-field"><label>届别</label><input class="gm-input" id="gmCohort" placeholder="2024级"></div><div class="gm-field"><label>身份</label><select class="gm-select" id="gmDegree" aria-label="身份"></select></div></div>'+
+      '<div class="gm-field"><label>姓名</label><input class="gm-input" id="gmName" aria-label="姓名" placeholder="例如：张三"></div>'+
+      '<div class="gm-row"><div class="gm-field"><label>届别</label><input class="gm-input" id="gmCohort" aria-label="届别" placeholder="2024级"></div><div class="gm-field"><label>身份</label><select class="gm-select" id="gmDegree" aria-label="身份"></select></div></div>'+
       '<div class="gm-row"><div class="gm-field"><label>状态</label><select class="gm-select" id="gmStatus" aria-label="状态"></select></div><div class="gm-field"><label>可见性</label><select class="gm-select" id="gmVisibility" aria-label="可见性"></select></div></div>'+
-      '<div class="gm-field"><label>研究方向</label><input class="gm-input" id="gmDirection" placeholder="运动干预与健康促进"></div>'+
+      '<div class="gm-field"><label>研究方向</label><input class="gm-input" id="gmDirection" aria-label="研究方向" placeholder="运动干预与健康促进"></div>'+
       '<div class="gm-field"><label>成长路线 / 备注</label><textarea class="gm-textarea" id="gmNote" placeholder="例如：2024入组；2025开题；参与省部级项目；论文投稿中"></textarea></div>'+
       '<div class="gm-actions"><button class="gm-btn primary" id="gmAddBtn">添加到组谱</button><button class="gm-btn" id="gmClearForm">清空表单</button></div>'+
       '<div class="gm-public-preview"><h4>导出与备份</h4><div class="gm-actions"><button class="gm-btn" id="gmExportPublic">导出公开组谱</button><button class="gm-btn warn" id="gmExportAll">完整备份</button></div></div>'+

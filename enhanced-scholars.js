@@ -411,7 +411,7 @@
     unifyPageTypography();
     var refToday = getRefTodayStr();
     var html = '<div class="c-fxb" style="margin-bottom:16px;background:#fafafa!important;padding:12px 16px;border-radius:8px;border:1px solid #e4e4e7;">' +
-      '<div class="c-fx" style="flex:1;min-width:220px;"><input type="search" id="cal-q" class="c-inp" placeholder="搜索会议名称、主办学会（如中国体育科学学会）、承办高校、举办城市..."></div>' +
+      '<div class="c-fx" style="flex:1;min-width:220px;"><input type="search" id="cal-q" class="c-inp" aria-label="搜索会议" placeholder="搜索会议名称、主办学会（如中国体育科学学会）、承办高校、举办城市..."></div>' +
       '<div class="c-fx" id="cal-filter-tabs">' +
         '<button type="button" class="cssd-tb-btn active" data-f="upcoming">🔥 近期与待开会议</button>' +
         '<button type="button" class="cssd-tb-btn" data-f="national">🏆 国家级/学会重点</button>' +
@@ -883,8 +883,8 @@
 
     var html = swHtml +
       '<div id="p26-pane-list"><div class="c-fx" style="margin-bottom:12px;">' +
-      '<input type="search" id="p26-q" class="c-inp" placeholder="搜索项目名称、负责人、立项单位、二级学科...">' +
-      '<select id="p26-type" class="c-sel">' + typeOpts + '</select></div>' +
+      '<input type="search" id="p26-q" class="c-inp" aria-label="搜索项目" placeholder="搜索项目名称、负责人、立项单位、二级学科...">' +
+      '<select id="p26-type" class="c-sel" aria-label="项目类型">' + typeOpts + '</select></div>' +
       '<div id="p26-theme-chips" class="c-fx" style="margin-bottom:12px;"></div><div id="p26-count-bar" style="font-size:12px;line-height:16px;color:#52525b!important;margin-bottom:8px;font-variant-numeric:tabular-nums;"></div>' +
       '<div style="max-height:52vh;overflow-y:auto;border:1px solid #e4e4e7;border-radius:8px;"><table class="cssd-c-table"><thead><tr><th style="width:110px;white-space:nowrap;">编号/序号</th><th>项目名称</th><th style="width:98px;white-space:nowrap;">类别</th><th style="width:84px;white-space:nowrap;">负责人</th><th style="width:150px;white-space:nowrap;">立项单位</th><th style="width:82px;white-space:nowrap;">操作</th></tr></thead><tbody id="p26-tbody"></tbody></table></div></div>' +
       '<div id="p26-pane-stat" style="display:none;"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;">' + kpiHtml + '</div>' +

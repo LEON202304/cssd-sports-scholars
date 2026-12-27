@@ -1225,8 +1225,8 @@
     section.innerHTML=
       '<header class="tt-header"><div><h1 id="thinkTankTitle">体育智库与研究机构</h1><p class="tt-subtitle">高端智库 · 研究基地 · 研究中心</p></div><span class="tt-status">'+units.length+'条记录</span></header>'+
       '<p class="tt-intro">查找体育领域的智库、研究基地与研究中心，覆盖政策、产业、体育文化、运动训练与健康等方向。点击名称访问相关网站，每条记录均附所属单位和收录依据。</p>'+
-      '<div class="tt-controls"><label class="tt-search"><span>搜索智库</span><input id="ttQuery" type="search" placeholder="名称、单位、地区或研究方向" autocomplete="off"></label>'+
-      '<label class="tt-select"><span>机构类型</span><select id="ttCategory"><option value="">全部类型</option>'+categories.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select></label></div>'+
+      '<div class="tt-controls"><label class="tt-search"><span>搜索智库</span><input id="ttQuery" type="search" aria-label="搜索智库" placeholder="名称、单位、地区或研究方向" autocomplete="off"></label>'+
+      '<label class="tt-select"><span>机构类型</span><select id="ttCategory" aria-label="机构类型"><option value="">全部类型</option>'+categories.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select></label></div>'+
       '<div class="tt-filter-row"><div class="tt-filters" role="group" aria-label="按星标筛选">'+
       '<button type="button" data-mode="all" aria-pressed="true">全部 '+units.length+'</button><button type="button" data-mode="high" aria-pressed="false">★ 高端智库 '+highCount+'</button><button type="button" data-mode="other" aria-pressed="false">其他机构与平台 '+(units.length-highCount)+'</button></div><button type="button" id="ttReset">重置筛选</button></div>'+
       '<p class="tt-results" id="ttResults" role="status" aria-live="polite" aria-atomic="true"></p>'+
