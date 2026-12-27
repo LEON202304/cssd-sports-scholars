@@ -10,9 +10,11 @@
   function build(){
     if(dock)return true;
     grid=document.querySelector('#sportsPortal .sp-quick');
-    if(!grid)return false;
+    if(!grid||!grid.isConnected)return false;
     var cards=grid.querySelectorAll('.sp-quick-card');
-    if(!cards.length)return false;
+    // 主区重渲染会整块移除 .sp-quick，旧逻辑仍把吸附条建出来，
+    // 结果是一条悬空的第二导航（8 个入口）从顶部盖住正文（2026-12-27 修）
+    if(!cards.length||getComputedStyle(grid).display==='none')return false;
     dock=document.createElement('div');
     dock.id='spQuickDock';
     dock.setAttribute('role','navigation');
@@ -41,7 +43,11 @@
   }
   function update(){
     ticking=false;
-    if(!dock||!grid)return;
+    if(!dock)return;
+    // 源头快捷区已被移除或隐藏时，吸附条必须一起收起，否则会压住正文且与主导航重复
+    if(!grid||!grid.isConnected||grid.clientHeight===0){
+      dock.classList.remove('on');dock.setAttribute('aria-hidden','true');return;
+    }
     syncTop();
     var home=document.getElementById('vw-home');
     var portal=document.getElementById('sportsPortal');
