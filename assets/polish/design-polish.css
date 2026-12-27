@@ -345,3 +345,6 @@ html.pv-on #ov .mcl{width:40px !important;height:40px !important;min-width:40px 
   html.pv-on .sp-banner .desc,
   html.pv-on #vw-home .cssd-hero .desc{font-size:13.5px !important;line-height:1.75 !important;}
 }
+
+/* 1440–1799 宽屏导航链接间距（原内联 #cssd-papers-nav-fit 迁出，拆包收尾） */
+@media (min-width:1440px) and (max-width:1799px){html.cssd-light body header.sp-header nav.sp-links[aria-label]{gap:12px !important;}}
