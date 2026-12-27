@@ -1279,7 +1279,7 @@ function instRenderCardsEx(instList,cat,CATS,regionInfo){
       if(elites.length) H+='<span class="l3-badge l3-badge-rank">⭐ '+elites.length+'位人才计划</span>';
       H+='</div>';
       H+='<div class="l3-scholar-strip">';
-      show.forEach(function(s){H+='<div class="l3-scholar-chip" data-id="'+s.id+'" onclick="openMod(S.find(function(x){return x.id==='+s.id+';}))"><span class="chip-av" style="background:'+s.c+'22;color:'+s.c+'">'+s.i+'</span>'+s.n+'</div>';});
+      show.forEach(function(s){H+='<div class="l3-scholar-chip" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="openCardById(this.dataset.id)"><span class="chip-av" style="background:'+s.c+'22;color:'+s.c+'">'+s.i+'</span>'+s.n+'</div>';});
       if(inst.scholars.length>6){H+='<div class="l3-scholar-chip" data-inst="'+inst.name+'" onclick="filterToInst(this.dataset.inst)"><span style="color:var(--accent)">+'+(inst.scholars.length-6)+'位→</span></div>';}
       H+='</div>';
       H+='<div class="l3-inst-footer">';
@@ -1830,6 +1830,14 @@ function closeMod(){
   window._claimNoticeId=null;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMod();});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var el=e.target.closest('.l3-scholar-chip[data-id], .mc-scholar-chip[data-id]');
+  if(!el)return;
+  if(e.target.closest('button,a'))return;
+  e.preventDefault();
+  openCardById(el.dataset.id);
+});
 window.addEventListener('scroll',()=>document.getElementById('navEl').classList.toggle('sc',scrollY>20));
 
 /* ═══════════════ 长江学者 renderYangtze ═══════════════ */
@@ -2806,7 +2814,7 @@ function mcBuildDetail(major,scholars,instMap){
   H+='<div><div style="font-size:.72rem;font-weight:700;color:#8A94A8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">&#x1F464; 关联学者（'+scholars.length+'位）</div>';
   H+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:230px;overflow-y:auto;padding-right:4px;">';
   sorted.slice(0,24).forEach(function(s){
-    H+='<div class="mc-scholar-chip" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(f)openMod(f);">';
+    H+='<div class="mc-scholar-chip" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="openCardById(this.dataset.id)">';
     H+='<div style="display:flex;align-items:center;gap:5px;">';
     H+='<div style="width:22px;height:22px;border-radius:5px;background:'+s.c+'22;color:'+s.c+';display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
     H+='<div style="min-width:0;"><div style="font-size:.77rem;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+s.n+'</div>';
