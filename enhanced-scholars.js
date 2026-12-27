@@ -572,7 +572,7 @@
     calSec.className = 'cssd-cal-sec';
     calSec.setAttribute('aria-labelledby', 'confcalTitle');
     calSec.innerHTML =
-      '<p class="cssd-cal-eye">SPORTS CONFERENCE CALENDAR</p>' +
+      '<p class="cssd-cal-eye">会议日历 · 重点会议</p>' +
       '<h2 id="confcalTitle">体育学术会议日历</h2>';
     placeConfCal(calSec);
 
