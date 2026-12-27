@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(process.env.ACADEMIC_FEED_HTML || path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(process.env.ACADEMIC_FEED_HTML || path.join(root, 'db.html'), 'utf8');
 const js = html.match(/src="(academic-feed\.[a-f0-9]+\.js)"/)[1];
 const css = html.match(/href="(academic-feed\.[a-f0-9]+\.css)"/)[1];
 const crypto = require('node:crypto');
