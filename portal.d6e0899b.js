@@ -722,7 +722,7 @@ function start(){
   }).join('');
   head.innerHTML=
     '<button class="sp-brand" onclick="spNavigate(\'home\')" aria-label="体育学人首页">'+
-      '<span class="sp-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="22" stroke="rgba(255,255,255,.35)" stroke-width="2"/><circle cx="24" cy="24" r="15" stroke="rgba(255,255,255,.5)" stroke-width="1.25"/><path d="M24 8.5v3.2M24 36.3v3.2M8.5 24h3.2M36.3 24h3.2" stroke="rgba(255,255,255,.65)" stroke-width="1.5" stroke-linecap="round"/><path d="M24 11L28.5 24.5 24 22.2 19.5 24.5Z" fill="#F6C453"/><path d="M24 37L19.5 23.5 24 25.8 28.5 23.5Z" fill="#FFFFFF" opacity=".92"/><path d="M37 24L24 20.8 24 27.2Z" fill="rgba(255,255,255,.45)"/><path d="M11 24L24 20.8 24 27.2Z" fill="rgba(255,255,255,.45)"/><circle cx="24" cy="24" r="3.2" fill="#FFFFFF"/><circle cx="24" cy="24" r="1.4" fill="#0A2A43"/></svg></span>'+
+      '<span class="sp-brandmark" aria-hidden="true"><img src="assets/logo/emblem-192.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></span>'+
       '<span><strong>体育学人</strong><small>SPORTS SCHOLARS</small></span>'+
     '</button>'+
     '<nav class="sp-links" aria-label="主要导航">'+
