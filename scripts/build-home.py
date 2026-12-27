@@ -164,7 +164,7 @@ def tpl():
         <li><a href="db.html#academicnews">动态</a></li>
         <li><a href="thinktanks.html">智库</a></li>
       </ul>
-      <a class="claim" href="mailto:cssd@sport-scholars.cn?subject=%E8%AE%A4%E9%A2%86%C2%B7%E7%BA%A0%E9%94%99">认领 · 纠错</a>
+      <a class="claim" href="db.html#claim">认领 · 纠错</a>
     </nav>
     <h1>中国体育学术资源数据库</h1>
     <form class="search" action="db.html" method="get" role="search">
@@ -224,6 +224,13 @@ def tpl():
     <p><b>体育学人前沿</b>微信扫码关注，接收最新论文、学界动态与院校资讯</p></div>
   <p class="r">数据来自高校、医院、科研机构官网及主管部门与期刊等公开信息，仅供学术参考<br><a href="db.html#privacy">隐私政策</a> · <a href="db.html">进入完整数据库</a></p>
 </div></footer>
+<div class="consent" id="consent" role="region" aria-label="隐私与数据说明" hidden>
+  <p>本平台数据来自高校及医院官方公开网站，仅供学术研究与师资参考。经您同意后，本站使用百度统计以匿名方式收集访问量、来源渠道、访问时长等信息，用于改进内容与服务，不用于识别个人身份。<a href="db.html#privacy">了解更多</a></p>
+  <button type="button" class="consent-reject">仅浏览</button>
+  <button type="button" class="consent-accept">我已了解，继续</button>
+</div>
+<script src="assets/js/analytics-consent.js" defer></script>
+<script src="assets/js/home-consent.js" defer></script>
 </body>
 </html>
 '''
