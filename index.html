@@ -1605,6 +1605,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="stylesheet" href="assets/css/seg-status-19.css">
 <link rel="stylesheet" href="assets/css/seg-projgrid-20.css">
 <link rel="stylesheet" href="assets/css/seg-scholargrid-21.css">
+<link rel="stylesheet" href="assets/css/seg-mobile-22.css">
 </head>
 <body>
 <script src="assets/js/inline-03.25bbddce.js"></script>
@@ -3450,5 +3451,6 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 <script src="assets/polish/design-polish.js"></script>
 <script src="assets/js/display-guard.js" defer></script>
+<script>new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});</script>
 </body>
 </html>

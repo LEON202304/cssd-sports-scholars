@@ -1,0 +1,114 @@
+/* seg-mobile-22.css — 2026-12-27 移动端最小修复（非 Git 隔离副本验证后合入）
+   1) 学者库高级筛选（称号/省级/角色）默认收起：沿用既有 .ctlb.more-open 折叠类；
+   2) 390 学者卡双列，保证首屏 ≥2 张；
+   3) ≤768 项目名称单行省略（title 全文由 1 行 JS 补，桌面不改）；
+   4) ≤640 历年汇总表 #projSourceRows 纯 CSS 卡片化，不改 DOM/数值。 */
+
+/* ── 1 · 高级筛选默认收起（≤768，功能保留：点「更多筛选」展开） ── */
+@media (max-width: 768px) {
+  #vw-scholars .ctlb:not(.more-open) .cr3 { display: none !important; }
+  #vw-scholars .ctlb.more-open .cr3 { display: flex !important; }
+}
+
+/* ── 1b · 390 展开筛选面板时收紧 ~50px，使学者卡起点 ≤760 ── */
+@media (max-width: 640px) {
+  html.pv-on body #vw-scholars .ctlb { padding: 4px 12px 4px !important; }
+  html.pv-on body #vw-scholars .ctlb .cr1 { margin-bottom: 0 !important; gap: 4px !important; row-gap: 4px !important; }
+  html.pv-on body #vw-scholars .ctlb .cr1 .fsel,
+  html.pv-on body #vw-scholars .ctlb .cr1 input.fsel { height: 30px !important; min-height: 30px !important; }
+  html.pv-on body #vw-scholars .ctlb .sw .fi { height: 36px !important; min-height: 36px !important; }
+  html.pv-on body #vw-scholars .ctlb .cr2 { margin-bottom: 2px !important; }
+  html.pv-on body #vw-scholars #moreFiltersBtn { min-height: 32px !important; margin: 0 !important; padding: 4px 10px !important; }
+  html.pv-on body #vw-scholars .ctlb .cr4 { padding-top: 4px !important; margin-top: 2px !important; }
+  html.pv-on body #vw-scholars .ctlb .cr4 .view-btn,
+  html.pv-on body #vw-scholars .ctlb .cr4 .export-btn { min-height: 34px !important; padding: 4px 10px !important; }
+}
+
+/* ── 2 · 390 学者卡双列：首屏 ≥2 张，卡片内容与功能不变 ── */
+@media (max-width: 480px) {
+  #vw-scholars .sg { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html.cssd-light body #vw-scholars .sc2 .ct { padding: 10px 10px 6px !important; gap: 8px !important; }
+  html.cssd-light body #vw-scholars #scgrid .sc2 .av.sch-av,
+  html.cssd-light body #vw-scholars #scgrid .sc2 .ct-ph .ph-av {
+    width: 38px !important; height: 38px !important;
+  }
+  html.cssd-light body #vw-scholars .sc2 .cn { font-size: 15px !important; }
+  #vw-scholars .sc2 .cins { font-size: 11px !important; }
+  #vw-scholars .sc2 .cb { padding: 0 10px 6px !important; }
+  #vw-scholars .sc2 .tr2 { max-height: 44px !important; }
+  #vw-scholars .sc2 .crt { font-size: 11px; }
+  #vw-scholars .sc2 .cf { padding: 8px 10px !important; flex-wrap: wrap !important; gap: 4px !important; }
+  #vw-scholars .sc2 .cf .ctb { font-size: 11px; }
+  #vw-scholars .sc2 .cf .cmp-btn { font-size: 11px !important; padding: 2px 6px !important; }
+  #vw-scholars .sc2 .cf .plnk { font-size: 11px !important; }
+}
+
+/* ── 3 · 项目名称：≤768 单行省略（桌面端不改） ── */
+@media (max-width: 768px) {
+  html.cssd-light body #vw-projects #projRows .proj-title-cell {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: initial !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100%;
+  }
+}
+
+/* ── 4 · 历年汇总表 #projSourceRows：≤640 纯 CSS 卡片化 ── */
+@media (max-width: 640px) {
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-scroll {
+    overflow: visible !important;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border: 0 !important;
+  }
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table thead { display: none !important; }
+  html.cssd-light body #vw-projects .proj-panel:has(#projSourceRows) .proj-table tbody { display: block !important; }
+  html.cssd-light body #vw-projects #projSourceRows tr {
+    display: block !important;
+    background: #FFFFFF;
+    border: 1px solid #E6EAF0;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(10, 42, 67, .04);
+    padding: 10px 12px;
+    margin: 0 0 10px;
+  }
+  html.cssd-light body #vw-projects #projSourceRows td {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 0 !important;
+    padding: 3px 0 !important;
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-align: right;
+  }
+  html.cssd-light body #vw-projects #projSourceRows td::before {
+    flex: 0 0 auto;
+    color: #5B6575;
+    font-weight: 600;
+    font-size: 11.5px;
+    text-align: left;
+  }
+  #projSourceRows td:nth-child(1)::before { content: "年份"; }
+  #projSourceRows td:nth-child(2)::before { content: "项目类别"; }
+  #projSourceRows td:nth-child(3)::before { content: "全学科项目"; }
+  #projSourceRows td:nth-child(4)::before { content: "体育学项目"; }
+  #projSourceRows td:nth-child(5)::before { content: "官方来源"; }
+  #projSourceRows td:nth-child(6)::before { content: "名单附件"; }
+  #projSourceRows td:nth-child(1) {
+    font-size: 14px !important;
+    font-weight: 700;
+    color: #0A2A43;
+    padding-bottom: 5px !important;
+  }
+}
