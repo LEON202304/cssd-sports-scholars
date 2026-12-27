@@ -1,0 +1,66 @@
+/* 子页面与首页统一的主题层（顶部栏见 assets/js/site-header.js） */
+@font-face{font-family:"HeaderSerif";src:url(../fonts/header-serif.4e4ad0bd.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.1c6213f6.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ed-navy:#0a1b31;--ed-ink:#10213f;--ed-mute:#646d7e;--ed-line:#dde1e8;--ed-link:#3d5a80;--ed-gold:#b8975a;--ed-bg2:#f5f7fa;--ed-head:"SiteSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif}
+#site-header{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:1200;box-shadow:0 4px 16px rgba(4,12,26,.22);min-height:76px;background:var(--ed-navy)}
+@media (max-width:700px){#site-header{min-height:109px}}
+
+/* ── 静态子页面通用 ── */
+html body.ed-page{background:#fff;color:var(--ed-ink)}
+body.ed-page h1,body.ed-page h2,body.ed-page h3{font-family:var(--ed-head);color:var(--ed-ink);letter-spacing:.06em}
+
+/* 立项一览 nssf / nse */
+body.ed-list{--blue:#10213f;--sig:#3d5a80;--green:#10213f;--panel:#eef1f6;--gold:#b8975a;--gold2:#d9bd84;--gray:#646d7e}
+body.ed-list>header{background:var(--ed-bg2);color:var(--ed-ink);padding:44px 24px 46px;border-bottom:1px solid var(--ed-line)}
+body.ed-list>header h1{max-width:1240px;margin:0 auto;font-size:30px;text-align:center}
+body.ed-list>header .sub{max-width:1000px;margin:12px auto 0;text-align:center;color:var(--ed-mute);opacity:1}
+body.ed-list .wrap,body.ed-list footer{max-width:1280px;padding-left:20px;padding-right:20px}
+body.ed-list .cards{margin:-24px 0 20px;justify-content:center}
+body.ed-list .card{border-radius:0;box-shadow:none;border:1px solid var(--ed-line);border-top:3px solid var(--ed-gold)}
+body.ed-list .card .n{font-family:var(--ed-head);color:var(--ed-ink);font-weight:700}
+body.ed-list .bar,body.ed-list table,body.ed-list select,body.ed-list input,body.ed-list .btn,body.ed-list .seg,body.ed-list .tag,body.ed-list .badge{border-radius:0;box-shadow:none}
+body.ed-list .bar{padding-left:0;padding-right:0;background:transparent;border-bottom:1px solid var(--ed-line)}
+body.ed-list th{top:76px;background:var(--ed-navy);color:#fff}
+body.ed-list table{border:1px solid var(--ed-line);overflow:visible}
+body.ed-list tbody tr:hover{background:var(--ed-bg2)}
+@media (max-width:700px){body.ed-list th{position:static}body.ed-list table{display:block;overflow-x:auto}}
+
+/* 学者 / 院校详情页 */
+body.ed-profile{--navy:#10213f;--navy-700:#3d5a80;--blue:#3d5a80;--gold:#b8975a;--bg:#fff;--line:#dde1e8}
+body.ed-profile>header.site{background:var(--ed-bg2);border-bottom:1px solid var(--ed-line);padding:10px 0}
+body.ed-profile>header.site .wrap{min-height:0;justify-content:flex-start;max-width:1240px}
+body.ed-profile>header.site .brand{display:none}
+body.ed-profile nav.crumb,body.ed-profile nav.crumb a{color:var(--ed-mute)}
+body.ed-profile main.wrap{max-width:1240px}
+body.ed-profile .card{border-radius:0;box-shadow:none;border-width:0;padding:8px 0}
+body.ed-profile h1{font-size:34px;padding-bottom:14px;border-bottom:1px solid #8b96aa;position:relative}
+body.ed-profile h1::after{content:"";position:absolute;left:0;bottom:-2px;width:46px;height:3px;background:var(--ed-gold)}
+body.ed-profile .tag,body.ed-profile .card a,body.ed-profile li{border-radius:0}
+
+/* 论文库 */
+body.ed-papers{--sp-title:#10213f;--sp-bg:#fff;background:#fff!important}
+body.ed-papers header.sp-header{display:none!important}
+
+body.ed-papers .pw-hero h1{color:#fff}
+
+/* 智库 */
+body.ed-tt a.sp-skip{position:absolute;left:-999px}
+body.ed-tt a.sp-skip:focus{left:8px;top:84px;background:#fff;padding:6px 12px;z-index:9}
+body.ed-tt{background:#fff!important}
+body.ed-tt header.sp-header{display:none!important}
+
+/* 404 */
+body.ed-404 #site-header{position:fixed;left:0;right:0}
+body.ed-404 .card{border-radius:0;box-shadow:none}
+body.ed-404 .card::before{background:var(--ed-gold)}
+body.ed-404 .code{background:none;-webkit-text-fill-color:var(--ed-ink);color:var(--ed-ink);font-family:var(--ed-head)}
+body.ed-404 a.primary{background:var(--ed-navy);box-shadow:none;border-radius:0}
+body.ed-404 a.ghost{border-radius:0}
+
+/* ── 数据库 db.html ── */
+html.theme-editorial{--sp-navy:#0a1b31;--sp-navy-2:#0a1b31;--sp-navy-3:#132a4a;--sp-brand-900:#0a1b31;--sp-brand-800:#10213f;--sp-brand-700:#1b3358;--sp-paper:#fff;--sp-paper-2:#f5f7fa;--sp-paper-3:#fff;--sp-bg:#fff;--sp-bg-deep:#f5f7fa;--sp-card:#fff;--sp-title:#10213f;--sp-ink:#10213f;--sp-gold:#b8975a;--sp-gold-ink:#83662a;--sp-gold-line:rgba(184,151,90,.45);--sp-line:#dde1e8;--sp-rule:#dde1e8;--sp-radius-md:0px;--sp-radius-lg:0px}
+html.theme-editorial body header.sp-header,html.theme-editorial body #spQuickDock{display:none!important}
+html.theme-editorial body #site-header{position:fixed;left:0;right:0;top:0;min-height:68px;height:68px}
+@media (max-width:700px){html.theme-editorial body #site-header{min-height:60px;height:60px}}
+html.theme-editorial body{background:#fff!important}
+html.theme-editorial body .vw h1,html.theme-editorial body .vw h2,html.theme-editorial body .vw h3{font-family:var(--ed-head)!important;letter-spacing:.06em}

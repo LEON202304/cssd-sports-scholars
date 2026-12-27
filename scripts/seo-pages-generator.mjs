@@ -336,7 +336,7 @@ function renderScholar(r) {
       { name: r.n },
     ]),
   })}
-<body>
+<body class="ed-page ed-profile">
 <header class="site"><div class="wrap">
   <a class="brand" href="${SITE}/index.html">体育学人<small>SPORTS SCHOLARS DATABASE</small></a>
   <nav class="crumb"><a href="${SITE}/index.html">首页</a> / <a href="${SITE}/index.html">学者库</a> / ${esc(r.n)}</nav>
@@ -414,7 +414,7 @@ function renderInst(inst) {
       { name },
     ]),
   })}
-<body>
+<body class="ed-page ed-profile">
 <header class="site"><div class="wrap">
   <a class="brand" href="${SITE}/index.html">体育学人<small>SPORTS SCHOLARS DATABASE</small></a>
   <nav class="crumb"><a href="${SITE}/index.html">首页</a> / <a href="${SITE}/index.html">机构库</a> / ${esc(name)}</nav>

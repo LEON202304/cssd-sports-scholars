@@ -59,6 +59,9 @@ arts = [a for a in load("wechat-articles.json")["articles"] if a.get("column") =
 arts.sort(key=lambda a: a["date"], reverse=True)
 lead, side = arts[0], arts[1:4]
 
+# 公众号“体育学人前沿”的人物志合集
+ALBUM = "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU0MjM4MzY2Ng==&action=getalbum&album_id=4746184274632949768"
+
 # ── 立项（2026 国家社科基金） ──
 nssf = json.loads(re.search(r"const DATA = (\[.*?\]);", (ROOT / "nssf2026.html").read_text(encoding="utf-8"), re.S).group(1))
 order = {"重点项目": 0, "青年项目": 1, "西部项目": 2, "一般项目": 3}
@@ -192,7 +195,7 @@ def tpl():
 <header class="top" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="主导航">
-      <a class="brand" href="./"><img src="icon-192.png" alt="" width="40" height="40"><span><b>体育学人</b><small>SPORTS SCHOLARS</small></span></a>
+      <a class="brand" href="./"><img src="assets/logo/emblem-192.png" alt="" width="52" height="52"><span><b>体育学人</b><small>SPORTS SCHOLARS</small></span></a>
       <details class="all" id="all">
         <summary><i aria-hidden="true"></i>全部栏目</summary>
         <div class="panel"><div class="wrap">{menu()}</div></div>
@@ -230,7 +233,7 @@ def tpl():
 
 <main id="main">
   <section class="sec wrap" aria-labelledby="h-rwz">
-    <div class="sh"><h2 id="h-rwz">人物志</h2><a href="db.html#founders">全部篇目 →</a></div>
+    <div class="sh"><h2 id="h-rwz">人物志</h2><a href="{E(ALBUM)}" target="_blank" rel="noopener">全部篇目 →</a></div>
     <div class="rwz">
       <a class="lead" href="{E(lead["url"])}" target="_blank" rel="noopener">
         <img src="{E(cover(lead["cover"]))}" alt="{E(lead["title"])}" width="{lead.get("coverW", 1280)}" height="{lead.get("coverH", 544)}" fetchpriority="high" decoding="async">
