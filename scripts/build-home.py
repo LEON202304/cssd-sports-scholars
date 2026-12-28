@@ -178,7 +178,7 @@ def tpl():
 <title>体育学人 · 中国体育学术资源数据库</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://tiyuxueren.com/">
-<meta name="theme-color" content="#0b1f3f">
+<meta name="theme-color" content="#0a1b31">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
