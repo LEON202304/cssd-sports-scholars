@@ -110,6 +110,22 @@
   function loadSnap(){
     if(!_snapPromise){
       _snapPromise = loadJson("daily-dynamics.json").then(asSnap).catch(function(){ return null; });
+      /* 首页立项区的「动态更新至」跟随每日抓取日期，避免写死一个会过期的常量 */
+      _snapPromise.then(function(snap){
+        try{
+          var d = (snap && (snap.generatedAt || snap.date)) || '';
+          if(!d) return;
+          d = String(d).slice(0,10);
+          window.__cssdDailyAt = d;   /* 供重建 DOM 的模块回读（增强看板会整段重写 header） */
+          /* 首页大屏的 header 由增强模块异步重建，写一次可能被覆盖 → 三次幂等补写 */
+          [0, 900, 2400].forEach(function(t){
+            setTimeout(function(){
+              var el = document.querySelector('#hm-updated b');
+              if(el && el.textContent !== d) el.textContent = d;
+            }, t);
+          });
+        }catch(e){}
+      });
     }
     return _snapPromise;
   }

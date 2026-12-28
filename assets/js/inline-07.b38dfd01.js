@@ -211,7 +211,7 @@ function renderAcademicNews(force){
   if(stream)stream.innerHTML=(filtered.length?filtered.slice(0,18):[]).map(function(item,i){
     var meta=anTypeMeta(item.type);
     return '<article class="an-news" style="--an-c:'+meta[1]+'"><div><div class="an-news-date">'+anEsc(item.date)+'</div><span class="an-news-type">'+meta[0]+'</span></div><div><h3>'+anEsc(item.title)+'</h3><p>'+anEsc(item.desc)+'</p></div><div class="an-news-act"><button data-an-idx="'+i+'">'+anEsc(item.action||'查看')+'</button></div></article>';
-  }).join('') || '<div class="empty"><div class="emico">🔎</div><h3>暂无匹配动态</h3><p>请切换其他分类查看。</p></div>';
+  }).join('') || '<div class="empty"><div class="emico"></div><h3>暂无匹配动态</h3><p>请切换其他分类查看。</p></div>';
   if(stream)stream.querySelectorAll('button[data-an-idx]').forEach(function(btn){btn.onclick=function(){anOpen(filtered[Number(this.dataset.anIdx)]);};});
   var sources=document.getElementById('anSourceLinks');
   if(sources){
@@ -435,15 +435,15 @@ window.addEventListener('load',function(){if(document.getElementById('vw-academi
   function card(c){
     var col=CMAP[c.cat]||'#22C55E';
     var meta=[];
-    if(c.plat) meta.push('🖥 '+esc(c.plat));
-    if(c.enr) meta.push('👥 '+esc(c.enr));
-    if(c.wk) meta.push('🗓 '+esc(c.wk)+'周');
+    if(c.plat) meta.push(''+esc(c.plat));
+    if(c.enr) meta.push(''+esc(c.enr));
+    if(c.wk) meta.push(''+esc(c.wk)+'周');
     return '<a class="crs-card'+(c.top?' crs-top':'')+'" href="'+c.u+'" target="_blank" rel="noopener" style="--cc:'+col+'">'+
       '<div class="crs-card-top"></div>'+
       (c.top?'<span class="crs-top-badge">★ 国家一流</span>':'')+
       '<div class="crs-card-bd">'+
         '<div class="crs-card-name">'+esc(c.n)+'</div>'+
-        '<div class="crs-card-sch">🏫 '+esc(c.sch)+(c.t?' · '+esc(c.t):'')+'</div>'+
+        '<div class="crs-card-sch">'+esc(c.sch)+(c.t?' · '+esc(c.t):'')+'</div>'+
         '<div class="crs-card-meta">'+meta.join('<span class="crs-dotsep">·</span>')+'</div>'+
         '<div class="crs-card-ft">'+
           '<span class="crs-tag">'+esc(c.cat)+'</span>'+
@@ -491,7 +491,7 @@ window.addEventListener('load',function(){if(document.getElementById('vw-academi
       var btn=document.createElement('button');
       btn.className='ndd-row'; btn.id='crsNavRow';
       btn.setAttribute('onclick',"navGo('courses')");
-      btn.innerHTML='<span class="ndd-ico sm" style="background:rgba(34,197,94,.14);color:#22C55E">🎓</span>'+
+      btn.innerHTML='<span class="ndd-ico sm" style="background:rgba(34,197,94,.14);color:#22C55E"></span>'+
         '<span class="ndd-info"><b>全国精品课程</b><small>国家级一流课程 · 体育慕课 · '+COURSES.length+'门</small></span>'+
         '<svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>';
       host.appendChild(btn);

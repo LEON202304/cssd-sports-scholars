@@ -517,7 +517,7 @@ H+='<div style="background:linear-gradient(135deg,rgba(46,154,137,.065) 0%,rgba(
 // ── 2. Search + Filter Bar ──
 H+='<div style="margin-bottom:14px;">'
 +'<div style="position:relative;margin-bottom:9px;">'
-+'<span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#64748b;font-size:.84rem;pointer-events:none;">🔍</span>'
++'<span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#64748b;font-size:.84rem;pointer-events:none;"></span>'
 +'<input id="ucSearch" type="text" aria-label="搜索院校名称或省份" placeholder="搜索院校名称、省份…" oninput="filterCatalog(this.value,window._ucTp||\'all\')" style="width:100%;padding:9px 12px 9px 34px;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:9px;font-size:.84rem;color:#0A2A43;outline:none;font-family:inherit;transition:border-color .2s;" onfocus="this.style.borderColor=\'rgba(46,154,137,.4)\'" onblur="this.style.borderColor=\'#E6EAF0\'">'
 +'</div>'
 +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">'
@@ -526,7 +526,7 @@ H+='<div style="margin-bottom:14px;">'
 +'<button id="ucf-985"   onclick="setUcFilter(\'985\')"   style="padding:4px 11px;border-radius:999px;border:1px solid #E6EAF0;background:#F5F7FA;color:#5B6575;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">985</button>'
 +'<button id="ucf-211"   onclick="setUcFilter(\'211\')"   style="padding:4px 11px;border-radius:999px;border:1px solid #E6EAF0;background:#F5F7FA;color:#5B6575;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">211</button>'
 +'<button id="ucf-双一流" onclick="setUcFilter(\'双一流\')" style="padding:4px 11px;border-radius:999px;border:1px solid #E6EAF0;background:#F5F7FA;color:#5B6575;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">双一流</button>'
-+'<button id="ucf-url"   onclick="setUcFilter(\'url\')"   style="padding:4px 11px;border-radius:999px;border:1px solid #E6EAF0;background:#F5F7FA;color:#5B6575;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">🔗 有体育官网</button>'
++'<button id="ucf-url"   onclick="setUcFilter(\'url\')"   style="padding:4px 11px;border-radius:999px;border:1px solid #E6EAF0;background:#F5F7FA;color:#5B6575;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">有体育官网</button>'
 +'<span id="ucResultCount" style="margin-left:auto;font-size:.68rem;color:#475569;font-family:\'DM Mono\',monospace;">共 '+totalUni+' 所院校</span>'
 +'</div></div>';
 // ── 3. Region Quick-Jump Bar ──
@@ -554,8 +554,8 @@ var card=function(u){
   var pvB='<span style="font-size:.5rem;padding:1px 4px;border-radius:3px;background:#F5F7FA;color:#5B6575;border:1px solid #E6EAF0;">'+u.prov+'</span>';
   var nm=u.iu?'<a href="'+u.iu+'" target="_blank" rel="noopener" style="color:#0A2A43;font-weight:600;font-size:.83rem;text-decoration:none;" onmouseenter="this.style.color=\'#3E82B0\'" onmouseleave="this.style.color=\'#0A2A43\'">'+u.n+'</a>':'<span style="color:#5B6575;font-weight:600;font-size:.83rem;">'+u.n+'</span>';
   var dpt=u.url
-    ?'<a href="'+u.url+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:3px;font-size:.65rem;color:#2E9A89;padding:2px 7px;border-radius:5px;background:rgba(46,154,137,.07);border:1px solid rgba(46,154,137,.15);margin-top:5px;text-decoration:none;transition:background .15s;" onmouseenter="this.style.background=\'rgba(46,154,137,.15)\'" onmouseleave="this.style.background=\'rgba(46,154,137,.07)\'">🔗 '+u.dept+'</a>'
-    :'<span style="display:inline-flex;align-items:center;gap:3px;font-size:.65rem;color:#33415C;margin-top:5px;" title="暂无体育部门官网">🔒 '+u.dept+'</span>';
+    ?'<a href="'+u.url+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:3px;font-size:.65rem;color:#2E9A89;padding:2px 7px;border-radius:5px;background:rgba(46,154,137,.07);border:1px solid rgba(46,154,137,.15);margin-top:5px;text-decoration:none;transition:background .15s;" onmouseenter="this.style.background=\'rgba(46,154,137,.15)\'" onmouseleave="this.style.background=\'rgba(46,154,137,.07)\'">'+u.dept+'</a>'
+    :'<span style="display:inline-flex;align-items:center;gap:3px;font-size:.65rem;color:#33415C;margin-top:5px;" title="暂无体育部门官网">'+u.dept+'</span>';
   return '<div class="uc-card" data-n="'+u.n+'" data-prov="'+u.prov+'" data-tp="'+u.tp+'" data-url="'+(u.url?'1':'0')+'" style="background:#FFFFFF;border:1px solid #E6EAF0;border-radius:9px;padding:11px 13px;transition:border-color .15s,background .15s;" onmouseenter="this.style.borderColor=\'rgba(46,154,137,.22)\';this.style.background=\'rgba(46,154,137,.03)\'" onmouseleave="this.style.borderColor=\'#E6EAF0\';this.style.background=\'#FFFFFF\'">'
   +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:1px;">'
   +'<div style="min-width:0;flex:1;">'
@@ -584,7 +584,7 @@ REGS.forEach(function(reg){
 });
 // ── 6. Special categories ──
 H+='<div style="padding-top:18px;border-top:1px solid rgba(255,255,255,.07);">'
-+'<div style="font-size:.68rem;font-weight:700;color:#475569;margin-bottom:18px;letter-spacing:.08em;text-transform:uppercase;">⭐ 专业类型院校</div>';
++'<div style="font-size:.68rem;font-weight:700;color:#475569;margin-bottom:18px;letter-spacing:.08em;text-transform:uppercase;">专业类型院校</div>';
 SPGRP.forEach(function(sg){
   var unis=UNIV_CATALOG.filter(function(u){return u.grp===sg.k;});
   if(!unis.length)return;
@@ -786,7 +786,7 @@ window._ucTp='all';
     var score=s._cssdScore?'<div class="gsr-score">'+Math.round(s._cssdScore)+'</div>':'';
     return '<div class="gsr-item" role="option" tabindex="0" aria-selected="false" data-idx="'+i+'" onmouseenter="_gsr_idx='+i+';updateGSRActive()" onclick="gsrOpen('+i+')">'+
       '<div class="gsr-av" style="background:'+s.c+'22;color:'+s.c+'">'+s.i+'</div>'+
-      '<div style="flex:1;min-width:0"><div class="gsr-name">'+name+'</div><div class="gsr-sub">'+s.s+(hat?' · ⭐ '+hat:'')+'</div><div class="gsr-reason">'+reason+'</div></div>'+
+      '<div style="flex:1;min-width:0"><div class="gsr-name">'+name+'</div><div class="gsr-sub">'+s.s+(hat?' · '+hat:'')+'</div><div class="gsr-reason">'+reason+'</div></div>'+
       '<div><div class="gsr-disc-tag" style="background:'+dc+'15;color:'+dc+';border:1px solid '+dc+'25;">'+s.dL+'</div>'+score+'</div>'+
     '</div>';
   };
@@ -847,7 +847,7 @@ window._ucTp='all';
     var role=roleLabel?'<div class="'+(RC[s.role]||'')+' rbadge" style="display:inline-flex;margin-bottom:7px">◈ '+roleLabel+'</div>':'';
     mtp.innerHTML='<div class="sd-hero">'+
       '<div class="sd-avatar" style="background:'+s.c+'22;color:'+s.c+'">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+s.n+'" loading="lazy">':s.i)+'</div>'+
-      '<div style="min-width:0">'+role+'<div class="sd-name">'+s.n+'</div>'+(s.rankTag&&typeof rankTagH==='function'?'<div class="sp-rank-row">'+rankTagH(s)+'</div>':'')+'<div class="sd-meta">'+(s.e||'')+'<br>🏛 '+s.institution+(s.dept?' · '+s.dept:'')+'<br>🎓 '+s.title+'</div>'+(sdTags(s)?'<div class="sd-tags">'+sdTags(s)+'</div>':'')+sdBio(s)+'</div>'+
+      '<div style="min-width:0">'+role+'<div class="sd-name">'+s.n+'</div>'+(s.rankTag&&typeof rankTagH==='function'?'<div class="sp-rank-row">'+rankTagH(s)+'</div>':'')+'<div class="sd-meta">'+(s.e||'')+'<br>'+s.institution+(s.dept?' · '+s.dept:'')+'<br>'+s.title+'</div>'+(sdTags(s)?'<div class="sd-tags">'+sdTags(s)+'</div>':'')+sdBio(s)+'</div>'+
       '<div class="sd-actions">'+
         '<button class="sd-action primary" data-term="'+cssdAttr(s.institution)+'" onclick="cssdScholarSearchPreset(this.dataset.term);closeMod();">同机构学者</button>'+
         '<button class="sd-action" data-term="'+cssdAttr(s.dL)+'" onclick="cssdScholarSearchPreset(this.dataset.term);closeMod();">同方向学者</button>'+
@@ -875,8 +875,8 @@ window._ucTp='all';
         '<div class="sd-panel"><div class="sd-panel-title">综合画像 <span>INDEX</span></div><div class="sd-meter">'+sdStrength(s)+'</div><div class="sd-note">指数为本库前端展示用的相对画像，依据人才项目、机构覆盖和学科方向规模估算，不作为正式评价排名。</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">相近学者 <span>RELATED</span></div><div class="sd-related">'+sdRelated(s)+'</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">外部链接 <span>LINKS</span></div>'+
-          (s.url?'<a href="'+s.url+'" target="_blank" class="mlb">🎓 查看官方学者主页 ↗</a>':'')+
-          '<a href="'+getInstUrl(s.institution,s)+'" target="_blank" class="mib">🏛 访问 '+s.institution+' 官网</a>'+
+          (s.url?'<a href="'+s.url+'" target="_blank" class="mlb">查看官方学者主页 ↗</a>':'')+
+          '<a href="'+getInstUrl(s.institution,s)+'" target="_blank" class="mib">访问 '+s.institution+' 官网</a>'+
         '</div>'+
       '</div>'+
     '</div><div class="sd-note">数据来源：高校、医院及科研机构官方网站公开信息。本页为学术参考展示，后续可接入论文、基金、引用趋势与合作网络。</div>';

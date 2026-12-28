@@ -249,7 +249,7 @@
         }
         if (hasBlk) continue;
         var t = (el.textContent || '').trim();
-        if (!t || t === rawDate || t.indexOf('🗓️') >= 0 || t.indexOf('📢') >= 0 || t.indexOf('📖') >= 0) continue;
+        if (!t || t === rawDate || t.indexOf('') >= 0 || t.indexOf('') >= 0 || t.indexOf('') >= 0) continue;
         if (/^(会议|活动|讲座|征文|通知|资讯|期刊|院校|公告)$/.test(t)) {
           badgeTxt = t;
           el.style.setProperty('font-size', '12px', 'important');
@@ -269,7 +269,7 @@
         var sub = cands[m];
         if (sub === titleEl || sub === node || sub.contains(titleEl) || sub.contains(node) || sub.children.length > 0) continue;
         var st = (sub.textContent || '').trim();
-        if (st && !/^(会议|活动|讲座|征文|通知|资讯|期刊|院校|公告)$/.test(st) && st !== rawDate && st.indexOf('🗓️') < 0 && st.indexOf('📢') < 0 && st.indexOf('📖') < 0) {
+        if (st && !/^(会议|活动|讲座|征文|通知|资讯|期刊|院校|公告)$/.test(st) && st !== rawDate && st.indexOf('') < 0 && st.indexOf('') < 0 && st.indexOf('') < 0) {
           sourceEl = sub;
         }
       }
@@ -307,7 +307,7 @@
       if (isFutureOrConf) {
         var dateRangeDisp = extractedEndDay ? (rawDate + '~' + extractedEndDay + '日') : rawDate;
         var countTag = diffDays > 0 ? (' · 距今' + diffDays + '天') : (diffDays === 0 ? ' · 今日举办' : '');
-        var prefix = /征文|征稿/.test(rawTitle) ? '🗓️ 会议举办期(征文中)：' : '🗓️ 会议举办日期：';
+        var prefix = /征文|征稿/.test(rawTitle) ? '会议举办期(征文中)：' : '会议举办日期：';
         setTxt(node, prefix + dateRangeDisp + countTag);
         node.style.setProperty('font-size', '12px', 'important');
         node.style.setProperty('line-height', '16px', 'important');
@@ -321,7 +321,7 @@
         node.style.setProperty('font-weight', '600', 'important');
 
         if (sourceEl) {
-          setTxt(sourceEl, hostName + (extractedLoc ? (' · 📍 会议地点：' + extractedLoc) : '') + ' · ⏳ 未来会议日程');
+          setTxt(sourceEl, hostName + (extractedLoc ? (' · 会议地点：' + extractedLoc) : '') + ' · ⏳ 未来会议日程');
           sourceEl.style.setProperty('font-size', '12px', 'important');
           sourceEl.style.setProperty('line-height', '16px', 'important');
           sourceEl.style.setProperty('font-family', SANS, 'important');
@@ -339,7 +339,7 @@
           featured: 0
         });
       } else {
-        var pubPrefix = badgeTxt === '期刊' ? '📖 期刊发表：' : '📢 发布日期：';
+        var pubPrefix = badgeTxt === '期刊' ? '期刊发表：' : '发布日期：';
         setTxt(node, pubPrefix + rawDate);
         node.style.setProperty('font-size', '12px', 'important');
         node.style.setProperty('line-height', '16px', 'important');
@@ -361,15 +361,15 @@
       '<input type="search" id="cmd-q" class="c-inp" aria-label="命令面板搜索" style="width:100%;font-size:16px!important;line-height:24px!important;padding:12px 16px;" placeholder="输入学者姓名、拼音首字母、高校名称、2026国家社科/教育部课题关键词或学术会议...">' +
       '<div class="c-fx" style="margin-top:8px;">' +
         '<span style="font-size:12px;line-height:16px;color:#52525b!important;">快捷直达：</span>' +
-        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="nssfc">🇨🇳 2026国家社科专刊</button>' +
-        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="moe">🏅 2026教育部108项专刊</button>' +
-        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="cal">📅 体育学术会议日历</button>' +
-        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="rank">🏆 全国高校立项榜 TOP25</button>' +
-        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="ana">📊 中国体育学学科全景看板</button>' +
+        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="nssfc">2026国家社科专刊</button>' +
+        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="moe">2026教育部108项专刊</button>' +
+        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="cal">体育学术会议日历</button>' +
+        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="rank">全国高校立项榜 TOP25</button>' +
+        '<button type="button" class="cssd-cite-btn cmd-quick" data-act="ana">中国体育学学科全景看板</button>' +
       '</div></div>' +
       '<div id="cmd-results" role="listbox" aria-label="命令面板结果" style="max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;"></div>';
 
-    openModal('🔍 全站学术快搜指挥台 (Command Palette · 快捷键 Ctrl+K / ⌘K)', html, function(body) {
+    openModal('全站学术快搜指挥台 (Command Palette · 快捷键 Ctrl+K / ⌘K)', html, function(body) {
       var inp = body.querySelector('#cmd-q'), resBox = body.querySelector('#cmd-results');
       setTimeout(function() { inp.focus(); }, 50);
 
@@ -405,7 +405,7 @@
         }).slice(0, 5);
 
         var schHtml = '<div style="background:#fafafa!important;border:1px solid #e4e4e7;border-radius:8px;padding:12px;">' +
-          '<div style="font-size:12px;line-height:16px;font-weight:600;color:#52525b!important;margin-bottom:8px;">👤 体育学者匹配 (' + matchedSch.length + ' 条预览 · 点击直达学者档案)</div>' +
+          '<div style="font-size:12px;line-height:16px;font-weight:600;color:#52525b!important;margin-bottom:8px;">体育学者匹配 (' + matchedSch.length + ' 条预览 · 点击直达学者档案)</div>' +
           (matchedSch.map(function(s) {
             var pCnt = s.projectCount || (s.fundedProjects ? s.fundedProjects.length : 0);
             return '<div class="c-fxb cmd-go-sch" data-kw="' + s.n + '" style="padding:8px;border-radius:4px;background:#ffffff!important;border:1px solid #f4f4f5;margin-bottom:4px;cursor:pointer;">' +
@@ -414,16 +414,16 @@
           }).join('') || '<div style="font-size:12px;color:#52525b!important;">无匹配学者</div>') + '</div>';
 
         var projHtml = '<div style="background:#fafafa!important;border:1px solid #e4e4e7;border-radius:8px;padding:12px;">' +
-          '<div style="font-size:12px;line-height:16px;font-weight:600;color:#52525b!important;margin-bottom:8px;">📚 2026 国家社科 & 教育部课题匹配 (点击复制标准引文)</div>' +
+          '<div style="font-size:12px;line-height:16px;font-weight:600;color:#52525b!important;margin-bottom:8px;">2026 国家社科 & 教育部课题匹配 (点击复制标准引文)</div>' +
           matchedNssfc.map(function(r) {
             return '<div class="c-fxb" style="padding:8px;border-radius:4px;background:#ffffff!important;border:1px solid #f4f4f5;margin-bottom:4px;">' +
               '<div style="flex:1;min-width:200px;"><span class="c-bdg b-key" style="margin-right:8px;">国家社科·' + r.pType + '</span><b style="font-size:14px;line-height:20px;color:#0a1b31!important;">' + r.title + '</b> <span style="font-size:12px;color:#52525b!important;">(' + r.leader + ' · ' + r.unit + ')</span></div>' +
-              '<button type="button" class="cssd-cite-btn cmd-cite" data-a="' + r.leader + '" data-t="' + r.title.replace(/"/g, '&quot;') + '" data-u="' + r.unit + '" data-c="国家社科基金' + r.pType + '" data-no="' + r.code + '">📋 引文</button></div>';
+              '<button type="button" class="cssd-cite-btn cmd-cite" data-a="' + r.leader + '" data-t="' + r.title.replace(/"/g, '&quot;') + '" data-u="' + r.unit + '" data-c="国家社科基金' + r.pType + '" data-no="' + r.code + '">引文</button></div>';
           }).join('') +
           matchedMoe.map(function(r) {
             return '<div class="c-fxb" style="padding:8px;border-radius:4px;background:#ffffff!important;border:1px solid #f4f4f5;margin-bottom:4px;">' +
               '<div style="flex:1;min-width:200px;"><span class="c-bdg b-gen" style="margin-right:8px;">教育部·' + r[3] + '</span><b style="font-size:14px;line-height:20px;color:#0a1b31!important;">' + r[2] + '</b> <span style="font-size:12px;color:#52525b!important;">(' + r[4] + ' · ' + r[5] + ')</span></div>' +
-              '<button type="button" class="cssd-cite-btn cmd-cite" data-a="' + r[4] + '" data-t="' + r[2].replace(/"/g, '&quot;') + '" data-u="' + r[5] + '" data-c="教育部人文社科' + r[3] + '" data-no="公示序号' + r[0] + '">📋 引文</button></div>';
+              '<button type="button" class="cssd-cite-btn cmd-cite" data-a="' + r[4] + '" data-t="' + r[2].replace(/"/g, '&quot;') + '" data-u="' + r[5] + '" data-c="教育部人文社科' + r[3] + '" data-no="公示序号' + r[0] + '">引文</button></div>';
           }).join('') + '</div>';
 
         resBox.innerHTML = schHtml + projHtml;
@@ -436,17 +436,17 @@
     });
   }
 
-  // 3. 【📅 全网体育学术会议与征文日历】涵盖中国体育科学学会、各大高校承办及 ECSS/ACSM 国际顶会
+  // 3. 【全网体育学术会议与征文日历】涵盖中国体育科学学会、各大高校承办及 ECSS/ACSM 国际顶会
   function showAcademicCalendarModal() {
     unifyPageTypography();
     var refToday = getRefTodayStr();
     var html = '<div class="c-fxb" style="margin-bottom:16px;background:#fafafa!important;padding:12px 16px;border-radius:8px;border:1px solid #e4e4e7;">' +
       '<div class="c-fx" style="flex:1;min-width:220px;"><input type="search" id="cal-q" class="c-inp" aria-label="搜索会议" placeholder="搜索会议名称、主办学会（如中国体育科学学会）、承办高校、举办城市..."></div>' +
       '<div class="c-fx" id="cal-filter-tabs">' +
-        '<button type="button" class="cssd-tb-btn active" data-f="upcoming">🔥 近期与待开会议</button>' +
-        '<button type="button" class="cssd-tb-btn" data-f="national">🏆 国家级/学会重点</button>' +
-        '<button type="button" class="cssd-tb-btn" data-f="intl">🌐 国际顶会 (ECSS/ACSM)</button>' +
-        '<button type="button" class="cssd-tb-btn" data-f="all">📅 全部收录 (' + CALENDAR_EVENTS.length + ')</button>' +
+        '<button type="button" class="cssd-tb-btn active" data-f="upcoming">近期与待开会议</button>' +
+        '<button type="button" class="cssd-tb-btn" data-f="national">国家级/学会重点</button>' +
+        '<button type="button" class="cssd-tb-btn" data-f="intl">国际顶会 (ECSS/ACSM)</button>' +
+        '<button type="button" class="cssd-tb-btn" data-f="all">全部收录 (' + CALENDAR_EVENTS.length + ')</button>' +
       '</div></div>' +
       '<div id="cal-modal-list" style="display:grid;grid-template-columns:1fr;gap:12px;max-height:62vh;overflow-y:auto;padding-right:4px;"></div>';
 
@@ -477,13 +477,13 @@
           var badge = phase === 'upcoming'
             ? '<span class="c-bdg b-key">⏳ 距举办 ' + Math.max(diff, 0) + ' 天</span>'
             : (phase === 'live'
-              ? '<span class="c-bdg b-yth">🟢 进行中</span>'
-              : '<span class="c-bdg b-gen">📌 已结束</span>');
+              ? '<span class="c-bdg b-yth">进行中</span>'
+              : '<span class="c-bdg b-gen">已结束</span>');
           var lvlBadge = ev.level === 'national'
-            ? '<span class="c-bdg" style="background:#fef2f2!important;color:#dc2626!important;border:1px solid #fecaca;">🏆 ' + ev.type + '</span>'
-            : (ev.level === 'intl' ? '<span class="c-bdg" style="background:#f0f9ff!important;color:#0284c7!important;border:1px solid #bae6fd;">🌐 ' + ev.type + '</span>' : '<span class="c-bdg b-my">' + ev.type + '</span>');
+            ? '<span class="c-bdg" style="background:#fef2f2!important;color:#dc2626!important;border:1px solid #fecaca;">' + ev.type + '</span>'
+            : (ev.level === 'intl' ? '<span class="c-bdg" style="background:#f0f9ff!important;color:#0284c7!important;border:1px solid #bae6fd;">' + ev.type + '</span>' : '<span class="c-bdg b-my">' + ev.type + '</span>');
           var dateRange = (ev.end && ev.end !== ev.start) ? (ev.start + ' 至 ' + ev.end.slice(5)) : ev.start;
-          var linkBtn = ev.url ? '<a href="' + ev.url + '" target="_blank" rel="noopener" class="cssd-cite-btn" style="text-decoration:none;padding:6px 10px;">🔗 官方通知/详情 ↗</a>' : '';
+          var linkBtn = ev.url ? '<a href="' + ev.url + '" target="_blank" rel="noopener" class="cssd-cite-btn" style="text-decoration:none;padding:6px 10px;">官方通知/详情 ↗</a>' : '';
           return '<div class="c-card c-fxb" style="background:#ffffff!important;border:1px solid #e4e4e7!important;border-radius:16px;padding:16px;">' +
             '<div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">' +
               '<div style="min-width:76px;text-align:center;background:#fff7ed!important;border:1px solid #fed7aa;border-radius:8px;padding:8px;">' +
@@ -491,12 +491,12 @@
                 '<div style="font-size:20px;line-height:28px;font-weight:700;color:#ea580c!important;font-variant-numeric:tabular-nums;">' + ev.start.slice(8) + '日</div>' +
               '</div>' +
               '<div style="flex:1;min-width:200px;">' +
-                '<div class="c-fx" style="margin-bottom:4px;">' + lvlBadge + badge + '<span style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">🗓️ 会议举办期：' + dateRange + '</span></div>' +
+                '<div class="c-fx" style="margin-bottom:4px;">' + lvlBadge + badge + '<span style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">会议举办期：' + dateRange + '</span></div>' +
                 '<div style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;margin-bottom:4px;">' + ev.title + '</div>' +
-                '<div style="font-size:14px;line-height:20px;color:#334155!important;">📍 举办城市/院校：<b style="color:#0a1b31!important;font-weight:600;">' + ev.loc + '</b> · 🏛️ 主办/承办：' + ev.host + '</div>' +
+                '<div style="font-size:14px;line-height:20px;color:#334155!important;">举办城市/院校：<b style="color:#0a1b31!important;font-weight:600;">' + ev.loc + '</b> · 主办/承办：' + ev.host + '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="c-fx">' + linkBtn + '<button type="button" class="cssd-tb-btn moe cal-dl-ics" data-idx="' + idx + '">📅 导出日历提醒 (.ics)</button></div>' +
+            '<div class="c-fx">' + linkBtn + '<button type="button" class="cssd-tb-btn moe cal-dl-ics" data-idx="' + idx + '">导出日历提醒 (.ics)</button></div>' +
           '</div>';
         }).join('') || '<div style="padding:24px;text-align:center;color:#52525b!important;font-size:14px;line-height:20px;">暂无匹配的学术会议</div>';
 
@@ -921,6 +921,60 @@
     showToast('已导出 ' + rows.length + ' 项课题数据 (CSV)');
   }
 
+  /* 深链（?scholar= / ?q=）确定性注入 —— 2026-12-28 第二轮
+     旧做法：DOMContentLoaded 后固定 600ms 调 triggerSearch。但 #sp-scholars-q 由
+     portal 的 mountAllUI 异步挂载（MutationObserver + 280ms 定时），慢机/冷缓存时会
+     晚于 600ms，搜索直接落空（此前靠 editorial.js 的轮询兜底，属打补丁）。
+     现改为事件驱动、幂等：
+       ① 立即尝试一次；输入框尚未挂载时用 MutationObserver 监听出现（60ms 节流），
+          一出现就执行并断开观察；
+       ② 执行后在 500/1500/3000ms 与 cssd:chunks-settled（学者分片落定）复核，
+          若重渲染清掉了输入值则静默补写（不再滚动、不再重复点击导航）；
+       ③ 15s 仍未出现则放弃，不常驻。 */
+  function armDeepLink(kw) {
+    var applied = false, stop = false, mo = null, queued = false;
+    function qEl() { return document.getElementById('sp-scholars-q'); }
+    function silent() {
+      var el = qEl();
+      if (!el || el.value === kw) return;
+      el.value = kw;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      if (typeof window.spFilterScholarsLive === 'function') window.spFilterScholarsLive();
+      else if (typeof window.renderSc === 'function') window.renderSc();
+    }
+    function ready() {
+      /* 触发点是导航入口（triggerSearch 内部会点它把 #vw-scholars 激活），
+         不是 #sp-scholars-q：后者要等视图激活后才渲染，拿它当门禁会把深链卡死。 */
+      return typeof window.go === 'function' ||
+        !!document.querySelector('[onclick*="scholars"], [data-vw="scholars"], #nav-scholars');
+    }
+    function applyOnce() {
+      if (applied || stop) return;
+      if (!ready()) return;
+      applied = true;
+      if (mo) { mo.disconnect(); mo = null; }
+      triggerSearch(kw);
+      setTimeout(silent, 500);
+      setTimeout(silent, 1500);
+      setTimeout(silent, 3000);
+    }
+    function onMut() {
+      if (queued || applied || stop) return;
+      queued = true;
+      setTimeout(function () { queued = false; applyOnce(); }, 60);
+    }
+    applyOnce();
+    if (!applied && window.MutationObserver) {
+      try {
+        mo = new MutationObserver(onMut);
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+      } catch (e) { mo = null; }
+    }
+    window.addEventListener('cssd:chunks-settled', silent);
+    window.addEventListener('hashchange', function () { setTimeout(silent, 150); });
+    setTimeout(function () { if (!applied) { stop = true; if (mo) mo.disconnect(); } }, 15000);
+  }
+
   function triggerSearch(kw) {
     var m = document.getElementById('cssd-custom-modal'); if (m) m.className = '';
     var tab = document.querySelector('[onclick*="scholars"], [data-vw="scholars"], #nav-scholars'); if (tab) tab.click();
@@ -952,11 +1006,11 @@
     var kC = nssfc.catMap['重点项目'] || 0, gC = nssfc.catMap['一般项目'] || 0, yC = nssfc.catMap['青年项目'] || 0, wC = nssfc.catMap['西部项目'] || 0;
     var swHtml = '<div class="c-fxb" style="margin-bottom:16px;background:#fafafa!important;padding:12px 16px;border-radius:8px;border:1px solid #e4e4e7;">' +
       '<div class="c-fx"><span style="font-size:14px;line-height:20px;font-weight:600;color:#334155!important;">切换 2026 立项专刊：</span>' +
-      '<button type="button" id="sw-nssfc" class="cssd-tb-btn ' + (isN ? 'nssfc-active' : '') + '">🇨🇳 2026国家社科基金专刊 (' + nTot + '项)</button>' +
-      '<button type="button" id="sw-moe" class="cssd-tb-btn ' + (!isN ? 'active' : '') + '">🏅 2026教育部人文社科专刊 (108项)</button></div>' +
-      '<div class="c-fx"><button type="button" class="cssd-tb-btn active" id="p26-tab-list">📋 立项全名单</button>' +
-      '<button type="button" class="cssd-tb-btn" id="p26-tab-stat">📊 统计分析报告</button>' +
-      '<button type="button" class="cssd-tb-btn moe" id="p26-exp-btn">📥 导出 CSV</button></div></div>';
+      '<button type="button" id="sw-nssfc" class="cssd-tb-btn ' + (isN ? 'nssfc-active' : '') + '">2026国家社科基金专刊 (' + nTot + '项)</button>' +
+      '<button type="button" id="sw-moe" class="cssd-tb-btn ' + (!isN ? 'active' : '') + '">2026教育部人文社科专刊 (108项)</button></div>' +
+      '<div class="c-fx"><button type="button" class="cssd-tb-btn active" id="p26-tab-list">立项全名单</button>' +
+      '<button type="button" class="cssd-tb-btn" id="p26-tab-stat">统计分析报告</button>' +
+      '<button type="button" class="cssd-tb-btn moe" id="p26-exp-btn">导出 CSV</button></div></div>';
 
     var typeOpts = isN
       ? '<option value="">全部项目类别 (' + nTot + '项)</option><option value="重点项目">重点项目 (' + kC + '项 · ' + ((kC / totSafe) * 100).toFixed(1) + '%)</option><option value="一般项目">一般项目 (' + gC + '项 · ' + ((gC / totSafe) * 100).toFixed(1) + '%)</option><option value="青年项目">青年项目 (' + yC + '项 · ' + ((yC / totSafe) * 100).toFixed(1) + '%)</option><option value="西部项目">西部项目 (' + wC + '项 · ' + ((wC / totSafe) * 100).toFixed(1) + '%)</option>'
@@ -987,7 +1041,7 @@
       '<div><h4 style="margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">立项单位分布 TOP25（点击高校直接筛选课题）</h4><div style="max-height:42vh;overflow-y:auto;border:1px solid #e4e4e7;border-radius:8px;"><table class="cssd-c-table"><thead><tr><th style="width:48px;white-space:nowrap;">排名</th><th>立项单位</th><th style="text-align:right;white-space:nowrap;">数量</th><th style="text-align:right;white-space:nowrap;">占比</th></tr></thead><tbody>' + top25Rows + '</tbody></table></div></div>' +
       '<div><h4 style="margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">研究主题分布（14大热点主题，点击过滤课题）</h4><div style="max-height:42vh;overflow-y:auto;padding-right:4px;">' + themeBars + '</div></div></div></div>';
 
-    openModal(isN ? ('🇨🇳 2026年度国家社科基金·体育学立项专刊 (共' + nTot + '项)') : '🏅 2026年度教育部人文社会科学研究项目·体育学立项专刊 (共108项)', html, function(body) {
+    openModal(isN ? ('2026年度国家社科基金·体育学立项专刊 (共' + nTot + '项)') : '2026年度教育部人文社会科学研究项目·体育学立项专刊 (共108项)', html, function(body) {
       body.querySelector('#sw-nssfc').onclick = function() { show2026PortalModal('nssfc', defaultTab); };
       body.querySelector('#sw-moe').onclick = function() { show2026PortalModal('moe', defaultTab); };
       var curRows = [], activeRx = null, activeThemeLabel = '';
@@ -1004,7 +1058,7 @@
           cntBar.innerHTML = '当前显示 <b style="color:#0a1b31!important;">' + curRows.length + '</b> / ' + nTot + ' 项' + (activeThemeLabel ? ' · 主题筛选：<b style="color:#dc2626!important;">' + activeThemeLabel + '</b>' : '');
           tbody.innerHTML = curRows.map(function(r) {
             var cls = r.pType === '重点项目' ? 'b-key' : (r.pType === '青年项目' ? 'b-yth' : 'b-gen');
-            return '<tr><td style="color:#52525b!important;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;white-space:nowrap!important;">' + r.code + '</td><td><div style="font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">' + r.title + '</div><div style="font-size:12px;line-height:16px;color:#52525b!important;">' + r.disc + ' · ' + r.prov + '</div></td><td style="white-space:nowrap!important;"><span class="c-bdg ' + cls + '" style="white-space:nowrap!important;display:inline-block!important;">' + r.pType + '</span></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-sch" data-name="' + r.leader + '" style="color:#dc2626!important;font-weight:600;text-decoration:none;white-space:nowrap!important;">' + r.leader + '</a></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-unit" data-u="' + r.unit + '" style="color:#18181b!important;text-decoration:none;white-space:nowrap!important;">' + r.unit + '</a></td><td style="white-space:nowrap!important;"><button type="button" class="cssd-cite-btn p26-cite" data-a="' + r.leader + '" data-t="' + r.title.replace(/"/g, '&quot;') + '" data-u="' + r.unit + '" data-c="国家社科基金' + r.pType + '" data-no="' + r.code + '" style="white-space:nowrap!important;">📋 引文</button></td></tr>';
+            return '<tr><td style="color:#52525b!important;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;white-space:nowrap!important;">' + r.code + '</td><td><div style="font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">' + r.title + '</div><div style="font-size:12px;line-height:16px;color:#52525b!important;">' + r.disc + ' · ' + r.prov + '</div></td><td style="white-space:nowrap!important;"><span class="c-bdg ' + cls + '" style="white-space:nowrap!important;display:inline-block!important;">' + r.pType + '</span></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-sch" data-name="' + r.leader + '" style="color:#dc2626!important;font-weight:600;text-decoration:none;white-space:nowrap!important;">' + r.leader + '</a></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-unit" data-u="' + r.unit + '" style="color:#18181b!important;text-decoration:none;white-space:nowrap!important;">' + r.unit + '</a></td><td style="white-space:nowrap!important;"><button type="button" class="cssd-cite-btn p26-cite" data-a="' + r.leader + '" data-t="' + r.title.replace(/"/g, '&quot;') + '" data-u="' + r.unit + '" data-c="国家社科基金' + r.pType + '" data-no="' + r.code + '" style="white-space:nowrap!important;">引文</button></td></tr>';
           }).join('');
         } else {
           curRows = MOE_2026.filter(function(r) {
@@ -1015,7 +1069,7 @@
           cntBar.innerHTML = '当前显示 <b style="color:#0a1b31!important;">' + curRows.length + '</b> / 108 项' + (activeThemeLabel ? ' · 主题筛选：<b style="color:#2563eb!important;">' + activeThemeLabel + '</b>' : '');
           tbody.innerHTML = curRows.map(function(r) {
             var isY = r[3].indexOf('青年') >= 0;
-            return '<tr><td style="color:#52525b!important;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;white-space:nowrap!important;">' + r[0] + '</td><td><div style="font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">' + r[2] + '</div><div style="font-size:12px;line-height:16px;color:#52525b!important;">' + r[6] + ' · ' + r[8] + '</div></td><td style="white-space:nowrap!important;"><span class="c-bdg ' + (isY ? 'b-my' : 'b-mp') + '" style="white-space:nowrap!important;display:inline-block!important;">' + (isY ? '青年基金' : '规划基金') + '</span></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-sch" data-name="' + r[4] + '" style="color:#2563eb!important;font-weight:600;text-decoration:none;white-space:nowrap!important;">' + r[4] + '</a></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-unit" data-u="' + r[5] + '" style="color:#18181b!important;text-decoration:none;white-space:nowrap!important;">' + r[5] + '</a></td><td style="white-space:nowrap!important;"><button type="button" class="cssd-cite-btn p26-cite" data-a="' + r[4] + '" data-t="' + r[2].replace(/"/g, '&quot;') + '" data-u="' + r[5] + '" data-c="教育部人文社科' + r[3] + '" data-no="公示序号' + r[0] + '" style="white-space:nowrap!important;">📋 引文</button></td></tr>';
+            return '<tr><td style="color:#52525b!important;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;white-space:nowrap!important;">' + r[0] + '</td><td><div style="font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">' + r[2] + '</div><div style="font-size:12px;line-height:16px;color:#52525b!important;">' + r[6] + ' · ' + r[8] + '</div></td><td style="white-space:nowrap!important;"><span class="c-bdg ' + (isY ? 'b-my' : 'b-mp') + '" style="white-space:nowrap!important;display:inline-block!important;">' + (isY ? '青年基金' : '规划基金') + '</span></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-sch" data-name="' + r[4] + '" style="color:#2563eb!important;font-weight:600;text-decoration:none;white-space:nowrap!important;">' + r[4] + '</a></td><td style="white-space:nowrap!important;"><a href="javascript:void(0)" class="p26-go-unit" data-u="' + r[5] + '" style="color:#18181b!important;text-decoration:none;white-space:nowrap!important;">' + r[5] + '</a></td><td style="white-space:nowrap!important;"><button type="button" class="cssd-cite-btn p26-cite" data-a="' + r[4] + '" data-t="' + r[2].replace(/"/g, '&quot;') + '" data-u="' + r[5] + '" data-c="教育部人文社科' + r[3] + '" data-no="公示序号' + r[0] + '" style="white-space:nowrap!important;">引文</button></td></tr>';
           }).join('');
         }
         tbody.querySelectorAll('.p26-go-sch').forEach(function(a) { a.onclick = function() { triggerSearch(a.getAttribute('data-name')); }; });
@@ -1055,7 +1109,7 @@
     var rows = Object.values(st).sort(function(a, b) { return b.pj - a.pj || b.sc - a.sc; }).slice(0, 25).map(function(it, i) {
       return '<tr><td style="color:#52525b!important;font-variant-numeric:tabular-nums;">' + (i + 1) + '</td><td><a href="javascript:void(0)" class="cssd-jump" data-kw="' + it.name + '" style="color:#2563eb!important;font-weight:600;text-decoration:none;">' + it.name + '</a></td><td style="text-align:right;font-weight:600;color:#0a1b31!important;font-variant-numeric:tabular-nums;">' + it.pj + ' 项</td><td style="text-align:right;color:#dc2626!important;font-weight:600;font-variant-numeric:tabular-nums;">' + (it.nssfc26 ? it.nssfc26 + ' 项' : '—') + '</td><td style="text-align:right;color:#059669!important;font-weight:600;font-variant-numeric:tabular-nums;">' + (it.moe ? it.moe + ' 项' : '—') + '</td><td style="text-align:right;color:#52525b!important;font-variant-numeric:tabular-nums;">' + it.sc + ' 人</td></tr>';
     }).join('');
-    openModal('🏆 全国高校体育学国家级与教育部课题立项榜 (Top 25)', '<table class="cssd-c-table"><thead><tr><th>排名</th><th>高校/科研院所</th><th style="text-align:right;">历年课题总数</th><th style="text-align:right;">2026国家社科</th><th style="text-align:right;">2026教育部</th><th style="text-align:right;">学者数</th></tr></thead><tbody>' + rows + '</tbody></table>', function(b) {
+    openModal('全国高校体育学国家级与教育部课题立项榜 (Top 25)', '<table class="cssd-c-table"><thead><tr><th>排名</th><th>高校/科研院所</th><th style="text-align:right;">历年课题总数</th><th style="text-align:right;">2026国家社科</th><th style="text-align:right;">2026教育部</th><th style="text-align:right;">学者数</th></tr></thead><tbody>' + rows + '</tbody></table>', function(b) {
       b.querySelectorAll('.cssd-jump').forEach(function(a) { a.onclick = function() { triggerSearch(a.getAttribute('data-kw')); }; });
     });
   }
@@ -1068,7 +1122,7 @@
       var p = ((e[1] / tot) * 100).toFixed(1);
       return '<div class="cssd-jump" data-kw="' + e[0] + '" style="margin-bottom:12px;cursor:pointer;"><div class="c-fxb" style="font-size:14px;line-height:20px;margin-bottom:4px;"><span style="font-weight:600;color:#2563eb!important;">' + e[0] + '</span><span style="color:#334155!important;font-variant-numeric:tabular-nums;">' + e[1] + ' 人 (' + p + '%)</span></div><div style="height:8px;background:#f4f4f5;border-radius:4px;overflow:hidden;"><div style="width:' + p + '%;height:100%;background:#2563eb;"></div></div></div>';
     }).join('');
-    openModal('📊 中国体育学学科全景数据看板', '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;"><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#1e40af!important;">收录体育学者</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#1d4ed8!important;font-variant-numeric:tabular-nums;margin-top:4px;">' + list.length.toLocaleString() + ' 人</div></div><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#166534!important;">关联科研课题</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#15803d!important;font-variant-numeric:tabular-nums;margin-top:4px;">' + pjTot.toLocaleString() + ' 项</div></div><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;cursor:pointer;" id="go-nssfc-stat"><div style="font-size:12px;line-height:16px;font-weight:600;color:#991b1b!important;">2026国家社科专刊 (点击看报告)</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#dc2626!important;font-variant-numeric:tabular-nums;margin-top:4px;">' + nssfc.total + ' 项 →</div></div><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;cursor:pointer;" id="go-moe-stat"><div style="font-size:12px;line-height:16px;font-weight:600;color:#854d0e!important;">2026教育部新立项 (点击看报告)</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#a16207!important;font-variant-numeric:tabular-nums;margin-top:4px;">108 项 →</div></div></div><h4 style="margin:0 0 12px;font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">二级学科分布（点击学科条可直接过滤学者）</h4>' + bars, function(b) {
+    openModal('中国体育学学科全景数据看板', '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;"><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#1e40af!important;">收录体育学者</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#1d4ed8!important;font-variant-numeric:tabular-nums;margin-top:4px;">' + list.length.toLocaleString() + ' 人</div></div><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#166534!important;">关联科研课题</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#15803d!important;font-variant-numeric:tabular-nums;margin-top:4px;">' + pjTot.toLocaleString() + ' 项</div></div><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;cursor:pointer;" id="go-nssfc-stat"><div style="font-size:12px;line-height:16px;font-weight:600;color:#991b1b!important;">2026国家社科专刊 (点击看报告)</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#dc2626!important;font-variant-numeric:tabular-nums;margin-top:4px;">' + nssfc.total + ' 项 →</div></div><div style="background:#fafafa!important;border:1px solid #e4e4e7;padding:12px 16px;border-radius:8px;cursor:pointer;" id="go-moe-stat"><div style="font-size:12px;line-height:16px;font-weight:600;color:#854d0e!important;">2026教育部新立项 (点击看报告)</div><div style="font-size:24px;line-height:32px;font-weight:700;color:#a16207!important;font-variant-numeric:tabular-nums;margin-top:4px;">108 项 →</div></div></div><h4 style="margin:0 0 12px;font-size:14px;line-height:20px;font-weight:600;color:#0a1b31!important;">二级学科分布（点击学科条可直接过滤学者）</h4>' + bars, function(b) {
       b.querySelector('#go-nssfc-stat').onclick = function() { show2026PortalModal('nssfc', 'stat'); };
       b.querySelector('#go-moe-stat').onclick = function() { show2026PortalModal('moe', 'stat'); };
       b.querySelectorAll('.cssd-jump').forEach(function(r) { r.onclick = function() { triggerSearch(r.getAttribute('data-kw')); }; });
@@ -1085,10 +1139,10 @@
     if (!d) { d = document.createElement('div'); d.id = 'cssd-compare-dock'; document.body.appendChild(d); }
     if (!cmpList.length) { d.style.display = 'none'; return; }
     d.style.display = 'flex';
-    d.innerHTML = '<span>⚖️ 学者对比 (' + cmpList.length + '/3)</span>' + cmpList.map(function(x, i) { return '<span class="cssd-dock-tag">' + x.n + ' <b data-i="' + i + '">×</b></span>'; }).join('') + '<button type="button" class="cssd-dock-btn" id="cssd-go-cmp">开始对比</button>';
+    d.innerHTML = '<span>⚖学者对比 (' + cmpList.length + '/3)</span>' + cmpList.map(function(x, i) { return '<span class="cssd-dock-tag">' + x.n + ' <b data-i="' + i + '">×</b></span>'; }).join('') + '<button type="button" class="cssd-dock-btn" id="cssd-go-cmp">开始对比</button>';
     d.querySelectorAll('b').forEach(function(b) { b.onclick = function() { cmpList.splice(Number(b.getAttribute('data-i')), 1); toggleCompare(s); toggleCompare(s); }; });
     document.getElementById('cssd-go-cmp').onclick = function() {
-      openModal('⚖️ 学者综合学术画像横向对比', '<table class="cssd-c-table"><thead><tr><th>对比维度</th>' + cmpList.map(function(x) { return '<th>' + x.n + '<div style="font-size:12px;line-height:16px;color:#52525b!important;font-weight:400;">' + (x.institution || '') + '</div></th>'; }).join('') + '</tr></thead><tbody><tr><td>职称 / 院系</td>' + cmpList.map(function(x) { return '<td>' + (x.title || '学者') + ' · ' + (x.dept || '体育院系') + '</td>'; }).join('') + '</tr><tr><td>二级学科</td>' + cmpList.map(function(x) { return '<td>' + (x.dL || '体育学') + '</td>'; }).join('') + '</tr><tr><td>学术头衔</td>' + cmpList.map(function(x) { return '<td>' + ((x.hats && x.hats.length) ? x.hats.join('、') : '—') + '</td>'; }).join('') + '</tr><tr><td>研究方向</td>' + cmpList.map(function(x) { return '<td>' + (x.r || '—') + '</td>'; }).join('') + '</tr><tr><td>主持课题数</td>' + cmpList.map(function(x) { return '<td><b style="color:#2563eb!important;font-variant-numeric:tabular-nums;">' + (x.projectCount || (x.fundedProjects ? x.fundedProjects.length : 0)) + ' 项</b></td>'; }).join('') + '</tr></tbody></table>');
+      openModal('⚖学者综合学术画像横向对比', '<table class="cssd-c-table"><thead><tr><th>对比维度</th>' + cmpList.map(function(x) { return '<th>' + x.n + '<div style="font-size:12px;line-height:16px;color:#52525b!important;font-weight:400;">' + (x.institution || '') + '</div></th>'; }).join('') + '</tr></thead><tbody><tr><td>职称 / 院系</td>' + cmpList.map(function(x) { return '<td>' + (x.title || '学者') + ' · ' + (x.dept || '体育院系') + '</td>'; }).join('') + '</tr><tr><td>二级学科</td>' + cmpList.map(function(x) { return '<td>' + (x.dL || '体育学') + '</td>'; }).join('') + '</tr><tr><td>学术头衔</td>' + cmpList.map(function(x) { return '<td>' + ((x.hats && x.hats.length) ? x.hats.join('、') : '—') + '</td>'; }).join('') + '</tr><tr><td>研究方向</td>' + cmpList.map(function(x) { return '<td>' + (x.r || '—') + '</td>'; }).join('') + '</tr><tr><td>主持课题数</td>' + cmpList.map(function(x) { return '<td><b style="color:#2563eb!important;font-variant-numeric:tabular-nums;">' + (x.projectCount || (x.fundedProjects ? x.fundedProjects.length : 0)) + ' 项</b></td>'; }).join('') + '</tr></tbody></table>');
     };
   }
 
@@ -1122,7 +1176,7 @@
 
     if (mtp && cur && !mtp.querySelector('.cssd-m-tools')) {
       var bar = document.createElement('div'); bar.className = 'cssd-m-tools c-fx'; bar.style.marginTop = '8px';
-      bar.innerHTML = '<button type="button" class="cssd-cite-btn">⚖️ 加入对比</button><button type="button" class="cssd-cite-btn">📤 学术海报</button><button type="button" class="cssd-cite-btn">🔗 分享学者链接</button>';
+      bar.innerHTML = '<button type="button" class="cssd-cite-btn">⚖加入对比</button><button type="button" class="cssd-cite-btn">学术海报</button><button type="button" class="cssd-cite-btn">分享学者链接</button>';
       bar.children[0].onclick = function() { toggleCompare(cur); };
       bar.children[1].onclick = function() { makePoster(cur); };
       bar.children[2].onclick = function() { var u = new URL(location.href); u.searchParams.set('scholar', cur.n); navigator.clipboard && navigator.clipboard.writeText(u.toString()); showToast('已复制学者专属直达链接'); };
@@ -1134,7 +1188,7 @@
       el.dataset.cssdCited = '1';
       var t = el.querySelector('strong') ? el.querySelector('strong').textContent.trim() : el.textContent.trim().split('\n')[0];
       var b = document.createElement('div'); b.className = 'c-fx'; b.style.marginTop = '4px';
-      b.innerHTML = '<button type="button" class="cssd-cite-btn">📋 复制 GB/T 7714</button><button type="button" class="cssd-cite-btn">BibTeX</button>';
+      b.innerHTML = '<button type="button" class="cssd-cite-btn">复制 GB/T 7714</button><button type="button" class="cssd-cite-btn">BibTeX</button>';
       b.children[0].onclick = function(e) { e.stopPropagation(); window.CSSDCitation.copy(name, t, inst, 2026, '国家级/教育部社科项目', '', 'gbt'); };
       b.children[1].onclick = function(e) { e.stopPropagation(); window.CSSDCitation.copy(name, t, inst, 2026, 'Research Project', '', 'bib'); };
       el.appendChild(b);
@@ -1144,7 +1198,7 @@
       var fb = document.createElement('div'); fb.className = 'c-fxb cssd-fb';
       fb.style.cssText = 'background:#fafafa!important;border:1px solid #e4e4e7!important;border-radius:8px;padding:12px 16px;margin-top:16px;font-size:12px;line-height:16px;color:#334155!important;';
       var url = 'https://github.com/LEON202304/cssd-sports-scholars/issues/new?template=scholar-update.yml&title=' + encodeURIComponent('【信息更新】' + name + ' - ' + inst);
-      fb.innerHTML = '<span style="color:#334155!important;">发现学者单位调动、新增课题或信息有误？</span><a href="' + url + '" target="_blank" rel="noopener" class="cssd-tb-btn moe" style="text-decoration:none;padding:4px 12px;font-size:12px;line-height:16px;">✏️ 提交勘误 / 认领</a>';
+      fb.innerHTML = '<span style="color:#334155!important;">发现学者单位调动、新增课题或信息有误？</span><a href="' + url + '" target="_blank" rel="noopener" class="cssd-tb-btn moe" style="text-decoration:none;padding:4px 12px;font-size:12px;line-height:16px;">✏提交勘误 / 认领</a>';
       mb.appendChild(fb);
     }
   }
@@ -1209,30 +1263,48 @@
     /* 教育部专刊总数取自数据本身，避免与卡片/图例里的数字各写一遍而对不上 */
     var moeTotal = (typeof MOE_2026 !== 'undefined' && Array.isArray(MOE_2026) && MOE_2026.length) ? MOE_2026.length : 108;
 
-    sec.innerHTML =
+    var _dailyAt = (typeof window.__cssdDailyAt === 'string' && window.__cssdDailyAt) ? window.__cssdDailyAt : '';
+  if (!_dailyAt) {
+    /* 每日抓取日期直接用站点数据里的 generatedAt，不在前端写死会过期的常量 */
+    try {
+      fetch('daily-dynamics.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+        var d = (j && j.generatedAt) ? String(j.generatedAt).slice(0, 10) : '';
+        if (!d) return;
+        window.__cssdDailyAt = d;
+        var el = document.querySelector('#hm-updated b');
+        if (el && el.textContent !== d) el.textContent = d;
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  sec.innerHTML =
       '<div class="c-fxb" style="margin-bottom:16px;">' +
-        '<div><div class="c-fx"><h2 style="margin:0;font-size:24px!important;line-height:32px!important;font-weight:700!important;color:#0a1b31!important;text-wrap:balance;">科研项目动态</h2><span style="background:#18181b!important;color:#ffffff!important;font-size:12px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:4px;">2026双专刊</span></div>' +
+        '<div><div class="c-fx"><h2 style="margin:0;font-size:24px!important;line-height:32px!important;font-weight:700!important;color:#0a1b31!important;text-wrap:balance;">科研项目动态</h2><span style="background:rgba(184,151,90,.14)!important;color:#8A6B34!important;-webkit-text-fill-color:#8A6B34!important;font-size:13px;line-height:18px;font-weight:600;padding:3px 8px;border-radius:0;border:1px solid rgba(184,151,90,.45);">2026双专刊</span><span class="hm-updated" id="hm-updated">动态更新至 <b>' + (_dailyAt || '—') + '</b></span></div>' +
         '<div style="font-size:12px;line-height:16px;color:#52525b!important;margin-top:4px;font-weight:500;">FUNDED RESEARCH PROJECTS · 2026 国家社科基金与教育部人文社科立项课题透视</div></div>' +
         '<div class="c-fx hm-chiprow">' +
-          '<button type="button" class="cssd-tb-btn" id="hm-btn-cmd" title="快捷键 Ctrl+K / ⌘K">🔍 全站快搜 (⌘K)</button>' +
-          '<button type="button" class="cssd-tb-btn nssfc-active" id="hm-btn-nssfc">🇨🇳 2026国家社科专刊 <span class="cssd-nssfc-cnt">(' + nssfc.total + '项)</span></button>' +
-          '<button type="button" class="cssd-tb-btn moe" id="hm-btn-moe">🏅 2026教育部专刊 (' + moeTotal + '项)</button>' +
-          '<button type="button" class="cssd-tb-btn" id="hm-btn-cal">📅 会议日历 (' + CALENDAR_EVENTS.length + '场)</button>' +
-          '<button type="button" class="cssd-tb-btn" id="hm-btn-rank">🏆 高校立项榜 TOP25</button>' +
+          '<button type="button" class="cssd-tb-btn" id="hm-btn-cmd" title="快捷键 Ctrl+K / ⌘K">全站快搜 (⌘K)</button>' +
+          '<button type="button" class="cssd-tb-btn nssfc-active" id="hm-btn-nssfc">2026国家社科专刊 <span class="cssd-nssfc-cnt">(' + nssfc.total + '项)</span></button>' +
+          '<button type="button" class="cssd-tb-btn moe" id="hm-btn-moe">2026教育部专刊 (' + moeTotal + '项)</button>' +
+          '<button type="button" class="cssd-tb-btn" id="hm-btn-cal">会议日历 (' + CALENDAR_EVENTS.length + '场)</button>' +
+          '<button type="button" class="cssd-tb-btn" id="hm-btn-rank">高校立项榜 TOP25</button>' +
         '</div></div>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">' +
-        '<div id="hm-kpi-nssfc" class="c-card" style="background:#ffffff!important;cursor:pointer;">' +
-          '<div class="c-fxb"><span style="font-size:12px;line-height:16px;font-weight:600;color:#991b1b!important;">🇨🇳 2026国家社科基金·体育学</span><span style="font-size:12px;line-height:16px;color:#dc2626!important;font-weight:600;">统计报告 →</span></div>' +
-          '<div class="hm-num-row"><div id="cssd-hm-nssfc-num" style="font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0;">' + nssfc.total + ' 项</div><span class="hm-scope">体育学口径</span></div>' +
-          '<div id="cssd-hm-nssfc-sub" style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校</div>' +
-          '<div class="hm-scope-note">统计范围：2026 年度国家社科基金·体育学学科立项</div></div>' +
-        '<div id="hm-kpi-moe" class="c-card" style="background:#ffffff!important;cursor:pointer;">' +
-          '<div class="c-fxb"><span style="font-size:12px;line-height:16px;font-weight:600;color:#1e40af!important;">🏅 2026教育部人文社科·体育学</span><span style="font-size:12px;line-height:16px;color:#2563eb!important;font-weight:600;">统计报告 →</span></div>' +
-          '<div class="hm-num-row"><div style="font-size:24px;line-height:32px;font-weight:700;font-variant-numeric:tabular-nums;color:#2563eb!important;margin:4px 0;">' + moeTotal + ' 项</div><span class="hm-scope">体育学口径</span></div>' +
-          '<div style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">规划基金 58 项 (53.7%) · 青年 50 项 · 81 家高校</div>' +
-          '<div class="hm-scope-note">统计范围：2026 年度教育部人文社科项目·体育学学科立项</div></div>' +
-        '<div class="c-card" style="background:#ffffff!important;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#0a1b31!important;margin-bottom:8px;">🏛️ 2026立项领跑院校 (点击筛选本屏课题)</div><div class="c-fx hm-chiprow">' + unitChipsHtml + '</div></div>' +
-        '<div class="c-card" style="background:#ffffff!important;"><div style="font-size:12px;line-height:16px;font-weight:600;color:#0a1b31!important;margin-bottom:8px;">🔥 2026研究热点风向标 (点击过滤课题)</div><div class="c-fx hm-chiprow">' + themeChipsHtml + '</div></div></div>' +
+      /* 4 张统计卡改行式：一行一条，左侧口径、右侧数字，便于横向扫读；两个区块（领跑院校 / 研究热点）
+         不再各自成卡，改为同一条目下的两列清单，卡框全部去掉。 */
+      '<div class="hm-statrows">' +
+        '<div class="hm-srow" id="hm-kpi-nssfc">' +
+          '<div class="hm-srow-lab"><span class="hm-srow-t">2026 国家社科基金·体育学</span><span class="hm-srow-n">立项总数</span></div>' +
+          '<div class="hm-num-row"><div id="cssd-hm-nssfc-num" class="hm-srow-num">' + nssfc.total + ' 项</div><span class="hm-scope">体育学口径</span></div>' +
+          '<div id="cssd-hm-nssfc-sub" class="hm-srow-sub">重点 ' + (nssfc.catMap['重点项目'] || 0) + ' · 一般 ' + (nssfc.catMap['一般项目'] || 0) + ' · 青年 ' + (nssfc.catMap['青年项目'] || 0) + ' · ' + nssfc.unitTotal + ' 家高校</div>' +
+          '<span class="hm-srow-link">统计报告 →</span></div>' +
+        '<div class="hm-srow" id="hm-kpi-moe">' +
+          '<div class="hm-srow-lab"><span class="hm-srow-t">2026 教育部人文社科·体育学</span><span class="hm-srow-n">立项总数</span></div>' +
+          '<div class="hm-num-row"><div class="hm-srow-num">' + moeTotal + ' 项</div><span class="hm-scope">体育学口径</span></div>' +
+          '<div class="hm-srow-sub">规划基金 58 项 (53.7%) · 青年 50 项 · 81 家高校</div>' +
+          '<span class="hm-srow-link">统计报告 →</span></div>' +
+        '<div class="hm-srow hm-srow-chips">' +
+          '<div class="hm-chipblocks">' +
+            '<div class="hm-cb"><h4>2026 立项领跑院校<span>点击筛选本屏课题</span></h4><div class="c-fx hm-chiprow">' + unitChipsHtml + '</div></div>' +
+            '<div class="hm-cb"><h4>2026 研究热点风向标<span>点击过滤课题</span></h4><div class="c-fx hm-chiprow">' + themeChipsHtml + '</div></div>' +
+          '</div></div></div>' +
       /* 计数口径说明：两个数字并列出现时，读者最容易把 169 与公众号推文的 225 当成同一口径 */
       '<p class="hm-scope-legend" id="hm-scope-legend">' + scopeLegendHtml(nssfc.total, moeTotal) + '</p>' +
       '<div class="c-fxb" style="margin-bottom:16px;">' +
@@ -1241,10 +1313,10 @@
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;">' +
         '<div class="c-col" style="background:#ffffff!important;"><div><div class="c-fxb" style="border-bottom:1px solid #e4e4e7;padding-bottom:12px;margin-bottom:8px;"><div class="c-fx"><span style="width:8px;height:8px;background:#dc2626;border-radius:9999px;"></span><h3 style="margin:0;font-size:18px!important;line-height:28px!important;font-weight:600!important;color:#0a1b31!important;">2026国家社科基金·体育学立项动态</h3></div>' +
           '<div class="c-fx hm-chiprow hm-tabrow"><button type="button" class="cssd-cite-btn hm-ncat active" data-cat="">全部</button><button type="button" class="cssd-cite-btn hm-ncat" data-cat="重点项目">重点</button><button type="button" class="cssd-cite-btn hm-ncat" data-cat="一般项目">一般</button><button type="button" class="cssd-cite-btn hm-ncat" data-cat="青年项目">青年</button><button type="button" class="cssd-cite-btn hm-ncat" data-cat="西部项目">西部</button></div></div><div id="hm-nssfc-list"></div></div>' +
-          '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #f4f4f5;"><button type="button" class="cssd-tb-btn nssfc-active" id="hm-more-nssfc" style="width:100%;padding:8px 12px;">📋 展开全部 2026 国家社科立项名单 & 统计分析报告 →</button></div></div>' +
+          '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #f4f4f5;"><button type="button" class="cssd-tb-btn nssfc-active" id="hm-more-nssfc" style="width:100%;padding:8px 12px;">展开全部 2026 国家社科立项名单 & 统计分析报告 →</button></div></div>' +
         '<div class="c-col" style="background:#ffffff!important;"><div><div class="c-fxb" style="border-bottom:1px solid #e4e4e7;padding-bottom:12px;margin-bottom:8px;"><div class="c-fx"><span style="width:8px;height:8px;background:#2563eb;border-radius:9999px;"></span><h3 style="margin:0;font-size:18px!important;line-height:28px!important;font-weight:600!important;color:#0a1b31!important;">2026教育部人文社科·体育学立项动态</h3></div>' +
           '<div class="c-fx hm-chiprow hm-tabrow"><button type="button" class="cssd-cite-btn hm-mcat active" data-cat="">全部</button><button type="button" class="cssd-cite-btn hm-mcat" data-cat="规划基金项目">规划基金</button><button type="button" class="cssd-cite-btn hm-mcat" data-cat="青年基金项目">青年基金</button><button type="button" class="cssd-cite-btn hm-mcat" data-cat="西部和边疆地区">西部项目</button></div></div><div id="hm-moe-list"></div></div>' +
-          '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #f4f4f5;"><button type="button" class="cssd-tb-btn moe" id="hm-more-moe" style="width:100%;padding:8px 12px;">📋 展开全部 ' + moeTotal + ' 项教育部人文社科名单 & 统计分析报告 →</button></div></div></div>';
+          '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #f4f4f5;"><button type="button" class="cssd-tb-btn moe" id="hm-more-moe" style="width:100%;padding:8px 12px;">展开全部 ' + moeTotal + ' 项教育部人文社科名单 & 统计分析报告 →</button></div></div></div>';
 
     // 优先将「科研项目动态」挂载在 8 大板块导航卡片（学者目录 / 科研项目查询 / 人才计划）的正下方
     var navBlock = findNavGridBlock(vwHome);
@@ -1273,11 +1345,11 @@
       statusEl.innerHTML = (q || state.rx || state.nCat || state.mCat) ? ('当前筛选：国家社科 <b style="color:#dc2626!important;">' + fN.length + '</b> 项 · 教育部 <b style="color:#2563eb!important;">' + fM.length + '</b> 项' + (state.themeLabel ? ' · 主题：<b style="color:#0a1b31!important;">' + state.themeLabel + '</b>' : '')) : '左右分栏同步展示 2026 最新立项动态 · 点击课题负责人或院校可直达详情';
       nListEl.innerHTML = fN.slice(0, 6).map(function(r) {
         var cls = r.pType === '重点项目' ? 'b-key' : (r.pType === '青年项目' ? 'b-yth' : 'b-gen');
-        return '<div class="c-it"><div class="c-fxb" style="font-size:12px;line-height:16px;color:#52525b!important;"><div class="c-fx"><span class="c-bdg ' + cls + '">' + r.pType + '</span><span style="color:#52525b!important;font-weight:500;">' + r.disc + '</span></div><span style="color:#52525b!important;font-variant-numeric:tabular-nums;">2026立项 · ' + r.code + '</span></div><div class="c-tit" title="' + r.title.replace(/"/g, '&quot;') + '" style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 4px;">' + r.title + '</div><div class="c-fxb" style="font-size:14px;line-height:20px;color:#334155!important;"><div style="color:#334155!important;">负责人：<a href="javascript:void(0)" class="hm-go-sch" data-kw="' + r.leader + '" style="color:#dc2626!important;font-weight:600!important;text-decoration:none;">' + r.leader + '</a> · <a href="javascript:void(0)" class="hm-go-unit" data-unit="' + r.unit + '" style="color:#0a1b31!important;font-weight:600!important;text-decoration:none;">' + r.unit + '</a></div><button type="button" class="cssd-cite-btn hm-cite" data-a="' + r.leader + '" data-t="' + r.title.replace(/"/g, '&quot;') + '" data-u="' + r.unit + '" data-c="国家社科基金' + r.pType + '" data-no="' + r.code + '" style="color:#0a1b31!important;">📋 引文</button></div></div>';
+        return '<div class="c-it"><div class="c-fxb" style="font-size:12px;line-height:16px;color:#52525b!important;"><div class="c-fx"><span class="c-bdg ' + cls + '">' + r.pType + '</span><span style="color:#52525b!important;font-weight:500;">' + r.disc + '</span></div><span style="color:#52525b!important;font-variant-numeric:tabular-nums;">2026立项 · ' + r.code + '</span></div><div class="c-tit" title="' + r.title.replace(/"/g, '&quot;') + '" style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 4px;">' + r.title + '</div><div class="c-fxb" style="font-size:14px;line-height:20px;color:#334155!important;"><div style="color:#334155!important;">负责人：<a href="javascript:void(0)" class="hm-go-sch" data-kw="' + r.leader + '" style="color:#dc2626!important;font-weight:600!important;text-decoration:none;">' + r.leader + '</a> · <a href="javascript:void(0)" class="hm-go-unit" data-unit="' + r.unit + '" style="color:#0a1b31!important;font-weight:600!important;text-decoration:none;">' + r.unit + '</a></div><button type="button" class="cssd-cite-btn hm-cite" data-a="' + r.leader + '" data-t="' + r.title.replace(/"/g, '&quot;') + '" data-u="' + r.unit + '" data-c="国家社科基金' + r.pType + '" data-no="' + r.code + '" style="color:#0a1b31!important;">引文</button></div></div>';
       }).join('') || '<div style="padding:24px;text-align:center;color:#52525b!important;font-size:14px;line-height:20px;">暂无匹配的2026国家社科课题</div>';
       mListEl.innerHTML = fM.slice(0, 6).map(function(r) {
         var isY = r[3].indexOf('青年') >= 0;
-        return '<div class="c-it"><div class="c-fxb" style="font-size:12px;line-height:16px;color:#52525b!important;"><div class="c-fx"><span class="c-bdg ' + (isY ? 'b-my' : 'b-mp') + '">' + (isY ? '青年基金' : '规划基金') + '</span><span style="color:#52525b!important;font-weight:500;">' + r[6] + '</span></div><span style="color:#52525b!important;font-variant-numeric:tabular-nums;">2026立项 · 教育部序号' + r[0] + '</span></div><div class="c-tit" title="' + r[2].replace(/"/g, '&quot;') + '" style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 4px;">' + r[2] + '</div><div class="c-fxb" style="font-size:14px;line-height:20px;color:#334155!important;"><div style="color:#334155!important;">申请人：<a href="javascript:void(0)" class="hm-go-sch" data-kw="' + r[4] + '" style="color:#2563eb!important;font-weight:600!important;text-decoration:none;">' + r[4] + '</a> · <a href="javascript:void(0)" class="hm-go-unit" data-unit="' + r[5] + '" style="color:#0a1b31!important;font-weight:600!important;text-decoration:none;">' + r[5] + '</a></div><button type="button" class="cssd-cite-btn hm-cite" data-a="' + r[4] + '" data-t="' + r[2].replace(/"/g, '&quot;') + '" data-u="' + r[5] + '" data-c="教育部人文社科' + r[3] + '" data-no="公示序号' + r[0] + '" style="color:#0a1b31!important;">📋 引文</button></div></div>';
+        return '<div class="c-it"><div class="c-fxb" style="font-size:12px;line-height:16px;color:#52525b!important;"><div class="c-fx"><span class="c-bdg ' + (isY ? 'b-my' : 'b-mp') + '">' + (isY ? '青年基金' : '规划基金') + '</span><span style="color:#52525b!important;font-weight:500;">' + r[6] + '</span></div><span style="color:#52525b!important;font-variant-numeric:tabular-nums;">2026立项 · 教育部序号' + r[0] + '</span></div><div class="c-tit" title="' + r[2].replace(/"/g, '&quot;') + '" style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 4px;">' + r[2] + '</div><div class="c-fxb" style="font-size:14px;line-height:20px;color:#334155!important;"><div style="color:#334155!important;">申请人：<a href="javascript:void(0)" class="hm-go-sch" data-kw="' + r[4] + '" style="color:#2563eb!important;font-weight:600!important;text-decoration:none;">' + r[4] + '</a> · <a href="javascript:void(0)" class="hm-go-unit" data-unit="' + r[5] + '" style="color:#0a1b31!important;font-weight:600!important;text-decoration:none;">' + r[5] + '</a></div><button type="button" class="cssd-cite-btn hm-cite" data-a="' + r[4] + '" data-t="' + r[2].replace(/"/g, '&quot;') + '" data-u="' + r[5] + '" data-c="教育部人文社科' + r[3] + '" data-no="公示序号' + r[0] + '" style="color:#0a1b31!important;">引文</button></div></div>';
       }).join('') || '<div style="padding:24px;text-align:center;color:#52525b!important;font-size:14px;line-height:20px;">暂无匹配的2026教育部课题</div>';
       sec.querySelectorAll('.hm-go-sch').forEach(function(a) { a.onclick = function() { triggerSearch(a.getAttribute('data-kw')); }; });
       sec.querySelectorAll('.hm-go-unit').forEach(function(a) { a.onclick = function() { state.q = a.getAttribute('data-unit'); qInput.value = state.q; renderHomeShowcase(); }; });
@@ -1334,7 +1406,7 @@
       var rinfo = document.getElementById('rinfo');
       if (rinfo && !rinfo.querySelector('.cssd-tb')) {
         var w = document.createElement('span'); w.className = 'cssd-tb';
-        w.innerHTML = '<button type="button" class="cssd-tb-btn">🔍 快搜 (⌘K)</button><button type="button" class="cssd-tb-btn nssfc-active">🇨🇳 2026国家社科专刊 <span class="cssd-nssfc-cnt">' + nssfcTxt + '</span></button><button type="button" class="cssd-tb-btn moe">🏅 2026教育部专刊 (108项)</button><button type="button" class="cssd-tb-btn">📅 会议日历</button><button type="button" class="cssd-tb-btn">🏆 院校立项榜</button><button type="button" class="cssd-tb-btn">📊 学科全景</button>';
+        w.innerHTML = '<button type="button" class="cssd-tb-btn">快搜 (⌘K)</button><button type="button" class="cssd-tb-btn nssfc-active">2026国家社科专刊 <span class="cssd-nssfc-cnt">' + nssfcTxt + '</span></button><button type="button" class="cssd-tb-btn moe">2026教育部专刊 (108项)</button><button type="button" class="cssd-tb-btn">会议日历</button><button type="button" class="cssd-tb-btn">院校立项榜</button><button type="button" class="cssd-tb-btn">学科全景</button>';
         w.children[0].onclick = showCommandPalette;
         w.children[1].onclick = function() { show2026PortalModal('nssfc', 'list'); };
         w.children[2].onclick = function() { show2026PortalModal('moe', 'list'); };
@@ -1346,7 +1418,7 @@
       var vwProj = document.getElementById('vw-projects');
       if (vwProj && !vwProj.querySelector('.cssd-moe-banner')) {
         var bn = document.createElement('div'); bn.className = 'cssd-moe-banner c-fxb';
-        bn.innerHTML = '<div><b style="color:#0a1b31!important;font-size:16px;line-height:24px;font-weight:600;">🔥 2026年度体育学立项双专刊：国家社科基金 & 教育部人文社科项目</b><span style="font-size:14px;line-height:20px;color:#52525b!important;margin-left:8px;">支持全名单检索 · TOP25高校榜 · 14大主题统计 · CSV导出</span></div><div class="c-fx"><button type="button" class="cssd-tb-btn nssfc-active" id="bn-nssfc-list">🇨🇳 2026国家社科名单 <span class="cssd-nssfc-cnt">' + nssfcTxt + '</span></button><button type="button" class="cssd-tb-btn" id="bn-nssfc-stat">📊 国家社科统计报告</button><button type="button" class="cssd-tb-btn moe" id="bn-moe-list">🏅 2026教育部名单 (108项)</button><button type="button" class="cssd-tb-btn" id="bn-moe-stat">📈 教育部统计报告</button></div>';
+        bn.innerHTML = '<div><b style="color:#0a1b31!important;font-size:16px;line-height:24px;font-weight:600;">2026年度体育学立项双专刊：国家社科基金 & 教育部人文社科项目</b><span style="font-size:14px;line-height:20px;color:#52525b!important;margin-left:8px;">支持全名单检索 · TOP25高校榜 · 14大主题统计 · CSV导出</span></div><div class="c-fx"><button type="button" class="cssd-tb-btn nssfc-active" id="bn-nssfc-list">2026国家社科名单 <span class="cssd-nssfc-cnt">' + nssfcTxt + '</span></button><button type="button" class="cssd-tb-btn" id="bn-nssfc-stat">国家社科统计报告</button><button type="button" class="cssd-tb-btn moe" id="bn-moe-list">2026教育部名单 (108项)</button><button type="button" class="cssd-tb-btn" id="bn-moe-stat">教育部统计报告</button></div>';
         vwProj.insertBefore(bn, vwProj.firstChild);
         bn.querySelector('#bn-nssfc-list').onclick = function() { show2026PortalModal('nssfc', 'list'); };
         bn.querySelector('#bn-nssfc-stat').onclick = function() { show2026PortalModal('nssfc', 'stat'); };
@@ -1480,7 +1552,7 @@
     });
 
     var p = new URLSearchParams(location.search), kw = p.get('scholar') || p.get('q');
-    if (kw) setTimeout(function() { triggerSearch(kw); }, 600);
+    if (kw) armDeepLink(kw);
   }
 
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();

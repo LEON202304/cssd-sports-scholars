@@ -250,7 +250,7 @@ html.theme-editorial #vw-home #homeNews .af-item h4,
 html.theme-editorial #vw-home #homeNews .af-item .af-tit{
   font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;font-size:16.5px !important;line-height:1.6 !important;
 }
-html.theme-editorial #vw-home #homeNews .af-meta{color:var(--sp-muted) !important;font-size:12.5px !important;}
+html.theme-editorial #vw-home #homeNews .af-meta{color:var(--sp-muted) !important;font-size:13px !important;}
 html.theme-editorial #vw-home #homeNews .af-summary,
 html.theme-editorial #vw-home #homeNews .af-translation{color:var(--sp-muted) !important;font-size:13.5px !important;}
 /* 学界分类：改成「文字 + 底部金线」，不做胶囊/描边盒 */
@@ -344,7 +344,7 @@ html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid-body h3{
 html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item:hover h4,
 html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid:hover h4{color:var(--sp-gold-ink) !important;}
 html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-item .wx-meta,
-html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid .wx-meta{color:var(--sp-muted2) !important;font-size:12.5px !important;}
+html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-mid .wx-meta{color:var(--sp-muted2) !important;font-size:13px !important;}
 /* 侧列只保留三条：duo 2 条 + grid 首条 */
 html.theme-editorial #vw-home #wechat-section #wechat-feed .wx-grid .wx-item:nth-child(n+2){display:none !important;}
 /* 关注公众号条 */
@@ -388,7 +388,7 @@ html.theme-editorial #vw-home #confcal .cssd-cal-hero-title{
   color:#FBF7EC !important;-webkit-text-fill-color:#FBF7EC !important;margin:0 0 6px !important;
 }
 html.theme-editorial #vw-home #confcal .cssd-cal-host{
-  color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;font-size:12.5px !important;
+  color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;font-size:13px !important;
 }
 html.theme-editorial #vw-home #confcal .cssd-cal-navbtn{
   background:transparent !important;border:1px solid rgba(201,162,39,.45) !important;border-radius:0 !important;
@@ -474,7 +474,7 @@ html.theme-editorial body #sportsPortal :focus-visible{
   html.theme-editorial body #sportsPortal .sp-banner h1{
     font-size:29px !important;line-height:1.32 !important;letter-spacing:.06em !important;
   }
-  html.theme-editorial body #sportsPortal .sp-banner .sp-slogan{letter-spacing:.16em !important;font-size:12.5px !important;}
+  html.theme-editorial body #sportsPortal .sp-banner .sp-slogan{letter-spacing:.14em !important;font-size:13px !important;}
   html.theme-editorial body #sportsPortal .sp-metrics{grid-template-columns:repeat(2,1fr) !important;border-top-width:2px;}
   html.theme-editorial body #sportsPortal .sp-metrics button{border-right:0 !important;border-bottom:1px solid var(--sp-rule) !important;}
   html.theme-editorial #vw-home #wechat-section #wechat-feed{display:block !important;}
@@ -824,7 +824,7 @@ html.theme-editorial #vw-home .ed-lin-dot{
 }
 html.theme-editorial #vw-home .ed-lin-name{font-family:var(--sp-serif);font-size:20px;line-height:1.3;color:#F5F7FA;}
 html.theme-editorial #vw-home .ed-lin-school{font-size:13px;color:#C2CCD8;}
-html.theme-editorial #vw-home .ed-lin-old{font-size:12px;color:#8A97A6;}
+html.theme-editorial #vw-home .ed-lin-old{font-size:13px;color:#8A97A6;}
 html.theme-editorial #vw-home .ed-note--dark{color:#8A97A6;text-align:left;max-width:1000px;}
 @media (max-width:1024px){
   html.theme-editorial #vw-home .ed-disc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -898,7 +898,7 @@ html.theme-editorial #vw-home .ed-two .af-tag,
 html.theme-editorial #vw-home .ed-two .c-tit small,
 html.theme-editorial #vw-home .ed-two .cssd-chip{
   color:var(--sp-gold-ink) !important;-webkit-text-fill-color:var(--sp-gold-ink) !important;
-  font-size:12px !important;letter-spacing:.04em;
+  font-size:13px !important;letter-spacing:.04em;
 }
 @media (max-width:1024px){
   html.theme-editorial #vw-home .ed-two{grid-template-columns:minmax(0,1fr) !important;gap:36px 0 !important;padding:32px 24px 26px !important;}
@@ -999,7 +999,7 @@ html.theme-editorial #vw-home .pv-group h3{
 }
 html.theme-editorial #vw-home .pv-group h3 span,
 html.theme-editorial #vw-home .pv-group .en{
-  font-family:"Manrope",system-ui,sans-serif !important;font-size:11px !important;letter-spacing:.16em !important;
+  font-family:"Manrope",system-ui,sans-serif !important;font-size:13px !important;letter-spacing:.11em !important;
   color:#A5761F !important;-webkit-text-fill-color:#A5761F !important;font-weight:600 !important;
 }
 html.theme-editorial #vw-home .pv-group p,
@@ -1217,3 +1217,401 @@ html.theme-editorial #vw-courses#vw-courses .crs-hero{padding:24px 18px 22px !im
 html.theme-editorial #vw-courses#vw-courses .crs-h2{font-size:28px !important}
 html.theme-editorial #vw-courses#vw-courses .crs-kpi{min-width:0 !important;width:50% !important;padding-right:12px !important;margin-right:0 !important;border-right:0 !important;margin-bottom:12px !important}
 }
+
+/* ===== 32. 首页（#vw-home，旧门户视图）编辑风收口 · 2026-12-28 第二轮 =====
+   此前 vw-home 被排除在 JS 归一化之外（头条卡为纯渐变底白字，亮度启发式会误判）。
+   本节点按「角色」而不是「亮度」定色，并把 legacy 门户组件（sp-search / sp-panel /
+   sp-person / sp-avatar / sp-disc / sp-inst / sp-quick-card / cssd-cal-count）的
+   渐变与投影一次性拍平。选择器双写 #vw-home#vw-home 提级，压过 portal.polish /
+   portal.premium 的 ID 级旧规则。 */
+
+/* 32.1 首屏检索：去投影，改金线方框 */
+html.theme-editorial body #vw-home#vw-home .sp-search{
+  background:#FFFFFF !important;box-shadow:none !important;border-radius:0 !important;
+  border:1px solid var(--sp-gold-line) !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-search span{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;font-size:13px !important;}
+html.theme-editorial body #vw-home#vw-home .sp-search input{font-size:15px !important;}
+html.theme-editorial body #vw-home#vw-home .sp-banner .sp-slogan{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;}
+
+/* 32.2 三栏面板（学者发现 / 学科 / 院校）：纸白 + 发丝线，标题栏原为渐变蒙层 → 纯白 + 下细线 */
+html.theme-editorial body #vw-home#vw-home .sp-grid .sp-panel{
+  background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;box-shadow:none !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-grid .sp-panel > header{
+  background:#FFFFFF !important;background-image:none !important;border-radius:0 !important;box-shadow:none !important;
+  border-bottom:1px solid var(--sp-rule) !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-grid .sp-panel > header h3,
+html.theme-editorial body #vw-home#vw-home .sp-grid .sp-panel > header h2{
+  font-family:var(--sp-serif) !important;color:#0A1B31 !important;font-size:19px !important;font-weight:600 !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-panel > header .sp-link-more{
+  color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;font-size:13px !important;background:transparent !important;border:0 !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-panel .sp-tabs button{
+  font-size:13px !important;color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;background:transparent !important;border:0 !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-panel .sp-tabs button.active{
+  color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;box-shadow:none !important;
+  border-bottom:2px solid var(--sp-gold) !important;
+}
+
+/* 32.3 学者小卡 / 头像：渐变改纸白，投影改发丝线（格网化） */
+html.theme-editorial body #vw-home#vw-home .sp-person{
+  background:#FFFFFF !important;background-image:none !important;box-shadow:none !important;border-radius:0 !important;
+  border:0 !important;border-right:1px solid var(--sp-rule) !important;border-bottom:1px solid var(--sp-rule) !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-person:hover{background:var(--sp-paper-2) !important;}
+html.theme-editorial body #vw-home#vw-home .sp-person .sp-avatar{
+  background:var(--sp-paper-2) !important;background-image:none !important;border:1px solid var(--sp-rule) !important;
+  border-radius:0 !important;box-shadow:none !important;color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;
+  font-family:var(--sp-serif) !important;font-weight:600 !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-person em{
+  color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;font-size:13px !important;font-style:normal !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-person b{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+
+/* 32.4 学科 / 院校九宫格按钮：渐变 + 投影 → 纸白发丝线，hover 金线 */
+html.theme-editorial body #vw-home#vw-home .sp-disc > button,
+html.theme-editorial body #vw-home#vw-home .sp-inst > button{
+  background:#FFFFFF !important;background-image:none !important;box-shadow:none !important;border-radius:0 !important;
+  border:1px solid var(--sp-rule) !important;color:#12202E !important;-webkit-text-fill-color:#12202E !important;
+  font-size:13px !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-disc > button:hover,
+html.theme-editorial body #vw-home#vw-home .sp-inst > button:hover{
+  background:var(--sp-paper-2) !important;border-color:var(--sp-gold) !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-disc > button > span,
+html.theme-editorial body #vw-home#vw-home .sp-inst > button > span{
+  color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;
+}
+
+/* 32.5 分组入口卡（找学者 / 学科 / 院校）内的 logo 片 */
+html.theme-editorial body #vw-home#vw-home .sp-quick-card .sp-logo-wrap{
+  box-shadow:none !important;border-radius:0 !important;background:rgba(184,151,90,.10) !important;
+  border:1px solid var(--sp-gold-line) !important;
+}
+html.theme-editorial body #vw-home#vw-home .sp-quick-card{background:#FFFFFF !important;background-image:none !important;box-shadow:none !important;border-radius:0 !important;}
+html.theme-editorial body #vw-home#vw-home .sp-quick-card:hover{background:var(--sp-paper-2) !important;}
+
+/* 32.6 会议倒计时卡：去软投影 */
+html.theme-editorial body #vw-home#vw-home .cssd-cal-count.is-live{
+  box-shadow:none !important;border-radius:0 !important;border:1px solid var(--sp-rule) !important;background:var(--sp-paper-2) !important;
+}
+html.theme-editorial body #vw-home#vw-home .cssd-cal-count .cssd-cal-count-kicker,
+html.theme-editorial body #vw-home#vw-home .cssd-cal-state-label{
+  color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;font-size:13px !important;
+}
+html.theme-editorial body #vw-home#vw-home .cssd-cal-count .cssd-cal-count-n{font-family:var(--sp-serif) !important;color:#0A1B31 !important;}
+
+/* 32.7 首页小字统一 13px（此前 JS 归一化才做这件事） */
+html.theme-editorial body #vw-home#vw-home :is(.wx-meta,.wx-hot,.wx-tag,.wx-follow-eyebrow,.c-bdg,.hm-scope,.hm-scope-note,.hm-scope-legend,.sp-footer-copy,.cssd-cal-eye,.cssd-cal-all,.cssd-cal-badge,.sp-link-more,.cssd-cal-navbtn,.af-status,.af-note,.proj-note){
+  font-size:13px !important;
+}
+html.theme-editorial body #vw-home#vw-home .cssd-unit-chip{font-size:13px !important;}
+html.theme-editorial body #vw-home#vw-home .cssd-unit-chip b{font-size:13px !important;}
+html.theme-editorial body #vw-home#vw-home .wx-lead-body h3{font-family:var(--sp-serif) !important;}
+html.theme-editorial body #vw-home#vw-home .wx-lead-body span.wx-hot,
+html.theme-editorial body #vw-home#vw-home .wx-lead-body span.wx-tag{
+  color:#E8DCC0 !important;-webkit-text-fill-color:#E8DCC0 !important;
+}
+html.theme-editorial body #vw-home#vw-home .wx-lead-body .wx-meta > span{color:rgba(226,235,241,.72) !important;-webkit-text-fill-color:rgba(226,235,241,.72) !important;}
+html.theme-editorial body #vw-home#vw-home .wx-mid-body .wx-tag,
+html.theme-editorial body #vw-home#vw-home .wx-item-body .wx-tag,
+html.theme-editorial body #vw-home#vw-home .wx-grid .wx-tag{color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+html.theme-editorial body #vw-home#vw-home .wx-follow-eyebrow{color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+
+/* ===== 33. 全站栏目视图字号下限 13px（把 JS 的「按内容算字号」下沉为稳定规则） =====
+   旧样式表里 11 / 11.5 / 12 / 12.5px 的密集小字统一升到 13px；行高按 1.55 同步，
+   不压缩阅读密度。仅作用于直接承载文字的元素，不针对容器，避免整块放大。 */
+html.theme-editorial body .vw :is(.sey,.cssd-legend,.cssd-legend__t,.cssd-st,
+  .school-origin-year,.school-origin-link,.school-origin-status,.school-origin-kicker,.school-origin-note,
+  .fdr-kpi-l,.fdr-hero-eyebrow,.fdr-chip,
+  .phd-stat-lbl,.phd-legend-item,.pb-new,
+  .hmt-srow,.hmt-note,.hmt-kicker,.hmt-supp-note,.hmt-region-chip,
+  .ov-kicker,.ov-note,
+  .at-suggest-chip,.at-source,.at-note,.at-hero-label,.at-hero-hint,
+  .mc-tag,.proj-chip,.jnl-chip,.jnl-tab,.jnl-view-btn,
+  .af-meta,.af-status,.af-note,.af-all,
+  .view-btn,.export-btn,.pv-toggle,.pv-clear,.sch-branch-tab,.iv-filter-label,
+  .rk-foot,.rk-badge,.ed-note,.ed-lin-old,.gm-field label,.gm-kicker,
+  .crs-badge,.crs-kpi-l,.crs-tag,.crs-go,.crs-card-sch,.crs-card-meta,.crs-foot){
+  font-size:13px !important;
+}
+html.theme-editorial body .vw :is(.af-tabs,.af-controls,.af-info) button,
+html.theme-editorial body .vw :is(.af-tabs,.af-controls,.af-info) span,
+html.theme-editorial body .vw :is(.pv-fbar,.view-toggle) button,
+html.theme-editorial body .vw :is(.jnl-tabs) button,
+html.theme-editorial body .vw .hmt-supp summary,
+html.theme-editorial body .vw .hmt-supp h4,
+html.theme-editorial body .vw .phd-legend-item span,
+html.theme-editorial body .vw .ov-meta button,
+html.theme-editorial body .vw .hmt-meta button{
+  font-size:13px !important;
+}
+html.theme-editorial body .vw th{font-size:13px !important;}
+html.theme-editorial body .vw :is(.degreepoint,.vw-deg) button,
+/* 行内字号（模板/运行时写的 style 属性）统一抬到 13px。
+   rem 值 .62–.78 与 12px 是旧模板最常用的四档小字，逐档用属性选择器兜住；
+   !important 的行内声明（design-polish.js 写的那批）在源头改值，见该文件。 */
+html.theme-editorial body .vw :is([style*="font-size:.62rem"],[style*="font-size:.65rem"],
+  [style*="font-size:.67rem"],[style*="font-size:.68rem"],[style*="font-size:.7rem"],
+  [style*="font-size:.71rem"],[style*="font-size:.72rem"],[style*="font-size:.75rem"],
+  [style*="font-size:.76rem"],[style*="font-size:.78rem"],
+  [style*="font-size:12px"],[style*="font-size: 12px"]){
+  font-size:13px !important;
+}
+/* 语义小字 <small>：浏览器默认 0.833em，13px 正文会掉到 11.5px，统一钉到 13px 并方形 */
+html.theme-editorial body .vw small{font-size:13px !important;line-height:1.5 !important;border-radius:0 !important;}
+/* 学者页：分支页签计数原为 999px 胶囊 + 卡片软投影 */
+html.theme-editorial body #vw-scholars .sch-branch-tab{font-size:13px !important;}
+html.theme-editorial body #vw-scholars .sch-branch-tab small{background:transparent !important;color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+html.theme-editorial body #vw-scholars .view-btn,
+html.theme-editorial body #vw-scholars .export-btn{font-size:13px !important;}
+html.theme-editorial body #vw-scholars .view-btn.on{box-shadow:none !important;border:1px solid var(--sp-gold) !important;}
+html.theme-editorial body #vw-scholars .cr1{box-shadow:none !important;}
+/* 学位点 / 学科评估页的无类名页签（父级 .78rem 会掉到 12.5 以下） */
+html.theme-editorial body #vw-degreepoint button,
+html.theme-editorial body #vw-sportscolleges button{font-size:13px !important;}
+html.theme-editorial body #vw-youthscholar .youth-submit-btn{font-size:13px !important;}
+/* 统计条 / 地区条：父级 12px 传下来的数字与标签 */
+html.theme-editorial body :is(#vw-overseas .ov-stat,#vw-groupmap .gm-stat,#vw-hmt .hmt-region-chip){font-size:13px !important;}
+html.theme-editorial body #vw-hmt .hmt-region-chip b{font-size:13px !important;}
+html.theme-editorial body #vw-aitools .at-note{font-size:13px !important;}
+
+/* ===== 34. 遗留色板归并（浅底区）：旧「石板蓝 / 藏蓝 / 深红」文字统一进墨色与灰蓝 =====
+   深色首屏内部（sp-banner / *-hero / wx-lead / ed-lineage）不动，那里本来就该是浅色字。 */
+html.theme-editorial body .vw :is(.af-meta,.af-summary,.af-translation,.af-status,.af-note,
+  .af-controls button,.af-info span,.af-info button,.af-all,
+  .school-origin-year,.school-origin-link,.school-origin-note,.school-origin-status,
+  .hmt-srow,.hmt-note,.hmt-supp-note,.ov-note,.at-note,.at-source,.at-hero-hint,
+  .fdr-kpi-l,.phd-stat-lbl,.phd-legend-item,.jnl-chip,.proj-chip,.mc-tag,
+  .pv-toggle,.pv-clear,.view-btn,.export-btn,.iv-filter-label,
+  .gm-field label,.rk-foot,.cssd-legend,.cssd-legend__t,
+  .crs-card-sch,.crs-card-meta,.crs-foot,.at-hero-label,.hmt-kicker,.ov-kicker){
+  color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;
+}
+html.theme-editorial body .vw :is(.af-tabs button,.jnl-tab,.sp-link-more,.proj-eyebrow a){
+  color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;
+}
+html.theme-editorial body .vw :is(.af-tabs button.on,.af-tabs button.active){
+  color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;box-shadow:none !important;border-bottom:2px solid var(--sp-gold) !important;
+}
+/* 专业目录 K/T/TK 图例：旧蓝 / 浅蓝 / 深红 → 藏青 + 古金 */
+html.theme-editorial body #vw-majorcat .mc-legend span,
+html.theme-editorial body #vw-majorcat .mc-legend b{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+html.theme-editorial body #vw-majorcat .mc-legend b{color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+
+/* 35. 第三轮收口：legacy 以 ID 级规则钉住的零星小字与计数 */
+html.theme-editorial body #vw-home .sp-quick-card small{font-size:13px !important;color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial body #vw-scholars .cr4 :is(.view-btn,.export-btn),
+html.theme-editorial body #vw-scholars .cr4 span,
+html.theme-editorial body #vw-scholars .sw button,
+html.theme-editorial body #vw-scholars .cr2 :is(button,span,small){
+  font-size:13px !important;
+}
+html.theme-editorial body :is(#vw-overseas .ov-stat,#vw-groupmap .gm-stat) :is(span,b,em){
+  font-size:13px !important;
+}
+
+html.theme-editorial body #vw-home#vw-home .sp-footer small{font-size:13px !important;color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial body #vw-scholars#vw-scholars :is(.sw button,.cr4 button,.cr4 span,.cr4 small,.sch-branch-tab small){
+  font-size:13px !important;border-radius:0 !important;
+}
+html.theme-editorial body #vw-scholars#vw-scholars .sch-branch-tab small{background:transparent !important;color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+
+/* 36. 窄屏（≤767px）下 legacy 移动样式把页签/筛选条压到 11–11.5px，回拉到 13px */
+@media (max-width:767px){
+  html.theme-editorial body #vw-projects#vw-projects .proj-chip,
+  html.theme-editorial body #vw-projects#vw-projects .proj-tools button,
+  html.theme-editorial body .vw .proj-chip,
+  html.theme-editorial body .vw .proj-tools button,
+  html.theme-editorial body #vw-scholars#vw-scholars .sch-branch-tab span,
+  html.theme-editorial body #vw-scholars#vw-scholars .sch-branch-tab,
+  html.theme-editorial body .vw :is(.pv-chip,.pv-toggle,.jnl-chip,.hmt-region-chip,.crs-tag,.mc-tag,.ov-kicker){
+    font-size:13px !important;
+  }
+}
+
+/* ===== 37. 深底 / 浅底反色校正（第二轮实测：JS 归一化下线后暴露的 23 处） ===== */
+
+/* 37.1 首页：公众号精选中卡/条卡里的暖白标签落到了白底上；注脚与倒计时卡在深底上 */
+html.theme-editorial body #vw-home#vw-home :is(.wx-mid,.wx-item,.wx-grid) :is(.wx-tag,.wx-hot),
+html.theme-editorial body #vw-home#vw-home :is(.wx-mid,.wx-item,.wx-grid) .wx-meta > span{
+  color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;
+}
+html.theme-editorial body #vw-home#vw-home .ed-note{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial body #vw-home#vw-home .ed-note--dark,
+html.theme-editorial body #vw-home#vw-home .sp-footer small{color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;}
+html.theme-editorial body #vw-home#vw-home .cssd-cal-count-kicker{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;}
+
+/* 37.2 学者页：分支页签计数与说明行在藏青首屏内 */
+html.theme-editorial body #vw-scholars#vw-scholars .sch-branch-tab small{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;}
+html.theme-editorial body #vw-scholars#vw-scholars .sch-branch-note{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;}
+
+/* 37.3 期刊页：页签计数在藏青首屏内 */
+html.theme-editorial body #vw-journals .jnl-tab-cnt{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;}
+
+/* 37.4 立项页：藏青 banner 内的标题与提示行 */
+html.theme-editorial body #vw-projects .cssd-moe-banner b{color:#F4F8FF !important;-webkit-text-fill-color:#F4F8FF !important;}
+html.theme-editorial body #vw-projects .cssd-moe-banner .c-fx span,
+html.theme-editorial body #vw-projects .cssd-moe-banner p span{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;}
+
+/* 37.5 海外华人页：首屏原本无底色（全站其余 8 个视图首屏均为藏青），补齐底色后白字才成立 */
+/* 海外华人页首屏：上一轮只把旧渐变改成透明，却漏了底色，导致深底白字全落到白纸面。
+   本轮在 site-editorial 里补回藏青底（与其余 8 个视图首屏一致），此处的白字与金色统计卡
+   才成立；无需再改写文字色。 */
+/* 37.6 成员地图页：白卡里的近白标题与标签（原为深底写法） */
+html.theme-editorial body #vw-groupmap .gm-panel :is(h4,h3){color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+html.theme-editorial body #vw-groupmap .gm-panel .gm-stat span,
+html.theme-editorial body #vw-groupmap .gm-public-preview :is(span,em,li,p){color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial body #vw-groupmap .gm-public-preview h4{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+
+/* 37.7 首页倒计时卡：小金条里的「进行中」原先用墨金压藏青，改亮金 */
+html.theme-editorial body #vw-home#vw-home#vw-home .cssd-cal-count-kicker{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;}
+
+/* 37.8 期刊页签：非选中项墨字、选中项（藏青底）白字，计数随之换色 */
+html.theme-editorial body #vw-journals .jnl-tab{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;background:#FFFFFF !important;border-bottom:1px solid var(--sp-rule) !important;}
+html.theme-editorial body #vw-journals .jnl-tab.on{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;background:#0A1B31 !important;border-bottom-color:#0A1B31 !important;}
+html.theme-editorial body #vw-journals .jnl-tab-cnt{color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+html.theme-editorial body #vw-journals .jnl-tab.on .jnl-tab-cnt{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;}
+
+/* 37.9 首页：金底徽标与「查看更多」链接的渲染色（fill 优先，必须同步改） */
+html.theme-editorial body #vw-home#vw-home .cssd-moe-banner .c-fx span{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+html.theme-editorial body #vw-home#vw-home .hm-more-link{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;}
+
+/* 37.10 首页立项区：金底「2026双专刊」徽标用墨字；「查看更多」文字链的 fill 与 color 同步
+   （fill 由父级继承成暖白，单改 color 时文字仍显示为暖白 → 落白底看不见） */
+html.theme-editorial body #vw-home#vw-home#vw-home .c-fxb > .c-fx:first-child > span{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+html.theme-editorial body #vw-home#vw-home#vw-home .hm-more-link{color:#0A2A43 !important;-webkit-text-fill-color:#0A2A43 !important;background:none transparent !important;border:0 !important;}
+
+/* ── 第 38 节 首页立项区：统计口径改行式清单 + 动态更新徽标 ───────────────── */
+html.theme-editorial body #vw-home .hm-statrows{
+  border-top:1px solid var(--sp-rule);margin:0 0 18px;
+}
+html.theme-editorial body #vw-home .hm-srow{
+  display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(120px,.6fr) minmax(220px,1.4fr) auto;
+  align-items:center;gap:10px 20px;padding:14px 4px;border-bottom:1px solid var(--sp-rule);
+  background:none !important;border-radius:0 !important;box-shadow:none !important;cursor:pointer;
+}
+html.theme-editorial body #vw-home .hm-srow:hover{background:var(--sp-paper-2) !important;}
+html.theme-editorial body #vw-home .hm-srow-lab{display:flex;flex-direction:column;gap:2px;min-width:0;}
+html.theme-editorial body #vw-home .hm-srow-t{
+  font-family:var(--sp-serif);font-size:15px;line-height:22px;font-weight:700;color:#0A1B31 !important;
+  letter-spacing:.02em;
+}
+html.theme-editorial body #vw-home .hm-srow-n{font-size:13px;line-height:18px;color:#8A6B34 !important;letter-spacing:.08em;}
+html.theme-editorial body #vw-home .hm-srow-num{
+  font-family:var(--sp-serif);font-size:26px;line-height:34px;font-weight:700;color:#0A1B31 !important;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+html.theme-editorial body #vw-home .hm-srow .hm-num-row{display:flex;align-items:baseline;gap:6px;margin:0;}
+html.theme-editorial body #vw-home .hm-srow .hm-scope{font-size:13px;line-height:18px;color:#8A6B34 !important;}
+html.theme-editorial body #vw-home .hm-srow-sub{
+  font-size:13px;line-height:20px;color:#5B6673 !important;font-variant-numeric:tabular-nums;
+}
+html.theme-editorial body #vw-home .hm-srow-link{
+  font-size:13px;line-height:18px;color:#8A6B34 !important;white-space:nowrap;
+  border-bottom:1px solid var(--sp-gold-line);padding-bottom:1px;
+}
+html.theme-editorial body #vw-home .hm-srow-chips{grid-template-columns:1fr;cursor:default;}
+html.theme-editorial body #vw-home .hm-srow-chips:hover{background:none !important;}
+html.theme-editorial body #vw-home .hm-chipblocks{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:18px 28px;
+}
+html.theme-editorial body #vw-home .hm-chipblocks .hm-cb{background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;}
+html.theme-editorial body #vw-home .hm-cb h4{
+  margin:0 0 8px;font-size:13px;line-height:18px;font-weight:700;color:#0A1B31 !important;
+  letter-spacing:.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;
+}
+html.theme-editorial body #vw-home .hm-cb h4 span{font-size:13px;line-height:18px;font-weight:400;color:#8D97A3 !important;letter-spacing:0;}
+html.theme-editorial body #vw-home #hm-kpi-nssfc .hm-srow-num,
+html.theme-editorial body #vw-home #hm-kpi-moe .hm-srow-num{color:#0A1B31 !important;}
+
+/* 动态更新徽标：与「2026双专刊」同排右对齐，弱化到只用古金点 + 灰蓝字 */
+html.theme-editorial body #vw-home .hm-updated{
+  margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;line-height:18px;color:#5B6673 !important;letter-spacing:.02em;
+}
+html.theme-editorial body #vw-home .hm-updated b{
+  font-weight:600;color:#0A1B31 !important;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+}
+html.theme-editorial body #vw-home .hm-updated::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--sp-gold);flex:none;
+}
+@media (max-width:767px){
+  html.theme-editorial body #vw-home .hm-srow{
+    grid-template-columns:1fr auto;gap:6px 12px;padding:12px 2px;
+  }
+  html.theme-editorial body #vw-home .hm-srow-lab{grid-column:1;}
+  html.theme-editorial body #vw-home .hm-srow .hm-num-row{grid-column:2;justify-self:end;}
+  html.theme-editorial body #vw-home .hm-srow-sub{grid-column:1 / -1;order:3;}
+  html.theme-editorial body #vw-home .hm-srow-link{grid-column:1 / -1;order:4;justify-self:start;font-size:13px;}
+  html.theme-editorial body #vw-home .hm-updated{margin-left:0;width:100%;margin-top:6px;}
+}
+
+/* ── 第 39 节 页脚：品牌 + 公众号二维码 + 站内索引（三栏，直角细线） ────────── */
+html.theme-editorial body .ft{
+  display:block !important;
+  background:var(--sp-paper) !important;border-top:1px solid var(--sp-rule) !important;
+  margin-top:32px;padding:0;
+}
+html.theme-editorial body .ft .fti{
+  display:grid !important;max-width:1280px;margin:0 auto;padding:28px 24px 0;
+  display:grid;grid-template-columns:minmax(260px,1.4fr) auto minmax(220px,1fr);gap:24px 40px;
+  align-items:start;
+}
+html.theme-editorial body .ft .ftn{
+  font-family:var(--sp-serif);font-size:17px !important;line-height:26px !important;font-weight:700;color:#0A1B31 !important;
+  letter-spacing:.06em !important;margin:0 0 6px !important;
+}
+html.theme-editorial body .ft .ft-say{
+  margin:0;font-size:13px;line-height:21px;color:#6B7684 !important;max-width:38em;
+}
+html.theme-editorial body .ft .ft-wx{display:flex;gap:12px;align-items:center;}
+html.theme-editorial body .ft .ft-wx img{width:92px;height:92px;border-radius:0;border:1px solid var(--sp-rule);background:#fff;}
+html.theme-editorial body .ft .ft-wx-txt{display:flex;flex-direction:column;gap:4px;}
+html.theme-editorial body .ft .ft-wx-txt span{font-size:13px;line-height:18px;color:#8D97A3 !important;letter-spacing:.08em;}
+html.theme-editorial body .ft .ft-wx-txt b{font-family:var(--sp-serif);font-size:14px;line-height:20px;font-weight:700;color:#0A1B31 !important;}
+html.theme-editorial body .ft .ft-copy{
+  align-self:flex-start;margin-top:2px;background:none;border:0;padding:0;
+  font-size:13px;line-height:18px;color:#8A6B34 !important;border-bottom:1px solid var(--sp-gold-line);cursor:pointer;
+}
+html.theme-editorial body .ft .ft-nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-content:start;}
+html.theme-editorial body .ft .ft-nav a{
+  font-size:13px;line-height:20px;color:#3A4453 !important;text-decoration:none;
+  border-bottom:1px solid transparent;padding-bottom:1px;
+}
+html.theme-editorial body .ft .ft-nav a:hover{color:#8A6B34 !important;border-bottom-color:var(--sp-gold-line) !important;}
+html.theme-editorial body .ft .ft-base{
+  display:flex !important;max-width:1280px;margin:20px auto 0;padding:14px 24px;
+  border-top:1px solid var(--sp-rule-2);display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+html.theme-editorial body .ft .ft-base span{font-size:13px;line-height:20px;color:#8D97A3 !important;letter-spacing:.02em;}
+html.theme-editorial body .ft .ft-base .bs2{margin-left:auto;}
+@media (max-width:1023px){
+  html.theme-editorial body .ft .fti{grid-template-columns:1fr 1fr;padding:24px 18px 0;}
+  html.theme-editorial body .ft .ft-nav{grid-column:1 / -1;}
+  html.theme-editorial body .ft .ft-base{padding:12px 18px;}
+}
+@media (max-width:640px){
+  html.theme-editorial body .ft .fti{grid-template-columns:1fr;gap:20px;}
+  html.theme-editorial body .ft .ft-wx img{width:104px;height:104px;}
+  html.theme-editorial body .ft .ft-base .bs2{margin-left:0;}
+}
+
+/* 39.1 页脚所在容器（学者页/学科页）本身是深底，页脚必须自带纸面底色与墨色文字，否则深底深字；
+   这里用 .ft.ft 双写与 !important 压过后来加载的旧页脚规则 */
+html.theme-editorial body .ft.ft{background:#FFFFFF !important;border-top:1px solid var(--sp-rule) !important;}
+html.theme-editorial body .ft.ft .ftn{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+html.theme-editorial body .ft.ft .ft-say{color:#6B7684 !important;-webkit-text-fill-color:#6B7684 !important;}
+html.theme-editorial body .ft.ft .ft-wx-txt b{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;}
+html.theme-editorial body .ft.ft .ft-wx-txt span{color:#8D97A3 !important;-webkit-text-fill-color:#8D97A3 !important;}
+html.theme-editorial body .ft.ft .ft-nav a{color:#3A4453 !important;-webkit-text-fill-color:#3A4453 !important;}
+html.theme-editorial body .ft.ft .ft-copy{color:#8A6B34 !important;-webkit-text-fill-color:#8A6B34 !important;}
+html.theme-editorial body .ft.ft .ft-base span{color:#8D97A3 !important;-webkit-text-fill-color:#8D97A3 !important;}
+html.theme-editorial body .ft.ft .ft-base .bs2{background:#FFFFFF !important;color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;border:1px solid var(--sp-rule) !important;}
+html.theme-editorial body #vw-home .hm-cb h4 span{color:#6B7684 !important;-webkit-text-fill-color:#6B7684 !important;}

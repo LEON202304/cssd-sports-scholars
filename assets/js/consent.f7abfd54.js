@@ -97,7 +97,7 @@ function submitClaim(){
   var body=document.getElementById('claim-modal-body');
   if(body){
     body.innerHTML='<div class="claim-success">'
-      +'<div class="cs-icon">✅</div>'
+      +'<div class="cs-icon"></div>'
       +'<h4>申请已提交</h4>'
       +'<p>感谢您的反馈！我们将通过 <b>'+email+'</b> 与您联系核实身份，处理周期为 <b>15个工作日内</b>。</p>'
       +'<p style="margin-top:10px;color:#475569;font-size:.7rem;">申请编号：CSSD-'+Date.now().toString(36).toUpperCase()+'</p>'

@@ -72,12 +72,12 @@
       if (logo) {
         logo.style.setProperty('width', '30px', 'important');
         logo.style.setProperty('height', '30px', 'important');
-        logo.style.setProperty('border-radius', '8px', 'important');
-        logo.style.setProperty('background', 'rgba(44,110,158,.09)', 'important');
+        logo.style.setProperty('border-radius', '0', 'important');
+        logo.style.setProperty('background', 'rgba(184,151,90,.10)', 'important');
       }
       var b = card.querySelector('b'), sm = card.querySelector('small');
-      if (b) { b.style.setProperty('font-size', '13.5px', 'important'); b.style.setProperty('color', '#0A2A43', 'important'); }
-      if (sm) { sm.style.setProperty('font-size', '12px', 'important'); sm.style.setProperty('color', '#4B5C74', 'important'); }
+      if (b) { b.style.setProperty('font-size', '13.5px', 'important'); b.style.setProperty('color', '#0A1B31', 'important'); }
+      if (sm) { sm.style.setProperty('font-size', '13px', 'important'); sm.style.setProperty('color', '#5B6673', 'important'); }
     }
     cards.forEach(function (c, i) {
       if (!c.dataset.pvIdx) c.dataset.pvIdx = String(i);
@@ -263,7 +263,7 @@
     set(ph, 'margin-bottom', mob ? '10px' : '12px');
     set(h2, 'font-size', mob ? '23px' : '30px');
     set(h2, 'line-height', '1.18');
-    set(p, 'font-size', mob ? '12px' : '13px');
+    set(p, 'font-size', '13px');
     set(p, 'line-height', mob ? '1.55' : '1.6');
     if (mob) { set(p, 'display', '-webkit-box'); set(p, 'webkit-line-clamp', '2'); set(p, 'webkit-box-orient', 'vertical'); set(p, 'overflow', 'hidden'); }
     else { set(p, 'display', ''); set(p, 'webkit-line-clamp', ''); set(p, 'overflow', ''); }
@@ -280,7 +280,7 @@
       /* 只压缩 tab 按钮，容器本身保持可收缩，避免整行被撑到 869px 而折行 */
       Array.prototype.forEach.call(tabs.querySelectorAll('.sch-branch-tab'), function (c) {
         c.style.setProperty('flex', '0 0 auto', 'important');
-        c.style.setProperty('font-size', mob ? '12.5px' : '13px', 'important');
+        c.style.setProperty('font-size', '13px', 'important');
         c.style.setProperty('padding', mob ? '6px 10px' : '7px 12px', 'important');
         c.style.setProperty('white-space', 'nowrap', 'important');
         c.style.setProperty('height', 'auto', 'important');

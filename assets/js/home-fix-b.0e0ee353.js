@@ -151,6 +151,7 @@
     moreBtn.style.setProperty('box-shadow', 'none', 'important');
     moreBtn.style.setProperty('padding', '4px 0', 'important');
     moreBtn.style.setProperty('color', '#0A1B31', 'important');
+    moreBtn.style.setProperty('-webkit-text-fill-color', '#0A1B31', 'important');
     moreBtn.style.setProperty('font-weight', '600', 'important');
     var open = moreBtn.dataset.open === '1';
     function apply() { items().forEach(function (it, idx) { it.style.display = open ? '' : (idx < 4 ? '' : 'none'); }); }

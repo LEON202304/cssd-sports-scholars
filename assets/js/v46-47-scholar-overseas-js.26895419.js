@@ -41,7 +41,7 @@
     btn.id='scholarOverseasNavItem';
     btn.type='button';
     btn.onclick=goOverseas;
-    btn.innerHTML='<span class="ndd-ico">🌐</span><span class="ndd-info"><b>海外华人学者</b><small id="scholarOverseasNavCnt">ICSPAH · 国际学术网络</small></span>';
+    btn.innerHTML='<span class="ndd-ico"></span><span class="ndd-info"><b>海外华人学者</b><small id="scholarOverseasNavCnt">ICSPAH · 国际学术网络</small></span>';
     grid.appendChild(btn);
   }
   function setBranchActive(active){

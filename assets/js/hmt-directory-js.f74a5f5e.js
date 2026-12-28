@@ -322,7 +322,7 @@
     var btn=document.createElement('button');
     btn.className='ndd-item';btn.id='scholarHmtNavItem';btn.type='button';
     btn.onclick=goHmt;
-    btn.innerHTML='<span class="ndd-ico">🇨🇳</span><span class="ndd-info"><b>港澳台师资名录</b><small id="scholarHmtNavCnt">官网直采 · '+TOTAL+' 位教师</small></span>';
+    btn.innerHTML='<span class="ndd-ico"></span><span class="ndd-info"><b>港澳台师资名录</b><small id="scholarHmtNavCnt">官网直采 · '+TOTAL+' 位教师</small></span>';
     grid.appendChild(btn);
   }
   function setActive(name){

@@ -1,7 +1,7 @@
 
 (function(){
   var CATS=[
-    {name:'文献检索',color:'#2E9A89',ico:'🔍',tools:[
+    {name:'文献检索',color:'#2E9A89',ico:'',tools:[
       {n:'中国知网 CNKI',u:'https://www.cnki.net/',d:'中文期刊、学位论文全文数据库',tag:'中文数据库'},
       {n:'万方数据',u:'https://www.wanfangdata.com.cn/',d:'中文学术文献与学位论文检索',tag:'中文数据库'},
       {n:'维普网',u:'https://www.cqvip.com/',d:'中文期刊文献检索与知识服务平台',tag:'中文数据库'},
@@ -30,7 +30,7 @@
       {n:'ACS',u:'https://pubs.acs.org/',d:'美国化学会',tag:'文献检索'},
       {n:'国家哲学社会科学文献中心',u:'https://www.ncpssd.org/',d:'国家哲学社会科学文献中心',tag:'文献检索'}
     ]},
-    {name:'文献管理',color:'#0F5B4F',ico:'📚',tools:[
+    {name:'文献管理',color:'#0F5B4F',ico:'',tools:[
       {n:'Zotero',u:'https://www.zotero.org/',d:'免费开源文献管理、引用与题录同步',tag:'文献管理'},
       {n:'EndNote',u:'https://endnote.com/',d:'专业文献管理与自动排版引用软件',tag:'文献管理'},
       {n:'Mendeley',u:'https://www.mendeley.com/',d:'文献管理、PDF 标注与学术社交',tag:'文献管理'},
@@ -40,12 +40,12 @@
       {n:'Papers',u:'https://www.papersapp.com/',d:'尤其适合Mac用户',tag:'文献管理'},
       {n:'GentleCAJ',u:'https://caj.gentleltd.cn/',d:'在线 CAJ 文件转 PDF',tag:'CAJ转PDF'}
     ]},
-    {name:'写作润色',color:'#14476E',ico:'✍️',tools:[
+    {name:'写作润色',color:'#14476E',ico:'✍',tools:[
       {n:'秘塔写作猫',u:'https://xiezuocat.com/',d:'中文AI写作、论文润色与降重改写',tag:'中文写作'},
       {n:'Grammarly',u:'https://www.grammarly.com/',d:'英文论文语法检查与表达润色',tag:'英文润色'},
       {n:'QuillBot',u:'https://quillbot.com/',d:'英文同义改写、摘要与语法优化',tag:'英文改写'}
     ]},
-    {name:'统计可视化',color:'#2C6E9E',ico:'📊',tools:[
+    {name:'统计可视化',color:'#2C6E9E',ico:'',tools:[
       {n:'RStudio (Posit)',u:'https://posit.co/download/rstudio-desktop/',d:'R 语言 IDE，科研统计与可视化常用',tag:'统计分析'},
       {n:'JASP',u:'https://jasp-stats.org/',d:'免费开源统计软件，界面友好适合社科',tag:'统计分析'},
       {n:'G*Power',u:'https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower',d:'样本量与统计功效分析工具',tag:'功效分析'},
@@ -53,7 +53,7 @@
       {n:'CiteSpace',u:'https://citespace.podia.com/',d:'科学知识图谱与研究前沿可视化',tag:'知识图谱'},
       {n:'AMiner',u:'https://www.aminer.cn/',d:'学者画像、学术关系与研究热点图谱',tag:'学者图谱'}
     ]},
-    {name:'AI 助手',color:'#1F7A6C',ico:'🤖',tools:[
+    {name:'AI 助手',color:'#1F7A6C',ico:'',tools:[
       {n:'ChatGPT',u:'https://chatgpt.com/',d:'通用大模型，辅助构思、摘要与英文润色',tag:'大模型'},
       {n:'Claude',u:'https://claude.ai/',d:'长文本理解与学术写作辅助',tag:'大模型'},
       {n:'Gemini',u:'https://gemini.google.com/',d:'谷歌多模态 AI，支持文献与资料问答',tag:'大模型'},
@@ -65,11 +65,11 @@
       {n:'ResearchRabbit',u:'https://www.researchrabbit.ai/',d:'文献发现与相似论文推荐网络',tag:'文献发现'},
       {n:'SciSpace',u:'https://scispace.com/',d:'PDF 论文解读、公式与图表问答',tag:'论文阅读'}
     ]},
-    {name:'学科工具',color:'#C8A24B',ico:'🏃',tools:[
+    {name:'学科工具',color:'#C8A24B',ico:'',tools:[
       {n:'SportRxiv',u:'https://sportrxiv.org/',d:'运动与体育科学预印本开放平台',tag:'预印本'},
       {n:'PEDro',u:'https://pedro.org.au/',d:'物理治疗与运动康复证据数据库',tag:'循证康复'}
     ]},
-    {name:'开源科研工具',color:'#0A2A43',ico:'⚙️',tools:[
+    {name:'开源科研工具',color:'#0A2A43',ico:'⚙',tools:[
       {n:'autoresearch',u:'https://github.com/karpathy/autoresearch',d:'小模型训练实验自动化',tag:'开源·实验'},
       {n:'MinerU',u:'https://github.com/opendatalab/MinerU',d:'论文与文档结构化解析',tag:'开源·解析'},
       {n:'gpt_academic',u:'https://github.com/binary-husky/gpt_academic',d:'论文阅读与学术写作辅助',tag:'开源·写作'},
@@ -91,7 +91,7 @@
       {n:'paper-qa',u:'https://github.com/Future-House/paper-qa',d:'科学文献检索与问答',tag:'开源·问答'},
       {n:'Supervisor-Skills',u:'https://github.com/HKUSTDial/Supervisor-Skills',d:'选题到投稿全流程 Skill',tag:'开源·Skill'}
     ]},
-    {name:'科研资讯',color:'#2C6E9E',ico:'📰',tools:[
+    {name:'科研资讯',color:'#2C6E9E',ico:'',tools:[
       {n:'全球学者库',u:'http://www.globalauthorid.com/',d:'收录国际学术论文的学者库',tag:'学者库'},
       {n:'Conference Partner',u:'https://www.myhuiban.com/',d:'近期计算机会议和期刊',tag:'会议'},
       {n:'MedReading',u:'https://www.medreading.cn/',d:'文献推送和翻译平台',tag:'文献推送'},
@@ -111,7 +111,7 @@
       {n:'News Medical',u:'https://www.news-medical.net/',d:'医学健康与生命科学资讯',tag:'科研资讯'},
       {n:'ScienceDaily',u:'https://sciencedaily.com/',d:'科技与医学研究新闻每日速递',tag:'科研资讯'}
     ]},
-    {name:'通用AI',color:'#1F7A6C',ico:'💬',tools:[
+    {name:'通用AI',color:'#1F7A6C',ico:'',tools:[
       {n:'DeepSeek（深度求索）',u:'https://www.deepseek.com/',d:'最牛国产大模型',tag:'大模型'},
       {n:'豆包',u:'https://www.doubao.com/chat',d:'豆包是你的 AI 聊天智能对话问答助手',tag:'大模型'},
       {n:'文心一言',u:'https://yiyan.baidu.com/',d:'百度产品，中文理解好，文件解析稍差',tag:'大模型'},
@@ -120,14 +120,14 @@
       {n:'天工AI',u:'https://www.tiangong.cn/',d:'昆仑万维产品。功能齐全',tag:'大模型'},
       {n:'智谱清言',u:'https://chatglm.cn/main/alltoolsdetail',d:'北京智谱华章公司产品。文件解析较差，智能体多',tag:'大模型'}
     ]},
-    {name:'科研AI',color:'#14476E',ico:'🧪',tools:[
+    {name:'科研AI',color:'#14476E',ico:'',tools:[
       {n:'DeepL',u:'https://www.deepl.com/zh/translator',d:'高质量神经网络机器翻译工具',tag:'AI写作'},
       {n:'MedCite学术引擎',u:'https://medcite.cn/home',d:'基于真实PubMed文献的医学科研证据引擎',tag:'AI写作'}
     ]},
-    {name:'文献图谱',color:'#2E9A89',ico:'🕸️',tools:[
+    {name:'文献图谱',color:'#2E9A89',ico:'',tools:[
       {n:'Litmaps',u:'https://www.litmaps.com/',d:'引文图谱与文献追踪，可视化研究演进路径',tag:'文献图谱'}
     ]},
-    {name:'文献翻译',color:'#0F5B4F',ico:'🌐',tools:[
+    {name:'文献翻译',color:'#0F5B4F',ico:'',tools:[
       {n:'DocTranslator',u:'https://www.onlinedoctranslator.com/zh-CN',d:'文档翻译保留原格式',tag:'翻译'},
       {n:'CopyTranslator',u:'https://copytranslator.github.io/',d:'复制即翻译的外文辅助阅读翻译解决方案',tag:'翻译'},
       {n:'金山专业翻译',u:'https://www.iciba.com/translate',d:'金山智能专业领域翻译',tag:'翻译'},
@@ -137,7 +137,7 @@
       {n:'有道翻译',u:'https://fanyi.youdao.com/',d:'有道翻译提供即时免费的中文、英语、日语、韩语、法语、德语、俄',tag:'翻译'},
       {n:'搜狗翻译',u:'https://fanyi.sogou.com/text',d:'搜狗翻译可支持中、英、法、日等50多种语言之间的互译功能',tag:'翻译'}
     ]},
-    {name:'期刊预印与投稿选刊',color:'#C8A24B',ico:'🗞️',tools:[
+    {name:'期刊预印与投稿选刊',color:'#C8A24B',ico:'',tools:[
       {n:'Cell',u:'https://www.cell.com/',d:'国际顶级生命科学期刊',tag:'顶刊'},
       {n:'Nature',u:'https://www.nature.com/',d:'国际顶级自然科学综合性期刊',tag:'顶刊'},
       {n:'Science',u:'https://www.science.org/journal/science',d:'国际顶级自然科学综合性期刊',tag:'顶刊'},
@@ -168,7 +168,7 @@
       {n:'Cofactor Journal Selector',u:'https://cofactorscience.com/journal-selector-tool-archived',d:'根据问题引导选刊',tag:'投稿选刊'},
       {n:'Journal Suggester',u:'https://link.springer.com/journals',d:'Springer投稿选刊工具',tag:'投稿选刊'}
     ]},
-    {name:'论文查重',color:'#A23B4E',ico:'🔎',tools:[
+    {name:'论文查重',color:'#A23B4E',ico:'',tools:[
       {n:'百度免费查重',u:'https://xueshu.baidu.com/usercenter/papercheck/index?brandId=10&site=index_links',d:'百度学术集成的免费查重',tag:'免费查重'},
       {n:'Dupli Checker',u:'https://www.duplichecker.com/',d:'免费英文查重工具',tag:'英文查重'},
       {n:'Copyscape',u:'https://www.copyscape.com/',d:'网页与内容原创性检测',tag:'英文查重'},
@@ -180,7 +180,7 @@
       {n:'iThenticate',u:'https://www.ithenticatecn.com/',d:'国际期刊常用原创性检测（中国服务站点）',tag:'英文查重'},
       {n:'CNKI 学术不端检测',u:'https://check.cnki.net/',d:'知网学位论文学术不端行为检测系统',tag:'中文查重'}
     ]},
-    {name:'基金项目',color:'#0A2A43',ico:'💰',tools:[
+    {name:'基金项目',color:'#0A2A43',ico:'',tools:[
       {n:'国自然项目查询',u:'http://fund.keyanzhiku.com/Index/index.html',d:'1986年至今已获批自科项目',tag:'基金'},
       {n:'国家自然科学基金委员会',u:'https://www.nsfc.gov.cn/',d:'国家自然科学基金委员会',tag:'基金'},
       {n:'国家社会科学基金科研创新服务管理平台',u:'https://xm.npopss-cn.gov.cn/',d:'国家社会科学基金',tag:'基金'},
@@ -190,7 +190,7 @@
       {n:'ESF',u:'https://www.esf.org/',d:'欧洲科学基金会',tag:'基金'},
       {n:'UKRI',u:'https://www.ukri.org/',d:'英国研究与创新',tag:'基金'}
     ]},
-    {name:'标准与专利',color:'#2C6E9E',ico:'📜',tools:[
+    {name:'标准与专利',color:'#2C6E9E',ico:'',tools:[
       {n:'国家知识产权局',u:'http://www.cnipa.gov.cn/',d:'国家知识产权局',tag:'专利检索'},
       {n:'专利之星检索系统',u:'https://cprs.patentstar.com.cn/',d:'专利之星检索系统，致力于让网民更便捷的获取专利信息',tag:'专利'},
       {n:'SooPAT 专利搜索',u:'https://www.soopat.com/',d:'SooPAT 专利搜索,专利搜索,专利查询,检索,下载',tag:'专利'},
@@ -206,7 +206,7 @@
       {n:'ISO',u:'https://www.iso.org/home.html',d:'国际标准化组织',tag:'国际标准'},
       {n:'工标网',u:'http://www.csres.com/',d:'国家标准与行业标准信息门户',tag:'标准查询'}
     ]},
-    {name:'数据检索与分析',color:'#1F7A6C',ico:'🧬',tools:[
+    {name:'数据检索与分析',color:'#1F7A6C',ico:'',tools:[
       {n:'MacroView经济数据库',u:'https://www.macroview.club/',d:'全球经济数据查询、下载',tag:'数据库'},
       {n:'GEO',u:'https://www.ncbi.nlm.nih.gov/geo',d:'GEO数据库',tag:'数据库'},
       {n:'TCGA',u:'https://www.cancer.gov/about-nci/organization/ccg/research/structural-genomics/tcga',d:'TCGA数据库',tag:'数据库'},
@@ -252,7 +252,7 @@
       {n:'TIMER2.0',u:'https://db3.cistrome.org/',d:'肿瘤免疫细胞浸润分析',tag:'生信挖掘'},
       {n:'Ualcan',u:'https://ualcan.path.uab.edu/',d:'TCGA 数据挖掘与可视化',tag:'生信挖掘'}
     ]},
-    {name:'图表可视',color:'#2E9A89',ico:'📈',tools:[
+    {name:'图表可视',color:'#2E9A89',ico:'',tools:[
       {n:'Scidraw',u:'https://scidraw.io/',d:'专注于提供免费、高质量科研矢量图素材的素材库',tag:'科研绘图'},
       {n:'BioRender',u:'https://www.biorender.com/',d:'BioRender是一款专为生命科学和医学领域设计的在线科研',tag:'科研绘图'},
       {n:'Hiplot',u:'https://hiplot.cn/',d:'在线科研绘图与生信可视化平台',tag:'科研绘图'},
@@ -266,7 +266,7 @@
       {n:'The R Graph Gallery',u:'https://r-graph-gallery.com/',d:'R 语言绘图示例与源码',tag:'数据可视化'},
       {n:'KMplot',u:'https://kmplot.com/analysis/',d:'在线生存曲线绘制',tag:'科研绘图'}
     ]},
-    {name:'科研社区',color:'#14476E',ico:'👥',tools:[
+    {name:'科研社区',color:'#14476E',ico:'',tools:[
       {n:'科学网',u:'https://www.sciencenet.cn/',d:'全球华人科学社区',tag:'学术社区'},
       {n:'经管之家(原经济论坛)',u:'https://bbs.pinggu.org/',d:'经管之家(原人大经济论坛)是国内活跃的经管人士的网络社区平台',tag:'学术社区'},
       {n:'生物谷',u:'https://news.bioon.com/',d:'专业的生物医药学网站',tag:'学术社区'},
@@ -276,7 +276,7 @@
       {n:'LabRoots',u:'https://www.labroots.com/',d:'生命科学在线研讨会与学术社区',tag:'学术社区'},
       {n:'知乎',u:'https://www.zhihu.com/signin?next=%2F',d:'知乎 - 有问题，就会有答案',tag:'学术社区'}
     ]},
-    {name:'在线学习',color:'#C8A24B',ico:'🎓',tools:[
+    {name:'在线学习',color:'#C8A24B',ico:'',tools:[
       {n:'中国大学MOOC(慕课)',u:'https://www.icourse163.org/',d:'国内高校精品慕课平台',tag:'公开课'},
       {n:'网易公开课',u:'https://open.163.com/',d:'国内外名校公开课视频',tag:'公开课'},
       {n:'学堂在线',u:'https://www.xuetangx.com/',d:'清华发起的慕课平台',tag:'公开课'},
@@ -294,7 +294,7 @@
       {n:'喜马拉雅',u:'https://www.ximalaya.com/',d:'音频课程与知识讲座',tag:'公开课'},
       {n:'荔枝微课',u:'https://www.lizhiweike.com/',d:'在线微课与知识分享',tag:'公开课'}
     ]},
-    {name:'PPT与设计',color:'#0F5B4F',ico:'🎨',tools:[
+    {name:'PPT与设计',color:'#0F5B4F',ico:'',tools:[
       {n:'Officeplus',u:'https://www.officeplus.cn/PPT/template',d:'微软出品的PPT模板网站，质量超高',tag:'PPT模板'},
       {n:'优品PPT',u:'https://www.ypppt.com/',d:'超优质的免费模板下载网站，量大类全',tag:'PPT模板'},
       {n:'吾道幻灯片',u:'https://www.woodo.cn/',d:'在线PPT，有模板下载',tag:'PPT模板'},
@@ -330,7 +330,7 @@
   }
   function card(t,g){
     var color=g.color;
-    var ico=g.ico||'🔧';
+    var ico=g.ico||'';
     return '<a class="crs-card at-card" style="--cc:'+color+'" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">'+
       '<div class="crs-card-bd at-card-bd">'+
         '<div class="at-card-ico" aria-hidden="true" style="--cc:'+color+'">'+ico+'</div>'+
@@ -456,7 +456,7 @@
         '<div class="at-hero-search">'+
           '<label class="at-hero-label" for="at-hero-input">筛选工具</label>'+
           '<div class="at-hero-box">'+
-            '<span class="at-hero-ico" aria-hidden="true">🔎</span>'+
+            '<span class="at-hero-ico" aria-hidden="true"></span>'+
             '<input id="at-hero-input" class="at-hero-input" type="search" autocomplete="off" spellcheck="false" placeholder="今天想查什么工具？" />'+
           '</div>'+
           '<p class="at-hero-hint">筛选本页开源工具</p>'+
