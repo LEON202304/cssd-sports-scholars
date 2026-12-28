@@ -623,6 +623,13 @@ function go(name,opts){
   if(name==='founders')renderFounders();
   }catch(e){console.error('[cssd] 视图渲染失败 view='+name,e);}
 }
+function goWechatFollow(){
+  go('home');
+  setTimeout(function(){
+    var el=document.getElementById('wechat-follow');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+  },150);
+}
 function goDsc(d){disc=d;discGroup='';hat='';inst='';gender='';q='';role='';cat='';go('scholars');}
 function goInst(instName){inst=instName;document.getElementById('fins').value=instName;go('scholars');}
 
