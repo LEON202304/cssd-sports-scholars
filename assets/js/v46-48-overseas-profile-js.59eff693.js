@@ -4,7 +4,7 @@
   var profileBtnLabel=function(u){u=String(u||'').toLowerCase();if(u.indexOf('scholar.google.')>=0)return 'Scholar ↗';if(u.indexOf('researchgate.net')>=0)return 'ResearchGate ↗';return '官方主页 ↗';};
   var ENRICH={
     A001:{url:'https://www.uta.edu/academics/faculty/profile?username=xiangligu',url_status:'ok',url_checked_at:'2026-10-13',bio:'美国德州大学阿灵顿分校运动机能学系副教授，研究聚焦儿童青少年身体活动、健康促进与学校体育干预；现任 ICSPAH President(2025-2026)。',urlNote:'UTA 官方教师主页'},
-    A002:{url:'https://www.unr.edu/public-health/people/you-fu',url_status:'ok',url_checked_at:'2026-10-13',bio:'内华达大学里诺分校公共卫生学院副教授，研究关注身体活动、久坐行为与健康促进，担任 ICSPAH President-Elect(2025-2026)。',urlNote:'University of Nevada, Reno 官方主页'},
+    A002:{url:'https://www.unr.edu/public-health/people/you-fu',url_status:'ok',url_checked_at:'2026-12-28',field:'身体活动、久坐与健康促进',bio:'内华达大学里诺分校公共卫生学院副教授，犹他大学运动与体育科学博士，本科、硕士毕业于北京体育大学。研究聚焦全生命周期身体活动行为、动作模式与健康结局，尤其关注儿童青少年；结合学校与社区干预及 YRBS、NHANES、BRFSS 等全美大型数据集，考察身体活动、久坐行为、动作能力与健康相关结局的关系。已发表同行评议论文70余篇，主持及参与外部与校内经费超过140万美元，其中包括美国环境保护署（EPA）资助项目；现任 ICSPAH President-Elect（候任会长，2025–2026）。',urlNote:'University of Nevada, Reno 官方主页'},
     A003:{url:'https://people.coe.uga.edu/james-jianhui-zhang/',url_status:'ok',url_checked_at:'2026-10-13',bio:'佐治亚大学教育学院教授，长期从事体育管理、体育组织与消费行为研究；原表标注为 Past President 与提名委员会相关角色，姓名仍保留“待核”提示。',urlNote:'UGA COE directory（James Jianhui Zhang）'},
     A004:{url:'https://www2.cortland.edu/departments/physical-education/faculty-staff.dot',url_status:'ok',url_checked_at:'2026-10-13',bio:'纽约州立大学科特兰分校体育教育系助理教授，主要方向为体育教师教育、课程与教学，兼具 ICSPAH 秘书和早期职业研究奖记录。',urlNote:'SUNY Cortland PE 教师名录（含 Baofu Wang）'},
     A005:{url:'https://hhpr.uark.edu/directory/uid/adeng/name/Anqi+Deng/',url_status:'ok',url_checked_at:'2026-10-13',bio:'阿肯色大学教育与健康专业学院助理教授，研究与体育教学、体育教师教育和学习评价相关；原表记录其为 ICSPAH Treasurer(2025-2026)。',urlNote:'University of Arkansas HHPR 官方目录'},
@@ -127,7 +127,7 @@
 
 /* 海外学者官网页人像映射：photo 由各人官方主页头像抓取、4:5 裁切压缩后入库 */
 window.CSSD_OV_PH={
-    "A003":"assets/overseas/a003_zhang.jpg", "A004":"assets/overseas/a004_wang.jpg", "A008":"assets/overseas/a008_chen.jpg", "A009":"assets/overseas/a009_li.jpg", "A010":"assets/overseas/bo_shen.jpg",
+    "A002":"assets/overseas/a002_fu.jpg", "A003":"assets/overseas/a003_zhang.jpg", "A004":"assets/overseas/a004_wang.jpg", "A008":"assets/overseas/a008_chen.jpg", "A009":"assets/overseas/a009_li.jpg", "A010":"assets/overseas/bo_shen.jpg",
     "A012":"assets/overseas/a012_zhang.jpg", "A018":"assets/overseas/a018_guan.jpg", "A019":"assets/overseas/a019_zhang.jpg", "A033":"assets/overseas/a033_chen.jpg",
     "A034":"assets/overseas/a034_xiang.jpg", "A037":"assets/overseas/a037_chen.jpg", "A039":"assets/overseas/a039_wang.jpg", "A040":"assets/overseas/a040_chen.jpg",
     "A042":"assets/overseas/a042_li.jpg", "A043":"assets/overseas/a043_zhu.jpg", "A046":"assets/overseas/a046_guan.jpg", "A047":"assets/overseas/a047_wang.jpg",
