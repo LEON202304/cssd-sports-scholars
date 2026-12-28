@@ -328,6 +328,30 @@
         '<span>数据沿用所提供资料，统计反映当前收录记录。© ' + (new Date().getFullYear()) + ' 体育学人</span>' +
         '<button type="button" class="bs2" onclick="go(\'home\')">← 首页</button>' +
       '</div>';
+    /* 深底亮字（行内 !important 兜底：页面里另有多个高权重旧规则把 .ft 压成白底/深字） */
+    ft.style.setProperty('background', '#0A1B31', 'important');
+    ft.style.setProperty('color', '#F5F1E6', 'important');
+    ft.style.setProperty('border-top', '1px solid rgba(184,151,90,.55)', 'important');
+    var paint = function (sel, col) {
+      var els = ft.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++) {
+        els[i].style.setProperty('color', col, 'important');
+        els[i].style.setProperty('-webkit-text-fill-color', col, 'important');
+      }
+    };
+    paint('.ftn', '#F5F1E6'); paint('.ft-say', '#C7D0DC');
+    paint('.ft-wx-txt b', '#F5F1E6'); paint('.ft-wx-txt span', '#C7D0DC');
+    paint('.ft-nav a', '#C7D0DC'); paint('.ft-base span', '#9FB0BE'); paint('.ft-base .bs2', '#F5F1E6');
+    var navEl = ft.querySelector('.ft-nav');
+    if (navEl) { navEl.style.setProperty('background', 'transparent', 'important'); navEl.style.setProperty('padding', '0', 'important'); }
+    ft.querySelectorAll('.ft-nav a').forEach(function (a) {
+      a.style.setProperty('background', 'transparent', 'important');
+      a.style.setProperty('padding', '0 0 1px', 'important');
+      a.style.setProperty('display', 'inline-block', 'important');
+      a.style.setProperty('width', 'auto', 'important');
+    });
+    var btn = ft.querySelector('.ft-base .bs2');
+    if (btn) { btn.style.setProperty('background', 'transparent', 'important'); btn.style.setProperty('border', '1px solid rgba(217,189,132,.55)', 'important'); btn.style.setProperty('border-radius', '0', 'important'); }
   }
   function run() {
     if (!document.documentElement.classList.contains('theme-editorial')) return;
