@@ -12,6 +12,7 @@
   - 学界：curated-dynamics.json、news-snapshot.json（中译取 latest_papers.json）、daily-dynamics.json 院校动态各 1 条；
           data/home-titles.json 可按链接指定首页短标题
   - 学脉：data/home-lineage.json（人工核定）
+  - 智库观点：data/thinktank-views.json（真实发表文章，含作者、职务、来源与原文链接）
 
 依赖：pip install fonttools brotli pillow（仅生成时需要，--check 不需要）
 用法：
@@ -87,6 +88,9 @@ news = [
 ]
 news_date = cur[0]["date"]
 
+# ── 智库观点（首页底部「体育学人智库」栏） ──
+views = load("data/thinktank-views.json")["items"][:3]
+
 # ── 学脉（人工核定的史实，年份为首任院长/所长到任或任命时间） ──
 origins = load("data/home-lineage.json")
 
@@ -149,6 +153,16 @@ def tpl():
     news_html = "".join(f'''
         <li><p class="meta">{'<em>研究成果</em>' + E(n["sub"]) if n.get("sub") else E(n["tag"])}</p>
           <a href="{E(n["link"]) or 'db.html#academicnews'}" target="_blank" rel="noopener">{E(n["title"])}</a></li>''' for n in news)
+    def view_card(v):
+        t = "<br>".join(E(x) for x in v["title_lines"]) if v.get("title_lines") else E(v["title"])
+        h3 = f'<a href="{E(v["url"])}" target="_blank" rel="noopener">{t}</a>' if v.get("url") else t
+        src = f'来源：{E(v["source"])} · {E(v["date"])}' if v.get("source") else ''
+        return (f'<li class="tt-card"><span class="tt-q" aria-hidden="true">“</span><h3>{h3}</h3>'
+                f'<p class="tt-sum">{E(v["summary"])}</p>'
+                f'<div class="tt-meta"><span class="tt-av" aria-hidden="true">{E(v["author"][0])}</span>'
+                f'<span class="tt-who"><b>{E(v["author"])}</b><span>{E(v["role"])}</span></span></div>'
+                f'<p class="tt-src">{src}</p></li>')
+    tt_html = "".join(view_card(v) for v in views)
     disc_html = "".join(f'''
         <a class="cell" href="db.html?disc={k}#scholars"><b>{fmt(v)}</b><span>{E(n)}</span>
           <i style="--w:{v / dmax * 100:.1f}%"></i></a>''' for k, n, v in disc)
@@ -259,6 +273,14 @@ def tpl():
     <p class="note">八个主要研究方向合计 {fmt(dsum)} 人，其他方向未列 · 不构成学术排名 <a href="db.html#home">统计口径说明 →</a></p>
   </section>
 
+  <section class="tt" aria-labelledby="h-tt"><div class="wrap">
+    <div class="tt-head">
+      <div><p class="tt-eyebrow">THINK TANK · 智库观点</p><h2 id="h-tt">体育学人智库</h2></div>
+      <a class="tt-more" href="thinktanks.html">进入智库 →</a>
+    </div>
+    <ul class="tt-grid">{tt_html}</ul>
+  </div></section>
+
   <section class="dark" aria-labelledby="h-xm"><div class="wrap">
     <div class="sh"><h2 id="h-xm">学脉</h2><a href="db.html#founders">学科溯源 →</a></div>
     <ol class="tl">{orig_html}
@@ -268,9 +290,12 @@ def tpl():
 </main>
 
 <footer class="foot"><div class="wrap">
-  <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="76" height="76" loading="lazy" onerror="this.remove()">
-    <p><b>体育学人前沿</b>微信扫码关注，接收最新论文、学界动态与院校资讯</p></div>
-  <p class="r">数据来自高校、医院、科研机构官网及主管部门及期刊等公开信息，仅供学术参考<br><a href="db.html#privacy">隐私政策</a></p>
+  <p class="foot-claim"><span><b>学者档案认领</b>　建立个人学术主页，展示研究方向、成果与项目</span><span class="fc-r">已收录 {fmt(C["scholars"])} 位学者 · <a href="db.html#claim">立即认领 →</a></span></p>
+  <div class="foot-row">
+    <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="76" height="76" decoding="async" onerror="this.remove()">
+      <p><b>体育学人前沿</b>微信扫码关注，接收最新论文、学界动态与院校资讯</p></div>
+    <p class="r">数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考<br><a href="db.html#privacy">隐私政策</a></p>
+  </div>
 </div></footer>
 <div class="consent" id="consent" role="region" aria-label="隐私与数据说明" hidden>
   <p>本平台数据来自高校及医院官方公开网站，仅供学术研究与师资参考。经您同意后，本站使用百度统计以匿名方式收集访问量、来源渠道、访问时长等信息，用于改进内容与服务，不用于识别个人身份。<a href="db.html#privacy">了解更多</a></p>
