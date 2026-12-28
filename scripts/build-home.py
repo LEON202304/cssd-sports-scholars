@@ -210,17 +210,20 @@ def tpl():
   <div class="wrap">
     <nav class="nav" aria-label="主导航">
       <a class="brand" href="./"><img src="assets/logo/emblem-192.png" alt="" width="52" height="52"><span><b>体育学人</b><small>SPORTS SCHOLARS</small></span></a>
-      <details class="all" id="all">
-        <summary><i aria-hidden="true"></i>全部栏目</summary>
-        <div class="panel"><div class="wrap">{menu()}</div></div>
-      </details>
       <ul>
+        <li><a href="./">首页</a></li>
         <li><a href="db.html#scholars">学者</a></li>
         <li><a href="db.html#institutions">院校</a></li>
         <li><a href="db.html#journals">期刊</a></li>
         <li><a href="db.html#projects">立项</a></li>
         <li><a href="db.html#academicnews">动态</a></li>
         <li><a href="thinktanks.html">智库</a></li>
+        <li class="all-li">
+          <details class="all" id="all">
+            <summary><i aria-hidden="true"></i>全部栏目</summary>
+            <div class="panel"><div class="wrap">{menu()}</div></div>
+          </details>
+        </li>
       </ul>
       <a class="claim" href="db.html#claim">认领 · 纠错</a>
     </nav>
