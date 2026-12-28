@@ -1,1 +1,23 @@
-assets/fonts/home-serif.*.woff2 是 Noto Serif SC 的子集（SIL Open Font License 1.1，https://openfontlicense.org）。
+字体许可说明（SIL Open Font License 1.1，https://openfontlicense.org，全文见 https://scripts.sil.org/OFL）
+
+本目录下所有 woff2 均为 Google Noto Serif SC 的子集（Subset），未修改字形设计，仅删减未使用字符。
+
+1) home-serif.*.woff2      —— Noto Serif SC 可变字体子集（wght 400–700），首页正文字重使用
+2) header-serif.*.woff2    —— Noto Serif SC 可变字体子集，站点头部品牌字使用
+3) site-serif-400.*.woff2  —— Noto Serif SC 的 Regular（wght=400）静态实例子集，站点正文字使用
+4) site-serif-600.*.woff2  —— Noto Serif SC 的 SemiBold（wght=600）静态实例子集，站点标题/强调字使用
+
+来源：https://github.com/google/fonts/blob/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf
+      Version 2.003-H1，© 2017-2024 Adobe，Noto Serif SC，SIL OFL 1.1
+
+生成方式（fontTools 4.69.1）：
+  varLib.instancer 在 wght=400 / wght=600 处实例化 → 按站点实际用字子集化
+  （全站 HTML 文本 + 数据文件字符共 3,596 个字符，另加 ASCII 0x20–0x7E 全量与中英标点）
+  → woff2。site-serif-400 为 630,280 字节（615.5 KB），site-serif-600 为 639,696 字节（624.7 KB）。
+
+授权义务：字体文件与 CSS 中的 @font-face 引用属"再分发"，仓库内保留本说明与版权声明；
+本项目未修改字形，故无需改名。OFL 允许自托管、子集化与商用。
+
+历史说明：原 assets/fonts/site-serif.1c6213f6.woff2 的文件名为 Noto Serif SC ExtraLight，
+但实测其轮廓为 wght=700（Bold）实例（"体/育/学/人"轮廓面积 371/300/258/175，与 wght=700 实例完全一致），
+却在 CSS 中声明 font-weight:700 后被全部字重复用，导致正文也以 Bold 渲染。本次已用上述 400/600 两个真字重替代。

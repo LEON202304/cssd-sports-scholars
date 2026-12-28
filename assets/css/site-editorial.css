@@ -1,6 +1,7 @@
 /* 子页面与首页统一的主题层（顶部栏见 assets/js/site-header.js） */
 @font-face{font-family:"HeaderSerif";src:url(../fonts/header-serif.4e4ad0bd.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.1c6213f6.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif-400.a9c55ecc.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif-600.1ab102f4.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{--ed-navy:#0a1b31;--ed-ink:#10213f;--ed-mute:#646d7e;--ed-line:#dde1e8;--ed-link:#3d5a80;--ed-gold:#b8975a;--ed-bg2:#f5f7fa;--ed-head:"SiteSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif}
 #site-header{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:1200;box-shadow:0 4px 16px rgba(4,12,26,.22);min-height:76px;background:var(--ed-navy)}
 @media (max-width:700px){#site-header{min-height:109px}}

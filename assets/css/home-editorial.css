@@ -1,4 +1,6 @@
 /* 体育学人 · 编辑风首页（scripts/build-home.py 生成的 index.html 使用）。按 1440px 样图定尺寸；零数据脚本、移动优先 */
+/* 标题面：真 SemiBold（600）子集；正文字重 400 及以下仍走 index.html 内联的 HomeSerif ExtraLight（200–400），互不覆盖 */
+@font-face{font-family:"HomeSerif";src:url(../fonts/site-serif-600.1ab102f4.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{
   --navy:#0a1b31;--ink:#10213f;--mute:#646d7e;--line:#dde1e8;--link:#3d5a80;
   --gold:#b8975a;--gold-l:#b8975a;--bg2:#f5f7fa;
