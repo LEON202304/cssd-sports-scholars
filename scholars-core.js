@@ -1048,9 +1048,9 @@ function hatFilter2(key,L1,HDEFS){
       var tags=s.hats.concat(s.hon).slice(0,2).map(function(h){
         return "<span class=\"l3-hat-badge\" style=\"background:"+ac+"14;color:"+ac+";border:1px solid "+ac+"30\">"+h.slice(0,11)+"</span>";
       }).join("");
-      H+="<div class=\"l3-hat-card\" style=\"border-left-color:"+ac+"\" onclick=\"openMod(S.find(function(x){return x.id==="+s.id+";}))\""+">";
+      H+="<div class=\"l3-hat-card\" data-id=\""+s.id+"\" tabindex=\"0\" role=\"button\" aria-label=\""+esc(s.n)+"，查看学者详情\" onclick=\"openCardById(this.dataset.id)\" style=\"border-left-color:"+ac+"\">";
       H+="<div class=\"l3-hat-hd\"><div class=\"sci-avatar\" style=\"background:"+ac+"18;color:"+ac+";width:34px;height:34px;font-size:.85rem\">"+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+"</div>";
-      H+="<div><div class=\"l3-hat-name sn-link\" onclick=\"event.stopPropagation();openMod(S.find(function(x){return x.id==="+s.id+";})||S[0])\">"+s.n+"</div><div class=\"l3-hat-inst\">🏛 "+orgTrunc(s)+"</div></div></div>";
+      H+="<div><div class=\"l3-hat-name sn-link\" onclick=\"event.stopPropagation();openCardById('"+s.id+"')\">"+s.n+"</div><div class=\"l3-hat-inst\">🏛 "+orgTrunc(s)+"</div></div></div>";
       H+="<div style=\"display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px\">"+tags+"</div>";
       H+="<div class=\"l3-hat-r\">"+s.r+"</div></div>";
     });
@@ -1213,7 +1213,7 @@ function instRenderCards(instList,cat,CATS){
       H+="</div>";
       H+="<div class=\"l3-scholar-strip\">";
       show.forEach(function(s){
-        H+="<div class=\"l3-scholar-chip\" data-id=\""+s.id+"\" onclick=\"openMod(S.find(function(x){return x.id==="+s.id+";}))\">";
+        H+="<div class=\"l3-scholar-chip\" data-id=\""+s.id+"\" tabindex=\"0\" role=\"button\" aria-label=\""+esc(s.n)+"，查看学者详情\" onclick=\"openCardById(this.dataset.id)\">";
         H+="<span class=\"chip-av\" style=\"background:"+s.c+"22;color:"+s.c+"\">"+s.i+"</span>"+s.n+"</div>";
       });
       if(inst.scholars.length>6){
@@ -1421,7 +1421,7 @@ function buildPECard(s){
   const topHon=s.hon[0]?`<div style="font-size:.71rem;color:#3E82B0;opacity:.85;font-style:italic;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">⭐ ${s.hon[0].length>38?s.hon[0].slice(0,38)+'…':s.hon[0]}</div>`:'';
   const roleLabel=s.role?String(RL[s.role]||'').trim():'';
   const rb=roleLabel?`<div class="${RC[s.role]||''} rbadge" style="margin-bottom:4px">◈ ${esc(roleLabel)}</div>`:'';
-  return`<div class="pcard" style="border-color:rgba(44,110,158,.12)" onmouseover="this.style.borderColor='rgba(44,110,158,.3)'" onmouseout="this.style.borderColor='rgba(44,110,158,.12)'" onclick='openMod(${JSON.stringify(s).replace(/'/g,"\\'")})'> 
+  return`<div class="pcard" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="border-color:rgba(44,110,158,.12)" onmouseover="this.style.borderColor='rgba(44,110,158,.3)'" onmouseout="this.style.borderColor='rgba(44,110,158,.12)'"> 
     <div class="pcard-top">
       <div class="pav" style="background:rgba(44,110,158,.12);color:#3E82B0;border-color:rgba(44,110,158,.25)">${s.i}</div>
       <div style="flex:1;min-width:0">${rb}
@@ -1606,7 +1606,7 @@ function renderClassify(){
           <button onclick="goDsc('${d}')" style="margin-left:auto;padding:5px 14px;border-radius:6px;border:1px solid ${m.color}40;color:${m.color};background:${m.color}10;font-size:.75rem;font-weight:600;cursor:pointer;font-family:inherit">查看全部 →</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          ${arr.map(s=>`<span onclick="openMod(${JSON.stringify(s).replace(/'/g,"\\'")})" style="padding:3px 10px;border-radius:4px;background:${m.color}0d;border:1px solid ${m.color}25;color:var(--tx);font-size:.77rem;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='${m.color}22'" onmouseout="this.style.background='${m.color}0d'">${s.n}${s.hats&&s.hats.length?'<sup style="color:'+m.color+';font-size:.6rem">★</sup>':''}</span>`).join('')}
+          ${arr.map(s=>`<span class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:3px 10px;border-radius:4px;background:${m.color}0d;border:1px solid ${m.color}25;color:var(--tx);font-size:.77rem;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='${m.color}22'" onmouseout="this.style.background='${m.color}0d'">${s.n}${s.hats&&s.hats.length?'<sup style="color:'+m.color+';font-size:.6rem">★</sup>':''}</span>`).join('')}
         </div>
       </div>`;
     }).join('')}`;
@@ -1629,7 +1629,7 @@ function renderClassify(){
           ${Object.entries(instMap).sort((a,b)=>b[1].length-a[1].length).map(([inst,sList])=>`
           <div style="padding:12px 16px;background:${m.color}08;border:1px solid ${m.color}20;border-radius:8px">
             <div style="font-weight:600;font-size:.82rem;margin-bottom:6px;color:var(--tx)">${inst} <span style="color:${m.color};font-family:'DM Mono',monospace;font-size:.7rem">${sList.length}人</span></div>
-            <div style="display:flex;flex-wrap:wrap;gap:4px">${sList.map(s=>`<span onclick="openMod(${JSON.stringify(s).replace(/'/g,"\\'")})" style="padding:1px 6px;border-radius:3px;background:var(--bg);border:1px solid var(--bdr);font-size:.7rem;cursor:pointer;color:var(--mu)">${s.n}</span>`).join('')}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">${sList.map(s=>`<span class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:1px 6px;border-radius:3px;background:var(--bg);border:1px solid var(--bdr);font-size:.7rem;cursor:pointer;color:var(--mu)">${s.n}</span>`).join('')}</div>
           </div>`).join('')}
         </div>
       </div>`;
@@ -1649,7 +1649,7 @@ function renderClassify(){
           <span style="font-size:.75rem;color:var(--mu);font-family:'DM Mono',monospace;margin-left:6px">${arr.length}人</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
-          ${arr.map(s=>`<div onclick="openMod(${JSON.stringify(s).replace(/'/g,"\\'")})" style="padding:10px 12px;background:${m.color}08;border:1px solid ${m.color}20;border-radius:6px;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='${m.color}18'" onmouseout="this.style.background='${m.color}08'">
+          ${arr.map(s=>`<div class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:10px 12px;background:${m.color}08;border:1px solid ${m.color}20;border-radius:6px;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='${m.color}18'" onmouseout="this.style.background='${m.color}08'">
             <div style="font-weight:600;font-size:.82rem;margin-bottom:2px">${s.n}</div>
             ${classifyLine(s)?'<div style="font-size:.7rem;color:var(--mu)">'+classifyLine(s)+'</div>':''}
           </div>`).join('')}
@@ -1684,13 +1684,13 @@ function renderClassify(){
           <span style="font-size:.72rem;font-family:'DM Mono',monospace;color:var(--mu)">${arr.length}人</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          ${arr.map(s=>`<span onclick="openMod(${JSON.stringify(s).replace(/'/g,"\\'")})" style="padding:4px 10px;border-radius:5px;background:${color}12;border:1px solid ${color}30;font-size:.78rem;cursor:pointer;color:var(--tx);transition:var(--tr)" onmouseover="this.style.borderColor='${color}'" onmouseout="this.style.borderColor='${color}30'">${s.n}<span style="font-size:.65rem;color:${color};margin-left:3px" class="cssd-org-trunc" title="${esc(orgFull(s))}">${esc(orgFull(s))}</span></span>`).join('')}
+          ${arr.map(s=>`<span class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:4px 10px;border-radius:5px;background:${color}12;border:1px solid ${color}30;font-size:.78rem;cursor:pointer;color:var(--tx);transition:var(--tr)" onmouseover="this.style.borderColor='${color}'" onmouseout="this.style.borderColor='${color}30'">${s.n}<span style="font-size:.65rem;color:${color};margin-left:3px" class="cssd-org-trunc" title="${esc(orgFull(s))}">${esc(orgFull(s))}</span></span>`).join('')}
         </div>
       </div>`;
     }).join('')
     + `<div style="padding:20px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r14);opacity:.7">
       <div style="font-weight:600;margin-bottom:12px;color:var(--mu)">📋 暂无帽子标注（${noHat.length}人）</div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px">${noHat.map(s=>`<span onclick="openMod(${JSON.stringify(s).replace(/'/g,"\\'")})" style="padding:2px 8px;border-radius:4px;background:var(--bdr2,#222);font-size:.72rem;cursor:pointer;color:var(--mu)">${s.n}</span>`).join('')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">${noHat.map(s=>`<span class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:2px 8px;border-radius:4px;background:var(--bdr2,#222);font-size:.72rem;cursor:pointer;color:var(--mu)">${s.n}</span>`).join('')}</div>
     </div>`;
   }
 
@@ -1717,7 +1717,7 @@ function renderClassify(){
     <div style="margin-bottom:28px;padding:20px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r14)">
       <div style="font-weight:700;margin-bottom:14px;color:#A23B4E">👩‍🏫 女性学者（${female.length}人）</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
-        ${female.map(s=>`<div onclick="openMod(${JSON.stringify(s).replace(/'/g,"\\'")})" style="padding:9px 12px;background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.15);border-radius:6px;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='rgba(244,63,94,.1)'" onmouseout="this.style.background='rgba(244,63,94,.05)'">
+        ${female.map(s=>`<div class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:9px 12px;background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.15);border-radius:6px;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='rgba(244,63,94,.1)'" onmouseout="this.style.background='rgba(244,63,94,.05)'">
           <div style="font-weight:600;font-size:.82rem">${s.n}</div>
           ${classifyLine(s)?'<div style="font-size:.68rem;color:var(--mu);margin-top:2px">'+classifyLine(s)+'</div>':''}
         </div>`).join('')}
@@ -1746,7 +1746,7 @@ function renderClassify(){
               <div style="height:100%;width:${bar}%;background:${color};border-radius:2px;transition:.5s"></div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">
-              ${scholars.slice(0,10).map(sc=>`<span onclick="openMod(${JSON.stringify(sc).replace(/'/g,"\\'")})" style="font-size:.68rem;padding:1px 6px;border-radius:3px;background:${color}10;border:1px solid ${color}25;color:var(--mu);cursor:pointer">${sc.n}</span>`).join('')}
+              ${scholars.slice(0,10).map(sc=>`<span class="cls-schol-link" data-id="${sc.id}" tabindex="0" role="button" aria-label="${esc(sc.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="font-size:.68rem;padding:1px 6px;border-radius:3px;background:${color}10;border:1px solid ${color}25;color:var(--mu);cursor:pointer">${sc.n}</span>`).join('')}
               ${scholars.length>10?`<span style="font-size:.68rem;color:var(--mu)">+${scholars.length-10}人</span>`:''}
             </div>
           </div>
@@ -1832,7 +1832,7 @@ function closeMod(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMod();});
 document.addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.key!==' ')return;
-  var el=e.target.closest('.l3-scholar-chip[data-id], .mc-scholar-chip[data-id]');
+  var el=e.target.closest('.l3-scholar-chip[data-id], .mc-scholar-chip[data-id], .cls-schol-link[data-id], .pcard[data-id], .l3-hat-card[data-id], .sci-scard[data-id], .dlab-scard[data-id], .kp-chip[data-id]');
   if(!el)return;
   if(e.target.closest('button,a'))return;
   e.preventDefault();
@@ -2157,7 +2157,7 @@ function sciCard(s,clr){
     +s.hon.filter(function(h){return !dictRoleLabel(h);}).slice(0,1).map(function(h){return "<span class=\"sp-hat-pill sp-hon-pill\">"+h.slice(0,12)+"</span>";}).join("")
     +sourceRoleTags(s);
   var instLine=cardPlaceLine(s)||orgFull(s)||s.sourceName||"";
-  return "<div class=\"sci-scard\" onclick=\"openMod(S.find(function(x){return x.id==="+s.id+";}));\">"
+  return "<div class=\"sci-scard\" data-id=\""+s.id+"\" tabindex=\"0\" role=\"button\" aria-label=\""+esc(s.n)+"，查看学者详情\" onclick=\"openCardById(this.dataset.id)\">"
     +"<div class=\"sci-scard-top\">"
     +"<div class=\"sci-avatar\" style=\"background:"+ac+"18;color:"+ac+"\">"+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+"</div>"
     +"<div class=\"sci-scard-meta\">"
@@ -2281,7 +2281,7 @@ function dCard(s,ac){
   s.hon.filter(function(h){return !dictRoleLabel(h);}).slice(0,1).forEach(function(h){tags+="<span class=\"sp-hat-pill sp-hon-pill\">"+h.slice(0,12)+"</span>";});
   tags+=sourceRoleTags(s);
   var instLine=cardPlaceLine(s)||orgFull(s)||s.sourceName||"";
-  return "<div class=\"dlab-scard\" style=\"border-left-color:"+ac+"40\" onclick=\"openMod(S.find(function(x){return x.id==="+s.id+";}))\""+">"
+  return "<div class=\"dlab-scard\" data-id=\""+s.id+"\" tabindex=\"0\" role=\"button\" aria-label=\""+esc(s.n)+"，查看学者详情\" onclick=\"openCardById(this.dataset.id)\" style=\"border-left-color:"+ac+"40\">"
     +"<div class=\"dlab-scard-top\">"
     +"<div class=\"sci-avatar\" style=\"background:"+ac+"18;color:"+ac+"\">"+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+"</div>"
     +"<div class=\"dlab-scard-meta\"><div class=\"dlab-scard-name\">"+s.n+"</div>"
@@ -3169,7 +3169,7 @@ function scInstCard(name,d){
     if(scholars.length){
       H+='<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;">';
       scholars.forEach(function(s){
-        H+='<div data-sid="'+s.id+'" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(f)openMod(f);" style="display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);cursor:pointer;font-size:.7rem;color:#8A94A8;">';
+        H+='<div class="kp-chip" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+'，查看学者详情" onclick="openCardById(this.dataset.id)" style="display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);cursor:pointer;font-size:.7rem;color:#8A94A8;">';
         H+='<span style="width:18px;height:18px;border-radius:4px;background:'+s.c+'22;color:'+s.c+';display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;">'+s.i+'</span>'+s.n+'</div>';
       });
       H+='</div>';
