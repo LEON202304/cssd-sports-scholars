@@ -2,9 +2,11 @@
    子页面顶部栏：内容取自首页，用 Shadow DOM 与各页面样式互相隔离。 */
 (function(){
   var isDb=/\/db(\.html)?$/.test(location.pathname);
+  var SCRIPT=document.currentScript;
+  var SITE_ROOT=SCRIPT&&SCRIPT.src?new URL('../../',SCRIPT.src).href:'/';
   var host=document.createElement('div');host.id='site-header';if(isDb)host.className='on-db';
   var root=host.attachShadow({mode:'open'});
-  root.innerHTML='<link rel="stylesheet" href="__CSS__">'+
+  root.innerHTML=('<link rel="stylesheet" href="__CSS__">'+
     '<style>:host{--navy:#0a1b31;--ink:#10213f;--mute:#646d7e;--line:#dde1e8;--link:#3d5a80;--gold:#b8975a;--gold-l:#d9bd84;--bg2:#f5f7fa;--serif:"HeaderSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;font:16px/1.6 var(--serif);color:var(--ink);text-align:left;letter-spacing:normal}'+
     '.top{position:static;margin:0;background:var(--navy)}.nav{border-bottom:0}.nav ul a[aria-current]{color:#fff;border-color:var(--gold-l)}'+
     '.tool{background:none;border:1px solid rgba(217,189,132,.5);color:var(--gold-l);font:13px var(--serif);padding:4px 12px;cursor:pointer;white-space:nowrap;margin:0}'+
@@ -12,7 +14,7 @@
     '@media (max-width:1200px){:host(.on-db) .nav{flex-wrap:nowrap;height:68px;padding:0}:host(.on-db) .nav > ul{order:0;width:auto;margin-left:auto;margin-right:0;justify-content:flex-end}:host(.on-db) .nav > ul > li:not(.all-li){display:none}:host(.on-db) .claim{margin-left:0}}'+
     '@media (max-width:960px) and (min-width:701px){:host(.on-db) .brand img{width:58px;height:58px;padding:6px;border-radius:4px}:host(.on-db) .brand b{font-size:24px}}'+
     '@media (max-width:700px){:host(.on-db) .top{margin:0}:host(.on-db) .nav{height:60px;flex-wrap:nowrap;padding:0}:host(.on-db) .nav > ul{order:0;width:auto;margin-left:auto;margin-right:0;justify-content:flex-end}:host(.on-db) .claim,:host(.on-db) .tool.en{display:none}.top{margin:0}}'+
-    '@media (max-width:420px){:host(.on-db) .brand b{font-size:17px}}</style>'+__HEADER__;
+    '@media (max-width:420px){:host(.on-db) .brand b{font-size:17px}}</style>'+__HEADER__).replace(/__ROOT__/g,SITE_ROOT);
   document.body.insertBefore(host,document.body.firstChild);
   var all=root.getElementById('all'),path=decodeURIComponent(location.pathname);
   function mark(){
@@ -20,7 +22,7 @@
       path.indexOf('thinktanks')>-1?'thinktanks.html':path.indexOf('nssf2026')>-1||path.indexOf('nse2026')>-1?'db.html#projects':
       isDb?'db.html'+(location.hash||''):'';
     Array.prototype.forEach.call(root.querySelectorAll('.nav > ul > li > a'),function(a){
-      if(a.getAttribute('href')==='/'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+      if(a.getAttribute('href')===SITE_ROOT+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   }
   mark();window.addEventListener('hashchange',mark);
   if(isDb){

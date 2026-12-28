@@ -28,15 +28,15 @@ def emit(p, text):
 
 
 def ver(p):
-    return f"/{p}?v={hashlib.sha1((ROOT / p).read_bytes()).hexdigest()[:8]}"
+    return f"{p}?v={hashlib.sha1((ROOT / p).read_bytes()).hexdigest()[:8]}"
 
 
 # ── 顶部栏脚本 ──
 header = re.search(r'<header class="top" id="top">.*?</header>', read("index.html"), re.S)[0]
-header = re.sub(r'(href|src)="(?!https?:|/|#)(\./)?', r'\1="/', header)
+header = re.sub(r'(href|src)="(?!https?:|__ROOT__|#)(\./)?', r'\1="__ROOT__', header)
 tpl = read("scripts/site-header.template.js")
 emit("assets/js/site-header.js", tpl.replace("__HEADER__", json.dumps(header, ensure_ascii=False))
-     .replace("__CSS__", ver("assets/css/home-editorial.css")))
+     .replace("__CSS__", "__ROOT__" + ver("assets/css/home-editorial.css")))
 
 # ── 标题字体（收录各页面静态文字，缺字回退系统宋体） ──
 if "--font" in sys.argv:
@@ -77,11 +77,12 @@ if "--font" in sys.argv:
 # ── 挂载 ──
 for p in PAGES:
     s = read(p)
-    s = re.sub(r'\r?\n?<link rel="stylesheet" href="/assets/css/site-editorial\.css[^>]*>', "", s)
-    s = re.sub(r'\r?\n?<script src="/assets/js/site-header\.js[^>]*></script>', "", s)
+    s = re.sub(r'\r?\n?<link rel="stylesheet" href="(?:\.\./)?/?assets/css/site-editorial\.css[^>]*>', "", s)
+    s = re.sub(r'\r?\n?<script src="(?:\.\./)?/?assets/js/site-header\.js[^>]*></script>', "", s)
     nl = "\r\n" if "\r\n" in s else "\n"
-    link = f'<link rel="stylesheet" href="{ver("assets/css/site-editorial.css")}">'
-    tag = f'<script src="{ver("assets/js/site-header.js")}"></script>'
+    rel = "../" if "/" in p else ""
+    link = f'<link rel="stylesheet" href="{rel}{ver("assets/css/site-editorial.css")}">'
+    tag = f'<script src="{rel}{ver("assets/js/site-header.js")}"></script>'
     s = s.replace("</head>", link + nl + "</head>", 1) if nl + link not in s else s
     s = re.sub(r"(<body[^>]*>)", lambda m: m[1] + nl + tag, s, count=1)
     emit(p, s)
