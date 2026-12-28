@@ -286,3 +286,72 @@
     boot();
   }
 })();
+
+/* ──────────────────────────────────────────────────────────────────────
+   39-b 页脚三栏（2026-12-28 第三轮）：品牌说明 + 公众号二维码与名称 + 站内索引
+   · 只改 footer.ft（#vw-scholars / #vw-classify 等视图页脚）的 DOM 文案结构；
+     不改路由/数据/任何筛选逻辑；重复调度幂等（按 data-ft3 标记）。
+   · 配色由 editorial.css 第 39 / 39.2 节给出（深底 #0A1B31 亮字 #F5F1E6 / 亮金 #D9BD84）。
+   ────────────────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+  if (!document.documentElement.classList.contains('theme-editorial')) return;
+  var LINKS = [
+    ['学者目录', 'scholars'], ['院校机构', 'institutions'], ['期刊数据库', 'journals'], ['科研项目', 'projects'],
+    ['学术动态', 'academicnews'], ['会议日历', 'confcal'], ['体育智库', 'thinktanks'],
+    ['学科溯源', 'founders'], ['分类统计', 'classify'], ['隐私政策', 'privacy']
+  ];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function buildOne(ft) {
+    if (!ft || ft.getAttribute('data-ft3') === '1') return;
+    ft.setAttribute('data-ft3', '1');
+    var nav = LINKS.map(function (l) {
+      var href = l[1] === 'privacy' ? 'javascript:void(0)' : 'db.html#' + l[1];
+      var oc = l[1] === 'privacy' ? ' onclick="if(typeof openPrivacyModal===\'function\'){openPrivacyModal();return false;}"' : '';
+      if (l[1] === 'thinktanks') href = 'thinktanks.html';
+      if (l[1] === 'confcal') { href = 'javascript:void(0)'; oc = ' onclick="try{go(\'home\');}catch(e){};return false;"'; }
+      return '<a href="' + href + '"' + oc + '>' + esc(l[0]) + '</a>';
+    }).join('');
+    ft.innerHTML =
+      '<div class="fti">' +
+        '<div class="ft-brand">' +
+          '<div class="ftn">中国体育学人数据库</div>' +
+          '<p class="ft-say">体育学人 · 中国体育学术资源数据库：收录学者档案、院校机构、期刊、科研项目与学术动态，数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考。</p>' +
+        '</div>' +
+        '<div class="ft-wx">' +
+          '<img src="assets/wechat/wx-follow-qr.png" alt="公众号「体育学人前沿」二维码" width="92" height="92" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' +
+          '<div class="ft-wx-txt"><span>微信公众号</span><b>体育学人前沿</b><span>微信扫码关注，接收最新论文、学界动态与院校资讯</span></div>' +
+        '</div>' +
+        '<nav class="ft-nav" aria-label="站内索引">' + nav + '</nav>' +
+      '</div>' +
+      '<div class="ft-base">' +
+        '<span>数据沿用所提供资料，统计反映当前收录记录。© ' + (new Date().getFullYear()) + ' 体育学人</span>' +
+        '<button type="button" class="bs2" onclick="go(\'home\')">← 首页</button>' +
+      '</div>';
+  }
+  function run() {
+    if (!document.documentElement.classList.contains('theme-editorial')) return;
+    var fts = document.querySelectorAll('footer.ft');
+    for (var i = 0; i < fts.length; i++) { try { buildOne(fts[i]); } catch (e) {} }
+    /* portal 首页页脚 sp-footer：在品牌块与索引块之间插入公众号列（幂等） */
+    var sp = document.querySelector('#sportsPortal footer.sp-footer .sp-wrap');
+    if (sp && !sp.querySelector('.ft-wx')) {
+      var wx = document.createElement('div');
+      wx.className = 'ft-wx';
+      wx.innerHTML = '<img src="assets/wechat/wx-follow-qr.png" alt="公众号「体育学人前沿」二维码" width="92" height="92" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' +
+        '<div class="ft-wx-txt"><span>微信公众号</span><b>体育学人前沿</b><span>微信扫码关注，接收最新论文、学界动态与院校资讯</span></div>';
+      var kids = sp.children;
+      if (kids.length >= 2) sp.insertBefore(wx, kids[1]); else sp.appendChild(wx);
+      sp.style.setProperty('display', 'grid', 'important');
+      sp.style.setProperty('grid-template-columns', 'minmax(240px,1.4fr) auto minmax(200px,1fr)', 'important');
+      sp.style.setProperty('gap', '24px 40px', 'important');
+      sp.style.setProperty('align-items', 'start', 'important');
+    }
+  }
+  function boot2() {
+    run();
+    [300, 1200, 3000, 6000].forEach(function (t) { setTimeout(run, t); });
+    try { new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot2); else boot2();
+})();

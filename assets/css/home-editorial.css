@@ -257,3 +257,14 @@ main > .sec:first-child{padding-top:32px}
 @media (max-width:374px){ .nav{padding-bottom:8px} .brand small{display:none} .brand b{font-size:17px} .nav .claim{display:none} .nav > ul{font-size:13px} .all{font-size:12px} .all summary i{display:none} .all summary{padding:4px 4px} }
 @media (max-width:420px){ .brand small{display:none} .nav{column-gap:8px} }
 html{scroll-padding-top:110px}
+
+/* 页脚三栏（2026-12-28）：品牌说明 + 公众号二维码与名称 + 站内索引；深底亮字 */
+.foot-cols{display:grid;grid-template-columns:minmax(240px,1.5fr) auto minmax(220px,1fr);gap:24px 40px;align-items:start;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fc-brand .fc-t{font-family:var(--serif,var(--head,serif));font-size:17px;line-height:26px;font-weight:700;color:#F5F1E6;letter-spacing:.06em;margin-bottom:6px}
+.fc-brand p{margin:0;max-width:42em;font-size:13px;line-height:21px;color:#a9b6ca}
+.fc-nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-content:start}
+.fc-nav a{font-size:13px;line-height:20px;color:#cbd3e1;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.fc-nav a:hover{color:var(--gold-l);border-bottom-color:rgba(184,151,90,.6)}
+.foot .foot-row{margin-top:14px}
+@media (max-width:1023px){.foot-cols{grid-template-columns:1fr 1fr}.fc-nav{grid-column:1 / -1}}
+@media (max-width:640px){.foot-cols{grid-template-columns:1fr;gap:20px}.fc-nav{grid-column:auto}.foot .r{text-align:left}}

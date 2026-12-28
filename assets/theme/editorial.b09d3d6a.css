@@ -1615,3 +1615,32 @@ html.theme-editorial body .ft.ft .ft-copy{color:#8A6B34 !important;-webkit-text-
 html.theme-editorial body .ft.ft .ft-base span{color:#8D97A3 !important;-webkit-text-fill-color:#8D97A3 !important;}
 html.theme-editorial body .ft.ft .ft-base .bs2{background:#FFFFFF !important;color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;border:1px solid var(--sp-rule) !important;}
 html.theme-editorial body #vw-home .hm-cb h4 span{color:#6B7684 !important;-webkit-text-fill-color:#6B7684 !important;}
+
+/* ── 39.2 深底页脚（三栏）覆写为藏青底 + 亮字 + 亮金（2026-12-28 第三轮） ────────── */
+html.theme-editorial body .ft.ft{background:#0A1B31 !important;border-top:1px solid rgba(184,151,90,.55) !important;color:#F5F1E6 !important;}
+html.theme-editorial body .ft.ft .ftn{color:#F5F1E6 !important;-webkit-text-fill-color:#F5F1E6 !important;}
+html.theme-editorial body .ft.ft .ft-say{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;}
+html.theme-editorial body .ft.ft .ft-wx img{border:1px solid rgba(217,189,132,.5) !important;background:#fff !important;}
+html.theme-editorial body .ft.ft .ft-wx-txt span{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;}
+html.theme-editorial body .ft.ft .ft-wx-txt b{color:#F5F1E6 !important;-webkit-text-fill-color:#F5F1E6 !important;}
+html.theme-editorial body .ft.ft .ft-copy{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;border-bottom-color:rgba(217,189,132,.55) !important;}
+html.theme-editorial body .ft.ft .ft-nav a{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;border-bottom-color:transparent !important;}
+html.theme-editorial body .ft.ft .ft-nav a:hover{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;border-bottom-color:rgba(217,189,132,.6) !important;}
+html.theme-editorial body .ft.ft .ft-base{border-top:1px solid rgba(255,255,255,.14) !important;}
+html.theme-editorial body .ft.ft .ft-base span{color:#9FB0BE !important;-webkit-text-fill-color:#9FB0BE !important;}
+html.theme-editorial body .ft.ft .ft-base .bs2{background:transparent !important;color:#F5F1E6 !important;-webkit-text-fill-color:#F5F1E6 !important;border:1px solid rgba(217,189,132,.55) !important;border-radius:0 !important;}
+/* portal 首页页脚 sp-footer 补公众号列 + 深底亮字 */
+html.theme-editorial body #sportsPortal footer.sp-footer{background:#0A1B31 !important;color:#F5F1E6 !important;border-top:1px solid rgba(184,151,90,.55) !important;}
+html.theme-editorial body #sportsPortal footer.sp-footer .ft-wx{display:flex;gap:12px;align-items:center;}
+html.theme-editorial body #sportsPortal footer.sp-footer .ft-wx img{width:92px;height:92px;border:1px solid rgba(217,189,132,.5);background:#fff;display:block;}
+html.theme-editorial body #sportsPortal footer.sp-footer .ft-wx-txt{display:flex;flex-direction:column;gap:4px;}
+html.theme-editorial body #sportsPortal footer.sp-footer .ft-wx-txt span{font-size:13px;line-height:18px;color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important;letter-spacing:.06em;}
+html.theme-editorial body #sportsPortal footer.sp-footer .ft-wx-txt b{font-family:var(--sp-serif);font-size:15px;line-height:22px;font-weight:700;color:#F5F1E6 !important;-webkit-text-fill-color:#F5F1E6 !important;}
+@media (max-width:900px){
+  html.theme-editorial body #sportsPortal footer.sp-footer .sp-wrap{grid-template-columns:1fr 1fr !important;}
+  html.theme-editorial body #sportsPortal footer.sp-footer .sp-wrap > :last-child{grid-column:1 / -1;}
+}
+@media (max-width:560px){
+  html.theme-editorial body #sportsPortal footer.sp-footer .sp-wrap{grid-template-columns:1fr !important;}
+  html.theme-editorial body #sportsPortal footer.sp-footer .sp-wrap > :last-child{grid-column:auto;}
+}
