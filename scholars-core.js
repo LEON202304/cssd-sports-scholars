@@ -917,7 +917,7 @@ function renderDisc(){
       return '<button type="button" class="l3-disc-chip" data-lab="'+d.lab+'" data-disc="'+k+'" onclick="event.stopPropagation();go(this.dataset.lab)" style="--c:'+d.color+'">'+d.name+' <span class="l3-disc-chip-cnt">'+cnt.toLocaleString('zh-CN')+'</span></button>';
     }).join('');
     var instCount=new Set(list.map(function(s){return s.institution;})).size;
-    H+='<div class="l3-disc-card cssd40-disc-card" data-g="'+key+'" onclick="navGoGradDisc(this.dataset.g)" style="--dc:'+(g.color||'#2E9A89')+';">'
+    H+='<div class="l3-disc-card cssd40-disc-card" data-g="'+key+'" tabindex="0" role="button" aria-label="按学科组筛选：'+esc(g.label)+'" onclick="navGoGradDisc(this.dataset.g)" style="--dc:'+(g.color||'#2E9A89')+';">'
       +'<div class="l3-disc-icon-wrap">'+(g.icon||'\u25cf')+'</div>'
       +'<div class="l3-disc-info">'
       +'<div class="l3-disc-name">'+g.label+'</div>'
@@ -1217,13 +1217,13 @@ function instRenderCards(instList,cat,CATS){
         H+="<span class=\"chip-av\" style=\"background:"+s.c+"22;color:"+s.c+"\">"+s.i+"</span>"+s.n+"</div>";
       });
       if(inst.scholars.length>6){
-        H+="<div class=\"l3-scholar-chip\" data-inst=\""+inst.name+"\" onclick=\"filterToInst(this.dataset.inst)\">";
+        H+="<div class=\"l3-scholar-chip\" data-inst=\""+inst.name+"\" tabindex=\"0\" role=\"button\" aria-label=\"查看 "+esc(inst.name)+" 全部学者\" onclick=\"filterToInst(this.dataset.inst)\">";
         H+="<span style=\"color:var(--accent)\">+"+(inst.scholars.length-6)+"位→</span></div>";
       }
       H+="</div>";
       H+="<div class=\"l3-inst-footer\">";
       H+="<span class=\"l3-inst-cnt\" style=\"color:"+cd.color+"\">"+inst.scholars.length+"位学者</span>";
-      H+="<span class=\"l3-inst-more\" data-inst=\""+inst.name+"\" onclick=\"filterToInst(this.dataset.inst)\">查看全部 →</span>";
+      H+="<span class=\"l3-inst-more\" data-inst=\""+inst.name+"\" tabindex=\"0\" role=\"button\" aria-label=\"查看 "+esc(inst.name)+" 全部学者\" onclick=\"filterToInst(this.dataset.inst)\">查看全部 →</span>";
       H+="</div></div>";
     });
     H+="</div></div>";
@@ -1280,7 +1280,7 @@ function instRenderCardsEx(instList,cat,CATS,regionInfo){
       H+='</div>';
       H+='<div class="l3-scholar-strip">';
       show.forEach(function(s){H+='<div class="l3-scholar-chip" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="openCardById(this.dataset.id)"><span class="chip-av" style="background:'+s.c+'22;color:'+s.c+'">'+s.i+'</span>'+s.n+'</div>';});
-      if(inst.scholars.length>6){H+='<div class="l3-scholar-chip" data-inst="'+inst.name+'" onclick="filterToInst(this.dataset.inst)"><span style="color:var(--accent)">+'+(inst.scholars.length-6)+'位→</span></div>';}
+      if(inst.scholars.length>6){H+='<div class="l3-scholar-chip" data-inst="'+inst.name+'" tabindex="0" role="button" aria-label="查看 '+esc(inst.name)+' 全部学者" onclick="filterToInst(this.dataset.inst)"><span style="color:var(--accent)">+'+(inst.scholars.length-6)+'位→</span></div>';}
       H+='</div>';
       H+='<div class="l3-inst-footer">';
       H+='<span class="l3-inst-cnt" style="color:'+cd.color+'">'+inst.scholars.length+'位学者</span>';
@@ -1288,7 +1288,7 @@ function instRenderCardsEx(instList,cat,CATS,regionInfo){
       H+='<a href="'+getInstUrl(inst.name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.72rem;color:var(--accent);text-decoration:none;border:1px solid rgba(46,154,137,.25);border-radius:6px;padding:3px 8px;">官网 ↗</a>';
       var _dept=getInstDept(inst.name);
       if(_dept){H+='<a href="'+_dept.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="'+_dept.dept+'官方网站" style="font-size:.72rem;color:#10b981;text-decoration:none;border:1px solid rgba(16,185,129,.3);border-radius:6px;padding:3px 8px;">🔗 '+_dept.dept+' ↗</a>';}
-      H+='<span class="l3-inst-more" data-inst="'+inst.name+'" onclick="filterToInst(this.dataset.inst)">查看全部 →</span>';
+      H+='<span class="l3-inst-more" data-inst="'+inst.name+'" tabindex="0" role="button" aria-label="查看 '+esc(inst.name)+' 全部学者" onclick="filterToInst(this.dataset.inst)">查看全部 →</span>';
       H+='</span>';
       H+='</div></div>';
     });
@@ -1838,6 +1838,20 @@ document.addEventListener('keydown',function(e){
   e.preventDefault();
   openCardById(el.dataset.id);
 });
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  if(e.target.closest('button,a,input,select,textarea,summary'))return;
+  var el=e.target.closest('[data-inst],[data-n],[data-g],[data-region],[data-code],[data-disc],[data-name]');
+  if(!el)return;
+  e.preventDefault();
+  if(el.dataset.name!==undefined) openScholarByName(el.dataset.name, el.dataset.inst);
+  else if(el.dataset.inst!==undefined) filterToInst(el.dataset.inst);
+  else if(el.dataset.n!==undefined) filterToInst(el.dataset.n);
+  else if(el.dataset.g!==undefined) navGoGradDisc(el.dataset.g);
+  else if(el.dataset.region!==undefined) mapClickRegion(el.dataset.region);
+  else if(el.dataset.code!==undefined) mcClickCard(el);
+  else if(el.dataset.disc!==undefined) mcJumpDisc(el.dataset.disc);
+});
 window.addEventListener('scroll',()=>document.getElementById('navEl').classList.toggle('sc',scrollY>20));
 
 /* ═══════════════ 长江学者 renderYangtze ═══════════════ */
@@ -1908,7 +1922,7 @@ function cjCard(s,isYouth,rank){
     <div class="${barCls}"></div>
     <div class="cj-card-inner">
       <div class="cj-rank-badge">#${rank}</div>
-      <div class="cj-name"><span class="sn-link" onclick="openScholarByName('${s.n}','${s.inst}')">${s.n}</span>${gIcon}<span class="cj-year">~${s.year}</span></div>
+      <div class="cj-name"><span class="sn-link" data-name="${esc(s.n)}" data-inst="${esc(s.inst)}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openScholarByName('${s.n}','${s.inst}')">${s.n}</span>${gIcon}<span class="cj-year">~${s.year}</span></div>
       <div class="cj-inst">${s.inst}</div>
       <span class="${discCls}">${s.disc}</span>
       <div class="cj-note">${s.note}</div>
@@ -2018,9 +2032,9 @@ function phdDraw(){
       const tb=isDual?'<span class="phd-badge pb-dual">⊕ 学术+专业双授权</span>'
                :isProf?'<span class="phd-badge pb-prof">🎓 专业博士（0452）</span>'
                       :'<span class="phd-badge pb-acad">📚 学术博士（0403）</span>';
-      const sl=ins.scholars>0?'<span class="phd-lnk" style="cursor:pointer" onclick="filterToInst(\'' +ins.n+ '\')">'+ins.scholars+'位学者</span>':'';
+      const sl=ins.scholars>0?'<span class="phd-lnk" data-inst="'+ins.n+'" tabindex="0" role="button" aria-label="查看 '+esc(ins.n)+' 全部学者" onclick="filterToInst(this.dataset.inst)">'+ins.scholars+'位学者</span>':'';
       return '<div class="'+cc+'">'
-        +'<div class="phd-card-top"><span class="phd-card-name" onclick="filterToInst(\'' +ins.n+ '\')">'+ins.n+'</span>'+rb+'</div>'
+        +'<div class="phd-card-top"><span class="phd-card-name" data-inst="'+ins.n+'" tabindex="0" role="button" aria-label="查看 '+esc(ins.n)+' 全部学者" onclick="filterToInst(this.dataset.inst)">'+ins.n+'</span>'+rb+'</div>'
         +'<div class="phd-types">'+tb+ay+py+'</div>'
         +'<div class="phd-note">'+ins.note+'</div>'
         +'<div class="phd-links">'
@@ -2137,7 +2151,7 @@ function sciInstView(Ss){
     +"<span class=\"sci-sec-badge\">"+sorted.length+"所机构</span></div>"
     +"<div class=\"sci-inst-list\">"
     +sorted.map(function(ins,i){
-      return "<div class=\"sci-inst-row\" onclick=\"filterToInst('"+ins.name+"')\">"
+      return "<div class=\"sci-inst-row\" data-inst=\""+ins.name+"\" tabindex=\"0\" role=\"button\" aria-label=\"查看 "+esc(ins.name)+" 全部学者\" onclick=\"filterToInst(this.dataset.inst)\">"
         +"<span class=\"sci-inst-rank\">"+(i+1)+"</span>"
         +"<span class=\"sci-inst-name\" title=\""+esc(ins.name)+"\">"+ins.name+"</span>"
         +"<div class=\"sci-inst-bar\"><div class=\"sci-inst-bar-fill\" style=\"width:"+Math.round(ins.count/mx*100)+"%\"></div></div>"
@@ -2260,7 +2274,7 @@ function dInst(Ss,c){
   if(!rows.length)return "<div class=\"dlab-sec-hd\"><h3>🏛 机构排行</h3></div>";
   var mx=rows[0].cnt,H="";
   rows.forEach(function(r,i){
-    H+="<div class=\"dlab-inst-row\" data-n=\""+r.n+"\" onclick=\"dlabInstClick(this)\" style=\"border-left-color:"+c.color+"40\">";
+    H+="<div class=\"dlab-inst-row\" data-n=\""+r.n+"\" tabindex=\"0\" role=\"button\" aria-label=\"查看 "+esc(r.n)+" 全部学者\" onclick=\"dlabInstClick(this)\" style=\"border-left-color:"+c.color+"40\">";
     H+="<span class=\"dlab-inst-rank\">"+(i+1)+"</span>";
     H+="<span class=\"dlab-inst-name\" title=\""+esc(r.n)+"\">"+r.n+"</span>";
     H+="<div class=\"dlab-inst-bar\"><div class=\"dlab-inst-bar-fill\" style=\"width:"+Math.round(r.cnt/mx*100)+"%;background:"+c.color+"\"></div></div>";
@@ -2586,7 +2600,7 @@ function dpBuildPhd(){
     H+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center;">';
     if(p.szdwUrl)H+='<a href="'+p.szdwUrl+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#10b981;text-decoration:none;border:1px solid rgba(16,185,129,.28);border-radius:5px;padding:2px 7px;">体育学院 ↗</a>';
     if(p.url)H+='<a href="'+p.url+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#3E82B0;text-decoration:none;border:1px solid rgba(56,189,248,.2);border-radius:5px;padding:2px 7px;">学校官网</a>';
-    if(sc_cnt>0)H+='<span data-n="'+p.n+'" onclick="filterToInst(this.dataset.n)" style="font-size:.68rem;color:#2E9A89;cursor:pointer;border:1px solid rgba(46,154,137,.18);border-radius:5px;padding:2px 7px;">\uD83D\uDCCB '+sc_cnt+'\u4f4d \u2192</span>';
+    if(sc_cnt>0)H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="font-size:.68rem;color:#2E9A89;cursor:pointer;border:1px solid rgba(46,154,137,.18);border-radius:5px;padding:2px 7px;">\uD83D\uDCCB '+sc_cnt+'\u4f4d \u2192</span>';
     H+='</div>';
     H+='</div>';
   });
@@ -2604,7 +2618,7 @@ function dpBuildTimeline(){
     H+='<div style="padding:8px 0 8px 14px;display:flex;flex-wrap:wrap;gap:5px;flex:1;">';
     items.forEach(function(p){
       var isDual=p.phdAcad&&p.phdProf;
-      H+='<span data-n="'+p.n+'" onclick="filterToInst(this.dataset.n)" style="padding:3px 9px;border-radius:5px;font-size:.72rem;cursor:pointer;'+(isDual?'background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#6ee7b7;':'background:rgba(44,110,158,.1);border:1px solid rgba(44,110,158,.2);color:#c7d2fe;')+'">'+p.n+(p.rank4?'<span style="font-size:.58rem;margin-left:2px;opacity:.65">'+p.rank4+'</span>':'')+'</span>';
+      H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="padding:3px 9px;border-radius:5px;font-size:.72rem;cursor:pointer;'+(isDual?'background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#6ee7b7;':'background:rgba(44,110,158,.1);border:1px solid rgba(44,110,158,.2);color:#c7d2fe;')+'">'+p.n+(p.rank4?'<span style="font-size:.58rem;margin-left:2px;opacity:.65">'+p.rank4+'</span>':'')+'</span>';
     });
     H+='</div></div>';
   });
@@ -2646,7 +2660,7 @@ function initMapRegionList(){
     {k:'西北',icon:'',c:'#9B7FD4',cnt:8, provs:'陕·甘·青·宁·新'},
   ];
   el.innerHTML=REGS.map(function(r){
-    return '<div onclick="mapClickRegion(\''+r.k+'\')" style="display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:3px;transition:all .12s;" class="map-list-row" data-region="'+r.k+'">'
+    return '<div class="map-list-row" data-region="'+r.k+'" tabindex="0" role="button" aria-label="按地区筛选：'+esc(r.k)+'" onclick="mapClickRegion(this.dataset.region)" style="display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:3px;transition:all .12s;">'
       +'<div style="width:26px;height:26px;border-radius:7px;background:'+r.c+';display:flex;align-items:center;justify-content:center;width:10px;height:10px;padding:0;border-radius:2px;flex-shrink:0;" aria-hidden="true"></div>'
       +'<div><div style="font-size:.79rem;font-weight:700;color:'+r.c+';">'+r.k+'</div>'
       +'<div style="font-size:.6rem;color:#64748b;margin-top:1px;">'+r.provs+'</div></div>'
@@ -2747,7 +2761,7 @@ function mcRenderGrid(list){
       var tt=m.tag==='K'?'#60a5fa':m.tag==='TK'?'#f59e0b':'#34d399';
       tagLabel='<span class="mc-badge" style="background:'+tc+';color:'+tt+'">'+m.tag+'</span>';
     }
-    H+='<div class="mc-card" data-code="'+m.code+'" onclick="mcClickCard(this)" style="border-top:3px solid '+m.color+';cursor:pointer;">';
+    H+='<div class="mc-card" data-code="'+m.code+'" tabindex="0" role="button" aria-label="'+esc(m.name)+'，展开详情" onclick="mcClickCard(this)" style="border-top:3px solid '+m.color+';cursor:pointer;">';
     H+='<div class="mc-code">'+m.code+'</div>';
     H+='<div class="mc-name">'+m.icon+' '+m.name+tagLabel+'</div>';
     H+='<div style="font-size:.72rem;color:#64748b;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">'+m.desc+'</div>';
@@ -2807,10 +2821,10 @@ function mcBuildDetail(major,scholars,instMap){
   H+='<div><div style="font-size:.72rem;font-weight:700;color:#8A94A8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">&#x1F3EB; 开设院校（'+instList.length+'所）</div>';
   H+='<div style="display:flex;flex-wrap:wrap;gap:5px;max-height:230px;overflow-y:auto;padding-right:4px;">';
   instsSorted.forEach(function(e){
-    H+='<span class="mc-inst-chip" data-inst="'+e[0]+'" onclick="filterToInst(this.dataset.inst)">'+e[0]+'<span style="font-family:DM Mono,monospace;font-size:.58rem;opacity:.6;margin-left:3px;">'+e[1].length+'人</span></span>';
+    H+='<span class="mc-inst-chip" data-inst="'+e[0]+'" tabindex="0" role="button" aria-label="查看 '+esc(e[0])+' 全部学者" onclick="filterToInst(this.dataset.inst)">'+e[0]+'<span style="font-family:DM Mono,monospace;font-size:.58rem;opacity:.6;margin-left:3px;">'+e[1].length+'人</span></span>';
   });
   H+='</div>';
-  H+='<div style="margin-top:8px;"><span onclick="mcJumpDisc(\''+major.disc+'\')" style="font-size:.71rem;color:#2E9A89;cursor:pointer;">&#x2192; 筛选此学科全部学者</span></div></div>';
+  H+='<div style="margin-top:8px;"><span data-disc="'+major.disc+'" tabindex="0" role="button" aria-label="筛选此学科全部学者" onclick="mcJumpDisc(this.dataset.disc)" style="font-size:.71rem;color:#2E9A89;cursor:pointer;">&#x2192; 筛选此学科全部学者</span></div></div>';
   H+='<div><div style="font-size:.72rem;font-weight:700;color:#8A94A8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">&#x1F464; 关联学者（'+scholars.length+'位）</div>';
   H+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:230px;overflow-y:auto;padding-right:4px;">';
   sorted.slice(0,24).forEach(function(s){
@@ -2823,7 +2837,7 @@ function mcBuildDetail(major,scholars,instMap){
     H+='</div>';
   });
   H+='</div>';
-  if(scholars.length>24)H+='<div style="margin-top:6px;font-size:.7rem;color:#64748b;">还有'+(scholars.length-24)+'位 <span onclick="mcJumpDisc(\''+major.disc+'\')" style="color:#2E9A89;cursor:pointer;">查看全部 &#x2192;</span></div>';
+  if(scholars.length>24)H+='<div style="margin-top:6px;font-size:.7rem;color:#64748b;">还有'+(scholars.length-24)+'位 <span data-disc="'+major.disc+'" tabindex="0" role="button" aria-label="查看全部该学科学者" onclick="mcJumpDisc(this.dataset.disc)" style="color:#2E9A89;cursor:pointer;">查看全部 &#x2192;</span></div>';
   H+='</div></div>';
   detail.innerHTML=H;
   detail.style.display='block';
@@ -3144,7 +3158,7 @@ function scInstCard(name,d){
   if(d.rank4)H+='<span class="sc-rank-badge" style="background:'+rc+'18;color:'+rc+';border:1px solid '+rc+'30;">第四轮评估 '+d.rank4+'</span>';
   if(d.level_badge)H+='<span style="padding:1px 5px;border-radius:3px;font-size:.6rem;background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2);">'+d.level_badge+'</span>';
   H+='</div></div>';
-  if(iCnt>0)H+='<div data-inst="'+name+'" onclick="filterToInst(this.dataset.inst)" style="cursor:pointer;text-align:center;padding:4px 10px;border-radius:8px;background:rgba(46,154,137,.06);border:1px solid rgba(46,154,137,.15);flex-shrink:0;"><div style="font-family:DM Mono,monospace;font-size:1rem;font-weight:700;color:#2E9A89;">'+iCnt+'</div><div style="font-size:.6rem;color:#64748b;">本库学者</div></div>';
+  if(iCnt>0)H+='<div data-inst="'+name+'" tabindex="0" role="button" aria-label="查看 '+esc(name)+' 全部学者" onclick="filterToInst(this.dataset.inst)" style="cursor:pointer;text-align:center;padding:4px 10px;border-radius:8px;background:rgba(46,154,137,.06);border:1px solid rgba(46,154,137,.15);flex-shrink:0;"><div style="font-family:DM Mono,monospace;font-size:1rem;font-weight:700;color:#2E9A89;">'+iCnt+'</div><div style="font-size:.6rem;color:#64748b;">本库学者</div></div>';
   H+='</div>';
   H+='<div class="sc-stat-row">';
   var stats=[
