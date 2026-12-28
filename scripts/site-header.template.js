@@ -19,7 +19,7 @@
   var all=root.getElementById('all'),path=decodeURIComponent(location.pathname);
   function mark(){
     var cur=path.indexOf('/scholar/')>-1?'db.html#scholars':path.indexOf('/institution/')>-1?'db.html#institutions':
-      path.indexOf('thinktanks')>-1?'thinktanks.html':path.indexOf('nssf2026')>-1||path.indexOf('nse2026')>-1?'db.html#projects':
+      path.indexOf('thinktanks')>-1?'thinktanks.html?v=20261228':path.indexOf('nssf2026')>-1||path.indexOf('nse2026')>-1?'db.html#projects':
       isDb?'db.html'+(location.hash||''):'';
     Array.prototype.forEach.call(root.querySelectorAll('.nav > ul > li > a'),function(a){
       if(a.getAttribute('href')===SITE_ROOT+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
