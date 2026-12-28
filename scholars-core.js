@@ -1772,7 +1772,13 @@ function rankTagH(s){var t=s&&s.rankTag;if(!t)return '';return (Array.isArray(t)
 /* 卡片职称：有 rankTag 时去掉重复头衔（数据 title 保持完整） */
 function cardTitleS(s){var t=String(s.title||'');var r=s.rankTag;if(!r)return t.split('\u3001')[0];(Array.isArray(r)?r:[r]).forEach(function(x){t=t.split('\u3001').filter(function(p){return p&&p!==x;}).join('\u3001');});return t||String(s.title||'').split('\u3001')[0];}
 /* ═══ MODAL ═══ */
+var _card_opener = null;
+var _card_opener_id = null;
+
 function openMod(s){
+  var _ae = document.activeElement;
+  _card_opener = (_ae && _ae.closest && _ae.closest('.sc2,[data-id]')) || null;
+  _card_opener_id = (s && s.id != null) ? String(s.id) : null;
   const hH=(s.hats||[]).map(function(h){var l=String(hS(h)||'').trim();return l?'<span class="tag t-hat">'+esc(l)+'</span>':'';}).join('');
   const plainHon=(s.hon||[]).filter(function(h){return !dictRoleLabel(h)&&String(h||'').trim();});
   const oH=plainHon.map(function(h){return '<span class="tag t-honor" style="font-size:.7rem">'+esc(String(h).trim())+'</span>';}).join('');
@@ -1828,6 +1834,10 @@ function closeMod(){
   var _nb=document.getElementById('claim-notice-bar');
   if(_nb){_nb.className='';_nb.innerHTML='';}
   window._claimNoticeId=null;
+  var t=_card_opener && _card_opener.isConnected ? _card_opener : null;
+  if(!t && _card_opener_id){ t=document.getElementById('scholar-'+_card_opener_id)||document.querySelector('#scgrid tr[data-id="'+_card_opener_id+'"]'); }
+  _card_opener=null; _card_opener_id=null;
+  if(t && typeof t.focus==='function'){ try{ t.focus({preventScroll:true}); }catch(e){ t.focus(); } }
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMod();});
 document.addEventListener('keydown',function(e){
