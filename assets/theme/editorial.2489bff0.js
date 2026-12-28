@@ -263,6 +263,8 @@
   function normEl(el) {
     // 小圆点状态指示（匹配到学者档案）：保留圆点形态，颜色交给主题层 CSS（古金），不走通用归一
     if (el.classList && el.classList.contains('proj-match-dot')) return;
+    // 等级/资质小徽标（评估等级、博士点·双授权、学科标签）：底色与文字交给主题层 CSS（纸白底 + 金墨字 + 发丝线），不参与通用颜色归一
+    if (el.classList && (el.classList.contains('sc-rank-badge') || el.classList.contains('l3-badge'))) return;
     var cs = getComputedStyle(el);
     if (!cs || cs.display === 'none') return;
     var st = el.style;
