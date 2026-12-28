@@ -1045,3 +1045,119 @@ html.theme-editorial #vw-home .sp-panel li{
 html.theme-editorial #vw-home .ed-tail{
   display:block !important;max-width:1240px;margin:0 auto;
 }
+/* ===== 30. 全站栏目视图（#vw-*）编辑部风格二次统一 · 2026-12-28 =====
+   · 形态归零：视图内容区一律无圆角、无投影（深色首屏 hero 由 site-editorial 统一，不受影响）
+   · 旧渐变改纯色；分区标题统一宋体；正文区链接统一藏青、hover 古金
+   · 学科专栏（dlab / scilab）补齐编辑部索引卡与学者格网
+   选择器统一带 html.theme-editorial body .vw 前缀，压过 portal.polish / seg-* 的旧规则。 */
+
+/* 30.1 形态归零（.orb 为同心圆装饰环，保留圆形） */
+html.theme-editorial body .vw *:not(.orb){border-radius:0 !important;box-shadow:none !important}
+/* 30.2 旧渐变改纯色 */
+html.theme-editorial body .vw :is(.ov-page,.hmt-page,.gm-page,.school-origin-section,.school-origin-head,.jnl-kpi-n,.leg-dot){background-image:none !important}
+html.theme-editorial body .vw .hl-gold{background-image:none !important;color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important}
+/* 30.3 分区标题统一宋体 */
+html.theme-editorial body .vw :is(h1,h2,h3,h4){font-family:var(--sp-serif) !important}
+/* 30.4 键盘焦点可见（古金描边） */
+html.theme-editorial body .vw :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--sp-gold) !important;outline-offset:2px !important}
+/* 30.5 正文区链接 */
+html.theme-editorial body .vw a{color:#0A1B31}
+html.theme-editorial body .vw a:hover{color:#8A6B34}
+
+/* 30.6 学科专栏（8 个 dlab / sci 视图）：此前只有 class 无布局样式，补编辑部索引卡 + 学者格网 */
+html.theme-editorial body .vw :is(.dlab-filter-row,.sci-filter-row,#dlabBtns_psych,#dlabBtns_sci,#dlabBtns_pe,#dlabBtns_hu,#dlabBtns_mgmt,#dlabBtns_train,#dlabBtns_trad,#dlabBtns_rehab,#sciViewBtns){
+  display:flex;flex-wrap:wrap;gap:10px;max-width:1100px;margin:0 auto;padding:20px 16px 0;justify-content:flex-start;
+}
+html.theme-editorial body .vw :is(.dlab-btn,.sci-btn){
+  border:1px solid var(--sp-rule) !important;background:#FFFFFF !important;color:var(--sp-ink) !important;
+  padding:8px 18px !important;font-size:14px !important;font-weight:500 !important;cursor:pointer;letter-spacing:.02em;
+  -webkit-text-fill-color:currentColor !important;
+}
+html.theme-editorial body .vw :is(.dlab-btn,.sci-btn):hover{border-color:var(--sp-gold) !important;color:var(--sp-navy) !important}
+html.theme-editorial body .vw :is(.dlab-btn.on,.sci-btn.on){background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;color:#FFFFFF !important}
+html.theme-editorial body .vw :is(.dlab-topic-grid,.sci-topic-grid){
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0 6px;
+  border-top:1px solid var(--sp-rule);border-left:1px solid var(--sp-rule);
+}
+html.theme-editorial body .vw :is(.dlab-topic-card,.sci-topic-card){
+  background:#FFFFFF !important;border:0 !important;border-right:1px solid var(--sp-rule) !important;border-bottom:1px solid var(--sp-rule) !important;
+  padding:18px 18px 14px !important;cursor:pointer;position:relative;transition:background .15s;
+}
+html.theme-editorial body .vw :is(.dlab-topic-card,.sci-topic-card):hover{background:var(--sp-paper-2) !important}
+html.theme-editorial body .vw :is(.dlab-topic-card.selected,.sci-topic-card.selected){background:var(--sp-paper-2) !important;box-shadow:inset 0 2px 0 0 var(--sp-gold) !important}
+html.theme-editorial body .vw :is(.dlab-topic-icon,.sci-topic-icon){display:none !important}
+html.theme-editorial body .vw :is(.dlab-topic-name,.sci-topic-name){font-family:var(--sp-serif) !important;font-size:18px !important;font-weight:600 !important;color:var(--sp-navy) !important;line-height:1.4 !important;margin-bottom:4px}
+html.theme-editorial body .vw :is(.dlab-topic-cnt,.sci-topic-cnt){font-size:13px !important;color:var(--sp-gold-ink) !important;font-family:var(--sp-serif) !important;letter-spacing:.02em}
+html.theme-editorial body .vw :is(.dlab-topic-desc,.sci-topic-desc){font-size:13px !important;color:#5B6673 !important;line-height:1.7 !important;margin-top:6px}
+html.theme-editorial body .vw :is(.dlab-sec-hd,.sci-sec-hd){display:flex;align-items:baseline;gap:12px;max-width:1100px;margin:26px auto 12px;padding:0 16px;}
+html.theme-editorial body .vw :is(.dlab-sec-hd,.sci-sec-hd) h3{font-family:var(--sp-serif) !important;font-size:22px !important;color:var(--sp-navy) !important;font-weight:600 !important;margin:0}
+html.theme-editorial body .vw :is(.dlab-sec-badge,.sci-sec-badge){font-size:13px !important;color:var(--sp-gold-ink) !important;border:1px solid var(--sp-gold-line) !important;padding:2px 10px;white-space:nowrap}
+html.theme-editorial body .vw :is(.dlab-scholar-grid,.sci-scholar-grid){display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;margin:0 16px;border-top:1px solid var(--sp-rule);border-left:1px solid var(--sp-rule)}
+html.theme-editorial body .vw :is(.dlab-scard,.sci-scard){
+  background:#FFFFFF !important;border:0 !important;border-right:1px solid var(--sp-rule) !important;border-bottom:1px solid var(--sp-rule) !important;
+  border-left:0 !important;padding:14px 16px !important;cursor:pointer;transition:background .15s;
+}
+html.theme-editorial body .vw :is(.dlab-scard,.sci-scard):hover{background:var(--sp-paper-2) !important}
+html.theme-editorial body .vw :is(.dlab-scard-top,.sci-scard-top){display:flex;align-items:center;gap:10px}
+html.theme-editorial body .vw :is(.dlab-scard,.sci-scard) .sci-avatar{width:36px;height:36px;min-width:36px;display:flex;align-items:center;justify-content:center;background:var(--sp-paper-2) !important;color:var(--sp-navy) !important;font-family:var(--sp-serif) !important;font-size:15px !important;border:1px solid var(--sp-rule)}
+html.theme-editorial body .vw :is(.dlab-scard-name,.sci-scard-name){font-family:var(--sp-serif) !important;font-size:16px !important;font-weight:600 !important;color:var(--sp-navy) !important;line-height:1.4}
+html.theme-editorial body .vw :is(.dlab-scard-inst,.sci-scard-inst){font-size:13px !important;color:#5B6673 !important}
+html.theme-editorial body .vw :is(.dlab-scard-r,.sci-scard-r){font-size:13px !important;color:#3F4A5A !important;line-height:1.7;margin-top:8px}
+html.theme-editorial body .vw :is(.dlab-inst-row,.sci-inst-row){display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1px solid var(--sp-rule);font-size:14px}
+/* 专栏 hero：隐藏标题上方 emoji 大图标，指标数字统一浅金 */
+html.theme-editorial body .vw :is(.dlab-hero-in,.sci-hero-in) > div:first-child:not(.dlab-kpi-row):not(.sci-kpi-row){display:none !important}
+html.theme-editorial body .vw :is(.dlab-kpi-n,.sci-kpi-n){color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important}
+@media (max-width:900px){
+  html.theme-editorial body .vw :is(.dlab-topic-grid,.sci-topic-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 30.7 大学排名（#vw-ranking）：旧浅色规则把 .rk-hero 刷成浅底却留着白字（标题不可见），还原藏青主视觉 */
+html.theme-editorial body #vw-ranking .rk-hero.rk-hero{background:#0A1B31 !important;background-image:none !important;border:1px solid rgba(184,151,90,.38) !important;border-radius:0 !important;box-shadow:none !important;color:#fff !important}
+html.theme-editorial body #vw-ranking .rk-hero.rk-hero :is(.rk-h2,h2){color:#fff !important;-webkit-text-fill-color:#fff !important}
+html.theme-editorial body #vw-ranking .rk-hero.rk-hero .rk-sub{color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important}
+html.theme-editorial body #vw-ranking .rk-hero.rk-hero .rk-sub b{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important}
+html.theme-editorial body #vw-ranking .rk-hero.rk-hero .rk-badge{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important;border:1px solid rgba(217,189,132,.5) !important;background:rgba(255,255,255,.05) !important;padding:4px 12px;display:inline-flex;align-items:center;gap:8px}
+html.theme-editorial body #vw-ranking .rk-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+html.theme-editorial body #vw-ranking .rk-tab{border:1px solid rgba(217,189,132,.45) !important;background:rgba(255,255,255,.05) !important;color:#E7ECF3 !important;-webkit-text-fill-color:#E7ECF3 !important;padding:6px 14px !important;font-size:13px !important;cursor:pointer}
+html.theme-editorial body #vw-ranking .rk-tab.on{background:#B8975A !important;border-color:#B8975A !important;color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important;font-weight:700}
+html.theme-editorial body #vw-ranking .rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0;border-top:1px solid var(--sp-rule);border-left:1px solid var(--sp-rule)}
+html.theme-editorial body #vw-ranking .rk-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-right:1px solid var(--sp-rule);border-bottom:1px solid var(--sp-rule);background:#fff}
+html.theme-editorial body #vw-ranking .rk-num{font-family:var(--sp-serif);min-width:28px;color:#8A6B34 !important;font-size:15px}
+html.theme-editorial body #vw-ranking .rk-name{font-size:15px;color:#0A1B31 !important}
+
+/* 30.8 先驱页「源流」区：旧米色渐变已去除，改浅带纸白；学科总览大卡的圆点图标块收起 */
+html.theme-editorial body #vw-founders .school-origin-section{background:#F5F7FA !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;box-shadow:none !important}
+html.theme-editorial body #vw-disciplines .l3-disc-icon-wrap{display:none !important}
+
+/* 30.9 小组组谱（#vw-groupmap）：整页旧霓虹深色 → 与全站一致：藏青主视觉 + 纸白内容区 */
+html.theme-editorial body .vw .gm-page{background:#FFFFFF !important;background-image:none !important;color:#12202E !important;padding:0 0 48px !important;min-height:0 !important}
+html.theme-editorial body .vw .gm-hero{background:#0A1B31 !important;background-image:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:40px 32px 32px !important;margin:0 0 22px !important}
+html.theme-editorial body .vw .gm-title{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important}
+html.theme-editorial body .vw .gm-hero :is(.gm-lead,.gm-privacy,.gm-privacy span,.gm-privacy b){color:#C7D0DC !important;-webkit-text-fill-color:#C7D0DC !important}
+html.theme-editorial body .vw .gm-kicker{color:#D9BD84 !important;-webkit-text-fill-color:#D9BD84 !important}
+html.theme-editorial body .vw .gm-privacy{border:1px solid rgba(217,189,132,.35) !important;background:rgba(255,255,255,.04) !important;border-radius:0 !important}
+html.theme-editorial body .vw .gm-panel{background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;box-shadow:none !important;color:#12202E !important}
+html.theme-editorial body .vw .gm-panel h3{font-family:var(--sp-serif) !important;color:#0A1B31 !important;border-bottom:1px solid var(--sp-rule);padding-bottom:10px}
+html.theme-editorial body .vw .gm-field label{color:#5B6673 !important}
+html.theme-editorial body .vw :is(.gm-input,.gm-select,.gm-textarea){background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;color:#12202E !important;box-shadow:none !important}
+html.theme-editorial body .vw :is(.gm-input,.gm-select,.gm-textarea):focus{outline:2px solid var(--sp-gold) !important;outline-offset:1px}
+html.theme-editorial body .vw .gm-stat{background:#F5F7FA !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;color:#12202E !important}
+html.theme-editorial body .vw .gm-tab{background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;color:#12202E !important;-webkit-text-fill-color:#12202E !important}
+html.theme-editorial body .vw .gm-tab.on{background:#0A1B31 !important;border-color:#0A1B31 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important}
+html.theme-editorial body .vw .gm-btn{background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important}
+html.theme-editorial body .vw .gm-btn:hover{border-color:var(--sp-gold) !important}
+html.theme-editorial body .vw .gm-card{background:#FFFFFF !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;box-shadow:none !important}
+html.theme-editorial body .vw .gm-name{color:#0A1B31 !important;-webkit-text-fill-color:#0A1B31 !important}
+html.theme-editorial body .vw .gm-empty{border:1px solid var(--sp-rule) !important;border-radius:0 !important;color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;background:#F5F7FA !important}
+html.theme-editorial body .vw .gm-badge{border:1px solid var(--sp-gold-line) !important;background:rgba(184,151,90,.10) !important;color:#8A6B34 !important;border-radius:0 !important;font-size:13px !important}
+html.theme-editorial body .vw .gm-public-item{border-bottom:1px solid var(--sp-rule) !important;color:#12202E !important}
+html.theme-editorial body .vw .gm-public-preview{border-top:1px solid var(--sp-rule) !important}
+
+/* 30.10 页面底色：旧版 html 背景为暖米色 #F7F4EE，栏目页底部留白处会露出米色带；统一为纸白 #FFFFFF */
+html.cssd-light.theme-editorial, html.cssd-light.theme-editorial body{background:#FFFFFF !important}
+/* 学科分类大卡内「👤 / 🏢」伪元素图标（旧 data-icon）：改为纯文字计数 */
+html.theme-editorial body .vw .l3-disc-stat::before{content:none !important}
+
+/* 30.11 科研项目「已匹配学者」状态点：旧青绿发光圆点 → 古金实心小圆点（仅此 6px 指示点保留圆形） */
+html.theme-editorial body .vw .proj-match-dot.proj-match-dot{background:#B8975A !important;box-shadow:none !important;border-radius:50% !important;width:6px;height:6px;opacity:.9}
+html.theme-editorial body .vw .proj-match-dot.proj-match-dot.auto{background:#8A6B34 !important}

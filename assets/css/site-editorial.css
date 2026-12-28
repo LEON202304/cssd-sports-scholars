@@ -207,7 +207,7 @@ body.ed-tt #homeThinkTanks .tt-header::after{content:"";position:absolute;left:0
 body.ed-tt #homeThinkTanks h1{margin:0!important;padding:0!important;font-family:var(--ed-head)!important;font-size:30px!important;line-height:1.4!important;letter-spacing:.14em!important;font-weight:700!important;color:var(--ed-ink)!important}
 body.ed-tt #homeThinkTanks h1::before,body.ed-tt #homeThinkTanks h1::after{content:none!important}
 body.ed-tt #homeThinkTanks .tt-subtitle{margin:6px 0 0!important;color:var(--ed-mute)!important;font-size:12.5px!important;letter-spacing:.14em;line-height:1.7}
-body.ed-tt #homeThinkTanks .tt-status{flex-shrink:0;padding:6px 14px!important;border:1px solid rgba(184,151,90,.45)!important;border-radius:0!important;background:#faf7f1!important;color:var(--ed-gold-ink)!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.04em;line-height:1.5}
+body.ed-tt #homeThinkTanks .tt-status,body.ed-tt #homeThinkTanks #ttStatus{flex-shrink:0;padding:6px 14px!important;border:1px solid rgba(184,151,90,.45)!important;border-radius:0!important;background:#faf7f1!important;color:var(--ed-gold-ink)!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.04em;line-height:1.5}
 body.ed-tt #homeThinkTanks .tt-intro{max-width:940px;margin:0 0 22px!important;color:var(--ed-body)!important;font-size:14.5px!important;line-height:1.9!important}
 body.ed-tt #homeThinkTanks .tt-controls{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px!important;margin:0 0 14px!important}
 body.ed-tt #homeThinkTanks .tt-controls label{gap:6px!important;color:var(--ed-mute)!important;font-size:12.5px!important;letter-spacing:.04em}
@@ -245,7 +245,7 @@ body.ed-tt #ttLoading{color:var(--ed-mute)}
   body.ed-tt #homeThinkTanks .tt-header{align-items:flex-start!important;gap:10px!important;margin-bottom:18px!important}
   body.ed-tt #homeThinkTanks h1{font-size:24px!important;letter-spacing:.1em!important}
   body.ed-tt #homeThinkTanks .tt-subtitle{font-size:11px!important;letter-spacing:.1em}
-  body.ed-tt #homeThinkTanks .tt-status{padding:4px 9px!important;font-size:11px!important}
+  body.ed-tt #homeThinkTanks .tt-status,body.ed-tt #homeThinkTanks #ttStatus{padding:4px 9px!important;font-size:11px!important}
   body.ed-tt #homeThinkTanks .tt-controls{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
   body.ed-tt #homeThinkTanks .tt-filters{gap:6px!important}
   body.ed-tt #homeThinkTanks .tt-filters button,body.ed-tt #homeThinkTanks #ttShowAll{min-height:38px!important;padding:7px 10px!important;font-size:12.5px!important}
@@ -1037,3 +1037,35 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-founders#vw-found
   html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-founders#vw-founders .fdr-name{font-size:20px!important}
   html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-founders#vw-founders .fdr-tags{padding:12px 16px 16px!important}
 }
+
+/* ===== 2026-12-28 独立子页（papers / thinktanks / nse2026 / nssf2026 / 404）编辑风收尾 =====
+   只做四件事：去投影、把 11–12px 小字抬到 13px、正文链接改古金墨色、标签改纸白底发丝线。 */
+:root{--ed-gold-ink:#8a6b34}
+/* 立项一览（nse2026 / nssf2026） */
+body.ed-list .card{box-shadow:none!important}
+body.ed-list .tag{font-size:13px!important;padding:2px 8px!important;background:var(--ed-bg2)!important;color:var(--ed-ink)!important;border:1px solid var(--ed-line)!important;border-radius:0!important}
+body.ed-list th .ar{font-size:13px!important;opacity:.55}
+body.ed-list tbody td,body.ed-list tbody th{font-size:13.5px}
+body.ed-list footer a,body.ed-list .wrap a{color:var(--ed-gold-ink)}
+/* 智库 */
+body.ed-tt a{color:var(--ed-gold-ink)}
+body.ed-tt a:hover{text-decoration:underline}
+body.ed-tt :is(.tt-star,.tt-destination,.tt-evidence,.tt-status,small){font-size:13px!important}
+body.ed-tt td span,body.ed-tt th span{font-size:13px!important}
+body.ed-tt th{font-size:13px!important}
+/* 论文库：抽屉投影保留（浮层），其余保持 */
+
+/* 2026-12-28 二轮：独立子页里带 ID 的旧 !important 规则（#homeThinkTanks / 内联 style）优先级更高，这里以同等 ID 级前缀覆盖 */
+body.ed-tt #homeThinkTanks#homeThinkTanks :is(.tt-status,.tt-star,.tt-destination,.tt-evidence,.tt-source,.tt-results,.tt-meta,.tt-topics,.tt-controls label,.tt-filters button,.tt-empty,.tt-note,small,a,span){font-size:13px!important}
+body.ed-tt #homeThinkTanks#homeThinkTanks thead th{font-size:13px!important;background:var(--ed-bg2)!important;color:#0A1B31!important}
+body.ed-tt #homeThinkTanks .tt-status,body.ed-tt #homeThinkTanks #ttStatus{background:var(--ed-bg2)!important;color:#0A1B31!important;border:1px solid var(--ed-line)!important;border-radius:0!important}
+body.ed-tt #homeThinkTanks .tt-star{background:rgba(184,151,90,.10)!important;color:#8A6B34!important;border:1px solid rgba(184,151,90,.45)!important;border-radius:0!important}
+body.ed-tt #homeThinkTanks a{color:var(--ed-gold-ink)!important}
+body.ed-tt #homeThinkTanks .tt-table td,body.ed-tt #homeThinkTanks .tt-table th{font-size:14px!important}
+body.ed-tt #homeThinkTanks .tt-table thead th{font-size:13px!important}
+/* 立项一览：内联样式 11px 小字（.ar/.tag/.badge/footer）与 header 渐变 */
+body.ed-list :is(th .ar,.badge,footer){font-size:13px!important}
+body.ed-list header{background-image:none!important}
+/* 论文库：hero 去渐变，分类/类型小签抬到 13px */
+body.ed-papers .pw-hero{background-image:none!important}
+body.ed-papers :is(.pw-cat,.pw-type){font-size:13px!important}
