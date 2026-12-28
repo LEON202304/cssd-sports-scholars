@@ -118,3 +118,31 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
   window.addEventListener('load', all);
 })();
+
+/* 学者/院校详情页：把面包屑与标题区并入同一条藏青主视觉（不改数据与正文结构） */
+(function () {
+  if (!/\/scholar\/|\/institution\//.test(location.pathname)) return;
+  function buildProfileHero() {
+    var body = document.body;
+    if (!body || !body.classList.contains('ed-profile')) return;
+    var main = document.querySelector('body > main.wrap');
+    var card = main && main.querySelector(':scope > .card');
+    if (!main || !card || main.querySelector('.ed-profile-hero')) return;
+    var h1 = Array.prototype.find.call(card.children, function (c) { return c.tagName === 'H1'; });
+    if (!h1) return;
+    var hero = document.createElement('section');
+    hero.className = 'ed-profile-hero';
+    hero.setAttribute('aria-label', '页面标题');
+    hero.setAttribute('data-kind', location.pathname.indexOf('/scholar/') > -1 ? 'scholar' : 'institution');
+    var moving = [h1], n = h1.nextElementSibling;
+    while (n) {
+      if (n.tagName === 'P') { moving.push(n); n = n.nextElementSibling; }
+      else if (n.tagName === 'DIV' && !n.classList.contains('section') && n.querySelector('.tag')) { moving.push(n); n = n.nextElementSibling; }
+      else break;
+    }
+    moving.forEach(function (el) { hero.appendChild(el); });
+    main.insertBefore(hero, card);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildProfileHero);
+  else buildProfileHero();
+})();
