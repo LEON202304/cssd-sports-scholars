@@ -147,8 +147,8 @@
 
   ];
   var UPDATES={
-    A013:{bio:'犹他大学健康与运动机能相关学院副教授，研究方向包括身体活动测量、健康行为和干预评价；截图中的“Yang Bai—UVM”与其早期/曾任机构线索相符，当前库内按现职 University of Utah 记录。',source:'2025/2023 Newsletter；University of Utah 官方主页；截图 UVM 线索复核'},
-    A036:{cn:'黄超群',en:'Chaoqun / Charles Huang',title:'Professor / Faculty',univ:'Wayland Baptist University',role:'截图线索：Charles Huang / 黄超群 WBU；原 Oklahoma State 记录需撤回为待核历史线索',field:'体育教学、健康与运动科学',source:'Wayland Baptist University 官方教师/目录线索；截图线索复核',cred:'B-官方主页确认',url:'https://www.wbu.edu/about/directories/huang-charles.htm',urlNote:'Wayland Baptist University Charles Huang 教师页',url_status:'ok',url_checked_at:'2026-10-15',bio:'截图显示其为 Charles Huang、群昵称“黄超群 WBU”，所在地美国德州 Lubbock。依据 Wayland Baptist University 官方页面，将原先 Oklahoma State University 待核记录修正为 WBU 线索；仍保留中文姓名待核提示。'}
+    A013:{bio:'犹他大学健康与运动机能学系副教授（2024 年 7 月起），ICSPAH 2022–2025 业务主管。获爱荷华州立大学身体活动评估与健康促进硕士、博士学位，上海体育大学运动机能学学士学位。研究聚焦身体活动测量与评价、公共健康与流行病学、儿童青少年健康行为及运动干预，涉及运动科学、临床科学与健康服务等交叉领域。',source:'University of Utah Faculty Profile；2025/2023 Newsletter'},
+    A036:{cn:'黄超群',en:'Chaoqun / Charles Huang',title:'Professor of Exercise & Sport Science',univ:'Wayland Baptist University',role:'Wayland Baptist University 运动与运动科学教授（Don A. Williams 教育学院）',field:'身体活动与健康促进、运动心理学、体适能训练',source:'Wayland Baptist University 官方教师页',cred:'B-官方主页确认',url:'https://www.wbu.edu/about/directories/huang-charles.htm',urlNote:'Wayland Baptist University Charles Huang 官方教师页',url_status:'ok',url_checked_at:'2026-12-28',bio:'韦兰浸会大学（Wayland Baptist University）运动与运动科学教授。2012 年获犹他大学运动与运动科学博士学位，1992 年获华东师范大学与上海体育大学联合培养硕士学位，1985 年获华东师范大学学士学位。研究聚焦通过身体活动促进健康，并涉及运动心理学与体适能训练；讲授运动心理学、体育管理领导力、运动处方、力量与体能训练原理及体育课程开发等本硕课程。'},
   };
   function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
   function fieldBucket(v){
