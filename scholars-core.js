@@ -4004,6 +4004,11 @@ function jnlSwitchTab(tab) {
   document.querySelectorAll('.jnl-panel').forEach(function(p) {
     p.classList.toggle('on', p.id === 'jnl-panel-' + tab);
   });
+  document.querySelectorAll('.jnl-view-btn').forEach(function(b) {
+    b.classList.toggle('on', b.dataset.v === jnlCurrentView);
+  });
+  if (tab === 'cn') renderJnlCn(jnlGetCnFiltered());
+  else if (tab === 'int') renderJnlInt(jnlGetIntFiltered());
 }
 
 /* ── 视图切换 ── */

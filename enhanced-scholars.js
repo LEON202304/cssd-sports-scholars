@@ -727,6 +727,13 @@
       showCalNode('#cal-node-reg', ev.reg);
       showCalNode('#cal-node-hold', ev.hold);
       updateCountdownDigits();
+      syncCountdownTimer(ev);
+    }
+
+    function syncCountdownTimer(ev) {
+      var ph = confPhase(ev);
+      if (ph === 'ended' || ph === 'live') { clearInterval(_calCountdownTimer); _calCountdownTimer = null; return; }
+      if (!_calCountdownTimer) _calCountdownTimer = setInterval(updateCountdownDigits, 1000);
     }
 
     bar.querySelectorAll('.cssd-cal-tab').forEach(function(btn) {
@@ -749,8 +756,7 @@
     };
 
     selectConf(_activeCalIdx);
-    clearInterval(_calCountdownTimer);
-    _calCountdownTimer = setInterval(updateCountdownDigits, 1000);
+    syncCountdownTimer(featuredList[_activeCalIdx]);
   }
 
   function inferDisc(t) {
@@ -976,7 +982,7 @@
   }
 
   function triggerSearch(kw) {
-    var m = document.getElementById('cssd-custom-modal'); if (m) m.className = '';
+    var m = document.getElementById('cssd-custom-modal'); if (m) { m.className = ''; m.innerHTML = ''; m.style.display = ''; }
     var tab = document.querySelector('[onclick*="scholars"], [data-vw="scholars"], #nav-scholars'); if (tab) tab.click();
     var qEl = document.getElementById('sp-scholars-q') || document.getElementById('q');
     if (qEl) {
@@ -993,7 +999,7 @@
     m._a11yOpener = document.activeElement;
     m.className = 'active';
     m.innerHTML = '<div class="cssd-c-content" role="dialog" aria-modal="true" aria-label="' + title + '" style="background:#ffffff!important;color:#0a1b31!important;"><div class="cssd-c-hd"><h3 style="color:#0a1b31!important;font-size:18px!important;line-height:28px!important;font-weight:600!important;">' + title + '</h3><button type="button" class="cssd-c-close" id="cssd-c-close" aria-label="关闭" style="color:#334155!important;">✕</button></div><div class="cssd-c-body" id="cssd-c-body" style="color:#0a1b31!important;">' + html + '</div></div>';
-    var closeModal = function() { m.className = ''; if (m._a11yOpener && typeof m._a11yOpener.focus === 'function') { m._a11yOpener.focus(); } };
+    var closeModal = function() { m.className = ''; m.innerHTML = ''; m.style.display = ''; if (m._a11yOpener && typeof m._a11yOpener.focus === 'function') { m._a11yOpener.focus(); } };
     document.getElementById('cssd-c-close').onclick = closeModal;
     m.onclick = function(e) { if (e.target === m) closeModal(); };
     if (onMount) onMount(document.getElementById('cssd-c-body'));
@@ -1131,19 +1137,22 @@
 
   // 8. 学者横向对比池 & 学术名片海报生成 (PNG) & 详情弹窗增强
   var cmpList = [];
+  function renderCompareDock() {
+    var d = document.getElementById('cssd-compare-dock');
+    if (!d) { d = document.createElement('div'); d.id = 'cssd-compare-dock'; document.body.appendChild(d); }
+    if (!cmpList.length) { d.style.display = 'none'; d.innerHTML = ''; return; }
+    d.style.display = 'flex';
+    d.innerHTML = '<span>⚖学者对比 (' + cmpList.length + '/3)</span>' + cmpList.map(function(x, i) { return '<span class="cssd-dock-tag">' + x.n + ' <b data-i="' + i + '">×</b></span>'; }).join('') + '<button type="button" class="cssd-dock-btn" id="cssd-go-cmp">开始对比</button>';
+    d.querySelectorAll('b').forEach(function(b) { b.onclick = function() { cmpList.splice(Number(b.getAttribute('data-i')), 1); renderCompareDock(); }; });
+    document.getElementById('cssd-go-cmp').onclick = function() {
+      openModal('⚖学者综合学术画像横向对比', '<table class="cssd-c-table"><thead><tr><th>对比维度</th>' + cmpList.map(function(x) { return '<th>' + x.n + '<div style="font-size:12px;line-height:16px;color:#52525b!important;font-weight:400;">' + (x.institution || '') + '</div></th>'; }).join('') + '</tr></thead><tbody><tr><td>职称 / 院系</td>' + cmpList.map(function(x) { return '<td>' + (x.title || '学者') + ' · ' + (x.dept || '体育院系') + '</td>'; }).join('') + '</tr><tr><td>二级学科</td>' + cmpList.map(function(x) { return '<td>' + (x.dL || '体育学') + '</td>'; }).join('') + '</tr><tr><td>学术头衔</td>' + cmpList.map(function(x) { return '<td>' + ((x.hats && x.hats.length) ? x.hats.join('、') : '—') + '</td>'; }).join('') + '</tr><tr><td>研究方向</td>' + cmpList.map(function(x) { return '<td>' + (x.r || '—') + '</td>'; }).join('') + '</tr><tr><td>主持课题数</td>' + cmpList.map(function(x) { return '<td><b style="color:#2563eb!important;font-variant-numeric:tabular-nums;">' + (x.projectCount || (x.fundedProjects ? x.fundedProjects.length : 0)) + ' 项</b></td>'; }).join('') + '</tr></tbody></table>');
+    };
+  }
   function toggleCompare(s) {
     var idx = cmpList.findIndex(function(x) { return x.n === s.n && x.institution === s.institution; });
     if (idx >= 0) { cmpList.splice(idx, 1); showToast('已移出对比：' + s.n); }
     else { if (cmpList.length >= 3) return showToast('最多支持同时对比 3 位学者'); cmpList.push(s); showToast('已加入横向对比：' + s.n); }
-    var d = document.getElementById('cssd-compare-dock');
-    if (!d) { d = document.createElement('div'); d.id = 'cssd-compare-dock'; document.body.appendChild(d); }
-    if (!cmpList.length) { d.style.display = 'none'; return; }
-    d.style.display = 'flex';
-    d.innerHTML = '<span>⚖学者对比 (' + cmpList.length + '/3)</span>' + cmpList.map(function(x, i) { return '<span class="cssd-dock-tag">' + x.n + ' <b data-i="' + i + '">×</b></span>'; }).join('') + '<button type="button" class="cssd-dock-btn" id="cssd-go-cmp">开始对比</button>';
-    d.querySelectorAll('b').forEach(function(b) { b.onclick = function() { cmpList.splice(Number(b.getAttribute('data-i')), 1); toggleCompare(s); toggleCompare(s); }; });
-    document.getElementById('cssd-go-cmp').onclick = function() {
-      openModal('⚖学者综合学术画像横向对比', '<table class="cssd-c-table"><thead><tr><th>对比维度</th>' + cmpList.map(function(x) { return '<th>' + x.n + '<div style="font-size:12px;line-height:16px;color:#52525b!important;font-weight:400;">' + (x.institution || '') + '</div></th>'; }).join('') + '</tr></thead><tbody><tr><td>职称 / 院系</td>' + cmpList.map(function(x) { return '<td>' + (x.title || '学者') + ' · ' + (x.dept || '体育院系') + '</td>'; }).join('') + '</tr><tr><td>二级学科</td>' + cmpList.map(function(x) { return '<td>' + (x.dL || '体育学') + '</td>'; }).join('') + '</tr><tr><td>学术头衔</td>' + cmpList.map(function(x) { return '<td>' + ((x.hats && x.hats.length) ? x.hats.join('、') : '—') + '</td>'; }).join('') + '</tr><tr><td>研究方向</td>' + cmpList.map(function(x) { return '<td>' + (x.r || '—') + '</td>'; }).join('') + '</tr><tr><td>主持课题数</td>' + cmpList.map(function(x) { return '<td><b style="color:#2563eb!important;font-variant-numeric:tabular-nums;">' + (x.projectCount || (x.fundedProjects ? x.fundedProjects.length : 0)) + ' 项</b></td>'; }).join('') + '</tr></tbody></table>');
-    };
+    renderCompareDock();
   }
 
   function makePoster(s) {
@@ -1169,8 +1178,8 @@
   function enhanceModal() {
     var ov = document.getElementById('ov'), mb = document.getElementById('mb'), mtp = document.getElementById('mtp');
     if (!ov || !ov.classList.contains('on') || !mb) return;
-    var name = mtp ? ((mtp.querySelector('h2,h3,.mn,.m-name') || {}).textContent || '').trim().split(/\s+/)[0] : '';
-    var inst = mtp ? ((mtp.querySelector('.m-inst,.inst,p') || {}).textContent || '').trim().split(/[·\s]/)[0] : '';
+    var name = mtp ? ((mtp.querySelector('h2,h3,.mn,.m-name,.sd-name') || {}).textContent || '').trim().split(/\s+/)[0] : '';
+    var inst = mtp ? ((mtp.querySelector('.m-inst,.inst,.sd-meta,p') || {}).textContent || '').trim().split(/[·\s]/)[0] : '';
     var list = getS() || [];
     var cur = list.find(function(x) { return x.n === name && (!inst || (x.institution || '').indexOf(inst) >= 0); }) || list.find(function(x) { return x.n === name; });
 
@@ -1546,8 +1555,8 @@
         var q = document.getElementById('sp-scholars-q') || document.getElementById('q') || document.getElementById('hm-proj-q');
         if (q) { e.preventDefault(); q.focus(); q.select(); }
       } else if (e.key === 'Escape') {
-        var cm = document.getElementById('cssd-custom-modal'); if (cm) { cm.className = ''; if (cm._a11yOpener && typeof cm._a11yOpener.focus === 'function') cm._a11yOpener.focus(); }
-        var ov = document.getElementById('ov'); if (ov && ov.classList.contains('on')) ov.classList.remove('on');
+        var cm = document.getElementById('cssd-custom-modal'); if (cm) { cm.className = ''; cm.innerHTML = ''; cm.style.display = ''; if (cm._a11yOpener && typeof cm._a11yOpener.focus === 'function') cm._a11yOpener.focus(); }
+        var ov = document.getElementById('ov'); if (ov && ov.classList.contains('on')) { ov.classList.remove('on'); ov.style.display = ''; document.body.style.overflow = ''; }
       }
     });
 
