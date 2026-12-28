@@ -1829,7 +1829,9 @@ function openMod(s){
 }
 function handleOv(e){if(e.target===document.getElementById('ov'))closeMod();}
 function closeMod(){
-  document.getElementById('ov').classList.remove('on');
+  var ov=document.getElementById('ov');
+  ov.classList.remove('on');
+  ov.style.display='';
   document.body.style.overflow='';
   var _nb=document.getElementById('claim-notice-bar');
   if(_nb){_nb.className='';_nb.innerHTML='';}
@@ -2410,7 +2412,7 @@ function showCompareTable(){
   H+='</div>';
   var mtp=document.getElementById('mtp');if(mtp)mtp.innerHTML='<div style="font-size:1rem;font-weight:700;color:#f0f4ff;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);">\uD83D\uDCCA \u5b66\u8005\u5bf9\u6bd4\uff08'+scholars.length+'\u4eba\uff09</div>';
   var mb=document.getElementById('mb');if(mb)mb.innerHTML=H;
-  var ov=document.getElementById('ov');if(ov)ov.style.display='flex';
+  var ov=document.getElementById('ov');if(ov)ov.classList.add('on');
 }
 function exportCompareCSV(){
   var scholars=compareList.map(function(id){return S.find(function(s){return s.id===id;});}).filter(Boolean);
