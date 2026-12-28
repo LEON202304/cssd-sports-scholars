@@ -129,8 +129,8 @@
         "size": 4357
       },
       {
-        "name": "inline-07.dcbf4b71.js",
-        "size": 42901
+        "name": "inline-07.b38dfd01.js",
+        "size": 43119
       },
       {
         "name": "inline-08.2ac13507.js",
@@ -259,10 +259,14 @@
       {
         "name": "inline-39.beb3b73f.js",
         "size": 1452
+      },
+      {
+        "name": "inline-40.1101f401.js",
+        "size": 228
       }
     ]
   },
-  "html_bytes_after": 198632,
+  "html_bytes_after": 200381,
   "p2": {
     "note": "P2：5 个 portal/路由样式外链改为 media=print 异步加载 + noscript 兜底；首屏关键规则追加进 #cssd-critical。基于改名批次 5745d1f 重放；未跑 --build，segments 名称/尺寸未变；critical_bytes/rule 数按磁盘内联 <style> 实测对齐（braced blocks 口径）。",
     "inline_bytes": 59738,
