@@ -37,7 +37,7 @@ ul,ol{list-style:none}
 .hero .wrap{position:relative;z-index:1}
 .nav{display:flex;align-items:center;gap:24px;height:76px;border-bottom:1px solid rgba(217,189,132,.25)}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;padding:6px;box-sizing:border-box;object-fit:contain}
+.brand img{width:58px;height:58px;flex:none;border-radius:4px;background:#fff;padding:6px;box-sizing:border-box;object-fit:contain}
 .brand b{display:block;font-weight:700;font-size:24px;line-height:1.15;letter-spacing:.16em}
 .brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold)}
 .nav ul{display:flex;gap:46px;margin:0 auto;font-size:16px;letter-spacing:.16em}
@@ -183,7 +183,7 @@ ul,ol{list-style:none}
 }
 @media (max-width:700px){
   .nav{flex-wrap:wrap;height:auto;gap:8px 12px;padding:12px 0 6px}
-  .brand img{width:42px;height:42px;padding:5px}
+  .brand img{width:42px;height:42px;padding:4px;border-radius:3px}
   .brand b{font-size:20px}
   .claim{margin-left:auto}
   .nav ul{order:3;width:100%;margin:0;justify-content:space-between;gap:0;font-size:14px;letter-spacing:.04em}
