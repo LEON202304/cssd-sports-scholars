@@ -2027,9 +2027,9 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 </div>
 </div>
 <div style="display:flex;gap:4px;margin-bottom:16px;padding:4px;background:#FFFFFF;border-radius:0;border:1px solid rgba(16,33,63,.10);width:fit-content;">
-<button id="scTab1" onclick="scTabSwitch('undergrad')" style="padding:6px 16px;border-radius:0;background:rgba(16,33,63,.06);color:#10213F;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">&#x1F3DB; 本科院校（15所）</button>
-<button id="scTab2" onclick="scTabSwitch('vocational')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F3EB; 专科·职业院校（21所）</button>
-<button id="scTab3" onclick="scTabSwitch('compare')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F4CA; 横向对比</button>
+<button id="scTab1" aria-pressed="true" onclick="scTabSwitch('undergrad')" style="padding:6px 16px;border-radius:0;background:rgba(16,33,63,.06);color:#10213F;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">&#x1F3DB; 本科院校（15所）</button>
+<button id="scTab2" aria-pressed="false" onclick="scTabSwitch('vocational')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F3EB; 专科·职业院校（21所）</button>
+<button id="scTab3" aria-pressed="false" onclick="scTabSwitch('compare')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F4CA; 横向对比</button>
 </div>
 <div id="scContent" style="min-height:400px;"></div>
 <div style="font-size:.7rem;color:rgba(255,255,255,.22);text-align:center;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:16px;">
@@ -2065,7 +2065,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div style="font-size:.72rem;color:#64748b;padding:8px 12px;background:#FFFFFF;border-radius:0;border:1px solid rgba(255,255,255,.06);">
 ⓘ 青年学者定义：获得国家级/省部级青年人才计划，或具有副教授及以上职称且年龄≤45岁的体育学在职学者。<b style="color:#10213F;">数据持续征集中</b>，欢迎推荐补充。
 </div>
-<button class="sp-btn youth-submit-btn" onclick="showYouthSubmit()" style="padding:7px 14px;border-radius:0;border:0;background:#8F7440;color:#FFFFFF;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;">推荐青年学者</button>
+<button id="youthSubmitBtn" class="sp-btn youth-submit-btn" aria-expanded="false" aria-controls="youthSubmitPanel" onclick="showYouthSubmit()" style="padding:7px 14px;border-radius:0;border:0;background:#8F7440;color:#FFFFFF;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;">推荐青年学者</button>
 </div>
 
 
@@ -2164,10 +2164,10 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 style="flex:1;min-width:200px;padding:7px 12px;border-radius:0;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#10213F;font-size:.8rem;font-family:inherit;"
 oninput="mcFilter()">
 <div style="display:flex;gap:4px;flex-wrap:wrap;" id="mcTagFilter">
-<button class="mc-tag on" data-tag="all" onclick="mcTagClick(this,'all')">全部</button>
-<button class="mc-tag" data-tag="K" onclick="mcTagClick(this,'K')">🔵 国控 K</button>
-<button class="mc-tag" data-tag="T" onclick="mcTagClick(this,'T')">🟢 特设 T</button>
-<button class="mc-tag" data-tag="TK" onclick="mcTagClick(this,'TK')">🟡 TK</button>
+<button class="mc-tag on" data-tag="all" aria-pressed="true" onclick="mcTagClick(this,'all')">全部</button>
+<button class="mc-tag" data-tag="K" aria-pressed="false" onclick="mcTagClick(this,'K')">🔵 国控 K</button>
+<button class="mc-tag" data-tag="T" aria-pressed="false" onclick="mcTagClick(this,'T')">🟢 特设 T</button>
+<button class="mc-tag" data-tag="TK" aria-pressed="false" onclick="mcTagClick(this,'TK')">🟡 TK</button>
 </div>
 </div>
 
@@ -2221,7 +2221,7 @@ oninput="mcFilter()">
 <div id="univCatalogPanel" style="display:none;"></div><div id="instMapBlock" style="margin-bottom:20px;">
 
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-<button id="mapViewBtn" onclick="toggleInstMap()" style="display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:0;border:1px solid rgba(184,151,90,.3);background:rgba(184,151,90,.08);color:#8F7440;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">
+<button id="mapViewBtn" aria-expanded="false" aria-controls="instMapContainer" onclick="toggleInstMap()" style="display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:0;border:1px solid rgba(184,151,90,.3);background:rgba(184,151,90,.08);color:#8F7440;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">
 🗺 地图模式
 </button>
 <span style="font-size:.7rem;color:#64748b;">点击地图区域快速筛选</span>
@@ -2405,9 +2405,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 </div>
 <div style="display:flex;gap:4px;margin-bottom:16px;padding:4px;background:#FFFFFF;border-radius:0;border:1px solid rgba(16,33,63,.10);width:fit-content;">
-<button id="dpTabA" onclick="dpTab('master')" style="padding:6px 16px;border-radius:0;background:rgba(16,33,63,.06);color:#10213F;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">📚 体育硕士点（216所）</button>
-<button id="dpTabB" onclick="dpTab('phd')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">🎓 博士学位点（30所）</button>
-<button id="dpTabC" onclick="dpTab('timeline')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">📅 年度时间线</button>
+<button id="dpTabA" aria-pressed="true" onclick="dpTab('master')" style="padding:6px 16px;border-radius:0;background:rgba(16,33,63,.06);color:#10213F;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">📚 体育硕士点（216所）</button>
+<button id="dpTabB" aria-pressed="false" onclick="dpTab('phd')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">🎓 博士学位点（30所）</button>
+<button id="dpTabC" aria-pressed="false" onclick="dpTab('timeline')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">📅 年度时间线</button>
 </div>
 <div id="dpContainer" style="min-height:300px;"></div>
 <div style="font-size:.7rem;color:rgba(255,255,255,.22);text-align:center;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:16px;">
