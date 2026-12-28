@@ -994,7 +994,7 @@
       var qInput = body.querySelector('#p26-q'), typeSel = body.querySelector('#p26-type'), tbody = body.querySelector('#p26-tbody'), cntBar = body.querySelector('#p26-count-bar'), chipsBox = body.querySelector('#p26-theme-chips');
 
       chipsBox.innerHTML = '<span style="font-size:12px;line-height:16px;color:#52525b!important;">热点主题：</span>' +
-        themeList.slice(0, 8).map(function(th) { return '<button type="button" class="cssd-cite-btn p26-chip" data-rx="' + th[3] + '" data-label="' + th[0] + '">' + th[0].split('/')[0] + ' (' + th[1] + ')</button>'; }).join('') +
+        themeList.slice(0, 8).map(function(th) { return '<button type="button" class="cssd-cite-btn p26-chip" data-rx="' + th[3] + '" data-label="' + th[0] + '" aria-pressed="false">' + th[0].split('/')[0] + ' (' + th[1] + ')</button>'; }).join('') +
         '<button type="button" class="cssd-cite-btn" id="p26-reset-chip" style="display:none;color:#dc2626!important;">✕ 清除主题</button>';
 
       function renderRows() {
@@ -1033,8 +1033,8 @@
         else exportCSV('2026教育部人文社科_体育学_' + curRows.length + '项.csv', '公示序号,项目类别,项目名称,项目类型,申请人,立项单位,二级学科,省份', curRows.map(function(r) { return [r[0], '"' + r[1] + '"', '"' + r[2].replace(/"/g, '""') + '"', '"' + r[3] + '"', '"' + r[4] + '"', '"' + r[5] + '"', '"' + r[6] + '"', '"' + r[8] + '"'].join(','); }));
       };
       var resetChip = body.querySelector('#p26-reset-chip');
-      chipsBox.querySelectorAll('.p26-chip').forEach(function(c) { c.onclick = function() { activeRx = new RegExp(c.getAttribute('data-rx'), 'i'); activeThemeLabel = c.getAttribute('data-label'); resetChip.style.display = 'inline-block'; renderRows(); }; });
-      resetChip.onclick = function() { activeRx = null; activeThemeLabel = ''; resetChip.style.display = 'none'; renderRows(); };
+      chipsBox.querySelectorAll('.p26-chip').forEach(function(c) { c.onclick = function() { activeRx = new RegExp(c.getAttribute('data-rx'), 'i'); activeThemeLabel = c.getAttribute('data-label'); chipsBox.querySelectorAll('.p26-chip').forEach(function(x){x.setAttribute('aria-pressed', x===c?'true':'false');}); resetChip.style.display = 'inline-block'; renderRows(); }; });
+      resetChip.onclick = function() { activeRx = null; activeThemeLabel = ''; chipsBox.querySelectorAll('.p26-chip').forEach(function(x){x.setAttribute('aria-pressed','false');}); resetChip.style.display = 'none'; renderRows(); };
       body.querySelectorAll('.p26-filter-unit').forEach(function(tr) { tr.onclick = function() { switchTab(false); qInput.value = tr.getAttribute('data-u'); renderRows(); }; });
       body.querySelectorAll('.p26-filter-theme').forEach(function(dv) { dv.onclick = function() { switchTab(false); activeRx = new RegExp(dv.getAttribute('data-rx'), 'i'); activeThemeLabel = dv.getAttribute('data-label'); resetChip.style.display = 'inline-block'; renderRows(); }; });
       renderRows();

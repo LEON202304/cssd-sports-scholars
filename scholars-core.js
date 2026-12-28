@@ -4649,8 +4649,8 @@ function fdrJumpTo(id) {
 
 function fdrChipClick(el) {
   if (!el) return;
-  document.querySelectorAll('.fdr-chip').forEach(function(b){ b.classList.remove('on'); });
-  el.classList.add('on');
+  document.querySelectorAll('.fdr-chip').forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
+  el.classList.add('on'); el.setAttribute('aria-pressed','true');
   fdrActiveEra = el.dataset.era || 'all';
   fdrRender();
 }

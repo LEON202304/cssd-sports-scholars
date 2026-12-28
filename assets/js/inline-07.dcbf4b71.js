@@ -421,14 +421,14 @@ window.addEventListener('load',function(){if(document.getElementById('vw-academi
   function renderFilter(){
     var box=document.getElementById('crsFilter'); if(!box) return;
     var cnt={all:COURSES.length}; COURSES.forEach(function(c){cnt[c.cat]=(cnt[c.cat]||0)+1;});
-    var html='<button class="crs-chip'+(crsActive==='all'?' on':'')+'" data-c="all">全部 <i>'+cnt.all+'</i></button>';
+    var html='<button class="crs-chip'+(crsActive==='all'?' on':'')+'" data-c="all" aria-pressed="'+(crsActive==='all'?'true':'false')+'">全部 <i>'+cnt.all+'</i></button>';
     CATS.forEach(function(c){
       if(!cnt[c[0]])return;
-      html+='<button class="crs-chip'+(crsActive===c[0]?' on':'')+'" data-c="'+esc(c[0])+'" style="--cc:'+c[1]+'">'+esc(c[0])+' <i>'+cnt[c[0]]+'</i></button>';
+      html+='<button class="crs-chip'+(crsActive===c[0]?' on':'')+'" data-c="'+esc(c[0])+'" aria-pressed="'+(crsActive===c[0]?'true':'false')+'" style="--cc:'+c[1]+'">'+esc(c[0])+' <i>'+cnt[c[0]]+'</i></button>';
     });
     box.innerHTML=html;
     box.querySelectorAll('.crs-chip').forEach(function(b){
-      b.addEventListener('click',function(){ crsActive=b.dataset.c; renderFilter(); renderGrid(); });
+      b.addEventListener('click',function(){ crsActive=b.dataset.c; box.querySelectorAll('.crs-chip').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');}); renderFilter(); renderGrid(); });
     });
   }
 

@@ -3044,11 +3044,11 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <input class="fdr-search" id="fdrSearch" type="text" aria-label="搜索姓名、机构或贡献领域" placeholder="搜索姓名、机构、贡献领域…" oninput="fdrFilter()"/>
 </div>
 <div style="display:flex;gap:5px;flex-wrap:wrap;">
-<button class="fdr-chip on" data-era="all" onclick="fdrChipClick(this)">全部</button>
-<button class="fdr-chip" data-era="pioneer" onclick="fdrChipClick(this)">🏛️ 先驱开创期</button>
-<button class="fdr-chip" data-era="founding" onclick="fdrChipClick(this)">🏗️ 建国奠基期</button>
-<button class="fdr-chip" data-era="develop" onclick="fdrChipClick(this)">📐 学科建设期</button>
-<button class="fdr-chip" data-era="tier1" onclick="fdrChipClick(this)">🥇 宗师级</button>
+<button class="fdr-chip on" data-era="all" aria-pressed="true" onclick="fdrChipClick(this)">全部</button>
+<button class="fdr-chip" data-era="pioneer" aria-pressed="false" onclick="fdrChipClick(this)">🏛️ 先驱开创期</button>
+<button class="fdr-chip" data-era="founding" aria-pressed="false" onclick="fdrChipClick(this)">🏗️ 建国奠基期</button>
+<button class="fdr-chip" data-era="develop" aria-pressed="false" onclick="fdrChipClick(this)">📐 学科建设期</button>
+<button class="fdr-chip" data-era="tier1" aria-pressed="false" onclick="fdrChipClick(this)">🥇 宗师级</button>
 </div>
 </div>
 
