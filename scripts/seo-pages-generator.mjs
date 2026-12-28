@@ -27,6 +27,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -166,60 +167,52 @@ function trimText(s, n = 160) {
   return t.length > n ? t.slice(0, n - 1) + '…' : t;
 }
 
-// 自包含样式：与主站设计令牌同源（brand-900 #0A2A43 / brand-700 #14476E / gold #C8A24B），
-// 不引用任何外部 CSS、字体或图片，避免新增网络请求；只做展示层。
+// 版式层（内联 <style>）：色彩、字体、直角、阴影、页头/标题主视觉已由主题层
+// assets/css/site-editorial.css（body.ed-page / body.ed-profile / .ed-profile-hero）接管，
+// 这里只补主题层没有的结构版式。约定：颜色一律取 var(--ed-*) 令牌，圆角一律 0，
+// 不写 box-shadow，不写 !important（避免反向压制主题层）。
 const CSS = `
 :root{
---navy:#0A2A43;--navy-700:#14476E;--blue:#2C6E9E;--gold:#C8A24B;--gold-soft:#E4C88A;
---ink:#1A2332;--gray:#5B6575;--line:#E6EAF0;--hairline:#F0F3F7;--bg:#F5F7FA;--panel:#FFFFFF;
+/* 正文内联 style 仍用旧令牌名 --gray / --blue，这里把它们指向主题令牌，避免两套色值并存 */
+--gray:var(--ed-mute);--blue:var(--ed-link);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
-a{color:var(--navy-700)}
-a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
-.wrap{width:100%;max-width:1000px;margin:0 auto;padding:0 24px}
-header.site{background:linear-gradient(135deg,#0A2A43 0%,#14476E 74%,#1B5673 100%);color:#fff;border-bottom:2px solid var(--gold);padding:16px 0}
-header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;min-height:46px}
-.brand{display:inline-flex;flex-direction:column;color:#fff;text-decoration:none;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:.02em}
-.brand small{margin-top:2px;font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--gold-soft)}
-nav.crumb{font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);min-width:0}
-nav.crumb a{color:rgba(255,255,255,.92);text-decoration:none}
-nav.crumb a:hover{color:#fff;text-decoration:underline}
-main.wrap{padding-top:30px;padding-bottom:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 40px 32px;box-shadow:0 6px 22px rgba(10,42,67,.07)}
-h1{margin:0 0 10px;font-size:30px;line-height:1.38;letter-spacing:.01em;color:var(--navy)}
-h1 .meta{font-weight:400}
-.sub{margin:0 0 18px;color:var(--gray);font-size:14px}
-.tag{display:inline-block;margin:4px 8px 4px 0;padding:4px 12px;border-radius:999px;background:rgba(44,110,158,.08);border:1px solid rgba(44,110,158,.18);color:var(--navy-700);font-size:12.5px;line-height:1.5}
+body{margin:0;font-size:15px;line-height:1.75;overflow-wrap:break-word}
+a{color:var(--ed-link)}
+a:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px;border-radius:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brand{color:#fff;text-decoration:none}
+nav.crumb{font-size:13px;line-height:1.6;min-width:0}
+nav.crumb a{text-decoration:none}
+nav.crumb a:hover{text-decoration:underline}
+main.wrap{padding-bottom:10px}
+h1,h2{font-family:var(--ed-head)}
+h1{margin:0;letter-spacing:.04em}
+.tag{display:inline-block;margin:4px 8px 4px 0;padding:4px 12px;border-radius:0;font-size:12.5px;line-height:1.5}
 dl.facts{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 20px;margin:24px 0 4px;font-size:14.5px}
-dl.facts dt{padding:10px 0;color:var(--gray);border-top:1px solid var(--hairline)}
-dl.facts dd{min-width:0;margin:0;padding:10px 0;border-top:1px solid var(--hairline);overflow-wrap:anywhere}
-dl.facts dd a{color:var(--navy-700);text-decoration:none;border-bottom:1px solid rgba(44,110,158,.38)}
-dl.facts dd a:hover{border-bottom-color:var(--navy-700)}
+dl.facts dt{padding:10px 0;color:var(--ed-mute);border-top:1px solid var(--ed-line)}
+dl.facts dd{min-width:0;margin:0;padding:10px 0;border-top:1px solid var(--ed-line);overflow-wrap:anywhere}
+dl.facts dd a{color:var(--ed-link);text-decoration:none;border-bottom:1px solid rgba(61,90,128,.32)}
+dl.facts dd a:hover{color:var(--ed-gold-ink);border-bottom-color:var(--ed-gold)}
 .section{margin-top:28px}
-.section h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;color:var(--navy);letter-spacing:.01em}
-.section h2::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:var(--gold)}
+.section h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;letter-spacing:.01em;color:var(--ed-ink)}
+.section h2::before{content:"";flex:none;width:4px;height:16px;border-radius:0;background:var(--ed-gold)}
 ul.linklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-ul.linklist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;padding:12px 14px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px}
-ul.linklist a{font-weight:600;color:var(--navy-700);text-decoration:none;overflow-wrap:anywhere}
-ul.linklist a:hover{color:var(--blue);text-decoration:underline}
-ul.linklist .meta{font-size:12px;line-height:1.6;color:var(--gray)}
-.back{display:block;margin-top:28px;padding-top:18px;border-top:1px solid var(--hairline);font-size:13.5px;color:var(--navy-700);text-decoration:none}
+ul.linklist li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0;padding:12px 14px;background:var(--ed-bg2);border:1px solid var(--ed-line);border-radius:0}
+ul.linklist a{font-weight:600;color:var(--ed-link);text-decoration:none;overflow-wrap:anywhere}
+ul.linklist a:hover{color:var(--ed-gold-ink);text-decoration:underline}
+ul.linklist .meta{font-size:12px;line-height:1.6;color:var(--ed-mute)}
+.back{display:block;margin-top:28px;padding-top:18px;border-top:1px solid var(--ed-line);font-size:13.5px;color:var(--ed-link);text-decoration:none}
 .back:hover{text-decoration:underline}
-footer{margin-top:34px;padding:22px 0 0;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--gray);text-align:center}
+footer{margin-top:34px;padding:22px 0 0;font-size:12px;line-height:1.7;text-align:center}
 @media(max-width:640px){
 .wrap{padding:0 16px}
-header.site{padding:14px 0}
 header.site .wrap{flex-direction:column;align-items:flex-start;gap:8px}
-.brand{font-size:18px}
 nav.crumb{font-size:12.5px}
-main.wrap{padding-top:20px}
-.card{padding:22px 18px 20px;border-radius:14px}
-h1{font-size:23px;line-height:1.4}
-.sub{margin-bottom:14px;font-size:13.5px}
 dl.facts{grid-template-columns:minmax(0,1fr);gap:0;margin-top:18px;font-size:14px}
-dl.facts dt{padding:12px 0 2px;font-size:12.5px;border-top:1px solid var(--hairline)}
+dl.facts dt{padding:12px 0 2px;font-size:12.5px;border-top:1px solid var(--ed-line)}
 dl.facts dt:first-of-type{border-top:0;padding-top:4px}
 dl.facts dd{padding:0 0 12px;border-top:0}
 ul.linklist{grid-template-columns:minmax(0,1fr)}
@@ -448,11 +441,42 @@ for (const inst of topInsts) {
 }
 
 // ---------- 8. sitemap ----------
-// 核心页（保留基线 sitemap 既有条目与 lastmod，不改动历史日期）
-const coreUrls = [
-  { loc: `${SITE}/`, lastmod: '2026-10-05', changefreq: 'weekly', priority: '1.0' },
-  { loc: `${SITE}/thinktanks.html`, lastmod: '2026-10-27', changefreq: 'weekly', priority: '0.8' },
+// 核心页固定 6 个入口：首页 · 数据库 · 智库 · 论文库 · 国社科立项(nssf2026) · 教育部立项(nse2026)。
+// lastmod 不虚构：既有 sitemap-core.xml 里已有的条目一律沿用原值（该页本次没改内容就不动日期），
+// 新增条目取该文件在 git 里的最后一次提交日期；取不到就报错退出，绝不用“今天”充数。
+function gitDate(rel) {
+  try {
+    return execSync(`git log -1 --format=%ad --date=short -- "${rel}"`, {
+      cwd: ROOT,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).toString().trim();
+  } catch {
+    return '';
+  }
+}
+
+const prevCore = new Map();
+const corePath = path.join(ROOT, 'sitemap-core.xml');
+if (fs.existsSync(corePath)) {
+  const xml = fs.readFileSync(corePath, 'utf8');
+  for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+    prevCore.set(m[1], m[2]);
+  }
+}
+
+const CORE_PAGES = [
+  { file: 'index.html', loc: `${SITE}/`, changefreq: 'weekly', priority: '1.0' },
+  { file: 'db.html', loc: `${SITE}/db.html`, changefreq: 'weekly', priority: '1.0' },
+  { file: 'thinktanks.html', loc: `${SITE}/thinktanks.html`, changefreq: 'weekly', priority: '0.8' },
+  { file: 'papers.html', loc: `${SITE}/papers.html`, changefreq: 'weekly', priority: '0.9' },
+  { file: 'nssf2026.html', loc: `${SITE}/nssf2026.html`, changefreq: 'weekly', priority: '0.8' },
+  { file: 'nse2026.html', loc: `${SITE}/nse2026.html`, changefreq: 'weekly', priority: '0.8' },
 ];
+const coreUrls = CORE_PAGES.map((p) => {
+  const lastmod = prevCore.get(p.loc) || gitDate(p.file);
+  if (!lastmod) throw new Error(`核心页 ${p.loc} 缺少可信 lastmod（sitemap 无旧值且 git 无记录）`);
+  return { loc: p.loc, lastmod, changefreq: p.changefreq, priority: p.priority };
+});
 const scholarUrls = topScholars.map((r) => ({ loc: scholarUrl(r.id), lastmod: GENERATED_AT, changefreq: 'monthly', priority: '0.6' }));
 const instUrls = topInsts.map((inst) => ({ loc: instUrl(inst.name), lastmod: GENERATED_AT, changefreq: 'monthly', priority: '0.6' }));
 
