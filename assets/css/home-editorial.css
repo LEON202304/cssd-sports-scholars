@@ -64,6 +64,7 @@ ul,ol{list-style:none}
 
 /* 区块 */
 .sec{padding-top:66px;padding-bottom:76px}
+main > .sec:first-child{padding-top:32px}
 .sh{display:flex;align-items:flex-end;gap:28px;border-bottom:1px solid #8b96aa;padding-bottom:12px;margin-bottom:24px;position:relative}
 .sh::after{content:"";position:absolute;left:0;bottom:-2px;width:46px;height:3px;background:var(--gold)}
 .sh h2{font-weight:700;font-size:30px;line-height:1.3;letter-spacing:.14em;margin-right:auto}
@@ -77,11 +78,12 @@ ul,ol{list-style:none}
 .lead img{width:100%;aspect-ratio:1280/544;object-fit:cover;background:var(--navy)}
 .lead p{margin-top:16px;font-size:15px;color:#39445a}
 .lead time,.side time{display:block;font-size:13px;color:var(--mute);margin-top:4px}
-.side{border-left:1px solid var(--line);padding-left:28px}
+.side{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column}
+.side li{flex:1;display:flex;min-height:0}
 .side li+li{border-top:1px solid var(--line)}
-.side a{display:flex;gap:14px;align-items:center;padding:18px 0}
-.side li:first-child a{padding-top:8px}
-.side img{width:168px;height:auto;aspect-ratio:1280/544;object-fit:cover;flex:none;background:var(--bg2)}
+.side a{display:flex;flex:1;gap:14px;align-items:center;padding:12px 0}
+.side li:first-child a{padding-top:12px}
+.side img{width:200px;height:auto;aspect-ratio:1280/544;object-fit:cover;flex:none;background:var(--bg2)}
 .side b{display:block;font-weight:700;font-size:16px;line-height:1.55}
 .side a:hover b,.lead:hover p{color:var(--link)}
 
@@ -238,7 +240,7 @@ ul,ol{list-style:none}
   .foot .r{text-align:left;line-height:1.9}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:1279px) and (min-width:961px){ .side a{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0} }
+@media (max-width:1279px) and (min-width:961px){ .side a{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0} .side li:first-child a{padding-top:10px} .side img{width:168px} }
 @media (max-width:420px){ .side img{width:132px} }
 /* 全部栏目：窄屏适配 */
 @media (max-width:960px){ .panel .wrap{grid-template-columns:repeat(2,1fr)} }
