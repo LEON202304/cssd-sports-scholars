@@ -11,13 +11,13 @@
 
   var EMOJI_RE = /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu;
 
-  /* 红 / 蓝 / 绿 / 橙杂色 → 深蓝 #0A2A43 与金 #C9A24D 系 */
+  /* 红 / 蓝 / 绿 / 橙杂色 → 深蓝 #0a1b31 与金 #b8975a 系 */
   var COLOR_MAP = {
-    '#dc2626': '#0A2A43', '#991b1b': '#0A2A43', '#b42318': '#0A2A43', '#fecaca': '#EAF0F6', '#fdebec': '#EAF0F6', '#9d174d': '#0A2A43', '#9a3412': '#8A6D24',
-    '#2563eb': '#0A2A43', '#1e40af': '#0A2A43', '#1d4ed8': '#0A2A43', '#bfdbfe': '#F7F0DF', '#93c5fd': '#F7F0DF', '#eff6ff': '#EAF0F6', '#38bdf8': '#8A6D24',
-    '#166534': '#0A2A43', '#15803d': '#0A2A43', '#854d0e': '#8A6D24', '#a16207': '#8A6D24',
-    '#ea580c': '#8A6D24', '#c2410c': '#8A6D24', '#db2777': '#0A2A43', '#be185d': '#8A6D24',
-    '#059669': '#0A2A43', '#16a34a': '#0A2A43', '#18181b': '#C9A24D', '#fff7ed': '#F7F0DF', '#fed7aa': '#F7F0DF'
+    '#dc2626': '#0A1B31', '#991b1b': '#0A1B31', '#b42318': '#0A1B31', '#fecaca': '#EAF0F6', '#fdebec': '#EAF0F6', '#9d174d': '#0A1B31', '#9a3412': '#83662A',
+    '#2563eb': '#0A1B31', '#1e40af': '#0A1B31', '#1d4ed8': '#0A1B31', '#bfdbfe': '#F7F0DF', '#93c5fd': '#F7F0DF', '#eff6ff': '#EAF0F6', '#38bdf8': '#83662A',
+    '#166534': '#0A1B31', '#15803d': '#0A1B31', '#854d0e': '#83662A', '#a16207': '#83662A',
+    '#ea580c': '#83662A', '#c2410c': '#83662A', '#db2777': '#0A1B31', '#be185d': '#83662A',
+    '#059669': '#0A1B31', '#16a34a': '#0A1B31', '#18181b': '#0A1B31', '#fff7ed': '#F7F0DF', '#fed7aa': '#F7F0DF'
   };
   function hexRgb(h) { var x = h.slice(1); return [parseInt(x.slice(0,2),16), parseInt(x.slice(2,4),16), parseInt(x.slice(4,6),16)]; }
   var COLOR_RGB = {};
@@ -95,10 +95,10 @@
     /* 首屏搜索主按钮强制深蓝（覆盖后加载 polish 主题色；用 important 内联） */
     var q = document.querySelector('.sp-search .sp-btn--primary, .sp-search button');
     if (q) {
-      q.style.setProperty('background', '#0A2A43', 'important');
-      q.style.setProperty('background-color', '#0A2A43', 'important');
+      q.style.setProperty('background', '#0A1B31', 'important');
+      q.style.setProperty('background-color', '#0A1B31', 'important');
       q.style.setProperty('background-image', 'none', 'important');
-      q.style.setProperty('border-color', '#0A2A43', 'important');
+      q.style.setProperty('border-color', '#0A1B31', 'important');
       q.style.setProperty('color', '#F4F8FF', 'important');
       q.style.setProperty('-webkit-text-fill-color', '#F4F8FF', 'important');
     }
@@ -150,7 +150,7 @@
     moreBtn.style.setProperty('border-width', '0', 'important');
     moreBtn.style.setProperty('box-shadow', 'none', 'important');
     moreBtn.style.setProperty('padding', '4px 0', 'important');
-    moreBtn.style.setProperty('color', '#0A2A43', 'important');
+    moreBtn.style.setProperty('color', '#0A1B31', 'important');
     moreBtn.style.setProperty('font-weight', '600', 'important');
     var open = moreBtn.dataset.open === '1';
     function apply() { items().forEach(function (it, idx) { it.style.display = open ? '' : (idx < 4 ? '' : 'none'); }); }
@@ -174,14 +174,14 @@
     /* 大数字统一深蓝（important 覆盖内联 !important 原色） */
     ['cssd-hm-nssfc-num'].forEach(function (id) {
       var n = document.getElementById(id);
-      if (n) n.style.setProperty('color', '#0A2A43', 'important');
+      if (n) n.style.setProperty('color', '#0A1B31', 'important');
     });
     var moeNum = document.querySelector('#hm-kpi-moe .hm-num-row div');
-    if (moeNum) moeNum.style.setProperty('color', '#0A2A43', 'important');
+    if (moeNum) moeNum.style.setProperty('color', '#0A1B31', 'important');
     /* 「统计报告 →」链接统一深蓝 */
     sh.querySelectorAll('span, a, button').forEach(function (el) {
       if (/统计报告/.test(el.textContent || '') && el.children.length === 0) {
-        el.style.setProperty('color', '#0A2A43', 'important');
+        el.style.setProperty('color', '#0A1B31', 'important');
       }
     });
 
