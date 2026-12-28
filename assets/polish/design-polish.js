@@ -250,6 +250,7 @@
 
   /* ---------- 3. 可读性与键盘 ---------- */
   function applyHeroCompact() {
+    if (document.documentElement.classList.contains('theme-editorial')) return;
     var ph = document.querySelector('#vw-scholars > .ph');
     if (!ph) return;
     var mob = window.matchMedia('(max-width:768px)').matches;

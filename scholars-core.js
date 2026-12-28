@@ -3247,7 +3247,11 @@ window.getInstRank=window.getInstRank||function(){return 99999;};
   var hash=(location.hash||'').replace('#','');
   if(hash&&document.getElementById('vw-'+hash))initial=hash;
   try{history.replaceState({view:initial},'',location.href);}catch(e){}
-  go(initial,{replace:true});
+  if(initial==='journals'&&document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){go(initial,{replace:true});},{once:true});
+  }else{
+    go(initial,{replace:true});
+  }
 })();
 
 /* ╔════════════════════════════════════════════════════════════╗

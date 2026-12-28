@@ -77,7 +77,7 @@
 /* 首屏关键 CSS（构建期从原内联样式抽取：命中 4 视口首屏的规则 + 全局基线）
    语义：只是「再抄一份」，原始规则仍按原位置以外部文件加载，层叠结果与拆分前逐字节等价。
    生成：node scripts/build-perf-split.mjs --build */
-html,html.cssd-light{background:#F5F7FA!important;color:#0A2A43!important;}
+html,html.cssd-light{background:#F5F7FA!important;color:#10213F!important;}
 html.cssd-light body,body{background:#F5F7FA!important;color:#1A2332!important;}
 html.cssd-dark{background:#F5F7FA!important;}
 @keyframes cssdBootBar{0%{transform:translateX(-100%);}100%{transform:translateX(340%);}}
@@ -85,13 +85,13 @@ body,button,input,select,textarea{line-height:1.6}
 :root{
   --ink:#071620;--ink2:#0C1E2E;--sur:rgba(255,255,255,.038);--sur2:rgba(255,255,255,.065);
   --bdr:rgba(255,255,255,.072);--bdr2:rgba(255,255,255,.14);
-  --cyan:#2E9A89;--blue:#2C6E9E;--gold:#C8A24B;--rose:#A23B4E;
-  --violet:#2C6E9E;--em:#10B981;--or:#F97316;--sky:#3E82B0;--pink:#A23B4E;
-  --psych:#2C6E9E;--psych2:#14476E;--gp:linear-gradient(92deg,#2C6E9E,#14476E);
-  --pe2:#2C6E9E;--pe3:#14476E;--gpe:linear-gradient(92deg,#3E82B0,#14476E);
-  --tx:#F0F4FF;--mu:#8A94A8;
+  --cyan:#8F7440;--blue:#3D5A80;--gold:#C8A24B;--rose:#A23B4E;
+  --violet:#3D5A80;--em:#10B981;--or:#F97316;--sky:#3D5A80;--pink:#A23B4E;
+  --psych:#3D5A80;--psych2:#3D5A80;--gp:linear-gradient(92deg,#3D5A80,#3D5A80);
+  --pe2:#3D5A80;--pe3:#3D5A80;--gpe:linear-gradient(92deg,#3D5A80,#3D5A80);
+  --tx:#F0F4FF;--mu:#8B95A6;
   --gh:linear-gradient(160deg,#060B1C 0%,#0C2236 45%,#071A2A 100%);
-  --gb:linear-gradient(92deg,#2E9A89,#2C6E9E);
+  --gb:linear-gradient(92deg,#8F7440,#3D5A80);
   --r7:7px;--r14:14px;--r18:18px;--r24:24px;
   --sh:0 12px 42px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.044);
   --tr:.22s cubic-bezier(.4,0,.2,1);
@@ -112,11 +112,11 @@ button{cursor:pointer;font-family:inherit;border:none;background:none;color:inhe
 @keyframes ndpIn{from{opacity:0;transform:translateX(-50%) translateY(-8px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
 :root{
   --text-primary:#f0f4ff;
-  --text-secondary:#8A94A8;
+  --text-secondary:#8B95A6;
   --text-muted:#64748b;
   --card-bg:rgba(255,255,255,.04);
   --border:rgba(255,255,255,.08);
-  --accent:#2E9A89;
+  --accent:#8F7440;
   --accent-hover:#33DCF3;
 }
 @keyframes ctxIn{from{opacity:0;transform:scale(.96) translateY(-4px);}to{opacity:1;transform:scale(1) translateY(0);}}
@@ -131,7 +131,7 @@ button{cursor:pointer;font-family:inherit;border:none;background:none;color:inhe
   --sh-md:0 8px 24px rgba(0,0,0,.35);
   --sh-lg:0 16px 48px rgba(0,0,0,.45);
   --sh-xl:0 24px 64px rgba(0,0,0,.55);
-  --sh-glow-cyan:0 0 24px rgba(46,154,137,.2);
+  --sh-glow-cyan:0 0 24px rgba(184,151,90,.2);
   --sh-glow-blue:0 0 24px rgba(37,99,235,.2);
   /* 过渡系统 */
   --ease-out:cubic-bezier(0,0,.2,1);
@@ -148,7 +148,7 @@ html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
 *, *::before, *::after { box-sizing:border-box; }
 button { font-family:inherit; cursor:pointer; }
 *:focus-visible {
-  outline:2px solid rgba(46,154,137,.6);
+  outline:2px solid rgba(184,151,90,.6);
   outline-offset:2px;
   border-radius:4px;
 }
@@ -173,9 +173,9 @@ button { font-family:inherit; cursor:pointer; }
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(46,154,137,.12);
-  border: 1px solid rgba(46,154,137,.3);
-  color: #2E9A89;
+  background: rgba(184,151,90,.12);
+  border: 1px solid rgba(184,151,90,.3);
+  color: #8F7440;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -213,12 +213,12 @@ button { font-family:inherit; cursor:pointer; }
   top: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, #2E9A89, #2C6E9E);
+  background: linear-gradient(90deg, #8F7440, #3D5A80);
   z-index: 9999;
   transition: width .25s ease, opacity .3s;
   pointer-events: none;
   border-radius: 0 2px 2px 0;
-  box-shadow: 0 0 8px rgba(46,154,137,.5);
+  box-shadow: 0 0 8px rgba(184,151,90,.5);
 }
 [data-tooltip] {
   position: relative;
@@ -232,12 +232,12 @@ button { font-family:inherit; cursor:pointer; }
   --pro-bg-overlay:     rgba(4,7,26,.96);
 
   /* Brand accents */
-  --pro-cyan:           #2E9A89;
-  --pro-cyan-dim:       rgba(46,154,137,.12);
-  --pro-cyan-glow:      rgba(46,154,137,.25);
-  --pro-blue:           #2C6E9E;
+  --pro-cyan:           #8F7440;
+  --pro-cyan-dim:       rgba(184,151,90,.12);
+  --pro-cyan-glow:      rgba(184,151,90,.25);
+  --pro-blue:           #3D5A80;
   --pro-blue-dim:       rgba(37,99,235,.15);
-  --pro-indigo:         #2C6E9E;
+  --pro-indigo:         #3D5A80;
   --pro-emerald:        #10B981;
   --pro-amber:          #C8A24B;
   --pro-rose:           #A23B4E;
@@ -246,20 +246,20 @@ button { font-family:inherit; cursor:pointer; }
   --pro-text-primary:   #E8F0FF;
   --pro-text-secondary: #94A3B8;
   --pro-text-muted:     rgba(122,132,148,.5);
-  --pro-text-accent:    #2E9A89;
+  --pro-text-accent:    #8F7440;
 
   /* Borders */
   --pro-border-subtle:  rgba(122,132,148,.10);
   --pro-border-card:    rgba(122,132,148,.14);
-  --pro-border-accent:  rgba(46,154,137,.22);
-  --pro-border-hover:   rgba(46,154,137,.42);
+  --pro-border-accent:  rgba(184,151,90,.22);
+  --pro-border-hover:   rgba(184,151,90,.42);
 
   /* Shadows */
   --pro-shadow-sm:      0 2px 8px rgba(0,0,0,.35);
   --pro-shadow-md:      0 8px 24px rgba(0,0,0,.45);
   --pro-shadow-lg:      0 20px 50px rgba(0,0,0,.60);
-  --pro-shadow-cyan:    0 0 20px rgba(46,154,137,.18);
-  --pro-shadow-glow:    0 0 40px rgba(46,154,137,.12), 0 20px 50px rgba(0,0,0,.55);
+  --pro-shadow-cyan:    0 0 20px rgba(184,151,90,.18);
+  --pro-shadow-glow:    0 0 40px rgba(184,151,90,.12), 0 20px 50px rgba(0,0,0,.55);
 
   /* Radii */
   --pro-r-sm:   8px;
@@ -313,7 +313,7 @@ h1,h2,h3 {
   transition: width .2s linear, opacity .4s !important;
   pointer-events: none !important;
   border-radius: 0 3px 3px 0 !important;
-  box-shadow: 0 0 12px rgba(46,154,137,.65), 0 0 30px rgba(46,154,137,.2) !important;
+  box-shadow: 0 0 12px rgba(184,151,90,.65), 0 0 30px rgba(184,151,90,.2) !important;
 }
 #backToTop {
   width: 42px !important;
@@ -341,35 +341,35 @@ button, .btn {
   #toastContainer, #pageProgress, #mobileMenuBtn { display: none !important; }body { background: #fff !important; color: #000 !important; }}
 :root {
   /* 新增高级渐变色 */
-  --g-aurora: linear-gradient(135deg, #2E9A89 0%, #2C6E9E 40%, #14476E 80%, #A23B4E 100%);
+  --g-aurora: linear-gradient(135deg, #8F7440 0%, #3D5A80 40%, #3D5A80 80%, #A23B4E 100%);
   --g-gold:   linear-gradient(135deg, #C8A24B 0%, #FBBF24 50%, #FDE68A 100%);
   --g-deep:   linear-gradient(160deg, #03071a 0%, #060c22 40%, #05122a 70%, #030a1a 100%);
   --g-card:   linear-gradient(135deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.02) 100%);
   /* 氛围光晕 */
-  --glow-cyan:   0 0 30px rgba(46,154,137,.22), 0 0 60px rgba(46,154,137,.08);
+  --glow-cyan:   0 0 30px rgba(184,151,90,.22), 0 0 60px rgba(184,151,90,.08);
   --glow-blue:   0 0 30px rgba(37,99,235,.2),  0 0 60px rgba(37,99,235,.06);
-  --glow-violet: 0 0 30px rgba(44,110,158,.2),  0 0 60px rgba(44,110,158,.06);
+  --glow-violet: 0 0 30px rgba(16,33,63,.2),  0 0 60px rgba(16,33,63,.06);
   /* 卡片增强 */
   --card-glass: rgba(12,18,40,.72);
   --card-border: rgba(255,255,255,.09);
-  --card-border-hover: rgba(46,154,137,.28);
+  --card-border-hover: rgba(184,151,90,.28);
 }
 body {
   background: var(--g-deep) !important;
   background-attachment: fixed !important;
 }
 #backToTop {
-  background: rgba(46,154,137,.1) !important;
-  border: 1px solid rgba(46,154,137,.28) !important;
-  color: rgba(46,154,137,.9) !important;
+  background: rgba(184,151,90,.1) !important;
+  border: 1px solid rgba(184,151,90,.28) !important;
+  color: rgba(184,151,90,.9) !important;
   backdrop-filter: blur(16px) !important;
   box-shadow: 0 4px 20px rgba(0,0,0,.3) !important;
 }
 #pageProgress {
-  background: linear-gradient(90deg, #2E9A89 0%, #2C6E9E 40%, #14476E 70%, #2E9A89 100%) !important;
+  background: linear-gradient(90deg, #8F7440 0%, #3D5A80 40%, #3D5A80 70%, #8F7440 100%) !important;
   background-size: 200% 100% !important;
   animation: progressShimmer 2s linear infinite !important;
-  box-shadow: 0 0 12px rgba(46,154,137,.6) !important;
+  box-shadow: 0 0 12px rgba(184,151,90,.6) !important;
 }
 @keyframes progressShimmer {
   0% { background-position: -100% 0; }
@@ -385,38 +385,38 @@ html.cssd-light,
 html.cssd-light body{
   /* 语义层 */
   --ink:#F7F4EE;--ink2:#FFFFFF;--sur:#FFFFFF;--sur2:#EFEAE0;
-  --bdr:rgba(10,42,67,.11);--bdr2:rgba(10,42,67,.2);
-  --tx:#0A2A43;--mu:#475569;
-  --cyan:#1F7A6C;--blue:#14476E;--gold:#C8A24B;--rose:#A23B4E;
-  --violet:#14476E;--em:#1F7A6C;--or:#B5681E;--sky:#14476E;--pink:#A23B4E;
-  --psych:#14476E;--psych2:#14476E;--gp:linear-gradient(92deg,#14476E,#14476E);
-  --pe2:#14476E;--pe3:#0E3A5C;--gpe:linear-gradient(92deg,#2C6E9E,#14476E);
-  --gh:linear-gradient(135deg,#0A2A43 0%,#0E3A5C 55%,#14476E 100%);
-  --gb:linear-gradient(92deg,#1F7A6C,#14476E);
-  --sh:0 1px 2px rgba(10,42,67,.05),0 10px 30px rgba(10,42,67,.07);
+  --bdr:rgba(16,33,63,.11);--bdr2:rgba(16,33,63,.2);
+  --tx:#10213F;--mu:#475569;
+  --cyan:#8F7440;--blue:#3D5A80;--gold:#C8A24B;--rose:#A23B4E;
+  --violet:#3D5A80;--em:#8F7440;--or:#B5681E;--sky:#3D5A80;--pink:#A23B4E;
+  --psych:#3D5A80;--psych2:#3D5A80;--gp:linear-gradient(92deg,#3D5A80,#3D5A80);
+  --pe2:#3D5A80;--pe3:#0E3A5C;--gpe:linear-gradient(92deg,#3D5A80,#3D5A80);
+  --gh:linear-gradient(135deg,#10213F 0%,#0E3A5C 55%,#3D5A80 100%);
+  --gb:linear-gradient(92deg,#8F7440,#3D5A80);
+  --sh:0 1px 2px rgba(16,33,63,.05),0 10px 30px rgba(16,33,63,.07);
   /* 组件语义层 */
-  --text-primary:#0A2A43;--text-secondary:#33415C;--text-muted:#5A6575;
-  --card-bg:#FFFFFF;--border:rgba(10,42,67,.11);
-  --accent:#1F7A6C;--accent-hover:#155E52;
+  --text-primary:#10213F;--text-secondary:#39445A;--text-muted:#646D7E;
+  --card-bg:#FFFFFF;--border:rgba(16,33,63,.11);
+  --accent:#8F7440;--accent-hover:#83662A;
   /* v4.6-40 主题层 */
   --cssd-ink-0:#F7F4EE;--cssd-ink-1:#FFFFFF;--cssd-ink-2:#EFEAE0;--cssd-ink-3:#E7E0D2;
   --cssd-panel:rgba(255,255,255,.92);--cssd-panel-strong:rgba(255,255,255,.98);
-  --cssd-border:rgba(10,42,67,.12);--cssd-border-strong:rgba(31,122,108,.4);
-  --cssd-text:#0A2A43;--cssd-text-soft:#33415C;--cssd-muted:#475569;--cssd-muted-2:#5A6575;
-  --cssd-cyan:#1F7A6C;--cssd-blue:#14476E;--cssd-green:#1F7A6C;
-  --cssd-gold:#C8A24B;--cssd-rose:#A23B4E;--cssd-violet:#14476E;
-  --cssd-shadow:0 1px 2px rgba(10,42,67,.05),0 10px 30px rgba(10,42,67,.07);
+  --cssd-border:rgba(16,33,63,.12);--cssd-border-strong:rgba(31,122,108,.4);
+  --cssd-text:#10213F;--cssd-text-soft:#39445A;--cssd-muted:#475569;--cssd-muted-2:#646D7E;
+  --cssd-cyan:#8F7440;--cssd-blue:#3D5A80;--cssd-green:#8F7440;
+  --cssd-gold:#C8A24B;--cssd-rose:#A23B4E;--cssd-violet:#3D5A80;
+  --cssd-shadow:0 1px 2px rgba(16,33,63,.05),0 10px 30px rgba(16,33,63,.07);
   /* --pro-* 组件系列（v4.6-40 前的专业版变量） */
-  --pro-cyan:#1F7A6C;--pro-cyan-dim:rgba(31,122,108,.12);--pro-cyan-glow:rgba(31,122,108,.22);
-  --pro-blue:#14476E;--pro-blue-dim:rgba(20,71,110,.12);
-  --pro-indigo:#2C6E9E;--pro-emerald:#1F7A6C;--pro-amber:#C8A24B;--pro-rose:#A23B4E;
-  --pro-text-primary:#0A2A43;--pro-text-secondary:#33415C;--pro-text-muted:rgba(74,88,114,.62);
-  --pro-text-accent:#155E52;
-  --pro-border-subtle:rgba(10,42,67,.09);--pro-border-card:rgba(10,42,67,.12);
+  --pro-cyan:#8F7440;--pro-cyan-dim:rgba(31,122,108,.12);--pro-cyan-glow:rgba(31,122,108,.22);
+  --pro-blue:#3D5A80;--pro-blue-dim:rgba(20,71,110,.12);
+  --pro-indigo:#3D5A80;--pro-emerald:#8F7440;--pro-amber:#C8A24B;--pro-rose:#A23B4E;
+  --pro-text-primary:#10213F;--pro-text-secondary:#39445A;--pro-text-muted:rgba(74,88,114,.62);
+  --pro-text-accent:#83662A;
+  --pro-border-subtle:rgba(16,33,63,.09);--pro-border-card:rgba(16,33,63,.12);
   --pro-border-accent:rgba(31,122,108,.24);--pro-border-hover:rgba(31,122,108,.44);
-  --pro-shadow-sm:0 1px 3px rgba(10,42,67,.07);
-  --pro-shadow-md:0 6px 20px rgba(10,42,67,.09);
-  --pro-shadow-lg:0 16px 40px rgba(10,42,67,.12);
+  --pro-shadow-sm:0 1px 3px rgba(16,33,63,.07);
+  --pro-shadow-md:0 6px 20px rgba(16,33,63,.09);
+  --pro-shadow-lg:0 16px 40px rgba(16,33,63,.12);
   --pro-shadow-cyan:0 0 16px rgba(31,122,108,.14);
   --pro-bg-overlay:rgba(247,244,238,.96);
 }
@@ -426,11 +426,11 @@ html.cssd-light,html.cssd-light body{
 }
 html.cssd-light body.cssd-v46-40{
   --ink:#F7F4EE;--ink2:#FFFFFF;--sur:#FFFFFF;--sur2:#EFEAE0;
-  --bdr:rgba(10,42,67,.11);--bdr2:rgba(10,42,67,.2);
-  --tx:#0A2A43;--mu:#475569;
-  --gh:linear-gradient(135deg,#0A2A43 0%,#0E3A5C 55%,#14476E 100%);
+  --bdr:rgba(16,33,63,.11);--bdr2:rgba(16,33,63,.2);
+  --tx:#10213F;--mu:#475569;
+  --gh:linear-gradient(135deg,#10213F 0%,#0E3A5C 55%,#3D5A80 100%);
   --cssd-ink-0:#F7F4EE;--cssd-ink-1:#FFFFFF;--cssd-ink-2:#EFEAE0;--cssd-ink-3:#E7E0D2;
-  --cssd-text:#0A2A43;--cssd-text-soft:#33415C;--cssd-muted:#475569;--cssd-muted-2:#5A6575;
+  --cssd-text:#10213F;--cssd-text-soft:#39445A;--cssd-muted:#475569;--cssd-muted-2:#646D7E;
   background:var(--ink)!important;
 }
 #vw-home{
@@ -439,11 +439,11 @@ html.cssd-light body.cssd-v46-40{
     linear-gradient(180deg,#EAF3FC 0%, #F6FAFF 40%, #FFFFFF 100%)!important;
   padding:0!important;
 }
-#consent-banner{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(7,9,26,.97);border-top:1px solid rgba(46,154,137,.18);padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;backdrop-filter:blur(20px);box-shadow:0 -4px 30px rgba(0,0,0,.4);transform:translateY(110%);transition:transform .45s cubic-bezier(.4,0,.2,1);}
+#consent-banner{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(7,9,26,.97);border-top:1px solid rgba(184,151,90,.18);padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;backdrop-filter:blur(20px);box-shadow:0 -4px 30px rgba(0,0,0,.4);transform:translateY(110%);transition:transform .45s cubic-bezier(.4,0,.2,1);}
 #consent-banner.show{transform:translateY(0);}
-#consent-banner p{flex:1;font-size:.74rem;color:#8A94A8;margin:0;line-height:1.65;min-width:220px;}
-#consent-banner a{color:#2E9A89;text-decoration:underline;cursor:pointer;}
-.consent-accept{padding:8px 22px;border-radius:8px;border:none;background:#2E9A89;color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:opacity .15s;}
+#consent-banner p{flex:1;font-size:.74rem;color:#8B95A6;margin:0;line-height:1.65;min-width:220px;}
+#consent-banner a{color:#8F7440;text-decoration:underline;cursor:pointer;}
+.consent-accept{padding:8px 22px;border-radius:8px;border:none;background:#8F7440;color:#fff;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:opacity .15s;}
 .consent-reject{padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#64748b;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;}
 #consent-banner{box-shadow:0 -18px 45px rgba(0,0,0,.34);}
 #consent-banner button{display:inline-flex;align-items:center;justify-content:center;}
@@ -457,17 +457,17 @@ html.cssd-light body.cssd-v46-40{
   --cssd-panel:rgba(13,21,48,.82);
   --cssd-panel-strong:rgba(17,27,59,.92);
   --cssd-border:rgba(122,132,148,.18);
-  --cssd-border-strong:rgba(46,154,137,.36);
+  --cssd-border-strong:rgba(184,151,90,.36);
   --cssd-text:#f8fbff;
   --cssd-text-soft:#d9e3f5;
   --cssd-muted:#a8b5ca;
   --cssd-muted-2:#7f8da5;
-  --cssd-cyan:#2E9A89;
+  --cssd-cyan:#8F7440;
   --cssd-blue:#3b82f6;
   --cssd-green:#34d399;
   --cssd-gold:#D4AE5A;
   --cssd-rose:#fb7185;
-  --cssd-violet:#2C6E9E;
+  --cssd-violet:#3D5A80;
   --cssd-radius:12px;
   --cssd-shadow:0 18px 52px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.04);
 }
@@ -484,16 +484,16 @@ body.cssd-v46-40{
   --sur:rgba(255,255,255,.055);
   --sur2:rgba(255,255,255,.08);
   --bdr:rgba(122,132,148,.16);
-  --bdr2:rgba(46,154,137,.3);
+  --bdr2:rgba(184,151,90,.3);
   --cyan:var(--cssd-cyan);
   --blue:var(--cssd-blue);
-  --gb:linear-gradient(92deg,#2E9A89,#3b82f6);
-  --gh:radial-gradient(circle at 17% 8%,rgba(46,154,137,.18),transparent 30%),radial-gradient(circle at 80% 12%,rgba(44,110,158,.16),transparent 36%),linear-gradient(160deg,#06121C 0%,#0C2236 48%,#06121C 100%);
+  --gb:linear-gradient(92deg,#8F7440,#3b82f6);
+  --gh:radial-gradient(circle at 17% 8%,rgba(184,151,90,.18),transparent 30%),radial-gradient(circle at 80% 12%,rgba(16,33,63,.16),transparent 36%),linear-gradient(160deg,#06121C 0%,#0C2236 48%,#06121C 100%);
 }
 body.cssd-v46-40 *{letter-spacing:0!important;}
 body.cssd-v46-40 #consent-banner{
   background:rgba(5,8,23,.94)!important;
-  border-color:rgba(46,154,137,.26)!important;
+  border-color:rgba(184,151,90,.26)!important;
   left:24px!important;
   right:24px!important;
   bottom:16px!important;
@@ -544,7 +544,7 @@ body.cssd-v46-43 #consent-banner{
   right:24px!important;
   bottom:12px!important;
   padding:9px 14px!important;
-  border:1px solid rgba(46,154,137,.18)!important;
+  border:1px solid rgba(184,151,90,.18)!important;
   border-radius:14px!important;
   background:rgba(5,8,23,.94)!important;
   box-shadow:0 18px 60px rgba(0,0,0,.38)!important;
@@ -594,25 +594,25 @@ html{scroll-behavior:smooth!important}
 #pageProgress{transition:width .15s ease,opacity .3s ease!important}
 @keyframes cIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 a,button{transition:color .15s ease,background .15s ease,border-color .15s ease}
-*:focus-visible{outline:2px solid rgba(46,154,137,.5)!important;outline-offset:2px!important;border-radius:6px!important}
+*:focus-visible{outline:2px solid rgba(184,151,90,.5)!important;outline-offset:2px!important;border-radius:6px!important}
 html.cssd-light #consent-banner{
   background:rgba(255,255,255,.97)!important;
   border-top:1px solid var(--bdr)!important;
-  box-shadow:0 -4px 30px rgba(10,42,67,.08)!important;
+  box-shadow:0 -4px 30px rgba(16,33,63,.08)!important;
 }
-html.cssd-light #consent-banner p{color:#5A6575!important;}
-html.cssd-light #consent-banner a{color:#1F7A6C!important;}
+html.cssd-light #consent-banner p{color:#646D7E!important;}
+html.cssd-light #consent-banner a{color:#8F7440!important;}
 html.cssd-light,
 html.cssd-light body{
   --ink:#F6F2EA; --ink2:#FFFFFF; --sur:#FFFFFF; --sur2:#EDE8DC;
-  --bdr:rgba(10,42,67,.13); --bdr2:rgba(10,42,67,.24);
-  --tx:#0A2A43; --mu:#46596E; --mu2:#5F7083;
+  --bdr:rgba(16,33,63,.13); --bdr2:rgba(16,33,63,.24);
+  --tx:#10213F; --mu:#46596E; --mu2:#5F7083;
   --gh:linear-gradient(148deg,#0B2A44 0%,#0E3A5E 48%,#0F3357 100%);
 }
 html.cssd-light body.cssd-v46-40{
   --ink:#F6F2EA; --ink2:#FFFFFF; --sur:#FFFFFF; --sur2:#EDE8DC;
-  --bdr:rgba(10,42,67,.13); --bdr2:rgba(10,42,67,.24);
-  --tx:#0A2A43; --mu:#46596E; --mu2:#5F7083;
+  --bdr:rgba(16,33,63,.13); --bdr2:rgba(16,33,63,.24);
+  --tx:#10213F; --mu:#46596E; --mu2:#5F7083;
   --gh:linear-gradient(148deg,#0B2A44 0%,#0E3A5E 48%,#0F3357 100%);
 }
 body{
@@ -624,15 +624,15 @@ body{
   outline:2px solid rgba(31,122,108,.55)!important;
   outline-offset:2px!important;
 }
-html.cssd-light [style*="color:#0f172a"]{color:#0A2A43!important;}
+html.cssd-light [style*="color:#0f172a"]{color:#10213F!important;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
 html.cssd-light,
 html.cssd-light body,
 html.cssd-light body.cssd-v46-40{
   --ink:#F6F2EA; --ink2:#FFFFFF; --sur:#FFFFFF; --sur2:#EFE9DC;
-  --bdr:rgba(10,42,67,.12); --bdr2:rgba(10,42,67,.22);
-  --tx:#0A2A43; --mu:#46596E; --mu2:#53657A; --mu3:#6B7B8C;
-  --cyan:#1F7A6C; --blue:#14476E; --gold:#C8A24B;
+  --bdr:rgba(16,33,63,.12); --bdr2:rgba(16,33,63,.22);
+  --tx:#10213F; --mu:#46596E; --mu2:#53657A; --mu3:#6B7B8C;
+  --cyan:#8F7440; --blue:#3D5A80; --gold:#C8A24B;
   --gh:linear-gradient(150deg,#0B2B46 0%,#10395C 46%,#0C2D4B 100%);
 }
 body{
@@ -640,7 +640,7 @@ body{
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
 html.cssd-light{--mu:#3E5468;--mu2:#48596A;}
-html.cssd-light body{color:#0A2A43!important;}
+html.cssd-light body{color:#10213F!important;}
 html.cssd-light .sed,html.cssd-light .hd,html.cssd-light .crt,
 html.cssd-light .mv,html.cssd-light p,html.cssd-light .desc{color:#33475C!important;}
 html.cssd-light .ri,html.cssd-light .ri span,html.cssd-light #rinfo,html.cssd-light #rinfo span,
@@ -656,7 +656,7 @@ html.cssd-light .cnki-dir-update span,html.cssd-light .cnki-dir-update em,
 html.cssd-light .tlst .trk,html.cssd-light .tlst .tc,
 html.cssd-light .sc2 .cins,html.cssd-light .sc2 .cen,html.cssd-light .sc2 .sc-meta,
 html.cssd-light .sch-branch-note{color:#3E5468!important;}
-html.cssd-light{--cyan:#1F7A6C;--cssd-cyan:#1F7A6C;--cssd-em:#1F7A6C;}
+html.cssd-light{--cyan:#8F7440;--cssd-cyan:#8F7440;--cssd-em:#8F7440;}
 html{line-height:1.62;}
 :root{
   /* 字号阶梯（9 级，1.125 与黄金比混合） */
@@ -674,22 +674,22 @@ html{line-height:1.62;}
   --ds-dur:.2s;
 }
 html.cssd-light{
-  --ds-ink-1:#0A2A43; --ds-ink-2:#33415C; --ds-ink-3:#5A6575; --ds-ink-4:#8A94A8;
+  --ds-ink-1:#10213F; --ds-ink-2:#39445A; --ds-ink-3:#646D7E; --ds-ink-4:#8B95A6;
   --ds-bg:#F7F4EE; --ds-card:#FFFFFF; --ds-card-2:#EFEAE0;
-  --ds-line:rgba(10,42,67,.10); --ds-line-strong:rgba(10,42,67,.18);
-  --ds-accent:#1F7A6C; --ds-accent-hover:#155E52;
-  --ds-gold:#C8A24B; --ds-blue:#14476E; --ds-rose:#A23B4E;
-  --ds-sh-1:0 1px 2px rgba(10,42,67,.05);
-  --ds-sh-2:0 1px 3px rgba(10,42,67,.06),0 1px 2px rgba(10,42,67,.04);
-  --ds-sh-3:0 4px 12px rgba(10,42,67,.07);
-  --ds-sh-4:0 12px 32px rgba(10,42,67,.10);
-  --ds-sh-5:0 24px 60px rgba(10,42,67,.13);
+  --ds-line:rgba(16,33,63,.10); --ds-line-strong:rgba(16,33,63,.18);
+  --ds-accent:#8F7440; --ds-accent-hover:#83662A;
+  --ds-gold:#C8A24B; --ds-blue:#3D5A80; --ds-rose:#A23B4E;
+  --ds-sh-1:0 1px 2px rgba(16,33,63,.05);
+  --ds-sh-2:0 1px 3px rgba(16,33,63,.06),0 1px 2px rgba(16,33,63,.04);
+  --ds-sh-3:0 4px 12px rgba(16,33,63,.07);
+  --ds-sh-4:0 12px 32px rgba(16,33,63,.10);
+  --ds-sh-5:0 24px 60px rgba(16,33,63,.13);
 }
 html:not(.cssd-light){
   --ds-ink-1:#F0F4FF; --ds-ink-2:#D9E3F5; --ds-ink-3:#A8B5CA; --ds-ink-4:#7F8DA5;
   --ds-bg:#06121C; --ds-card:rgba(13,21,48,.82); --ds-card-2:rgba(17,27,59,.92);
   --ds-line:rgba(122,132,148,.18); --ds-line-strong:rgba(122,132,148,.30);
-  --ds-accent:#2E9A89; --ds-accent-hover:#33DCF3;
+  --ds-accent:#8F7440; --ds-accent-hover:#33DCF3;
   --ds-gold:#D4AE5A; --ds-blue:#3b82f6; --ds-rose:#fb7185;
   --ds-sh-1:0 1px 2px rgba(0,0,0,.30);
   --ds-sh-2:0 1px 3px rgba(0,0,0,.36),0 1px 2px rgba(0,0,0,.24);
@@ -710,16 +710,16 @@ html .ndd-info small, html .proj-hd p{
   line-height:1.78;
 }
 html .vw{padding-bottom:var(--ds-sp-8);}
-:root{--cssd-row-alt:#F7F9FC;--cssd-row-hover:#EEF3FA;--cssd-cnki-title:var(--sp-brand-900,#0A2A43);--cssd-cnki-meta:#5A6575;--cssd-link-hover:#2A7368;--cssd-list-bg:#fff;--cssd-cnki-author:#1F5A85;--cssd-cnki-jnl:#1D6B5F;}
+:root{--cssd-row-alt:#F7F9FC;--cssd-row-hover:#EEF3FA;--cssd-cnki-title:var(--sp-brand-900,#10213F);--cssd-cnki-meta:#646D7E;--cssd-link-hover:#2A7368;--cssd-list-bg:#fff;--cssd-cnki-author:#1F5A85;--cssd-cnki-jnl:#1D6B5F;}
 @media(max-width:640px){:root{--cssd-row-alt:#F1F5F9;--cssd-row-hover:#E6EDF6;}}
 html:not(.cssd-light){--cssd-row-alt:rgba(255,255,255,.04);--cssd-row-hover:rgba(255,255,255,.08);--cssd-list-bg:#0F172A;--cssd-cnki-title:#BFD4F2;--cssd-cnki-meta:#94A3B8;--cssd-cnki-author:#8CB8E0;--cssd-cnki-jnl:#6FC7B8;--cssd-link-hover:#5EC4B3;}
-@media (min-width:721px){html.cssd-light body header.sp-header nav.sp-links{min-width:0;}html.cssd-light body .sp-tools{gap:8px !important;flex-shrink:0;}html.cssd-light body .sp-more summary{white-space:nowrap;}html.cssd-light body .sp-tools > details.sp-more{order:-1;}html.cssd-light body details.sp-more .sp-more-group-label{all:unset;display:block !important;position:static !important;padding:10px 16px 4px !important;font-size:11.5px !important;font-weight:600 !important;letter-spacing:.06em !important;color:#5A6575 !important;background:none !important;box-shadow:none !important;border:0 !important;}html.cssd-light body details.sp-more .sp-more-group-label:not(:first-child){border-top:1px solid #E3E8EF !important;margin-top:4px !important;}}
+@media (min-width:721px){html.cssd-light body header.sp-header nav.sp-links{min-width:0;}html.cssd-light body .sp-tools{gap:8px !important;flex-shrink:0;}html.cssd-light body .sp-more summary{white-space:nowrap;}html.cssd-light body .sp-tools > details.sp-more{order:-1;}html.cssd-light body details.sp-more .sp-more-group-label{all:unset;display:block !important;position:static !important;padding:10px 16px 4px !important;font-size:11.5px !important;font-weight:600 !important;letter-spacing:.06em !important;color:#646D7E !important;background:none !important;box-shadow:none !important;border:0 !important;}html.cssd-light body details.sp-more .sp-more-group-label:not(:first-child){border-top:1px solid #E3E8EF !important;margin-top:4px !important;}}
 @media (min-width:721px) and (max-width:1439px){html.cssd-light body header.sp-header nav.sp-links{gap:14px !important;}html.cssd-light body .sp-links button{font-size:13.5px !important;letter-spacing:.02em !important;padding:0 2px !important;}html.cssd-light body .sp-more .sp-more-promoted{display:block !important;}}
 @media (min-width:721px) and (max-width:960px){html.cssd-light body header.sp-header nav.sp-links{gap:10px !important;}html.cssd-light body .sp-links button{font-size:13px !important;letter-spacing:0 !important;}}
 @media (min-width:961px) and (max-width:1439px){html.cssd-light body .sp-more .sp-more-promoted[data-route="academicnews"]{display:none !important;}}
 @media (min-width:1440px) and (max-width:1799px){html.cssd-light body header.sp-header nav.sp-links{gap:18px !important;}html.cssd-light body .sp-links button{letter-spacing:.03em !important;}}
 .sp-burger,.sp-msearch,.sp-mnav{display:none;}
-@media (min-width:721px){html.cssd-light body header.sp-header .sp-tools > .sp-msearch{display:inline-flex !important;align-items:center;gap:6px;order:-2;height:36px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#0A2A43;cursor:pointer;flex-shrink:0;}html.cssd-light body header.sp-header .sp-msearch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}}
+@media (min-width:721px){html.cssd-light body header.sp-header .sp-tools > .sp-msearch{display:inline-flex !important;align-items:center;gap:6px;order:-2;height:36px;padding:0 6px;border:0;border-radius:8px;background:transparent;color:#10213F;cursor:pointer;flex-shrink:0;}html.cssd-light body header.sp-header .sp-msearch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}}
 html.cssd-light body header.sp-header .sp-msearch kbd.sp-kbd{display:inline-block;border:1px solid #CBD5E1;border-radius:4px;padding:1px 6px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#64748B;background:#fff;box-shadow:none;}
 @media (max-width:900px){html.cssd-light body header.sp-header .sp-msearch kbd.sp-kbd{display:none !important;}}
 @media (min-width:721px) and (max-width:780px){html.cssd-light body header.sp-header .sp-tools > .sp-msearch{display:none !important;}}
@@ -728,7 +728,7 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 @media (min-width:1440px){html.cssd-light body .sp-more .sp-more-promoted{display:block !important;}html.cssd-light body .sp-more .sp-more-promoted[data-route="academicnews"]{display:none !important;}}
 @media (max-width:720px){html.cssd-light body header.sp-header{height:56px !important;min-height:56px !important;padding:0 8px 0 12px !important;justify-content:space-between;gap:8px;}html.cssd-light body header.sp-header nav.sp-links,
   html.cssd-light body header.sp-header .sp-tools > :not(.sp-msearch):not(.sp-burger){display:none !important;}html.cssd-light body header.sp-header .sp-brand small{display:none !important;}html.cssd-light body header.sp-header .sp-brand{flex-shrink:0;}html.cssd-light body header.sp-header .sp-tools{display:flex !important;align-items:center;gap:4px !important;margin-left:auto;flex-shrink:0;}html.cssd-light body header.sp-header .sp-msearch,html.cssd-light body header.sp-header .sp-burger{display:inline-flex !important;align-items:center;justify-content:center;
-    width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:#0A2A43;cursor:pointer;flex-shrink:0;}html.cssd-light body header.sp-header .sp-msearch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}html.cssd-light body .sp-burger-icon{position:relative;width:20px;height:2px;background:currentColor;border-radius:1px;}}
+    width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:#10213F;cursor:pointer;flex-shrink:0;}html.cssd-light body header.sp-header .sp-msearch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}html.cssd-light body .sp-burger-icon{position:relative;width:20px;height:2px;background:currentColor;border-radius:1px;}}
 #spQuickDock{position:fixed;left:0;right:0;top:64px;z-index:1090;box-sizing:border-box;
   background:#FFFFFF;border-bottom:1px solid #E4EAF0;
   box-shadow:0 10px 22px rgba(21,50,79,.07);
@@ -745,44 +745,44 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
 @media (max-width:700px){#spQuickDock .sqd-in{flex-wrap:wrap;padding:5px 10px}#spQuickDock .sqd-card{flex:1 1 25%;height:29px;font-size:12px;padding:0 2px;text-align:center}}
 @media (prefers-reduced-motion:reduce){#spQuickDock{transition:none}}
 :where(html.cssd-light):root{
-  --ink:#071620;--ink2:#0C1E2E;--sur:rgba(10,42,67,.038);--sur2:rgba(10,42,67,.065);
-  --bdr:rgba(10,42,67,.072);--bdr2:rgba(10,42,67,.14);
-  --cyan:#2E9A89;--blue:#2C6E9E;--gold:#C8A24B;--rose:#A23B4E;
-  --violet:#2C6E9E;--em:#10B981;--or:#F97316;--sky:#3E82B0;--pink:#A23B4E;
-  --psych:#2C6E9E;--psych2:#14476E;--gp:linear-gradient(92deg,#2C6E9E,#14476E);
-  --pe2:#2C6E9E;--pe3:#14476E;--gpe:linear-gradient(92deg,#3E82B0,#14476E);
-  --tx:#F0F4FF;--mu:#8A94A8;
+  --ink:#071620;--ink2:#0C1E2E;--sur:rgba(16,33,63,.038);--sur2:rgba(16,33,63,.065);
+  --bdr:rgba(16,33,63,.072);--bdr2:rgba(16,33,63,.14);
+  --cyan:#8F7440;--blue:#3D5A80;--gold:#C8A24B;--rose:#A23B4E;
+  --violet:#3D5A80;--em:#10B981;--or:#F97316;--sky:#3D5A80;--pink:#A23B4E;
+  --psych:#3D5A80;--psych2:#3D5A80;--gp:linear-gradient(92deg,#3D5A80,#3D5A80);
+  --pe2:#3D5A80;--pe3:#3D5A80;--gpe:linear-gradient(92deg,#3D5A80,#3D5A80);
+  --tx:#F0F4FF;--mu:#8B95A6;
   --gh:linear-gradient(160deg,#060B1C 0%,#0C2236 45%,#071A2A 100%);
-  --gb:linear-gradient(92deg,#2E9A89,#2C6E9E);
+  --gb:linear-gradient(92deg,#8F7440,#3D5A80);
   --r7:7px;--r14:14px;--r18:18px;--r24:24px;
-  --sh:0 12px 42px rgba(0,0,0,.6),0 0 0 1px rgba(10,42,67,.044);
+  --sh:0 12px 42px rgba(0,0,0,.6),0 0 0 1px rgba(16,33,63,.044);
   --tr:.22s cubic-bezier(.4,0,.2,1);
 }
 :where(html.cssd-light):root{
   --text-primary:#f0f4ff;
-  --text-secondary:#8A94A8;
+  --text-secondary:#8B95A6;
   --text-muted:#64748b;
-  --card-bg:rgba(10,42,67,.04);
-  --border:rgba(10,42,67,.08);
-  --accent:#2E9A89;
+  --card-bg:rgba(16,33,63,.04);
+  --border:rgba(16,33,63,.08);
+  --accent:#8F7440;
   --accent-hover:#33DCF3;
 }
 :where(html.cssd-light):root{
   /* 新增高级渐变色 */
-  --g-aurora: linear-gradient(135deg, #2E9A89 0%, #2C6E9E 40%, #14476E 80%, #A23B4E 100%);
+  --g-aurora: linear-gradient(135deg, #8F7440 0%, #3D5A80 40%, #3D5A80 80%, #A23B4E 100%);
   --g-gold:   linear-gradient(135deg, #C8A24B 0%, #FBBF24 50%, #FDE68A 100%);
   --g-deep:   linear-gradient(160deg, #03071a 0%, #060c22 40%, #05122a 70%, #030a1a 100%);
-  --g-card:   linear-gradient(135deg, rgba(10,42,67,.045) 0%, rgba(10,42,67,.02) 100%);
+  --g-card:   linear-gradient(135deg, rgba(16,33,63,.045) 0%, rgba(16,33,63,.02) 100%);
   /* 氛围光晕 */
-  --glow-cyan:   0 0 30px rgba(46,154,137,.22), 0 0 60px rgba(46,154,137,.08);
+  --glow-cyan:   0 0 30px rgba(184,151,90,.22), 0 0 60px rgba(184,151,90,.08);
   --glow-blue:   0 0 30px rgba(37,99,235,.2),  0 0 60px rgba(37,99,235,.06);
-  --glow-violet: 0 0 30px rgba(44,110,158,.2),  0 0 60px rgba(44,110,158,.06);
+  --glow-violet: 0 0 30px rgba(16,33,63,.2),  0 0 60px rgba(16,33,63,.06);
   /* 卡片增强 */
   --card-glass: rgba(12,18,40,.72);
-  --card-border: rgba(10,42,67,.09);
-  --card-border-hover: rgba(46,154,137,.28);
+  --card-border: rgba(16,33,63,.09);
+  --card-border-hover: rgba(184,151,90,.28);
 }
-:where(html.cssd-light) .consent-reject{padding:8px 16px;border-radius:8px;border:1px solid rgba(10,42,67,.1);background:transparent;color:#64748b;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;}
+:where(html.cssd-light) .consent-reject{padding:8px 16px;border-radius:8px;border:1px solid rgba(16,33,63,.1);background:transparent;color:#64748b;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;}
 :where(html.cssd-light):root{
   --cssd-ink-0:#06121C;
   --cssd-ink-1:#080d21;
@@ -791,42 +791,42 @@ html.cssd-light body details.sp-more .sp-more-disc,html.cssd-light body details.
   --cssd-panel:rgba(13,21,48,.82);
   --cssd-panel-strong:rgba(17,27,59,.92);
   --cssd-border:rgba(122,132,148,.18);
-  --cssd-border-strong:rgba(46,154,137,.36);
+  --cssd-border-strong:rgba(184,151,90,.36);
   --cssd-text:#f8fbff;
   --cssd-text-soft:#d9e3f5;
   --cssd-muted:#a8b5ca;
   --cssd-muted-2:#7f8da5;
-  --cssd-cyan:#2E9A89;
+  --cssd-cyan:#8F7440;
   --cssd-blue:#3b82f6;
   --cssd-green:#34d399;
   --cssd-gold:#D4AE5A;
   --cssd-rose:#fb7185;
-  --cssd-violet:#2C6E9E;
+  --cssd-violet:#3D5A80;
   --cssd-radius:12px;
-  --cssd-shadow:0 18px 52px rgba(0,0,0,.45),0 0 0 1px rgba(10,42,67,.04);
+  --cssd-shadow:0 18px 52px rgba(0,0,0,.45),0 0 0 1px rgba(16,33,63,.04);
 }
 :where(html.cssd-light) body.cssd-v46-40{
   --tx:var(--cssd-text);
   --mu:var(--cssd-muted);
   --ink:var(--cssd-ink-0);
   --ink2:var(--cssd-ink-2);
-  --sur:rgba(10,42,67,.055);
-  --sur2:rgba(10,42,67,.08);
+  --sur:rgba(16,33,63,.055);
+  --sur2:rgba(16,33,63,.08);
   --bdr:rgba(122,132,148,.16);
-  --bdr2:rgba(46,154,137,.3);
+  --bdr2:rgba(184,151,90,.3);
   --cyan:var(--cssd-cyan);
   --blue:var(--cssd-blue);
-  --gb:linear-gradient(92deg,#2E9A89,#3b82f6);
-  --gh:radial-gradient(circle at 17% 8%,rgba(46,154,137,.18),transparent 30%),radial-gradient(circle at 80% 12%,rgba(44,110,158,.16),transparent 36%),linear-gradient(160deg,#06121C 0%,#0C2236 48%,#06121C 100%);
+  --gb:linear-gradient(92deg,#8F7440,#3b82f6);
+  --gh:radial-gradient(circle at 17% 8%,rgba(184,151,90,.18),transparent 30%),radial-gradient(circle at 80% 12%,rgba(16,33,63,.16),transparent 36%),linear-gradient(160deg,#06121C 0%,#0C2236 48%,#06121C 100%);
 }
-:where(html.cssd-light)html:not(.cssd-light){--cssd-row-alt:rgba(10,42,67,.04);--cssd-row-hover:rgba(10,42,67,.08);--cssd-list-bg:#0F172A;--cssd-cnki-title:#BFD4F2;--cssd-cnki-meta:#94A3B8;--cssd-cnki-author:#8CB8E0;--cssd-cnki-jnl:#6FC7B8;--cssd-link-hover:#5EC4B3;}
+:where(html.cssd-light)html:not(.cssd-light){--cssd-row-alt:rgba(16,33,63,.04);--cssd-row-hover:rgba(16,33,63,.08);--cssd-list-bg:#0F172A;--cssd-cnki-title:#BFD4F2;--cssd-cnki-meta:#94A3B8;--cssd-cnki-author:#8CB8E0;--cssd-cnki-jnl:#6FC7B8;--cssd-link-hover:#5EC4B3;}
 /* === P2 首屏关键补充（portal 三文件 + 两个路由样式；4 视口首屏实测命中；同选择器仅保留层叠末条） === */
 /* === portal.c53466f2.css 内联关键规则（41 条） ===
 :root{
   /* 鈥斺€?鏇存矇绋崇殑鍝佺墝鑹查樁 鈥斺€?*/
   --sp-brand-900:#081C2E;
   --sp-brand-800:#0C2A42;
-  --sp-brand-700:#14476E;
+  --sp-brand-700:#3D5A80;
   --sp-brand-500:#2A6B9A;
   --sp-brand-300:#4A8FBE;
   --sp-accent:#1F8A7A;
@@ -991,7 +991,7 @@ header.sp-header nav.sp-links{
   display:flex;align-items:center;
   width:min(720px,92%);height:50px;margin:0 auto;padding:4px;
   background:#fff;border:1px solid var(--sp-line);border-radius:var(--sp-radius-md);
-  box-shadow:0 8px 28px rgba(10,42,67,.10);
+  box-shadow:0 8px 28px rgba(16,33,63,.10);
 }
 .sp-search input{
   flex:1;min-width:0;height:100%;
@@ -1054,7 +1054,7 @@ header.sp-header nav.sp-links{
 }
 .sp-logo-wrap{
   color:var(--sp-brand-500) !important;
-  background:rgba(44,110,158,.10) !important;
+  background:rgba(16,33,63,.10) !important;
 }
 .sp-logo,.sp-logo svg{width:26px;height:26px;display:block}
 .sp-quick-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}
@@ -1084,7 +1084,7 @@ html.cssd-light #consent-banner{
   border:0 !important;
   border-top:1px solid var(--sp-line) !important;
   background:#FFFFFF !important;
-  box-shadow:0 -8px 28px rgba(10,42,67,.08) !important;
+  box-shadow:0 -8px 28px rgba(16,33,63,.08) !important;
   backdrop-filter:none !important;
   align-items:center !important;
 }
@@ -1117,7 +1117,7 @@ html.cssd-light .consent-accept,
   min-height:36px;
   padding:8px 20px !important;
   border-radius:8px !important;
-  box-shadow:0 1px 0 rgba(10,42,67,.12);
+  box-shadow:0 1px 0 rgba(16,33,63,.12);
 }
 html.cssd-light .consent-reject,
 .consent-reject{
@@ -1161,7 +1161,7 @@ html.cssd-light body header.sp-header{
   backdrop-filter:saturate(1.4) blur(16px) !important;
   -webkit-backdrop-filter:saturate(1.4) blur(16px) !important;
   border-bottom:1px solid var(--sp-hair) !important;
-  box-shadow:0 1px 0 rgba(255,255,255,.85) inset, 0 4px 18px rgba(10,42,67,.06) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.85) inset, 0 4px 18px rgba(16,33,63,.06) !important;
   z-index:1200 !important;
 }
 html.cssd-light body #sportsPortal{padding-top:68px !important;}
@@ -1174,7 +1174,7 @@ html.cssd-light body .sp-brand strong{
 html.cssd-light body .sp-brand > span > small{
   letter-spacing:.18em;
   font-size:9px;
-  color:#5B6575;
+  color:#646D7E;
 }
 html.cssd-light body header.sp-header nav.sp-links{
   align-items:center;
@@ -1203,21 +1203,21 @@ html.cssd-light body #sportsPortal .sp-banner h1{
   font-weight:600 !important;
   letter-spacing:.08em !important;
   line-height:1.2 !important;
-  color:#0A2A43 !important;
+  color:#10213F !important;
 }
 html.cssd-light body #sportsPortal .sp-slogan{
   margin:18px 0 28px;
   font-size:15px;
   font-weight:500;
   letter-spacing:.32em;
-  color:#5B6575;
+  color:#646D7E;
 }
 html.cssd-light body #sportsPortal .sp-search{
   height:56px;
   width:min(760px,92%);
   border-radius:14px;
   border:1px solid var(--sp-hair);
-  box-shadow:0 10px 30px rgba(10,42,67,.06);
+  box-shadow:0 10px 30px rgba(16,33,63,.06);
   background:#FFFFFF;
 }
 html.cssd-light body #sportsPortal .sp-search input{font-size:15px;}
@@ -1227,7 +1227,7 @@ html.cssd-light body #sportsPortal .sp-search .sp-btn--primary{
   border-radius:10px;
   letter-spacing:.06em;
   flex:0 0 auto;
-  background:#2E9A89 !important;
+  background:#8F7440 !important;
   color:#FFFFFF !important;
   font-weight:700 !important;
   font-size:15px !important;
@@ -1257,7 +1257,7 @@ html.cssd-light body #sportsPortal .sp-metrics button{
   justify-content:center;
   gap:8px;
   text-align:center;
-  border-right:1px solid rgba(10,42,67,.08);
+  border-right:1px solid rgba(16,33,63,.08);
   padding:6px 4px;
 }
 html.cssd-light body #sportsPortal .sp-metrics button:last-child{
@@ -1269,7 +1269,7 @@ html.cssd-light body #sportsPortal .sp-metrics .sp-metric{
   font-size:32px !important;
   line-height:1 !important;
   letter-spacing:.02em !important;
-  color:#0A2A43 !important;
+  color:#10213F !important;
   font-variant-numeric:tabular-nums;
 }
 html.cssd-light body #sportsPortal .sp-quick{
@@ -1284,7 +1284,7 @@ html.cssd-light body #vw-academicnews .an-side-block{
   background:#FFFFFF !important;
   border:1px solid var(--sp-hair) !important;
   border-radius:14px !important;
-  box-shadow:0 1px 2px rgba(10,42,67,.035) !important;
+  box-shadow:0 1px 2px rgba(16,33,63,.035) !important;
 }
 html.cssd-light body #sportsPortal .sp-quick-card{
   padding:20px 20px !important;
@@ -1309,7 +1309,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-metrics{
   max-width:100%;
   min-width:0;
   background:var(--cssd-card-bg) !important;
-  border:1px solid rgba(10,42,67,.06) !important;
+  border:1px solid rgba(16,33,63,.06) !important;
   border-radius:var(--cssd-card-radius) !important;
   box-shadow:var(--cssd-card-shadow) !important;
   padding:26px 8px 22px !important;
@@ -1325,7 +1325,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-metrics button{
   margin:0 !important;
   padding:8px 10px !important;
   border:0 !important;
-  border-right:1px solid rgba(10,42,67,.08) !important;
+  border-right:1px solid rgba(16,33,63,.08) !important;
   border-radius:0 !important;
   background:transparent !important;
   box-shadow:none !important;
@@ -1372,7 +1372,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-quick-card{
   padding:16px 16px !important;
   text-align:left;
   background:var(--cssd-card-bg) !important;
-  border:1px solid rgba(10,42,67,.06) !important;
+  border:1px solid rgba(16,33,63,.06) !important;
   border-radius:var(--cssd-card-radius) !important;
   box-shadow:var(--cssd-card-shadow) !important;
   transform:none !important;
@@ -1390,7 +1390,7 @@ html.cssd-light body #sportsPortal#sportsPortal .sp-quick .sp-logo-wrap{
   place-items:center;
   background:var(--cssd-icon-tint) !important;
   background-image:none !important;
-  color:#2C6E9E !important;
+  color:#3D5A80 !important;
   box-shadow:none !important;
 }
 html.cssd-light body #sportsPortal#sportsPortal .sp-quick .sp-logo,
@@ -1608,7 +1608,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="stylesheet" href="assets/css/home-fix-b.12c2a07e.css">
 <!-- 编辑部主题层：开关在 <html class="theme-editorial">，去掉即回落到原视觉 -->
 <link rel="stylesheet" href="assets/theme/editorial.9e8c5363.css">
-<link rel="stylesheet" href="/assets/css/site-editorial.css?v=6c14b10a">
+<link rel="stylesheet" href="/assets/css/site-editorial.css?v=c6526a4f">
 </head>
 <body>
 <script src="/assets/js/site-header.js?v=e448531d"></script>
@@ -1631,9 +1631,9 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <p class="cssd-se-kpi">6,273 位学者 · 595 家机构 · 164 种期刊 · 3,164 项项目记录 · 4 个研究生学科大类 · 18 个本科专业</p>
 </div>
 <noscript>
-<div class="cssd-noscript" style="margin:16px 0;padding:14px 16px;border:1px solid rgba(120,140,180,.25);border-radius:12px;">
+<div class="cssd-noscript" style="margin:16px 0;padding:14px 16px;border:1px solid rgba(120,140,180,.25);border-radius:0;">
 <p style="margin:0 0 10px;font-weight:700;">当前浏览器已禁用 JavaScript：检索、筛选、详情弹窗等交互功能暂不可用。以上为静态概览，可通过主要板块链接进入；完整功能请启用 JavaScript 后访问。</p>
-<fieldset style="border:1px solid rgba(120,140,180,.25);border-radius:10px;padding:10px;">
+<fieldset style="border:1px solid rgba(120,140,180,.25);border-radius:0;padding:10px;">
 <legend>筛选下拉（无 JS 兜底，选项已静态展开）</legend>
 <label>机构类型：<select id="fcat-ns"><option value="">全部类型</option><option value="sports">体育类院校</option><option value="normal">师范类院校</option><option value="comprehensive">综合类院校</option><option value="medical">医学院/附属医院</option><option value="gov">国家研究机构</option><option value="985">985院校</option><option value="211">211院校</option><option value="cnki">CNKI论文收录</option></select></label>
 <label>性别：<select id="fgen-ns"><option value="">全部</option><option value="male">男</option><option value="female">女</option></select></label>
@@ -1646,11 +1646,11 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 </noscript>
 
 
-<div id="bootSplash" aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#0A2A43;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;transition:opacity .4s ease,visibility .4s ease;visibility:visible;">
-<div style="font-size:30px;font-weight:800;letter-spacing:.08em;color:#0A2A43;">体育学人</div>
-<div style="font-size:13px;letter-spacing:.22em;color:#5A6575;">中国体育学术资源数据库</div>
-<div style="width:188px;height:3px;border-radius:3px;background:rgba(10,42,67,.1);overflow:hidden;margin-top:8px;">
-<div style="height:100%;width:42%;border-radius:3px;background:linear-gradient(90deg,#2E9A89,#155E52);animation:cssdBootBar 1.1s ease-in-out infinite;"></div>
+<div id="bootSplash" aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#10213F;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;transition:opacity .4s ease,visibility .4s ease;visibility:visible;">
+<div style="font-size:30px;font-weight:800;letter-spacing:.08em;color:#10213F;">体育学人</div>
+<div style="font-size:13px;letter-spacing:.22em;color:#646D7E;">中国体育学术资源数据库</div>
+<div style="width:188px;height:3px;border-radius:0;background:rgba(16,33,63,.1);overflow:hidden;margin-top:8px;">
+<div style="height:100%;width:42%;border-radius:0;background:linear-gradient(90deg,#8F7440,#83662A);animation:cssdBootBar 1.1s ease-in-out infinite;"></div>
 </div>
 </div>
 
@@ -1685,7 +1685,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 
 <nav class="nav" id="navEl">
 <div class="brand" onclick="go('home')">
-<div class="bi"><img src="assets/logo/emblem-192.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:9px;display:block"></div>
+<div class="bi"><img src="assets/logo/emblem-192.png" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0;display:block"></div>
 <div><div class="bn">中国体育学人数据库</div><span class="bsb" id="brandStats">CSSD v4.6-87 &#x00B7; 持续更新</span></div>
 </div>
 <ul class="nm">
@@ -1693,23 +1693,23 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <li class="ndd" id="ndd-scholar">
 <button class="ndd-t" id="nb-scholars" onclick="navToggle('scholar')">&#x5B66;&#x8005;&#x76EE;&#x5F55; <svg class="ndd-svg" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1l4 4 4-4"/></svg></button>
 <div class="ndd-p" id="ndp-scholar" style="min-width:360px;"><div class="ndd-hd">&#x5B66;&#x8005;&#x76EE;&#x5F55; &#xB7; &#x6D4F;&#x89C8;&#x65B9;&#x5F0F;&#x4E0E;&#x5B66;&#x8005;&#x7EF4;&#x5EA6;</div><div class="ndd-grid">
-<button class="ndd-item" onclick="navGoScholars('all')"><span class="ndd-ico" style="background:rgba(46,154,137,.14);color:#2E9A89">&#x1F50E;</span><span class="ndd-info"><b>&#x5168;&#x90E8;&#x5B66;&#x8005;</b><small>&#x5B8C;&#x6574;&#x76EE;&#x5F55; &#xB7; &#x641C;&#x7D22; &#xB7; &#x591A;&#x7EF4;&#x7B5B;&#x9009;</small></span></button>
-<button class="ndd-item" onclick="navGoScholars('table')"><span class="ndd-ico" style="background:rgba(56,189,248,.14);color:#3E82B0">&#x2630;</span><span class="ndd-info"><b>&#x5217;&#x8868;&#x89C6;&#x56FE;</b><small>&#x9002;&#x5408;&#x6279;&#x91CF;&#x6D4F;&#x89C8;&#x4E0E;&#x5BF9;&#x6BD4;</small></span></button>
-<button class="ndd-item" onclick="navGoScholars('youth')"><span class="ndd-ico" style="background:rgba(44,110,158,.10);color:#2C6E9E">&#x2726;</span><span class="ndd-info"><b>&#x9752;&#x5E74;&#x5B66;&#x8005;</b><small>Rising Stars &#xB7; &#x9752;&#x5E74;&#x4EBA;&#x624D;</small></span></button>
+<button class="ndd-item" onclick="navGoScholars('all')"><span class="ndd-ico" style="background:rgba(184,151,90,.14);color:#8F7440">&#x1F50E;</span><span class="ndd-info"><b>&#x5168;&#x90E8;&#x5B66;&#x8005;</b><small>&#x5B8C;&#x6574;&#x76EE;&#x5F55; &#xB7; &#x641C;&#x7D22; &#xB7; &#x591A;&#x7EF4;&#x7B5B;&#x9009;</small></span></button>
+<button class="ndd-item" onclick="navGoScholars('table')"><span class="ndd-ico" style="background:rgba(56,189,248,.14);color:#3D5A80">&#x2630;</span><span class="ndd-info"><b>&#x5217;&#x8868;&#x89C6;&#x56FE;</b><small>&#x9002;&#x5408;&#x6279;&#x91CF;&#x6D4F;&#x89C8;&#x4E0E;&#x5BF9;&#x6BD4;</small></span></button>
+<button class="ndd-item" onclick="navGoScholars('youth')"><span class="ndd-ico" style="background:rgba(16,33,63,.10);color:#3D5A80">&#x2726;</span><span class="ndd-info"><b>&#x9752;&#x5E74;&#x5B66;&#x8005;</b><small>Rising Stars &#xB7; &#x9752;&#x5E74;&#x4EBA;&#x624D;</small></span></button>
 <button class="ndd-item" onclick="navGoScholars('female')"><span class="ndd-ico" style="background:rgba(236,72,153,.14);color:#f472b6">&#x2640;</span><span class="ndd-info"><b>&#x5973;&#x6027;&#x5B66;&#x8005;</b><small>&#x6309;&#x6027;&#x522B;&#x5FEB;&#x901F;&#x7B5B;&#x9009;</small></span></button>
 <button class="ndd-item" onclick="navGoScholars('leader')"><span class="ndd-ico" style="background:rgba(200,162,75,.14);color:#D4AE5A">&#x25CE;</span><span class="ndd-info"><b>&#x9662;&#x957F;/&#x7CFB;&#x4E3B;&#x4EFB;</b><small>&#x6CBB;&#x7406;&#x5C97;&#x4F4D; &#xB7; &#x5FEB;&#x901F;&#x7B5B;&#x9009;</small></span></button>
 <button class="ndd-item" onclick="navGoScholars('top')"><span class="ndd-ico" style="background:rgba(244,63,94,.14);color:#fb7185">&#x265B;</span><span class="ndd-info"><b>&#x9876;&#x5C16;&#x4EBA;&#x624D;</b><small>&#x957F;&#x6C5F; &#xB7; &#x4E07;&#x4EBA; &#xB7; &#x6770;&#x9752; &#xB7; &#x6D25;&#x8D34;</small></span></button>
-</div><div class="ndd-ft" style="display:flex;flex-direction:column;gap:1px;"><button onclick="navGo('classify')" style="justify-content:flex-start;color:#2C6E9E;">&#x229E; &#x5B66;&#x8005;&#x5206;&#x7C7B;&#x603B;&#x89C8; &#xB7; &#x5B66;&#x79D1;/&#x804C;&#x52A1;/&#x673A;&#x6784;/&#x6027;&#x522B;</button></div></div>
+</div><div class="ndd-ft" style="display:flex;flex-direction:column;gap:1px;"><button onclick="navGo('classify')" style="justify-content:flex-start;color:#3D5A80;">&#x229E; &#x5B66;&#x8005;&#x5206;&#x7C7B;&#x603B;&#x89C8; &#xB7; &#x5B66;&#x79D1;/&#x804C;&#x52A1;/&#x673A;&#x6784;/&#x6027;&#x522B;</button></div></div>
 </li>
 
 <li class="ndd" id="ndd-disc">
 <button class="ndd-t" onclick="navToggle('disc')">&#x5B66;&#x79D1;&#x4E13;&#x680F; <svg class="ndd-svg" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1l4 4 4-4"/></svg></button>
 <div class="ndd-p" id="ndp-disc" style="min-width:390px;"><div class="ndd-hd">&#x4F53;&#x80B2;&#x5B66; &#xB7; &#x7814;&#x7A76;&#x751F;&#x5B66;&#x79D1;&#x56DB;&#x5927;&#x7C7B;</div><div class="ndd-grid">
-<button class="ndd-item" onclick="navGoGradDisc('edu_train')"><span class="ndd-ico" style="background:rgba(44,110,158,.14);color:#60a5fa">&#x1F3EB;</span><span class="ndd-info"><b>&#x4F53;&#x80B2;&#x6559;&#x80B2;&#x8BAD;&#x7EC3;&#x5B66;</b><small>&#x4F53;&#x80B2;&#x6559;&#x80B2;&#x5B66; + &#x8FD0;&#x52A8;&#x8BAD;&#x7EC3;&#x5B66; &#xB7; 334&#x4EBA;</small></span></button>
+<button class="ndd-item" onclick="navGoGradDisc('edu_train')"><span class="ndd-ico" style="background:rgba(16,33,63,.14);color:#60a5fa">&#x1F3EB;</span><span class="ndd-info"><b>&#x4F53;&#x80B2;&#x6559;&#x80B2;&#x8BAD;&#x7EC3;&#x5B66;</b><small>&#x4F53;&#x80B2;&#x6559;&#x80B2;&#x5B66; + &#x8FD0;&#x52A8;&#x8BAD;&#x7EC3;&#x5B66; &#xB7; 334&#x4EBA;</small></span></button>
 <button class="ndd-item" onclick="navGoGradDisc('human')"><span class="ndd-ico" style="background:rgba(249,115,22,.14);color:#fb923c">&#x1F4D6;</span><span class="ndd-info"><b>&#x4F53;&#x80B2;&#x4EBA;&#x6587;&#x793E;&#x4F1A;&#x5B66;</b><small>&#x4EBA;&#x6587;&#x793E;&#x4F1A; + &#x4F53;&#x80B2;&#x7BA1;&#x7406; &#xB7; 318&#x4EBA;</small></span></button>
-<button class="ndd-item" onclick="navGoGradDisc('science')"><span class="ndd-ico" style="background:rgba(56,189,248,.14);color:#3E82B0">&#x1F52C;</span><span class="ndd-info"><b>&#x8FD0;&#x52A8;&#x4EBA;&#x4F53;&#x79D1;&#x5B66;</b><small>&#x4EBA;&#x4F53;&#x79D1;&#x5B66; + &#x5EB7;&#x590D; + &#x5FC3;&#x7406; + &#x5DE5;&#x7A0B; &#xB7; 449&#x4EBA;</small></span></button>
+<button class="ndd-item" onclick="navGoGradDisc('science')"><span class="ndd-ico" style="background:rgba(56,189,248,.14);color:#3D5A80">&#x1F52C;</span><span class="ndd-info"><b>&#x8FD0;&#x52A8;&#x4EBA;&#x4F53;&#x79D1;&#x5B66;</b><small>&#x4EBA;&#x4F53;&#x79D1;&#x5B66; + &#x5EB7;&#x590D; + &#x5FC3;&#x7406; + &#x5DE5;&#x7A0B; &#xB7; 449&#x4EBA;</small></span></button>
 <button class="ndd-item" onclick="navGoGradDisc('trad')"><span class="ndd-ico" style="background:rgba(236,72,153,.14);color:#f472b6">&#x1F94B;</span><span class="ndd-info"><b>&#x6C11;&#x65CF;&#x4F20;&#x7EDF;&#x4F53;&#x80B2;&#x5B66;</b><small>&#x6B66;&#x672F;&#x4E0E;&#x6C11;&#x65CF;&#x4F20;&#x7EDF;&#x4F53;&#x80B2; &#xB7; 70&#x4EBA;</small></span></button>
-</div><div class="ndd-ft" style="display:flex;flex-direction:column;gap:1px;"><button onclick="navGo('disciplines')" style="justify-content:flex-start;">&#x229E; &#x7814;&#x7A76;&#x751F;&#x5B66;&#x79D1;&#x5206;&#x7C7B;&#x603B;&#x89C8; &#xB7; &#x56DB;&#x5927;&#x7C7B;&#x4E0E;&#x7EC6;&#x5206;&#x65B9;&#x5411;</button><button onclick="navGo('majorcat')" style="justify-content:flex-start;color:#2C6E9E;">&#x1F4CB; &#x672C;&#x79D1;&#x4E13;&#x4E1A;&#x76EE;&#x5F55; &#xB7; &#x6700;&#x65B0;0402&#x4F53;&#x80B2;&#x5B66;&#x7C7B;18&#x4E13;&#x4E1A;</button><button onclick="navGo('psychlab')" style="justify-content:flex-start;color:#2C6E9E;">&#x2726; &#x4EA4;&#x53C9;&#x4E13;&#x9898; &#xB7; &#x8FD0;&#x52A8;&#x5FC3;&#x7406;/&#x5EB7;&#x590D;/&#x5DE5;&#x7A0B;&#x7B49;&#x4E13;&#x9898;&#x9875;</button></div></div>
+</div><div class="ndd-ft" style="display:flex;flex-direction:column;gap:1px;"><button onclick="navGo('disciplines')" style="justify-content:flex-start;">&#x229E; &#x7814;&#x7A76;&#x751F;&#x5B66;&#x79D1;&#x5206;&#x7C7B;&#x603B;&#x89C8; &#xB7; &#x56DB;&#x5927;&#x7C7B;&#x4E0E;&#x7EC6;&#x5206;&#x65B9;&#x5411;</button><button onclick="navGo('majorcat')" style="justify-content:flex-start;color:#3D5A80;">&#x1F4CB; &#x672C;&#x79D1;&#x4E13;&#x4E1A;&#x76EE;&#x5F55; &#xB7; &#x6700;&#x65B0;0402&#x4F53;&#x80B2;&#x5B66;&#x7C7B;18&#x4E13;&#x4E1A;</button><button onclick="navGo('psychlab')" style="justify-content:flex-start;color:#3D5A80;">&#x2726; &#x4EA4;&#x53C9;&#x4E13;&#x9898; &#xB7; &#x8FD0;&#x52A8;&#x5FC3;&#x7406;/&#x5EB7;&#x590D;/&#x5DE5;&#x7A0B;&#x7B49;&#x4E13;&#x9898;&#x9875;</button></div></div>
 </li>
 <li class="ndd" id="ndd-inst">
 <button class="ndd-t" id="nb-institutions" onclick="navToggle('inst')">院校机构 <svg class="ndd-svg" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1l4 4 4-4"/></svg></button>
@@ -1717,8 +1717,8 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="ndd-hd">院校机构 · 按本库机构类型筛选</div>
 <div class="ndd-grid">
 <button class="ndd-item" onclick="navGoInstCat('all')"><span class="ndd-ico" style="background:rgba(122,132,148,.14);color:#B8C2D0">&#x1F5FA;</span><span class="ndd-info"><b>机构总览</b><small>全部机构 · 地区地图 · 排行</small></span></button>
-<button class="ndd-item" onclick="navGoInstCat('sports')"><span class="ndd-ico" style="background:rgba(46,154,137,.14);color:#2E9A89">&#x1F3C6;</span><span class="ndd-info"><b>体育专业院校</b><small>北体大 · 上体大 · 武体等</small></span></button>
-<button class="ndd-item" onclick="navGoInstCat('normal')"><span class="ndd-ico" style="background:rgba(44,110,158,.14);color:#60a5fa">&#x1F3EB;</span><span class="ndd-info"><b>师范类院校</b><small>华东师大 · 北师大 · 南师大等</small></span></button>
+<button class="ndd-item" onclick="navGoInstCat('sports')"><span class="ndd-ico" style="background:rgba(184,151,90,.14);color:#8F7440">&#x1F3C6;</span><span class="ndd-info"><b>体育专业院校</b><small>北体大 · 上体大 · 武体等</small></span></button>
+<button class="ndd-item" onclick="navGoInstCat('normal')"><span class="ndd-ico" style="background:rgba(16,33,63,.14);color:#60a5fa">&#x1F3EB;</span><span class="ndd-info"><b>师范类院校</b><small>华东师大 · 北师大 · 南师大等</small></span></button>
 <button class="ndd-item" onclick="navGoInstCat('comprehensive')"><span class="ndd-ico" style="background:rgba(16,185,129,.14);color:#34d399">&#x1F3DB;</span><span class="ndd-info"><b>综合类高校</b><small>清北复交 · 浙大 · 中大等</small></span></button>
 <button class="ndd-item" onclick="navGoInstCat('medical')"><span class="ndd-ico" style="background:rgba(244,63,94,.14);color:#fb7185">&#x1F3E5;</span><span class="ndd-info"><b>医学康复机构</b><small>医院 · 运动医学 · 康复中心</small></span></button>
 <button class="ndd-item" onclick="navGoInstCat('gov')"><span class="ndd-ico" style="background:rgba(200,162,75,.14);color:#D4AE5A">&#x1F4CB;</span><span class="ndd-info"><b>科研与治理机构</b><small>体科所 · 总局 · 科研院所</small></span></button>
@@ -1726,7 +1726,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="ndd-ft" style="display:flex;flex-direction:column;gap:1px;">
 <button onclick="navGoScholars('sus')" style="justify-content:flex-start;color:#34d399;">&#x1F3C6; &#x4E0A;&#x6D77;&#x4F53;&#x80B2;&#x5927;&#x5B66;&#x6559;&#x5E08;&#x5E93; &#x00B7; 220&#x4F4D;&#x5DF2;&#x6574;&#x7406;&#x5165;&#x5E93;</button>
 <button onclick="navGo('sportscolleges')" style="justify-content:flex-start;color:#10b981;">📋 体育院校师资概览 · 本科/专科/对比</button>
-<button onclick="navGo('phdschools')" style="justify-content:flex-start;color:#2C6E9E;">🎓 博士点院校卡片 · 授权年份与评级</button>
+<button onclick="navGo('phdschools')" style="justify-content:flex-start;color:#3D5A80;">🎓 博士点院校卡片 · 授权年份与评级</button>
 </div>
 </div>
 </li>
@@ -1736,8 +1736,8 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="ndd-hd">顶尖学者荣誉 · 人才计划</div>
 <div class="ndd-list">
 <button class="ndd-row" onclick="navGo('hats')"><span class="ndd-ico sm" style="background:rgba(200,162,75,.14);color:#D4AE5A">🌟</span><span class="ndd-info"><b>人才计划总览</b><small>万人·杰青·优青·东方学者等9类</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-<button class="ndd-row" onclick="navGo('yangtze')"><span class="ndd-ico sm" style="background:rgba(46,154,137,.14);color:#2E9A89">🏅</span><span class="ndd-info"><b>长江学者专栏</b><small>特聘教授7人 · 青年长江学者10人</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-<button class="ndd-row" onclick="navGo('youthscholar')"><span class="ndd-ico sm" style="background:rgba(44,110,158,.10);color:#2C6E9E;">&#x2726;</span><span class="ndd-info"><b style="color:#0A2A43;">青年学者专栏</b><small>Rising Stars · 全国体育学青年学者</small></span></button>
+<button class="ndd-row" onclick="navGo('yangtze')"><span class="ndd-ico sm" style="background:rgba(184,151,90,.14);color:#8F7440">🏅</span><span class="ndd-info"><b>长江学者专栏</b><small>特聘教授7人 · 青年长江学者10人</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button class="ndd-row" onclick="navGo('youthscholar')"><span class="ndd-ico sm" style="background:rgba(16,33,63,.10);color:#3D5A80;">&#x2726;</span><span class="ndd-info"><b style="color:#10213F;">青年学者专栏</b><small>Rising Stars · 全国体育学青年学者</small></span></button>
 </div>
 </div>
 </li>
@@ -1746,8 +1746,8 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="ndd-p" id="ndp-deg" style="min-width:260px;">
 <div class="ndd-hd">体育学学位授权点 · 2024最新</div>
 <div class="ndd-list">
-<button class="ndd-row" onclick="navGo('degreepoint')"><span class="ndd-ico sm" style="background:rgba(44,110,158,.14);color:#2C6E9E">🎓</span><span class="ndd-info"><b>硕博学位点专栏</b><small>30所博士点 · 时间线 · 双授权院校</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-<button class="ndd-row" onclick="navGo('phdschools')"><span class="ndd-ico sm" style="background:rgba(44,110,158,.09);color:#7BA3C4">📋</span><span class="ndd-info"><b>博士点院校卡片</b><small>评级 · 年份 · 机构详情</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button class="ndd-row" onclick="navGo('degreepoint')"><span class="ndd-ico sm" style="background:rgba(16,33,63,.14);color:#3D5A80">🎓</span><span class="ndd-info"><b>硕博学位点专栏</b><small>30所博士点 · 时间线 · 双授权院校</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button class="ndd-row" onclick="navGo('phdschools')"><span class="ndd-ico sm" style="background:rgba(16,33,63,.09);color:#7BA3C4">📋</span><span class="ndd-info"><b>博士点院校卡片</b><small>评级 · 年份 · 机构详情</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
 <button class="ndd-row" onclick="navGo('sportscolleges')"><span class="ndd-ico sm" style="background:rgba(16,185,129,.14);color:#10b981;">&#x1F4CB;</span><span class="ndd-info"><b>体育院校师资概览</b><small>36所体育院校师资力量数据</small></span></button>
 </div>
 </div>
@@ -1758,15 +1758,15 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="ndd-hd">学术期刊导航 · 国内外体育学期刊</div>
 <div class="ndd-list">
 <button class="ndd-row" onclick="navGo('journals');setTimeout(()=>jnlSwitchTab('cn'),60)"><span class="ndd-ico sm" style="background:rgba(200,162,75,.14);color:#C8A24B">📖</span><span class="ndd-info"><b>国内体育学期刊</b><small>CSSCI · 北大核心 · C刊扩展 · 21种</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-<button class="ndd-row" onclick="navGo('journals');setTimeout(()=>jnlSwitchTab('int'),60)"><span class="ndd-ico sm" style="background:rgba(44,110,158,.14);color:#2C6E9E">🌐</span><span class="ndd-info"><b>国际SSCI/SCI期刊</b><small>JCR分区 · 2025影响因子 · 143种</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button class="ndd-row" onclick="navGo('journals');setTimeout(()=>jnlSwitchTab('int'),60)"><span class="ndd-ico sm" style="background:rgba(16,33,63,.14);color:#3D5A80">🌐</span><span class="ndd-info"><b>国际SSCI/SCI期刊</b><small>JCR分区 · 2025影响因子 · 143种</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 <div class="ndd-list" style="padding-top:2px;border-top:1px solid rgba(255,255,255,.06);">
-<button class="ndd-row" onclick="navGo('journals');setTimeout(function(){jnlSwitchTab('cnki');cnkiInitOnce();},80)"><span class="ndd-ico sm" style="background:rgba(46,154,137,.1);color:#2E9A89">📄</span><span class="ndd-info"><b>CNKI最新论文</b><small id="navCnkiCnt">体育核心期刊 · 2022—2026</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button class="ndd-row" onclick="navGo('journals');setTimeout(function(){jnlSwitchTab('cnki');cnkiInitOnce();},80)"><span class="ndd-ico sm" style="background:rgba(184,151,90,.1);color:#8F7440">📄</span><span class="ndd-info"><b>CNKI最新论文</b><small id="navCnkiCnt">体育核心期刊 · 2022—2026</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
 <button class="ndd-row" onclick="navGo('academicnews')"><span class="ndd-ico sm" style="background:rgba(16,185,129,.12);color:#10B981">⚡</span><span class="ndd-info"><b>最新学术动态</b><small>每日聚合 · 论文 / 期刊 / 项目 / 会议</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-<button class="ndd-row" onclick="navGo('aitools')"><span class="ndd-ico sm" style="background:rgba(44,110,158,.12);color:#2C6E9E">🤖</span><span class="ndd-info"><b>学术AI工具</b><small>论文写作 · 学术检索 · 文献管理导航</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+<button class="ndd-row" onclick="navGo('aitools')"><span class="ndd-ico sm" style="background:rgba(16,33,63,.12);color:#3D5A80">🤖</span><span class="ndd-info"><b>学术AI工具</b><small>论文写作 · 学术检索 · 文献管理导航</small></span><svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 <div class="ndd-ft">
-<button onclick="navGo('journals')" style="justify-content:flex-start;color:#2E9A89;">📚 期刊学术板块总览 · 国内外体育学期刊数据库</button>
+<button onclick="navGo('journals')" style="justify-content:flex-start;color:#8F7440;">📚 期刊学术板块总览 · 国内外体育学期刊数据库</button>
 </div>
 </div>
 </li>
@@ -1783,17 +1783,17 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
 </button>
 <button class="ndd-row" onclick="navGo('founders');setTimeout(()=>fdrChipClick(document.querySelector(&quot;.fdr-chip[data-era='founding']&quot;)),80)">
-<span class="ndd-ico sm" style="background:rgba(44,110,158,.14);color:#2C6E9E">🏗️</span>
+<span class="ndd-ico sm" style="background:rgba(16,33,63,.14);color:#3D5A80">🏗️</span>
 <span class="ndd-info"><b>建国奠基期</b><small>1949–1966 · 新中国体育体制构建</small></span>
 <svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
 </button>
 <button class="ndd-row" onclick="navGo('founders');setTimeout(()=>fdrChipClick(document.querySelector(&quot;.fdr-chip[data-era='develop']&quot;)),80)">
-<span class="ndd-ico sm" style="background:rgba(56,189,248,.14);color:#3E82B0">📐</span>
+<span class="ndd-ico sm" style="background:rgba(56,189,248,.14);color:#3D5A80">📐</span>
 <span class="ndd-info"><b>学科建设期</b><small>1978–2000 · 各学科分支体系建立</small></span>
 <svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
 </button>
 <button class="ndd-row" onclick="navGo('founders');setTimeout(()=>fdrJumpTo('sportsSchoolOrigins'),120)">
-<span class="ndd-ico sm" style="background:rgba(56,189,248,.14);color:#3E82B0">校</span>
+<span class="ndd-ico sm" style="background:rgba(56,189,248,.14);color:#3D5A80">校</span>
 <span class="ndd-info"><b>体育院校校史</b><small>创始人 / 首任院长所长 / 建校建所源流</small></span>
 <svg class="ndd-arr" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
 </button>
@@ -1862,7 +1862,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <!-- 公众号精选（活块）：运行时由 home-projects-showcase.js 按 #wechat-section 搬进 portal 的 .sp-wrap，故必须是 #vw-home 的直属子节点，不能随旧首页容器一起删 -->
 <section class="cssd-card" id="wechat-section">
 <div class="cssd-sec-head">
-<div class="ico" style="background:rgba(30,138,109,.12);color:#1E8A6D">
+<div class="ico" style="background:rgba(184,151,90,.12);color:#8F7440">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
 </div>
 <h2>公众号精选</h2><span class="en">WECHAT FEED</span>
@@ -1988,21 +1988,21 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 
 <div class="vw" id="vw-disciplines">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
-<div style="background:#F5F7FA;border-radius:16px;padding:28px 32px;margin-bottom:20px;">
-<div style="font-size:.7rem;letter-spacing:.1em;color:#1F7A6C;font-weight:700;margin-bottom:6px;">DISCIPLINE OVERVIEW</div>
-<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.6rem;color:#0A2A43;margin:0 0 6px;">学科分类总览</h2>
-<p style="color:#5A6575;font-size:.83rem;margin:0;line-height:1.7;">研究生学科口径四大类 · 点击进入对应学者集合，细分方向保留为专题页</p>
+<div style="background:#F5F7FA;border-radius:0;padding:28px 32px;margin-bottom:20px;">
+<div style="font-size:.7rem;letter-spacing:.1em;color:#8F7440;font-weight:700;margin-bottom:6px;">DISCIPLINE OVERVIEW</div>
+<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.6rem;color:#10213F;margin:0 0 6px;">学科分类总览</h2>
+<p style="color:#646D7E;font-size:.83rem;margin:0;line-height:1.7;">研究生学科口径四大类 · 点击进入对应学者集合，细分方向保留为专题页</p>
 </div>
 <div id="discg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div>
 </div></div>
 <div class="vw" id="vw-hats">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
-<div style="background:#F5F7FA;border-radius:16px;padding:28px 32px;margin-bottom:20px;position:relative;overflow:hidden;">
+<div style="background:#F5F7FA;border-radius:0;padding:28px 32px;margin-bottom:20px;position:relative;overflow:hidden;">
 <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 70% 50%,rgba(200,162,75,.12),transparent 70%);pointer-events:none;"></div>
 <div style="position:relative;z-index:1;">
 <div style="font-size:.7rem;letter-spacing:.1em;color:#8A6A2F;font-weight:700;margin-bottom:6px;">TALENT PROGRAMS</div>
-<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.6rem;color:#0A2A43;margin:0 0 6px;">顶尖人才计划入选者</h2>
-<p style="color:#5A6575;font-size:.83rem;margin:0 0 16px;">长江学者 · 万人计划 · 国家杰青 · 优青 · 百千万人才 · 东方学者 · 珠江学者 等</p>
+<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.6rem;color:#10213F;margin:0 0 6px;">顶尖人才计划入选者</h2>
+<p style="color:#646D7E;font-size:.83rem;margin:0 0 16px;">长江学者 · 万人计划 · 国家杰青 · 优青 · 百千万人才 · 东方学者 · 珠江学者 等</p>
 <div id="hatKpiRow" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
 </div></div>
 <div id="hatL1Tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
@@ -2010,25 +2010,25 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 </div></div>
 <div class="vw" id="vw-sportscolleges">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
-<div style="background:#F5F7FA;border-radius:16px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 75% 40%,rgba(46,154,137,.12),transparent 70%);pointer-events:none;"></div>
+<div style="background:#F5F7FA;border-radius:0;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 75% 40%,rgba(184,151,90,.12),transparent 70%);pointer-events:none;"></div>
 <div style="position:relative;z-index:1;">
-<div style="font-size:.68rem;letter-spacing:.12em;color:#1F7A6C;font-weight:700;margin-bottom:6px;">SPORTS COLLEGES FACULTY · 全国体育专业院校师资概览</div>
-<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#0A2A43;margin:0 0 8px;">全国体育院校师资力量数据库</h2>
-<p style="color:#5A6575;font-size:.82rem;margin:0 0 20px;">涵盖14所本科体育院校 · 4所专科体育院校 · 截至2024-2025年数据整理</p>
+<div style="font-size:.68rem;letter-spacing:.12em;color:#8F7440;font-weight:700;margin-bottom:6px;">SPORTS COLLEGES FACULTY · 全国体育专业院校师资概览</div>
+<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#10213F;margin:0 0 8px;">全国体育院校师资力量数据库</h2>
+<p style="color:#646D7E;font-size:.82rem;margin:0 0 20px;">涵盖14所本科体育院校 · 4所专科体育院校 · 截至2024-2025年数据整理</p>
 <div style="display:flex;gap:24px;flex-wrap:wrap;">
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">14</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">本科院校</div></div>
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">4</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">专科院校</div></div>
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">7000+</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">本科专任教师</div></div>
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">2000+</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">硕士生导师</div></div>
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">400+</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">博士生导师</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">14</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">本科院校</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">4</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">专科院校</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">7000+</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">本科专任教师</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">2000+</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">硕士生导师</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">400+</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">博士生导师</div></div>
 </div>
 </div>
 </div>
-<div style="display:flex;gap:4px;margin-bottom:16px;padding:4px;background:#FFFFFF;border-radius:10px;border:1px solid rgba(10,42,67,.10);width:fit-content;">
-<button id="scTab1" onclick="scTabSwitch('undergrad')" style="padding:6px 16px;border-radius:7px;background:rgba(10,42,67,.06);color:#0A2A43;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">&#x1F3DB; 本科院校（15所）</button>
-<button id="scTab2" onclick="scTabSwitch('vocational')" style="padding:6px 16px;border-radius:7px;background:transparent;color:#5A6575;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F3EB; 专科·职业院校（21所）</button>
-<button id="scTab3" onclick="scTabSwitch('compare')" style="padding:6px 16px;border-radius:7px;background:transparent;color:#5A6575;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F4CA; 横向对比</button>
+<div style="display:flex;gap:4px;margin-bottom:16px;padding:4px;background:#FFFFFF;border-radius:0;border:1px solid rgba(16,33,63,.10);width:fit-content;">
+<button id="scTab1" onclick="scTabSwitch('undergrad')" style="padding:6px 16px;border-radius:0;background:rgba(16,33,63,.06);color:#10213F;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">&#x1F3DB; 本科院校（15所）</button>
+<button id="scTab2" onclick="scTabSwitch('vocational')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F3EB; 专科·职业院校（21所）</button>
+<button id="scTab3" onclick="scTabSwitch('compare')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">&#x1F4CA; 横向对比</button>
 </div>
 <div id="scContent" style="min-height:400px;"></div>
 <div style="font-size:.7rem;color:rgba(255,255,255,.22);text-align:center;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:16px;">
@@ -2040,31 +2040,31 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
 
 
-<div style="background:#F5F7FA;border-radius:16px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 20% 70%,rgba(46,154,137,.06),transparent 60%);pointer-events:none;"></div>
+<div style="background:#F5F7FA;border-radius:0;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 20% 70%,rgba(184,151,90,.06),transparent 60%);pointer-events:none;"></div>
 
 <div style="position:relative;z-index:1;">
-<div class="youth-hero-eyebrow" style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;background:#FFFFFF;border:1px solid rgba(44,110,158,.35);margin-bottom:12px;">
-<span style="font-size:.7rem;color:#0A2A43;font-weight:700;letter-spacing:.08em;">RISING STARS · 体育学青年学者专栏</span>
+<div class="youth-hero-eyebrow" style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:0;background:#FFFFFF;border:1px solid rgba(16,33,63,.35);margin-bottom:12px;">
+<span style="font-size:.7rem;color:#10213F;font-weight:700;letter-spacing:.08em;">RISING STARS · 体育学青年学者专栏</span>
 </div>
-<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#0A2A43;margin:0 0 8px;letter-spacing:-.01em;">全国体育学青年学者</h2>
-<p style="color:#5A6575;font-size:.82rem;margin:0 0 20px;line-height:1.7;">收录获得国家及省部级青年人才计划的体育学青年学者 · 年龄原则不超过45岁<br>数据持续更新中 · 如需补充请通过页面底部联系方式提交</p>
+<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#10213F;margin:0 0 8px;letter-spacing:-.01em;">全国体育学青年学者</h2>
+<p style="color:#646D7E;font-size:.82rem;margin:0 0 20px;line-height:1.7;">收录获得国家及省部级青年人才计划的体育学青年学者 · 年龄原则不超过45岁<br>数据持续更新中 · 如需补充请通过页面底部联系方式提交</p>
 <div style="display:flex;gap:20px;flex-wrap:wrap;" id="youthKpiRow">
-<div style="text-align:center;"><div id="ykTotal" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">—</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">青年学者</div></div>
-<div style="text-align:center;"><div id="ykFemale" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">—</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">女性比例</div></div>
-<div style="text-align:center;"><div id="ykNational" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">—</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">国家级人才</div></div>
-<div style="text-align:center;"><div id="ykInst" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">—</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">覆盖机构</div></div>
-<div style="text-align:center;"><div id="ykDisc" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">9</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">学科方向</div></div>
+<div style="text-align:center;"><div id="ykTotal" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">—</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">青年学者</div></div>
+<div style="text-align:center;"><div id="ykFemale" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">—</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">女性比例</div></div>
+<div style="text-align:center;"><div id="ykNational" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">—</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">国家级人才</div></div>
+<div style="text-align:center;"><div id="ykInst" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">—</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">覆盖机构</div></div>
+<div style="text-align:center;"><div id="ykDisc" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">9</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">学科方向</div></div>
 </div>
 </div>
 </div>
 
 
 <div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:16px;align-items:center;">
-<div style="font-size:.72rem;color:#64748b;padding:8px 12px;background:#FFFFFF;border-radius:8px;border:1px solid rgba(255,255,255,.06);">
-ⓘ 青年学者定义：获得国家级/省部级青年人才计划，或具有副教授及以上职称且年龄≤45岁的体育学在职学者。<b style="color:#0A2A43;">数据持续征集中</b>，欢迎推荐补充。
+<div style="font-size:.72rem;color:#64748b;padding:8px 12px;background:#FFFFFF;border-radius:0;border:1px solid rgba(255,255,255,.06);">
+ⓘ 青年学者定义：获得国家级/省部级青年人才计划，或具有副教授及以上职称且年龄≤45岁的体育学在职学者。<b style="color:#10213F;">数据持续征集中</b>，欢迎推荐补充。
 </div>
-<button class="sp-btn youth-submit-btn" onclick="showYouthSubmit()" style="padding:7px 14px;border-radius:8px;border:0;background:#2E9A89;color:#FFFFFF;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;">推荐青年学者</button>
+<button class="sp-btn youth-submit-btn" onclick="showYouthSubmit()" style="padding:7px 14px;border-radius:0;border:0;background:#8F7440;color:#FFFFFF;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;">推荐青年学者</button>
 </div>
 
 
@@ -2078,7 +2078,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <button class="view-btn on" aria-pressed="true" data-v="grid" onclick="youthSetView('grid')">⊞ 卡片</button>
 <button class="view-btn" data-v="list" onclick="youthSetView('list')">☰ 列表</button>
 </div>
-<select id="youthSort" onchange="youthRender()" aria-label="青年学者排序" style="padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(240,244,255,.7);font-size:.76rem;font-family:inherit;"></select>
+<select id="youthSort" onchange="youthRender()" aria-label="青年学者排序" style="padding:5px 10px;border-radius:0;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(240,244,255,.7);font-size:.76rem;font-family:inherit;"></select>
 <span id="youthCount" style="font-family:'DM Mono',monospace;font-size:.72rem;color:#64748b;margin-left:auto;"></span>
 </div>
 
@@ -2086,39 +2086,39 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div id="youthGrid"></div>
 
 
-<div id="youthSubmitPanel" style="display:none;margin-top:16px;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:14px;padding:20px;">
-<div style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:.95rem;font-weight:700;color:#0A2A43;margin-bottom:12px;">推荐青年学者信息</div>
-<div style="font-size:.78rem;color:#5B6575;line-height:1.7;margin-bottom:14px;">
+<div id="youthSubmitPanel" style="display:none;margin-top:16px;background:#FFFFFF;border:1px solid #DDE1E8;border-radius:0;padding:20px;">
+<div style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:.95rem;font-weight:700;color:#10213F;margin-bottom:12px;">推荐青年学者信息</div>
+<div style="font-size:.78rem;color:#646D7E;line-height:1.7;margin-bottom:14px;">
 如您了解尚未收录的体育学青年学者（年龄≤45岁，具有博士学位，在高校或科研机构任职），欢迎通过以下方式提交信息：
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-<div style="padding:10px 16px;background:#F5F7FA;border-radius:8px;border:1px solid #E6EAF0;flex:1;min-width:200px;">
+<div style="padding:10px 16px;background:#F5F7FA;border-radius:0;border:1px solid #DDE1E8;flex:1;min-width:200px;">
 <div style="font-size:.7rem;color:#64748b;margin-bottom:4px;">📧 邮件提交</div>
-<div style="font-size:.78rem;color:#2C6E9E;">cssd@sport-scholars.cn</div>
+<div style="font-size:.78rem;color:#3D5A80;">cssd@sport-scholars.cn</div>
 <div style="font-size:.65rem;color:#64748b;margin-top:2px;">请注明"青年学者补充"</div>
 </div>
-<div style="padding:10px 16px;background:#F5F7FA;border-radius:8px;border:1px solid #E6EAF0;flex:1;min-width:200px;">
+<div style="padding:10px 16px;background:#F5F7FA;border-radius:0;border:1px solid #DDE1E8;flex:1;min-width:200px;">
 <div style="font-size:.7rem;color:#64748b;margin-bottom:4px;">📋 信息模板</div>
-<div style="font-size:.72rem;color:#5B6575;line-height:1.6;">姓名、单位、职称、研究方向<br>人才计划类型、个人主页</div>
+<div style="font-size:.72rem;color:#646D7E;line-height:1.6;">姓名、单位、职称、研究方向<br>人才计划类型、个人主页</div>
 </div>
-<div style="padding:10px 16px;background:#F5F7FA;border-radius:8px;border:1px solid #E6EAF0;flex:1;min-width:200px;">
+<div style="padding:10px 16px;background:#F5F7FA;border-radius:0;border:1px solid #DDE1E8;flex:1;min-width:200px;">
 <div style="font-size:.7rem;color:#64748b;margin-bottom:4px;">⏱ 更新周期</div>
-<div style="font-size:.72rem;color:#5B6575;line-height:1.6;">数据每季度审核更新<br>已收录 6,273 位学者、595 家机构信息</div>
+<div style="font-size:.72rem;color:#646D7E;line-height:1.6;">数据每季度审核更新<br>已收录 6,273 位学者、595 家机构信息</div>
 </div>
 </div>
-<button onclick="document.getElementById('youthSubmitPanel').style.display='none'" style="margin-top:10px;padding:5px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#5B6575;cursor:pointer;font-size:.75rem;font-family:inherit;">关闭</button>
+<button onclick="document.getElementById('youthSubmitPanel').style.display='none'" style="margin-top:10px;padding:5px 14px;border-radius:0;border:1px solid rgba(255,255,255,.1);background:transparent;color:#646D7E;cursor:pointer;font-size:.75rem;font-family:inherit;">关闭</button>
 </div>
 
 
-<div style="margin-top:20px;padding:16px;background:rgba(200,162,75,.05);border-radius:10px;border:1px solid rgba(200,162,75,.15);">
+<div style="margin-top:20px;padding:16px;background:rgba(200,162,75,.05);border-radius:0;border:1px solid rgba(200,162,75,.15);">
 <div style="font-size:.78rem;font-weight:700;color:#f59e0b;margin-bottom:8px;">📊 数据建设规划</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;font-size:.72rem;color:#5B6575;">
-<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:6px;border-left:3px solid #10b981;">✅ 已收录：国家级青年人才计划入选者</div>
-<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:6px;border-left:3px solid #3b82f6;">✅ 已收录：青年长江学者（10人）</div>
-<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:6px;border-left:3px solid #f59e0b;">🔄 征集中：省部级青年人才计划</div>
-<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:6px;border-left:3px solid #f59e0b;">🔄 征集中：各校青年骨干教师</div>
-<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:6px;border-left:3px solid #f43f5e;">📌 待完善：博士后阶段学者</div>
-<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:6px;border-left:3px solid #f43f5e;">📌 待完善：新兴方向（电竞/冰雪/智能体育）</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;font-size:.72rem;color:#646D7E;">
+<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:0;border-left:3px solid #10b981;">✅ 已收录：国家级青年人才计划入选者</div>
+<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:0;border-left:3px solid #3b82f6;">✅ 已收录：青年长江学者（10人）</div>
+<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:0;border-left:3px solid #f59e0b;">🔄 征集中：省部级青年人才计划</div>
+<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:0;border-left:3px solid #f59e0b;">🔄 征集中：各校青年骨干教师</div>
+<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:0;border-left:3px solid #f43f5e;">📌 待完善：博士后阶段学者</div>
+<div style="padding:8px;background:rgba(255,255,255,.03);border-radius:0;border-left:3px solid #f43f5e;">📌 待完善：新兴方向（电竞/冰雪/智能体育）</div>
 </div>
 </div>
 
@@ -2130,24 +2130,24 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="vw" id="vw-majorcat">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
 
-<div style="background:#F5F7FA;border-radius:16px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(44,110,158,.14),transparent 70%);pointer-events:none;"></div>
+<div style="background:#F5F7FA;border-radius:0;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(16,33,63,.14),transparent 70%);pointer-events:none;"></div>
 <div style="position:relative;z-index:1;">
-<div style="font-size:.68rem;letter-spacing:.12em;color:#14476E;font-weight:700;margin-bottom:6px;">0402 · UNDERGRADUATE SPORTS MAJORS</div>
-<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#0A2A43;margin:0 0 8px;">体育学类本科专业目录</h2>
-<p style="color:#5A6575;font-size:.82rem;margin:0 0 20px;">&#x6559;&#x80B2;&#x90E8;&#x6700;&#x65B0;&#x672C;&#x79D1;&#x4E13;&#x4E1A;&#x76EE;&#x5F55; &#x00B7; 0402&#x4F53;&#x80B2;&#x5B66;&#x7C7B; &#x00B7; 18&#x4E2A;&#x672C;&#x79D1;&#x4E13;&#x4E1A; &#x00B7; &#x542B;&#x5F00;&#x8BBE;&#x9662;&#x6821;&#x4E0E;&#x5173;&#x8054;&#x5B66;&#x8005;</p>
+<div style="font-size:.68rem;letter-spacing:.12em;color:#3D5A80;font-weight:700;margin-bottom:6px;">0402 · UNDERGRADUATE SPORTS MAJORS</div>
+<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.65rem;color:#10213F;margin:0 0 8px;">体育学类本科专业目录</h2>
+<p style="color:#646D7E;font-size:.82rem;margin:0 0 20px;">&#x6559;&#x80B2;&#x90E8;&#x6700;&#x65B0;&#x672C;&#x79D1;&#x4E13;&#x4E1A;&#x76EE;&#x5F55; &#x00B7; 0402&#x4F53;&#x80B2;&#x5B66;&#x7C7B; &#x00B7; 18&#x4E2A;&#x672C;&#x79D1;&#x4E13;&#x4E1A; &#x00B7; &#x542B;&#x5F00;&#x8BBE;&#x9662;&#x6821;&#x4E0E;&#x5173;&#x8054;&#x5B66;&#x8005;</p>
 <div style="display:flex;gap:24px;flex-wrap:wrap;">
-<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">18</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">专业方向</div></div>
-<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">5</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">国家控制专业(K)</div></div>
-<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">9</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">特设专业(T)</div></div>
-<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;" id="mcKpiScholar">—</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">关联学者</div></div>
-<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;" id="mcKpiInst">—</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">开设院校</div></div>
+<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">18</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">专业方向</div></div>
+<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">5</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">国家控制专业(K)</div></div>
+<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">9</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">特设专业(T)</div></div>
+<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;" id="mcKpiScholar">—</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">关联学者</div></div>
+<div style="text-align:center;"><div style="font-size:1.5rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;" id="mcKpiInst">—</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">开设院校</div></div>
 </div>
 </div>
 </div>
 
 
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:9px 14px;background:#FFFFFF;border-radius:8px;border:1px solid rgba(255,255,255,.07);font-size:.7rem;color:rgba(255,255,255,.5);">
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:9px 14px;background:#FFFFFF;border-radius:0;border:1px solid rgba(255,255,255,.07);font-size:.7rem;color:rgba(255,255,255,.5);">
 <span>基本专业（无后缀）：面向所有高校开放申请</span>
 <span>·</span>
 <span style="color:#60a5fa;"><b>K</b>：国家控制布点专业，需教育部审批</span>
@@ -2160,7 +2160,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 
 <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;">
 <input id="mcSearch" type="text" aria-label="搜索专业名称或代码" placeholder="🔍 搜索专业名称或代码..." 
-style="flex:1;min-width:200px;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#0A2A43;font-size:.8rem;font-family:inherit;"
+style="flex:1;min-width:200px;padding:7px 12px;border-radius:0;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#10213F;font-size:.8rem;font-family:inherit;"
 oninput="mcFilter()">
 <div style="display:flex;gap:4px;flex-wrap:wrap;" id="mcTagFilter">
 <button class="mc-tag on" data-tag="all" onclick="mcTagClick(this,'all')">全部</button>
@@ -2174,7 +2174,7 @@ oninput="mcFilter()">
 <div id="mcGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;"></div>
 
 
-<div id="mcDetail" style="display:none;margin-top:16px;background:#FFFFFF;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:20px;"></div>
+<div id="mcDetail" style="display:none;margin-top:16px;background:#FFFFFF;border:1px solid rgba(255,255,255,.09);border-radius:0;padding:20px;"></div>
 
 <div style="font-size:.7rem;color:rgba(255,255,255,.22);text-align:center;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:16px;">
 &#x6570;&#x636E;&#x6765;&#x6E90;&#xFF1A;&#x6559;&#x80B2;&#x90E8;&#x666E;&#x901A;&#x9AD8;&#x7B49;&#x5B66;&#x6821;&#x672C;&#x79D1;&#x4E13;&#x4E1A;&#x76EE;&#x5F55;&#x53CA;&#x540E;&#x7EED;&#x4E13;&#x4E1A;&#x8BBE;&#x7F6E;&#x66F4;&#x65B0; &#x00B7; &#x672C;&#x5E93;&#x5B66;&#x8005;&#x6570;&#x636E;&#x4EC5;&#x4F9B;&#x53C2;&#x8003;
@@ -2198,36 +2198,36 @@ oninput="mcFilter()">
 </div>
 <div class="vw" id="vw-institutions">
 <div style="max-width:1200px;margin:0 auto;padding:24px 16px;">
-<div style="background:#F5F7FA;border-radius:16px;padding:28px 32px;margin-bottom:20px;position:relative;overflow:hidden;">
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 30% 50%,rgba(46,154,137,.12),transparent 70%);pointer-events:none;"></div>
+<div style="background:#F5F7FA;border-radius:0;padding:28px 32px;margin-bottom:20px;position:relative;overflow:hidden;">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 30% 50%,rgba(184,151,90,.12),transparent 70%);pointer-events:none;"></div>
 <div class="sp-panel-titles" style="position:relative;z-index:1;">
-<div style="font-size:.7rem;letter-spacing:.1em;color:#1F7A6C;font-weight:700;margin-bottom:6px;">INSTITUTION NAVIGATOR</div>
+<div style="font-size:.7rem;letter-spacing:.1em;color:#8F7440;font-weight:700;margin-bottom:6px;">INSTITUTION NAVIGATOR</div>
 <h2 class="cssd-h2v" style="margin:0 0 6px;">院校机构导航</h2>
 <p style="font-size:.83rem;margin:0 0 16px;">体育专业院校 · 综合高校 · 师范大学 · 医疗机构 · 科研机构</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-<span id="instKpiTotal" style="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(46,154,137,.08);border:1px solid rgba(46,154,137,.2);color:#3E82B0;"></span>
-<span id="instKpiPhd" style="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(44,110,158,.08);border:1px solid rgba(44,110,158,.2);color:#2C6E9E;"></span>
+<span id="instKpiTotal" style="font-size:.78rem;padding:4px 12px;border-radius:0;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);color:#3D5A80;"></span>
+<span id="instKpiPhd" style="font-size:.78rem;padding:4px 12px;border-radius:0;background:rgba(16,33,63,.08);border:1px solid rgba(16,33,63,.2);color:#3D5A80;"></span>
 </div>
 </div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
 
-<div style="display:flex;gap:5px;margin-bottom:16px;background:#FFFFFF;border-radius:10px;padding:4px;border:1px solid rgba(255,255,255,.07);">
-<button id="ivt-scholars" onclick="switchInstView('scholars')" style="flex:1;padding:8px 12px;border-radius:7px;border:none;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;background:rgba(46,154,137,.15);color:#2E9A89;transition:all .2s;">学者院校</button>
-<button id="ivt-catalog" onclick="switchInstView('catalog')" style="flex:1;padding:8px 12px;border-radius:7px;border:none;font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer;background:transparent;color:#8A94A8;transition:all .2s;">全国高校目录 <span style="font-size:.7rem;opacity:.7;">(300+)</span></button>
+<div style="display:flex;gap:5px;margin-bottom:16px;background:#FFFFFF;border-radius:0;padding:4px;border:1px solid rgba(255,255,255,.07);">
+<button id="ivt-scholars" onclick="switchInstView('scholars')" style="flex:1;padding:8px 12px;border-radius:0;border:none;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;background:rgba(184,151,90,.15);color:#8F7440;transition:all .2s;">学者院校</button>
+<button id="ivt-catalog" onclick="switchInstView('catalog')" style="flex:1;padding:8px 12px;border-radius:0;border:none;font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer;background:transparent;color:#8B95A6;transition:all .2s;">全国高校目录 <span style="font-size:.7rem;opacity:.7;">(300+)</span></button>
 </div>
 
 <div id="univCatalogPanel" style="display:none;"></div><div id="instMapBlock" style="margin-bottom:20px;">
 
 <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-<button id="mapViewBtn" onclick="toggleInstMap()" style="display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:7px;border:1px solid rgba(46,154,137,.3);background:rgba(46,154,137,.08);color:#2E9A89;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">
+<button id="mapViewBtn" onclick="toggleInstMap()" style="display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:0;border:1px solid rgba(184,151,90,.3);background:rgba(184,151,90,.08);color:#8F7440;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s;">
 🗺 地图模式
 </button>
 <span style="font-size:.7rem;color:#64748b;">点击地图区域快速筛选</span>
 </div>
 
 
-<div id="instMapContainer" style="display:none;background:#F5F7FA;border:1px solid rgba(10,42,67,.10);border-radius:16px;padding:22px 20px;margin-bottom:16px;overflow:hidden;">
+<div id="instMapContainer" style="display:none;background:#F5F7FA;border:1px solid rgba(16,33,63,.10);border-radius:0;padding:22px 20px;margin-bottom:16px;overflow:hidden;">
 <div style="display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start;">
 
 
@@ -2296,10 +2296,10 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 
 <g onclick="mapClickRegion('all')" style="cursor:pointer;" id="map-all">
-<circle cx="774" cy="510" r="28" fill="rgba(46,154,137,.08)" stroke="rgba(46,154,137,.3)" stroke-width="1.5"/>
-<circle cx="774" cy="510" r="19" fill="rgba(46,154,137,.05)" stroke="rgba(46,154,137,.14)" stroke-width="1"/>
-<text x="774" y="506" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2E9A89" font-family="sans-serif">全国</text>
-<text x="774" y="520" text-anchor="middle" font-size="9" fill="rgba(46,154,137,.72)" font-family="'DM Mono',monospace" id="mapCnt-all">109所</text>
+<circle cx="774" cy="510" r="28" fill="rgba(184,151,90,.08)" stroke="rgba(184,151,90,.3)" stroke-width="1.5"/>
+<circle cx="774" cy="510" r="19" fill="rgba(184,151,90,.05)" stroke="rgba(184,151,90,.14)" stroke-width="1"/>
+<text x="774" y="506" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8F7440" font-family="sans-serif">全国</text>
+<text x="774" y="520" text-anchor="middle" font-size="9" fill="rgba(184,151,90,.72)" font-family="'DM Mono',monospace" id="mapCnt-all">109所</text>
 </g>
 </svg>
 </div>
@@ -2337,7 +2337,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div class="vw" id="vw-yangtze">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
 
-<div style="background:#F5F7FA;border-radius:16px;padding:40px 32px;margin-bottom:28px;text-align:center;position:relative;overflow:hidden;">
+<div style="background:#F5F7FA;border-radius:0;padding:40px 32px;margin-bottom:28px;text-align:center;position:relative;overflow:hidden;">
 <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,169,86,.18) 0%,transparent 65%);pointer-events:none;"></div>
 <div style="position:relative;z-index:1;">
 <div style="font-size:2.4rem;margin-bottom:8px;">🏅</div>
@@ -2345,14 +2345,14 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <p style="color:rgba(245,222,179,.65);font-size:.88rem;margin:0 0 24px;">教育部"长江学者奖励计划"入选的体育学领域学者 · 按获评时间排序</p>
 <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;">
 <div style="text-align:center;"><div style="font-size:2rem;font-weight:700;color:#C9A956;font-family:'DM Mono',monospace;"><span data-cj-tenured>7</span></div><div style="font-size:.72rem;color:rgba(245,222,179,.55);margin-top:2px;">特聘教授</div></div>
-<div style="text-align:center;"><div style="font-size:2rem;font-weight:700;color:#2C6E9E;font-family:'DM Mono',monospace;"><span data-cj-youth>9</span></div><div style="font-size:.72rem;color:rgba(245,222,179,.55);margin-top:2px;">青年长江学者</div></div>
+<div style="text-align:center;"><div style="font-size:2rem;font-weight:700;color:#3D5A80;font-family:'DM Mono',monospace;"><span data-cj-youth>9</span></div><div style="font-size:.72rem;color:rgba(245,222,179,.55);margin-top:2px;">青年长江学者</div></div>
 <div style="text-align:center;"><div style="font-size:2rem;font-weight:700;color:#34d399;font-family:'DM Mono',monospace;"><span data-cj-total>16</span></div><div style="font-size:.72rem;color:rgba(245,222,179,.55);margin-top:2px;">共收录</div></div>
 <div style="text-align:center;"><div style="font-size:2rem;font-weight:700;color:#f472b6;font-family:'DM Mono',monospace;">2011</div><div style="font-size:.72rem;color:rgba(245,222,179,.55);margin-top:2px;">首位入选年</div></div>
 </div>
 </div>
 </div>
 
-<div style="background:rgba(201,169,86,.07);border:1px solid rgba(201,169,86,.25);border-radius:8px;padding:12px 16px;font-size:.8rem;color:var(--text-secondary);margin-bottom:28px;line-height:1.6;">
+<div style="background:rgba(201,169,86,.07);border:1px solid rgba(201,169,86,.25);border-radius:0;padding:12px 16px;font-size:.8rem;color:var(--text-secondary);margin-bottom:28px;line-height:1.6;">
 ⚠️ <strong>说明：</strong>长江学者奖励计划自2018年下半年起名单涉密，部分学者入选年份依据院校官方网站公开信息推算，仅供参考。青年长江学者项目于2015年由教育部新设。
 </div>
 
@@ -2366,21 +2366,21 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
-<div class="phd-hero" style="background:#F5F7FA;border:1px solid rgba(10,42,67,.10);box-shadow:0 2px 10px rgba(10,42,67,.05);color:#0A2A43;"><div class="phd-hi">
+<div class="phd-hero" style="background:#F5F7FA;border:1px solid rgba(16,33,63,.10);color:#10213F;"><div class="phd-hi">
 <div style="font-size:1.8rem;margin-bottom:6px;">🎓</div>
-<h2 style="color:#0A2A43;-webkit-text-fill-color:#0A2A43;">全国体育学博士点院校</h2>
-<p style="color:#5A6575;">依据教育部官方数据 · 第四轮学科评估（2017） · 截至2024年</p>
+<h2 style="color:#10213F;-webkit-text-fill-color:#10213F;">全国体育学博士点院校</h2>
+<p style="color:#646D7E;">依据教育部官方数据 · 第四轮学科评估（2017） · 截至2024年</p>
 <div class="phd-stats">
-<div class="phd-stat"><div id="phdTotal" class="phd-stat-num" style="color:#0A2A43;">—</div><div class="phd-stat-lbl">院校总数</div></div>
-<div class="phd-stat"><div id="phdDual" class="phd-stat-num" style="color:#0A2A43;">—</div><div class="phd-stat-lbl">学术+专业 双授权</div></div>
-<div class="phd-stat"><div class="phd-stat-num" style="color:#0A2A43;">27</div><div class="phd-stat-lbl">学术博士点</div></div>
-<div class="phd-stat"><div class="phd-stat-num" style="color:#0A2A43;">2024</div><div class="phd-stat-lbl">首批专博元年</div></div>
+<div class="phd-stat"><div id="phdTotal" class="phd-stat-num" style="color:#10213F;">—</div><div class="phd-stat-lbl">院校总数</div></div>
+<div class="phd-stat"><div id="phdDual" class="phd-stat-num" style="color:#10213F;">—</div><div class="phd-stat-lbl">学术+专业 双授权</div></div>
+<div class="phd-stat"><div class="phd-stat-num" style="color:#10213F;">27</div><div class="phd-stat-lbl">学术博士点</div></div>
+<div class="phd-stat"><div class="phd-stat-num" style="color:#10213F;">2024</div><div class="phd-stat-lbl">首批专博元年</div></div>
 </div>
 </div></div>
 <div class="phd-legend">
 <div class="phd-legend-item"><div class="leg-dot" style="background:linear-gradient(180deg,#3b82f6,#10b981)"></div>学术+专业 双授权</div>
 <div class="phd-legend-item"><div class="leg-dot" style="background:#f59e0b"></div>仅专业博士（2024首批）</div>
-<div class="phd-legend-item"><span style="font-size:.7rem;color:#eab308;padding:1px 5px;border:1px solid rgba(234,179,8,.3);border-radius:3px">A-</span>&nbsp;第四轮评估等级</div>
+<div class="phd-legend-item"><span style="font-size:.7rem;color:#eab308;padding:1px 5px;border:1px solid rgba(234,179,8,.3);border-radius:0">A-</span>&nbsp;第四轮评估等级</div>
 <div class="phd-legend-item"><span class="pb-new">新增</span>&nbsp;2024年新增博士学位授予单位</div>
 </div>
 <div class="phd-tabs" id="phdTabs"></div>
@@ -2389,29 +2389,29 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 </div><div class="vw" id="vw-degreepoint">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
-<div style="background:#F5F7FA;border-radius:16px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 80% 50%,rgba(44,110,158,.14),transparent 70%);pointer-events:none;"></div>
+<div style="background:#F5F7FA;border-radius:0;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;">
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 80% 50%,rgba(16,33,63,.14),transparent 70%);pointer-events:none;"></div>
 <div style="position:relative;z-index:1;">
 <div style="font-size:.68rem;letter-spacing:.1em;color:#4F46E5;font-weight:700;margin-bottom:6px;">DEGREE PROGRAMS</div>
-<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.6rem;color:#0A2A43;margin:0 0 8px;">体育学硕博学位点专栏</h2>
-<p style="color:#5A6575;font-size:.82rem;margin:0 0 20px;">学术博士（0403）· 专业博士（0452）· 体育硕士（045200）· 截至2024年</p>
+<h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.6rem;color:#10213F;margin:0 0 8px;">体育学硕博学位点专栏</h2>
+<p style="color:#646D7E;font-size:.82rem;margin:0 0 20px;">学术博士（0403）· 专业博士（0452）· 体育硕士（045200）· 截至2024年</p>
 <div style="display:flex;gap:24px;flex-wrap:wrap;">
-<div style="text-align:center;"><div id="dpKpiPhd" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">30所</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">博士学位点</div></div>
-<div style="text-align:center;"><div id="dpKpiDual" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">27所</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">双授权院校</div></div>
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">216所</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">体育硕士点</div></div>
-<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#0A2A43;">+35所</div><div style="font-size:.62rem;color:#5A6575;margin-top:1px;">2024新增</div></div>
+<div style="text-align:center;"><div id="dpKpiPhd" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">30所</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">博士学位点</div></div>
+<div style="text-align:center;"><div id="dpKpiDual" style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">27所</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">双授权院校</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">216所</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">体育硕士点</div></div>
+<div style="text-align:center;"><div style="font-size:1.4rem;font-weight:700;font-family:'DM Mono',monospace;color:#10213F;">+35所</div><div style="font-size:.62rem;color:#646D7E;margin-top:1px;">2024新增</div></div>
 </div>
 </div>
 </div>
-<div style="display:flex;gap:4px;margin-bottom:16px;padding:4px;background:#FFFFFF;border-radius:10px;border:1px solid rgba(10,42,67,.10);width:fit-content;">
-<button id="dpTabA" onclick="dpTab('master')" style="padding:6px 16px;border-radius:7px;background:rgba(10,42,67,.06);color:#0A2A43;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">📚 体育硕士点（216所）</button>
-<button id="dpTabB" onclick="dpTab('phd')" style="padding:6px 16px;border-radius:7px;background:transparent;color:#5A6575;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">🎓 博士学位点（30所）</button>
-<button id="dpTabC" onclick="dpTab('timeline')" style="padding:6px 16px;border-radius:7px;background:transparent;color:#5A6575;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">📅 年度时间线</button>
+<div style="display:flex;gap:4px;margin-bottom:16px;padding:4px;background:#FFFFFF;border-radius:0;border:1px solid rgba(16,33,63,.10);width:fit-content;">
+<button id="dpTabA" onclick="dpTab('master')" style="padding:6px 16px;border-radius:0;background:rgba(16,33,63,.06);color:#10213F;border:none;cursor:pointer;font-size:.78rem;font-weight:600;font-family:inherit;">📚 体育硕士点（216所）</button>
+<button id="dpTabB" onclick="dpTab('phd')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">🎓 博士学位点（30所）</button>
+<button id="dpTabC" onclick="dpTab('timeline')" style="padding:6px 16px;border-radius:0;background:transparent;color:#646D7E;border:none;cursor:pointer;font-size:.78rem;font-family:inherit;">📅 年度时间线</button>
 </div>
 <div id="dpContainer" style="min-height:300px;"></div>
 <div style="font-size:.7rem;color:rgba(255,255,255,.22);text-align:center;padding:12px 0 4px;border-top:1px solid rgba(255,255,255,.05);margin-top:16px;">
-<a href="https://yz.chsi.com.cn/" target="_blank" rel="noopener noreferrer" style="color:rgba(46,154,137,.5);text-decoration:none;">中国研究生招生信息网</a> ·
-<a href="http://www.cdgdc.edu.cn/" target="_blank" rel="noopener noreferrer" style="color:rgba(46,154,137,.5);text-decoration:none;">教育部学位与研究生教育发展中心</a>
+<a href="https://yz.chsi.com.cn/" target="_blank" rel="noopener noreferrer" style="color:rgba(184,151,90,.5);text-decoration:none;">中国研究生招生信息网</a> ·
+<a href="http://www.cdgdc.edu.cn/" target="_blank" rel="noopener noreferrer" style="color:rgba(184,151,90,.5);text-decoration:none;">教育部学位与研究生教育发展中心</a>
 </div>
 </div>
 </div>
@@ -2442,9 +2442,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>运动心理学专栏</h2>
 <p id="dlabDesc_psych">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_psych" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_psych" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_psych" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_psych" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_psych" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_psych" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2460,9 +2460,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>体育教育学专栏</h2>
 <p id="dlabDesc_pe">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_pe" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_pe" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_pe" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_pe" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_pe" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_pe" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2478,9 +2478,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>体育人文社会学专栏</h2>
 <p id="dlabDesc_hu">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_hu" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_hu" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_hu" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_hu" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_hu" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_hu" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2496,9 +2496,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>体育管理学专栏</h2>
 <p id="dlabDesc_mgmt">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_mgmt" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_mgmt" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_mgmt" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_mgmt" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_mgmt" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_mgmt" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2514,9 +2514,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>运动训练学专栏</h2>
 <p id="dlabDesc_train">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_train" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_train" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_train" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_train" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_train" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_train" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2532,9 +2532,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>民族传统体育学专栏</h2>
 <p id="dlabDesc_trad">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_trad" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_trad" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_trad" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_trad" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_trad" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_trad" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2550,9 +2550,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h2>运动医学与康复专栏</h2>
 <p id="dlabDesc_rehab">加载中…</p>
 <div class="dlab-kpi-row">
-<div class="dlab-kpi"><div id="dlabN_rehab" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">收录学者</div></div>
-<div class="dlab-kpi"><div id="dlabE_rehab" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
-<div class="dlab-kpi"><div id="dlabI_rehab" class="dlab-kpi-n" style="color:#2C6E9E">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
+<div class="dlab-kpi"><div id="dlabN_rehab" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">收录学者</div></div>
+<div class="dlab-kpi"><div id="dlabE_rehab" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">人才计划入选</div></div>
+<div class="dlab-kpi"><div id="dlabI_rehab" class="dlab-kpi-n" style="color:#3D5A80">—</div><div class="dlab-kpi-l">覆盖机构</div></div>
 </div>
 </div>
 </div>
@@ -2571,8 +2571,8 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 <div class="jnl-hero">
 <div class="jnl-hero-in">
-<div style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 6px;background:rgba(46,154,137,.08);border:1px solid rgba(46,154,137,.2);border-radius:999px;font-size:.67rem;font-weight:700;color:#2E9A89;margin-bottom:14px;letter-spacing:.08em;font-family:'DM Mono',monospace;">
-<span style="width:5px;height:5px;background:#2E9A89;border-radius:50%;animation:pulse 2s ease-in-out infinite;display:inline-block;"></span>ACADEMIC JOURNALS · 学术期刊导航
+<div style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 6px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);border-radius:0;font-size:.67rem;font-weight:700;color:#8F7440;margin-bottom:14px;letter-spacing:.08em;font-family:'DM Mono',monospace;">
+<span style="width:5px;height:5px;background:#8F7440;border-radius:50%;animation:pulse 2s ease-in-out infinite;display:inline-block;"></span>ACADEMIC JOURNALS · 学术期刊导航
 </div>
 <h2>体育学术期刊数据库</h2>
 <p>收录中国体育学C刊、北大核心、CSSCI期刊 及 全球SSCI/SCI体育领域期刊<br>涵盖中科院分区、影响因子、官网直链，助力科研投稿与文献追踪</p>
@@ -2642,7 +2642,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <button class="jnl-chip on" data-f="all" onclick="jnlIntChip(this,'all')">全部</button>
 <button class="jnl-chip q1" data-f="q1" onclick="jnlIntChip(this,'q1')">JCR Q1</button>
 <button class="jnl-chip q2" data-f="q2" onclick="jnlIntChip(this,'q2')">JCR Q2</button>
-<button class="jnl-chip" style="--chip-on-bg:rgba(44,110,158,.1);--chip-on-bd:rgba(44,110,158,.3);--chip-on-c:#2C6E9E;" data-f="casq1" onclick="jnlIntChip(this,'casq1')">中科院Q1</button>
+<button class="jnl-chip" style="--chip-on-bg:rgba(16,33,63,.1);--chip-on-bd:rgba(16,33,63,.3);--chip-on-c:#3D5A80;" data-f="casq1" onclick="jnlIntChip(this,'casq1')">中科院Q1</button>
 <button class="jnl-chip" data-f="ssci" onclick="jnlIntChip(this,'ssci')">SSCI</button>
 <button class="jnl-chip" data-f="sci" onclick="jnlIntChip(this,'sci')">SCI</button>
 </div>
@@ -2658,10 +2658,10 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <span class="jnl-search-ico">🔍</span>
 <input class="jnl-search" id="cnkiSearch" type="text" aria-label="搜索论文标题或作者" placeholder="搜索标题、作者…" oninput="cnkiFilter()"/>
 </div>
-<select id="cnkiJnlSel" aria-label="按期刊筛选" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
+<select id="cnkiJnlSel" aria-label="按期刊筛选" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:0;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
 <option value="">全部期刊</option>
 </select>
-<select id="cnkiYearSel" aria-label="按年份筛选期刊" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
+<select id="cnkiYearSel" aria-label="按年份筛选期刊" onchange="cnkiFilter()" style="border:1px solid rgba(255,255,255,.1);background:rgba(8,12,30,.9);color:#B8C2D0;border-radius:0;padding:8px 10px;font-family:inherit;font-size:.82rem;cursor:pointer;outline:none;">
 <option value="">全部年份</option>
 </select>
 </div>
@@ -2704,7 +2704,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <h3>立项查询</h3>
 <p>可按姓名、年份、学校/单位、批准号、项目名称进行组合查询；每页显示 40 条。</p>
 </div>
-<div id="projCount" role="status" aria-live="polite" style="color:#0A2A43;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div>
+<div id="projCount" role="status" aria-live="polite" style="color:#10213F;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div>
 </div>
 <div class="proj-tools">
 <input id="projSearch" class="proj-search" aria-label="搜索项目名称、批准号、负责人或单位" placeholder="关键词：项目名称 / 批准号 / 姓名 / 学校单位" oninput="dProjS()">
@@ -2746,8 +2746,8 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <a class="proj-link" href="https://www.nopss.gov.cn/GB/219555/219558/" target="_blank" rel="noopener">国家社科基金项目公告库 ↗</a>
 </div>
 <div class="proj-links" style="display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px;">
-<a class="proj-link" href="nssf2026.html" style="text-decoration:none;background:#E4F2EE;color:#1E8A6D;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;">2026 国家社科基金·体育学立项一览</a>
-<a class="proj-link" href="nse2026.html" style="text-decoration:none;background:#E4F2EE;color:#1E8A6D;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;">2026 全国教育科学规划·体育相关立项一览</a>
+<a class="proj-link" href="nssf2026.html" style="text-decoration:none;background:#F7F1E4;color:#8F7440;border-radius:0;padding:8px 14px;font-size:13px;font-weight:600;">2026 国家社科基金·体育学立项一览</a>
+<a class="proj-link" href="nse2026.html" style="text-decoration:none;background:#F7F1E4;color:#8F7440;border-radius:0;padding:8px 14px;font-size:13px;font-weight:600;">2026 全国教育科学规划·体育相关立项一览</a>
 </div>
 <div class="proj-scroll">
 <table class="proj-table">
@@ -3065,8 +3065,8 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 
 
 <div class="compare-bar" id="compareBar">
-<span style="font-size:.75rem;color:#8A94A8;">📊 已选：</span>
-<span class="cmp-cnt" id="compareCnt"><b style="color:#2E9A89">0</b>/5 位学者</span>
+<span style="font-size:.75rem;color:#8B95A6;">📊 已选：</span>
+<span class="cmp-cnt" id="compareCnt"><b style="color:#8F7440">0</b>/5 位学者</span>
 <button class="cmp-start" onclick="showCompareTable()">开始对比</button>
 <button class="cmp-clear" onclick="clearCompare()">✕ 清空</button>
 <span style="font-size:.7rem;color:#64748b;margin-left:auto;">多选模式 · 最多5位</span>
@@ -3141,7 +3141,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <p>如对数据使用有异议，或需要行使上述个人权利，请通过「信息纠错/认领」通道提交申请，我们将在 <b>15个工作日内</b>响应。</p>
 
 <hr>
-<p style="font-size:.68rem;color:#33415C;text-align:center;">中国体育学人数据库 CSSD · 仅供学术参考 · 非商业平台</p>
+<p style="font-size:.68rem;color:#39445A;text-align:center;">中国体育学人数据库 CSSD · 仅供学术参考 · 非商业平台</p>
 </div>
 </div>
 
@@ -3193,7 +3193,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <button class="claim-cancel" onclick="closeClaimModal()">取消</button>
 <button class="claim-submit" onclick="submitClaim()">📨 提交申请</button>
 </div>
-<p style="font-size:.66rem;color:#33415C;margin-top:14px;line-height:1.6;">提交即视为您同意我们通过机构邮箱核实身份。处理周期：15个工作日内响应。依据《个人信息保护法》第44—47条，本人认领后享有查阅、更正及删除权。</p>
+<p style="font-size:.66rem;color:#39445A;margin-top:14px;line-height:1.6;">提交即视为您同意我们通过机构邮箱核实身份。处理周期：15个工作日内响应。依据《个人信息保护法》第44—47条，本人认领后享有查阅、更正及删除权。</p>
 </div>
 </div>
 </div>
@@ -3443,12 +3443,13 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <script src="assets/js/inline-39.beb3b73f.js"></script>
 
 
-<script src="assets/polish/design-polish.js"></script>
+<script src="assets/polish/design-polish.js?v=20261228"></script>
 <script src="assets/js/display-guard.js" defer></script>
 <script>new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});</script>
 <script src="assets/js/home-fix-a.812b9da4.js"></script>
 <script src="assets/js/home-fix-b.43fed4c0.js"></script>
 <script src="assets/theme/editorial.c3217770.js" defer></script>
 <script src="assets/js/db-deeplinks.js?v=3"></script>
+
 </body>
 </html>
