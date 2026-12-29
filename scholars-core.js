@@ -563,7 +563,7 @@ function cssdRouteRecord(name,opts){
 }
 window.addEventListener('popstate',function(e){
   var name=e.state&&e.state.view?e.state.view:(location.hash.slice(1)||'scholars');
-  if(name==='confcal'||/^scholar-/.test(name))return;
+  if(/^scholar-/.test(name))return;
   if(!document.getElementById('vw-'+name))name='home';
   CSSD_ROUTE_LOCK=true;
   go(name,{fromHistory:true});

@@ -528,16 +528,8 @@
   var _activeCalIdx = 0;
 
   function placeConfCal(calSec) {
-    if (!calSec) return;
-    var xj = document.getElementById('homeXuejie');
-    if (xj && xj.parentNode) {
-      if (xj.nextElementSibling !== calSec) xj.parentNode.insertBefore(calSec, xj.nextSibling);
-      return;
-    }
-    var grid = document.querySelector('#sportsPortal .sp-grid');
-    if (grid && grid.parentNode) {
-      if (grid.nextElementSibling !== calSec) grid.parentNode.insertBefore(calSec, grid.nextSibling);
-    }
+    var host = document.querySelector('#vw-confcal .cc-body');
+    if (calSec && host && calSec.parentNode !== host) host.appendChild(calSec);
   }
 
   function mountAcademicCalendarBar() {
@@ -546,9 +538,7 @@
       placeConfCal(existingSec);
       return;
     }
-    // The consolidated academic feed no longer renders the old 学界动态 heading.
-    // Mount against the stable homepage anchor used by placeConfCal instead.
-    if (!document.querySelector('#sportsPortal .sp-grid')) return;
+    if (!document.querySelector('#vw-confcal .cc-body')) return;
 
     /* 重点会议看板的取景顺序：进行中 → 即将召开（由近及远）→ 已结束（由近及远）。
        只调整展示顺序，不筛掉任何一场会议，也不改动 CALENDAR_EVENTS 的任何字段；
@@ -577,9 +567,6 @@
     calSec.id = 'confcal';
     calSec.className = 'cssd-cal-sec';
     calSec.setAttribute('aria-labelledby', 'confcalTitle');
-    calSec.innerHTML =
-      '<p class="cssd-cal-eye">会议日历 · 重点会议</p>' +
-      '<h2 id="confcalTitle">体育学术会议日历</h2>';
     placeConfCal(calSec);
 
     var bar = document.createElement('div');

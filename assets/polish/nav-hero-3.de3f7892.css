@@ -490,7 +490,7 @@ html.pv-on.cssd-light body #sportsPortal .pv-group .sp-quick-card:focus-visible{
   html.pv-on.cssd-light body #sportsPortal #cssd-home-projects-showcase,
   html.pv-on.cssd-light body #sportsPortal #homeNews,
   html.pv-on.cssd-light body #sportsPortal #wechat-section,
-  html.pv-on.cssd-light body #sportsPortal #confcal{
+  html.pv-on.cssd-light body #vw-confcal #confcal{
     margin-top:28px;
     margin-bottom:28px;
   }
@@ -500,7 +500,7 @@ html.pv-on.cssd-light body #sportsPortal .pv-group .sp-quick-card:focus-visible{
   html.pv-on.cssd-light body #sportsPortal #cssd-home-projects-showcase,
   html.pv-on.cssd-light body #sportsPortal #homeNews,
   html.pv-on.cssd-light body #sportsPortal #wechat-section,
-  html.pv-on.cssd-light body #sportsPortal #confcal{
+  html.pv-on.cssd-light body #vw-confcal #confcal{
     margin-top:20px;
     margin-bottom:20px;
   }
@@ -510,6 +510,6 @@ html.pv-on.cssd-light body #sportsPortal .pv-group .sp-quick-card:focus-visible{
 html.pv-on.cssd-light body #sportsPortal #cssd-home-projects-showcase h2,
 html.pv-on.cssd-light body #sportsPortal #homeNews h2,
 html.pv-on.cssd-light body #sportsPortal #wechat-section h2,
-html.pv-on.cssd-light body #sportsPortal #confcal h2{
+html.pv-on.cssd-light body #vw-confcal #confcal h2{
   line-height:1.3;
 }

@@ -68,7 +68,7 @@ html.db-boot body::after{content:"";position:fixed;z-index:9;top:68px;left:0;wid
 (function(){
   var e=document.documentElement,h=location.hash.slice(1),t0=0,since=0,last=0;
   if(!h&&!location.search){h='scholars';history.replaceState(null,'',location.pathname+'#scholars');}
-  var want=h==='confcal'?'home':/^(privacy|claim)$/.test(h)||/^scholar-/.test(h)?'':h,deep=/[?&]menu=/.test(location.search);
+  var want=/^(privacy|claim)$/.test(h)||/^scholar-/.test(h)?'':h,deep=/[?&]menu=/.test(location.search);
   if(deep)want='';
   e.classList.add('db-boot');
   new MutationObserver(function(l){for(var i=0;i<l.length;i++){var t=l[i].target;if(t.closest&&t.closest('.vw.on')){last=performance.now();return;}}}).observe(e,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
@@ -1546,7 +1546,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="stylesheet" href="portal.c53466f2.css"> <link rel="stylesheet" href="portal.polish.css?v=9379f838">
 <link rel="stylesheet" href="portal.premium.f1877c77.css">
 <link rel="stylesheet" href="home-thinktanks.2e60de61.css"> <link rel="preload" as="script" href="sports-univ-catalog.637f82d2.js">
-<link rel="preload" as="script" href="portal.c751df24.js"> <title>体育学人 · 中国体育学术资源数据库</title>
+<link rel="preload" as="script" href="portal.fd2ee879.js"> <title>体育学人 · 中国体育学术资源数据库</title>
 <link rel="preload" as="script" href="assets/js/theme.1e4f6aed.js">
 <link rel="preload" as="script" href="assets/js/theme-lock-light.9aafa663.js">
 <link rel="preload" as="script" href="assets/js/inline-03.25bbddce.js">
@@ -1583,7 +1583,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="preload" as="script" href="assets/js/quick-dock-js.8c28cf65.js">
 <link rel="preload" as="script" href="assets/js/inline-39.beb3b73f.js"> <link rel="stylesheet" href="assets/css/seg-core-02.8071706d.css"> <meta name="theme-color" content="#F5F7FA"> <script src="assets/js/theme.1e4f6aed.js"></script> <script id="cssd-theme-lock-light" src="assets/js/theme-lock-light.9aafa663.js"></script>
 <link rel="stylesheet" href="academic-feed.c8ee4c61.css"> <link rel="stylesheet" href="assets/polish/design-polish.c107fe8c.css"><link rel="stylesheet" href="assets/css/a11y-tap-targets.css?v=4dfaf007">
-<link rel="stylesheet" href="assets/polish/nav-hero-3.a3e6ac71.css">
+<link rel="stylesheet" href="assets/polish/nav-hero-3.de3f7892.css">
 <link rel="stylesheet" href="assets/css/seg-status-19.css?v=f952d39c">
 <link rel="stylesheet" href="assets/css/seg-projgrid-20.css?v=69f3a4ef">
 <link rel="stylesheet" href="assets/css/seg-scholargrid-21.css?v=3bccf642">
@@ -1591,16 +1591,16 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="stylesheet" href="assets/css/home-fix-a.fa0b0b47.css">
 <link rel="stylesheet" href="assets/css/home-fix-b.12c2a07e.css">
 <!-- 编辑部主题层：开关在 <html class="theme-editorial">，去掉即回落到原视觉 -->
-<link rel="stylesheet" href="assets/theme/editorial.b09d3d6a.css">
+<link rel="stylesheet" href="assets/theme/editorial.fe177c23.css">
 <!-- 科研项目页 A 批（隐私条入流 / KPI 分组与口径 / 来源列死链文案） -->
 <link rel="stylesheet" href="assets/css/db-projects-a.996ced42.css">
 <!-- 科研项目页 B 批（信息条收敛 / chips 分组 / 图例折叠） -->
 <link rel="stylesheet" href="assets/css/db-projects-b.97b88ca5.css">
-<link rel="preload" as="style" href="assets/css/home-editorial.css?v=e25a9ba4">
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=a73a1aca">
+<link rel="preload" as="style" href="assets/css/home-editorial.css?v=9a07fa9f">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=ea13b5ae">
 </head>
 <body>
-<script src="assets/js/site-header.js?v=912f9ffe"></script>
+<script src="assets/js/site-header.js?v=e8e6bd62"></script>
 <script src="assets/js/inline-03.25bbddce.js"></script>
 <script src="filter-options-lazy.js?v=cdbfd607"></script> <div class="cssd-static-entry" id="cssdStaticEntry">
 <p class="cssd-se-title"> 体育学人 · 中国体育学术资源数据库</p>
@@ -1782,7 +1782,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="导航菜单">
 <span></span><span></span><span></span>
 </button>
-</nav> <div class="vw on" id="vw-home"> <!-- 静态首屏骨架：与 portal.c751df24.js 注入的 #sportsPortal 类名/层级/文案一致；脚本启动后复用同一 <main> 并 innerHTML 覆盖，LCP 元素在 HTML 到达时即存在、可绘制。 -->
+</nav> <div class="vw on" id="vw-home"> <!-- 静态首屏骨架：与 portal.fd2ee879.js 注入的 #sportsPortal 类名/层级/文案一致；脚本启动后复用同一 <main> 并 innerHTML 覆盖，LCP 元素在 HTML 到达时即存在、可绘制。 -->
 <main id="sportsPortal" tabindex="-1"> <section class="sp-banner"> <div class="sp-wrap"> <h1>中国体育学术资源数据库</h1> <p class="sp-slogan">发现学者 · 洞见研究 · 连接合作</p> <form class="sp-search" onsubmit="event.preventDefault();spSearch()"> <span>学者检索</span> <input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…"> <button type="submit" class="sp-btn sp-btn--primary">搜索</button> </form> <div class="sp-hot"> <span>研究主题：</span> <button type="button" onclick="spSearch('青少年体育')">青少年体育</button> <button type="button" onclick="spSearch('运动心理')">运动心理</button> <button type="button" onclick="spSearch('体育教育')">体育教育</button> <button type="button" onclick="spSearch('运动训练')">运动训练</button> <button type="button" onclick="spSearch('全民健身')">全民健身</button> <button type="button" onclick="spSearch('体育产业')">体育产业</button> </div> </div> </section> <div class="sp-wrap"> <div class="sp-metrics" id="sp-metrics"></div> </div>
 </main> <link rel="stylesheet" href="assets/css/seg-home-03.1ac55ce0.css"> <!-- 公众号精选（活块）：运行时由 home-projects-showcase.js 按 #wechat-section 搬进 portal 的 .sp-wrap，故必须是 #vw-home 的直属子节点，不能随旧首页容器一起删 -->
 <section class="cssd-card" id="wechat-section">
@@ -2387,7 +2387,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div class="dlab-filter-row" id="dlabBtns_rehab"></div>
 <div id="dlabMain_rehab"></div>
 </div>
-</div> <div class="vw sp-news" id="vw-academicnews"></div> <div class="vw" id="vw-journals">
+</div> <div class="vw sp-news" id="vw-academicnews"></div> <div class="vw" id="vw-confcal"><div class="cc-hero"><h1 id="confcalTitle">会议日历</h1><p>国内外体育学术会议的举办时间、地点，以及投稿、录用与注册节点。</p></div><div class="cc-body"></div></div> <div class="vw" id="vw-journals">
 <div style="max-width:1200px;margin:0 auto;padding:28px 20px 60px;"> <div class="jnl-hero">
 <div class="jnl-hero-in">
 <div style="display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 6px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);border-radius:0;font-size:.67rem;font-weight:700;color:#83662a;margin-bottom:14px;letter-spacing:.08em;font-family:'DM Mono',monospace;">
@@ -2981,9 +2981,9 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div> <script src="assets/js/consent.f7abfd54.js"></script>
 <link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"> <script src="assets/js/inline-07.b38dfd01.js"></script> <script src="assets/js/inline-08.2ac13507.js"></script> <script id="cssd-v46-40-dark-polish-js" src="assets/js/v46-40-dark-polish-js.a36088eb.js"></script> <link rel="stylesheet" href="assets/css/seg-focusedfixes-06.6838e046.css"> <script id="cssd-v46-41-focused-fixes-js" src="assets/js/v46-41-focused-fixes-js.f602ca15.js"></script> <script id="cssd-v46-42-home-dedupe-js" src="assets/js/v46-42-home-dedupe-js.2c3c10f5.js"></script> <script id="cssd-v46-43-hero-metrics-js" src="assets/js/v46-43-hero-metrics-js.e8b51121.js"></script> <script id="cssd-v46-44-reduced-motion-js" src="assets/js/v46-44-reduced-motion-js.c0fe9a6b.js"></script> <script id="cssd-v46-44-final-override-js" src="assets/js/v46-44-final-override-js.f5069e12.js"></script> <link rel="stylesheet" href="assets/css/seg-navpolish-07.435a8588.css"> <script id="cssd-v46-45-nav-polish-js" src="assets/js/v46-45-nav-polish-js.ab139c03.js"></script> <script id="cssd-v46-45-final-version-js" src="assets/js/v46-45-final-version-js.2f26a7ce.js"></script> <script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.8fd02c1c.js"></script> <script id="cssd-v46-47-scholar-overseas-js" src="assets/js/v46-47-scholar-overseas-js.26895419.js"></script> <script id="cssd-v46-48-overseas-profile-js" src="assets/js/v46-48-overseas-profile-js.7bb612b7.js"></script> <script id="cssd-v46-49-overseas-screenshot-candidates-js" src="assets/js/v46-49-overseas-screenshot-candidates-js.280b8a63.js"></script> <link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css"> <script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.a3a5cb79.js"></script> <script id="cssd-v46-51-aitools-js" src="assets/js/v46-51-aitools-js.bbd65c98.js"></script> <script id="cssd-v46-52-datafill" src="assets/js/v46-52-datafill.6cd2ba4f.js"></script> <script id="cssd-v46-53-optimization-js" src="assets/js/v46-53-optimization-js.69989d58.js"></script> <link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/light-auto.40bcf0cb.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/light-auto.40bcf0cb.css"></noscript>
 <link rel="stylesheet" href="assets/css/seg-themeswitch-09.928d1565.css"> <script id="cssd-v46-55-theme-switch-js" src="assets/js/v46-55-theme-switch-js.13c9704c.js"></script>
-<link rel="stylesheet" href="assets/css/seg-fontcontrastfixes-10.e297bdcf.css"> <link rel="stylesheet" href="assets/css/seg-designsystem-11.0ca6aab5.css"> <script id="cssd-v46-80-final-js" src="assets/js/v46-80-final-js.85055de3.js"></script> <link rel="stylesheet" href="assets/css/seg-final-12.c9801425.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix-13.d1868e12.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix3-14.4b91a24b.css"> <link rel="stylesheet" href="assets/css/seg-ds83-15.d61edc22.css"> <link rel="stylesheet" href="assets/css/seg-scholarsdirectorypolish-16.e048315d.css"> <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.b3cce65f.js"></script> <script defer src="portal.c751df24.js"></script>
+<link rel="stylesheet" href="assets/css/seg-fontcontrastfixes-10.e297bdcf.css"> <link rel="stylesheet" href="assets/css/seg-designsystem-11.0ca6aab5.css"> <script id="cssd-v46-80-final-js" src="assets/js/v46-80-final-js.85055de3.js"></script> <link rel="stylesheet" href="assets/css/seg-final-12.c9801425.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix-13.d1868e12.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix3-14.4b91a24b.css"> <link rel="stylesheet" href="assets/css/seg-ds83-15.d61edc22.css"> <link rel="stylesheet" href="assets/css/seg-scholarsdirectorypolish-16.e048315d.css"> <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.b3cce65f.js"></script> <script defer src="portal.fd2ee879.js"></script>
 <script defer src="academic-feed.2cd06149.js"></script> <script id="cssd-boot-reveal" src="assets/js/boot-reveal.2e09dd58.js"></script> <link rel="stylesheet" href="assets/css/seg-h1hierarchy-17.234c08b8.css">
-<script src="scholars-index.js?v=175b4672"></script><script src="assets/js/scholar.1431bdf5.js"></script><script src="scholars-core.js?v=9df9050e"></script><script src="enhanced-scholars.js?v=adb30403"></script> <script id="cssd-v46-103-cnki-author-deleg" src="assets/js/v46-103-cnki-author-deleg.147e0d29.js"></script>
+<script src="scholars-index.js?v=175b4672"></script><script src="assets/js/scholar.1431bdf5.js"></script><script src="scholars-core.js?v=a4ad1886"></script><script src="enhanced-scholars.js?v=3b0ed273"></script> <script id="cssd-v46-103-cnki-author-deleg" src="assets/js/v46-103-cnki-author-deleg.147e0d29.js"></script>
 <!-- Cloudflare Web Analytics（无 cookie）。token 由用户在 Cloudflare 后台生成后替换占位；占位期间不注入。
 等价于 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>-->
 <script id="cssd-cf-web-analytics" src="assets/js/cf-web-analytics.777f1a8b.js"></script>
@@ -2998,7 +2998,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <script>new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});</script>
 <script src="assets/js/home-fix-a.812b9da4.js"></script>
 <script src="assets/js/home-fix-b.0e0ee353.js"></script>
-<script src="assets/theme/editorial.d31edaaa.js" defer></script>
+<script src="assets/theme/editorial.49796170.js" defer></script>
 <script src="assets/js/db-deeplinks.js?v=eaf3424b"></script>
 <script src="assets/js/db-projects-a.22c7da6b.js"></script>
 <script src="assets/js/db-projects-b.001b63dc.js"></script> </body>

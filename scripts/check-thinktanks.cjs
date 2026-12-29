@@ -90,7 +90,7 @@ assert(portalAsset);
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, portalAsset[1]))).digest('hex').slice(0, 8), portalAsset[1].split('.')[1]);
 const portalSource = fs.readFileSync(path.join(root, portalAsset[1]), 'utf8');
 assert.equal((portalSource.match(/\['thinktanks','体育智库'\]/g) || []).length, 2, 'Desktop and command routes registered');
-const handler = portalSource.slice(portalSource.indexOf('window.spNavigate=function(route){'), portalSource.indexOf('  if(route===\'confcal\'){', portalSource.indexOf('window.spNavigate=function(route){')));
+const handler = portalSource.slice(portalSource.indexOf('window.spNavigate=function(route){'), portalSource.indexOf('  if(typeof go===\'function\')go(route);', portalSource.indexOf('window.spNavigate=function(route){')));
 const assigned = [];
 const navContext = {URL, window: {location: {href:'https://example.com/cssd-sports-scholars/index.html', assign(url) {assigned.push(url);}}}};
 vm.runInNewContext(handler + '};', navContext);

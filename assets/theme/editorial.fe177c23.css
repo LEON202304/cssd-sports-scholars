@@ -359,86 +359,86 @@ html.theme-editorial #vw-home #wechat-section .wx-copy{
 /* ---------- 9. 会议日历 ---------- */
 /* 注意：基础层用 -webkit-text-fill-color !important 定死了文字色，
    主题层必须同步覆盖，否则深底上会出现「同色文字看不见」。 */
-html.theme-editorial #vw-home #confcal{background:transparent !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-eye{
+html.theme-editorial #vw-confcal #confcal{background:transparent !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-eye{
   color:var(--sp-gold-ink) !important;-webkit-text-fill-color:#7A5D12 !important;letter-spacing:.3em;
 }
-html.theme-editorial #vw-home #confcal #confcalTitle{
+html.theme-editorial #vw-confcal #confcal #confcalTitle{
   font-family:var(--sp-serif) !important;font-size:26px !important;font-weight:600 !important;
   color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;
   border-bottom:2px solid var(--sp-gold);display:inline-block;padding-bottom:6px;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-bar{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-bar{
   background:var(--sp-paper-3) !important;border:1px solid var(--sp-rule) !important;
   border-radius:0 !important;box-shadow:none !important;padding:24px 26px !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-hero{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-hero{
   background:var(--sp-navy) !important;color:#F8F5EC !important;
   border-top:0 !important;border-radius:0 !important;box-shadow:none !important;
   padding:20px 24px !important;min-height:0;gap:14px 18px !important;
   display:flex !important;flex-wrap:wrap !important;align-items:flex-end !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-hero-main{min-width:0;flex:1 1 320px;}
-html.theme-editorial #vw-home #confcal .cssd-cal-badge{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-hero-main{min-width:0;flex:1 1 320px;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-badge{
   background:transparent !important;color:#E9C86A !important;-webkit-text-fill-color:#E9C86A !important;
   border:0 !important;margin:0 0 6px !important;letter-spacing:.14em !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-hero-title{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-hero-title{
   font-family:var(--sp-serif) !important;font-size:21px !important;line-height:1.5 !important;font-weight:600 !important;
   color:#FBF7EC !important;-webkit-text-fill-color:#FBF7EC !important;margin:0 0 6px !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-host{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-host{
   color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;font-size:13px !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-navbtn{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-navbtn{
   background:transparent !important;border:1px solid rgba(201,162,39,.45) !important;border-radius:0 !important;
   color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;min-height:34px;padding:6px 12px !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-navbtn:hover{background:rgba(201,162,39,.14) !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-tab{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-navbtn:hover{background:rgba(201,162,39,.14) !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-tab{
   background:transparent !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
   color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;padding:8px 12px !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-tab:hover{background:var(--sp-paper-2) !important;border-color:var(--sp-gold-line) !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-tab.active,
-html.theme-editorial #vw-home #confcal .cssd-cal-tab[aria-selected="true"]{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-tab:hover{background:var(--sp-paper-2) !important;border-color:var(--sp-gold-line) !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-tab.active,
+html.theme-editorial #vw-confcal #confcal .cssd-cal-tab[aria-selected="true"]{
   background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;
   color:#F8F5EC !important;-webkit-text-fill-color:#F8F5EC !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-all{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-all{
   color:var(--sp-gold-ink) !important;-webkit-text-fill-color:#7A5D12 !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-meta{margin:14px 0 20px !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-meta-item{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-meta{margin:14px 0 20px !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-meta-item{
   color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-count{background:var(--sp-paper-2) !important;border-radius:0 !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-count-kicker{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-count{background:var(--sp-paper-2) !important;border-radius:0 !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-count-kicker{
   background:var(--sp-navy) !important;color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-count-kicker span{display:none !important;}
-html.theme-editorial #vw-home #confcal .cal-digit,
-html.theme-editorial #vw-home #confcal .cssd-cal-digits{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-count-kicker span{display:none !important;}
+html.theme-editorial #vw-confcal #confcal .cal-digit,
+html.theme-editorial #vw-confcal #confcal .cssd-cal-digits{
   font-family:var(--sp-serif) !important;color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;
 }
-html.theme-editorial #vw-home #confcal .cal-unit{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-nodes{background:transparent !important;}
-html.theme-editorial #vw-home #confcal .cal-node{border-left:1px solid rgba(201,162,39,.45) !important;border-radius:0 !important;}
-html.theme-editorial #vw-home #confcal .cal-node::before{
+html.theme-editorial #vw-confcal #confcal .cal-unit{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-nodes{background:transparent !important;}
+html.theme-editorial #vw-confcal #confcal .cal-node{border-left:1px solid rgba(201,162,39,.45) !important;border-radius:0 !important;}
+html.theme-editorial #vw-confcal #confcal .cal-node::before{
   background:var(--sp-gold) !important;border-color:#FAF8F3 !important;box-shadow:0 0 0 1px var(--sp-gold) !important;
 }
-html.theme-editorial #vw-home #confcal .cal-node .t{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
-html.theme-editorial #vw-home #confcal .cssd-cal-node-date{
+html.theme-editorial #vw-confcal #confcal .cal-node .t{color:#5B6673 !important;-webkit-text-fill-color:#5B6673 !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-node-date{
   color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;font-family:var(--sp-serif) !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-act{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-act{
   background:transparent !important;border:1px solid var(--sp-rule) !important;border-radius:0 !important;
   color:#22303D !important;-webkit-text-fill-color:#22303D !important;
 }
-html.theme-editorial #vw-home #confcal .cssd-cal-act b{font-weight:600;}
-html.theme-editorial #vw-home #confcal #cal-act-cfp{background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;}
-html.theme-editorial #vw-home #confcal #cal-act-cfp b{color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;}
-html.theme-editorial #vw-home #confcal button:focus-visible{outline:2.5px solid var(--sp-gold) !important;outline-offset:2px !important;}
+html.theme-editorial #vw-confcal #confcal .cssd-cal-act b{font-weight:600;}
+html.theme-editorial #vw-confcal #confcal #cal-act-cfp{background:var(--sp-navy) !important;border-color:var(--sp-navy) !important;}
+html.theme-editorial #vw-confcal #confcal #cal-act-cfp b{color:#F1E4BC !important;-webkit-text-fill-color:#F1E4BC !important;}
+html.theme-editorial #vw-confcal #confcal button:focus-visible{outline:2.5px solid var(--sp-gold) !important;outline-offset:2px !important;}
 
 /* ---------- 10. 页脚 ---------- */
 html.theme-editorial body footer.ft{
@@ -656,12 +656,12 @@ html.theme-editorial #vw-home #cssd-home-projects-showcase .cssd-tb-btn:hover{
   background:var(--sp-paper-2) !important;border-color:var(--sp-gold-line) !important;
 }
 /* 会议日历：进行中标题回到墨色，深底主行动卡内的说明文字提亮 */
-html.theme-editorial #vw-home #confcal .cssd-cal-state,
-html.theme-editorial #vw-home #confcal .cssd-cal-count-kicker + .cssd-cal-state h4,
-html.theme-editorial #vw-home #confcal .cssd-cal-count h4{
+html.theme-editorial #vw-confcal #confcal .cssd-cal-state,
+html.theme-editorial #vw-confcal #confcal .cssd-cal-count-kicker + .cssd-cal-state h4,
+html.theme-editorial #vw-confcal #confcal .cssd-cal-count h4{
   color:var(--sp-ink) !important;-webkit-text-fill-color:#16212C !important;font-family:var(--sp-serif) !important;
 }
-html.theme-editorial #vw-home #confcal #cal-act-cfp small{
+html.theme-editorial #vw-confcal #confcal #cal-act-cfp small{
   color:#B9C6D1 !important;-webkit-text-fill-color:#B9C6D1 !important;
 }
 

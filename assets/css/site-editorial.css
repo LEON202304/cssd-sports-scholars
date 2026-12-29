@@ -1,7 +1,7 @@
 /* 子页面与首页统一的主题层（顶部栏见 assets/js/site-header.js） */
-@font-face{font-family:"HeaderSerif";src:url(../fonts/header-serif.4e4ad0bd.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif-400.a9c55ecc.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif-600.1ab102f4.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"HeaderSerif";src:url(../fonts/header-serif.e8644592.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.47f99f7e.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.47f99f7e.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{--ed-navy:#0a1b31;--ed-ink:#10213f;--ed-mute:#646d7e;--ed-line:#dde1e8;--ed-link:#3d5a80;--ed-gold:#b8975a;--ed-bg2:#f5f7fa;--ed-head:"SiteSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif}
 #site-header{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:1200;box-shadow:0 4px 16px rgba(4,12,26,.22);min-height:76px;background:var(--ed-navy)}
 @media (max-width:700px){#site-header{min-height:109px}}
@@ -1407,3 +1407,16 @@ html.theme-editorial{--sp-gold:#b8975a;--sp-gold-ink:#83662a}
 html.theme-editorial body .vw a:hover{color:#83662a!important}
 html.cssd-light body .vw .proj-match-dot{background:#b8975a!important}
 html.cssd-light body :is(.sp-panel,.sp-quick-card,.sp-person,.sp-search){border-color:var(--ed-line)!important}
+
+/* ---------- 会议日历 #vw-confcal（独立栏目，顶部与学术动态一致） ---------- */
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal{padding:0 0 64px!important;background:#fff!important}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero{position:relative;overflow:hidden;isolation:isolate;padding:96px max(20px,calc((100vw - 1240px)/2)) 28px;background:var(--ed-navy)}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero::before{content:"";position:absolute;z-index:-1;top:50%;right:-140px;width:560px;height:560px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 38px,rgba(184,151,90,.13) 38px 39px);pointer-events:none}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero::after{content:"";position:absolute;left:max(20px,calc((100vw - 1240px)/2));bottom:0;width:46px;height:3px;background:var(--ed-gold)}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero h1{margin:0 0 8px;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:var(--ed-head)!important;font-size:36px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:.14em!important}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero p{margin:0;color:rgba(236,241,248,.76)!important;-webkit-text-fill-color:rgba(236,241,248,.76)!important;font-family:var(--ed-head);font-size:14px;line-height:1.9}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-body{max-width:1280px;margin:0 auto;padding:0 20px;box-sizing:border-box}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{margin:24px 0 0!important;scroll-margin-top:600px}
+@media(max-width:720px){
+  html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-body{padding:0 16px}
+}

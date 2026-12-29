@@ -119,7 +119,7 @@ def main():
             if w == 1280:  # 七路由只需在桌面判定一次
                 expect = {
                     "scholars": "vw-scholars", "institutions": "vw-institutions", "projects": "vw-projects",
-                    "journals": "vw-journals", "classify": "vw-classify", "hats": "vw-hats", "home": "vw-home",
+                    "journals": "vw-journals", "classify": "vw-classify", "hats": "vw-hats", "home": "vw-home", "confcal": "vw-confcal",
                 }
                 for route, view in expect.items():
                     if view not in r["routes"].get(route, []):

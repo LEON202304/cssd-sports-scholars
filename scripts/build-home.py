@@ -273,7 +273,14 @@ def tpl():
     <div class="sh"><h2 id="h-xk">学科版图</h2><a href="db.html#disciplines">分类总览 →</a></div>
     <div class="grid">{disc_html}
     </div>
-    <p class="note">八个主要研究方向合计 {fmt(dsum)} 人，其他方向未列 · 不构成学术排名 <a href="db.html#home">统计口径说明 →</a></p>
+    <p class="note">八个主要研究方向合计 {fmt(dsum)} 人，其他方向未列 · 不构成学术排名</p>
+    <details class="scope" id="scope"><summary>统计口径说明</summary>
+      <ul>
+        <li>学者、机构、期刊与立项数为 {stats["generated_at"][:10]} 的站内收录快照，不代表全国总量。</li>
+        <li>学科版图按每位学者的主要研究方向计数，每人只计一次；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
+        <li>立项记录含国家社科基金体育学项目，以及 2026 年教育部人文社科体育学项目。</li>
+      </ul>
+    </details>
   </section>
 
   <section class="tt" aria-labelledby="h-tt"><div class="wrap">

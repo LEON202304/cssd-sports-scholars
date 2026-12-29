@@ -309,7 +309,6 @@
       var href = l[1] === 'privacy' ? 'javascript:void(0)' : 'db.html#' + l[1];
       var oc = l[1] === 'privacy' ? ' onclick="if(typeof openPrivacyModal===\'function\'){openPrivacyModal();return false;}"' : '';
       if (l[1] === 'thinktanks') href = 'thinktanks.html';
-      if (l[1] === 'confcal') { href = 'javascript:void(0)'; oc = ' onclick="try{go(\'home\');}catch(e){};return false;"'; }
       return '<a href="' + href + '"' + oc + '>' + esc(l[0]) + '</a>';
     }).join('');
     ft.innerHTML =
