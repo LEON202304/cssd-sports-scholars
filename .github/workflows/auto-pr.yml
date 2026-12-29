@@ -1,0 +1,106 @@
+name: auto-pr
+# 自动化通道：推送 auto/** 分支 → home、check 通过 → 自动建 PR 并 squash 合并。
+# 本文件由 workflow_run 触发，始终使用 main 上的版本，分支里改它不会生效。
+# 合并走普通 PR，不绕过 protect-main。规则说明见 AGENTS.md「提交方式」。
+on:
+  workflow_run:
+    workflows: [home-check, Cache-bust Guard]
+    types: [completed]
+    branches: ['auto/**']
+
+permissions: {}
+
+concurrency:
+  group: auto-pr-${{ github.event.workflow_run.head_branch }}
+
+env:
+  GH_REPO: ${{ github.repository }}
+  BRANCH: ${{ github.event.workflow_run.head_branch }}
+  SHA: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  # 只读：确认两项检查都绿，并在「main + 本分支」的合并结果上再跑一遍
+  verify:
+    # 只认本仓库的直接推送，排除 fork 的同名分支
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+      protected: ${{ steps.merge.outputs.protected }}
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tip=$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha 2>/dev/null || true)
+          if [ "$tip" != "$SHA" ]; then echo "分支已有更新的提交或已删除，跳过"; exit 0; fi
+          for name in home check; do
+            ok=$(gh api "repos/$GH_REPO/commits/$SHA/check-runs?check_name=$name&filter=latest" \
+              --jq '[.check_runs[] | select(.app.id == 15368)] | length > 0 and all(.conclusion == "success")')
+            if [ "$ok" != "true" ]; then echo "$name 尚未通过，等另一项检查完成后再触发"; exit 0; fi
+          done
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - id: merge
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          # 以下文件决定检查、部署与密钥使用，只建 PR，不自动合并
+          hit=$(git diff --no-renames --name-only "origin/main...$SHA" \
+            | grep -E '^(\.github/|scripts/|AGENTS\.md$|edgeone\.json$|[^/]+\.py$)' || true)
+          if [ -n "$hit" ]; then echo "$hit"; echo "protected=true" >> "$GITHUB_OUTPUT"; fi
+          git config user.name ci; git config user.email ci@localhost
+          if ! git merge --no-edit "$SHA"; then
+            echo "::error::与 main 冲突。请 rebase 到最新 main，运行 python3 scripts/build-site-theme.py，再推送。"
+            exit 1
+          fi
+      - if: steps.gate.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - if: steps.gate.outputs.ready == 'true'
+        run: |
+          python scripts/build-home.py --check
+          python scripts/build-site-theme.py --check
+          node scripts/cache-bust.mjs --check
+
+  # 可写，但不检出也不执行分支代码
+  publish:
+    needs: verify
+    if: needs.verify.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PROTECTED: ${{ needs.verify.outputs.protected }}
+          TITLE: ${{ github.event.workflow_run.head_commit.message }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0].number // empty')
+          if [ -z "$pr" ]; then
+            url=$(gh pr create --head "$BRANCH" --base main --title "$(head -n1 <<<"$TITLE" | cut -c1-200)" \
+              --body "由自动化通道创建。home、check 已通过，与 main 合并后的复验见 $RUN_URL")
+            pr=${url##*/}
+          fi
+          if [ "$PROTECTED" = "true" ]; then
+            echo "::warning::PR #$pr 改动了受保护文件，需人工合并。"
+            exit 0
+          fi
+          gh pr merge "$pr" --squash --match-head-commit "$SHA" --delete-branch
+          echo "已合并 PR #$pr" >> "$GITHUB_STEP_SUMMARY"
