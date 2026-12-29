@@ -32,12 +32,30 @@
     },
     {
       "journal": "Journal of Sports Sciences",
-      "title": "Statistical analysis methods for comparing technical and tactical performance in football: A scoping review",
-      "authors": "Anthony Corbisieri, Joseph A. Stone, John Kelley, Haresh Suppiah, Matthew C. Varley",
-      "link": "https://doi.org/10.1080/02640414.2026.2778000",
-      "date": "2026-12-25",
+      "title": "Physical fidelity in virtual reality archery training: Effects on skill acquisition, transfer, and psychological experience in novices",
+      "authors": "Jiewei Ma, Bo Zhang, Haitang Ke, Haidong Chen, Peizhang Yi, Jiasheng Lü, Xin Zhang, Huanfeng Deng, Lianzhen Ma",
+      "link": "https://doi.org/10.1080/02640414.2026.2784518",
+      "date": "2026-12-28",
       "journalZh": "《体育科学杂志》",
-      "titleZh": "用于比较足球技术和战术表现的统计分析方法：范围综述"
+      "titleZh": "虚拟现实射箭训练中的物理保真度：对新手技能习得、迁移和心理体验的影响"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Individualized strength training based on the force-velocity profile for improving jump performance in adolescent basketball players",
+      "authors": "Boris Dragutinovic, Franziska Moser, Felix Gerber, Jan-Peter Goldmann, Moritz Schumann",
+      "link": "https://doi.org/10.1080/02640414.2026.2782228",
+      "date": "2026-12-28",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "基于力量-速度曲线的个性化力量训练，以提高青少年篮球运动员的弹跳能力"
+    },
+    {
+      "journal": "Journal of Sports Sciences",
+      "title": "Machine learning-based sports talent identification models: A scoping review",
+      "authors": "Hongxiang Zhang, Yaping Zhong",
+      "link": "https://doi.org/10.1080/02640414.2026.2785124",
+      "date": "2026-12-28",
+      "journalZh": "《体育科学杂志》",
+      "titleZh": "基于机器学习的体育人才识别模型：范围综述"
     },
     {
       "journal": "Medicine & Science in Sports & Exercise",
@@ -47,24 +65,6 @@
       "date": "2026-12-24",
       "journalZh": "《运动医学与科学》",
       "titleZh": "太极拳增强轻度认知障碍老年人动态姿势控制背后的脑网络可塑性：一项随机试验"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Structural and functional brain findings in chronic ankle instability: A systematic review",
-      "authors": "Shunran He, Xuemei Zhang, Issei Ogasawara",
-      "link": "https://doi.org/10.1080/02640414.2026.2782283",
-      "date": "2026-12-24",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "慢性踝关节不稳的脑结构和功能学研究结果：系统综述"
-    },
-    {
-      "journal": "Journal of Sports Sciences",
-      "title": "Lower extremity kinetics during baseball pitching: A scoping review of measurement approaches, variables and applications",
-      "authors": "Ronald Shamus, Jason Konrath, Daryl C. Osbahr, George J. Richard, Kassem Ghayyad, Christine D. Walck, Sean M. Kennedy",
-      "link": "https://doi.org/10.1080/02640414.2026.2782224",
-      "date": "2026-12-23",
-      "journalZh": "《体育科学杂志》",
-      "titleZh": "棒球投球过程中的下肢动力学：对测量方法、变量和应用的范围综述"
     },
     {
       "journal": "Medicine & Science in Sports & Exercise",
