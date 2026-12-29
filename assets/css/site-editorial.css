@@ -1427,3 +1427,11 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-sub-search input:focus{outline:2px solid #b8975a;outline-offset:1px}
 .ed-sub-search button{height:42px;padding:0 18px;border:0;background:#0a1b31;color:#fff;font:15px inherit;cursor:pointer}
 .ed-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ed-profile-hero .ed-sub-search{position:relative;z-index:5;margin:0 0 22px}
+.ed-sub-search.on-hero input{background:rgba(255,255,255,.08);border:1px solid rgba(217,189,132,.55);color:#fff}
+.ed-sub-search.on-hero input::placeholder{color:rgba(255,255,255,.6)}
+.ed-sub-search.on-hero input::-webkit-search-cancel-button{filter:invert(1)}
+.ed-sub-search.on-hero input:focus{outline:2px solid #d9bd84;outline-offset:1px;background:rgba(255,255,255,.12)}
+.ed-sub-search.on-hero button{background:#b8975a;color:#0a1b31;font-weight:600}
+.ed-sub-search.on-hero button:hover{background:#d9bd84}
+.ed-profile-hero:has(.ed-sub-search){overflow:visible!important;z-index:20}

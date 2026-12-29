@@ -160,7 +160,9 @@
     f.innerHTML = '<label class="ed-sr" for="ss-sub-q">检索</label>' +
       '<input id="ss-sub-q" name="q" type="search" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">' +
       '<button type="submit">检索</button>';
-    main.insertBefore(f, main.firstChild);
+    var hero = main.querySelector('.ed-profile-hero');
+    if (hero) { f.classList.add('on-hero'); hero.insertBefore(f, hero.firstChild); }
+    else main.insertBefore(f, main.firstChild);
     var s = document.createElement('script');
     s.src = ROOT + '__SEARCHJS__'; s.setAttribute('data-index', '__SEARCHIDX__'); s.defer = true;
     document.head.appendChild(s);
