@@ -863,6 +863,8 @@ function _closeQsugg(){var el=document.getElementById('qsugg');if(el)el.style.di
 function _showQsugg(v){
   var box=document.getElementById('qsugg');if(!box)return;
   if(!v){box.style.display='none';return;}
+  /* 深链或程序填入检索词时不弹候选框，只有用户正在输入（焦点在搜索框）才显示，避免遮挡结果列表 */
+  if(document.activeElement!==document.getElementById('qinp')){box.style.display='none';return;}
   /* Use enhanced search if available, else simple fallback */
   var rank=typeof cssdSearchRank==='function'?cssdSearchRank:null;
   var match=typeof cssdSearchMatch==='function'?cssdSearchMatch:function(s,q){var h=[s.n,s.e,s.eIdx,s.institution,s.dL,s.r].join(' ').toLowerCase();return h.includes(q.toLowerCase());};
@@ -906,6 +908,9 @@ document.getElementById('qinp').addEventListener('input',function(e){
   clearTimeout(_st);var v=e.target.value.trim();
   _st=setTimeout(function(){q=v;_scholarsLimit=60;renderSc();_showQsugg(v);},180);
 });
+/* 滚动结果或搜索框失焦时收起候选框（手机端候选框会盖住结果） */
+window.addEventListener('scroll',function(){var el=document.getElementById('qsugg');if(el&&el.style.display==='block'&&document.activeElement!==document.getElementById('qinp'))_closeQsugg();},{passive:true});
+document.getElementById('qinp').addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.closest||!a.closest('.sw'))_closeQsugg();},200);});
 /* 点击外部关闭候选框 */
 document.addEventListener('click',function(e){if(!e.target.closest('.sw'))_closeQsugg();},true);
 /* fins: 回车确认机构搜索 */
