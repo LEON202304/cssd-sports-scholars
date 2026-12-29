@@ -13,7 +13,7 @@ name: Cache-bust Guard
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'auto/**']
   pull_request:
   workflow_dispatch:
 

@@ -2,7 +2,7 @@ name: home-check
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'auto/**']
 jobs:
   home:
     runs-on: ubuntu-latest

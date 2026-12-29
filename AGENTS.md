@@ -13,10 +13,19 @@ python3 scripts/build-home.py           # 生成 index.html
 python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一致（CI 同款）
 ```
 
-## 提交方式（main 已受保护）
-- 不能直接推送 main，也不能强推或删除 main。先建分支，再开 PR：`git switch -c fix/xxx`，`git push -u origin HEAD`，`gh pr create --base main`。
-- PR 的 `home` 与 `check` 两项检查都通过后才能合并。
-- 唯一例外是每日自动更新（`update-papers.yml`），它用专用部署密钥推送。不要把该密钥用于其他用途。
+## 提交方式（main 已受保护，规则集 protect-main）
+不能直接推送 main，也不能强推或删除 main。`home` 与 `check` 两项检查通过后才能合并。
+
+| 改动 | 通道 | 谁合并 |
+|---|---|---|
+| 每日数据：`latest_papers.json`、`*-snapshot.json`、`daily-dynamics.json`，以及随之重新生成的 `index.html`、`assets/fonts`、`assets/wechat/thumb` | `update-papers.yml` 用专用部署密钥直推 | 自动 |
+| 自动化的页面修复批次：`db.html`、`scholar/`、`sitemap`、页面 CSS/JS | 推送 `auto/<批次名>` 分支，由 `auto-pr.yml` 建 PR | 检查通过后自动 squash 合并并删除分支 |
+| `.github/`、`scripts/`、根目录 `*.py`、`edgeone.json`、`AGENTS.md`，以及需要先看效果的改版 | 其他名称的分支，手动开 PR | 用户同意后合并 |
+
+- 推送 `auto/` 即表示可以上线。还没做完、需要验收的改动不要用这个前缀。
+- 推送前先变基：`git fetch origin && git rebase origin/main && python3 scripts/build-site-theme.py`，有变化就一并提交。`db.html` 冲突时以 main 的加载规则（规则 11、12）为准，只补回自己的改动。
+- 一批只做一件事，尽快推送。页面批次不要改每日数据文件，也不要手改 `index.html`。
+- 部署密钥只供每日更新使用。不要把账号或管理员角色加进规则集的绕过名单。
 
 ## 规则
 1. 不要直接编辑 `index.html`：每日自动任务会重新生成并覆盖手改内容。
