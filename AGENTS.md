@@ -13,19 +13,19 @@ python3 scripts/build-home.py           # 生成 index.html
 python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一致（CI 同款）
 ```
 
-## 提交方式（main 已受保护，规则集 protect-main）
-不能直接推送 main，也不能强推或删除 main。`home` 与 `check` 两项检查通过后才能合并。
+## 提交方式（main 可直接推送，保护规则已于 2026-12-29 停用）
+各工具可以直接推送 main，推送后自动部署上线。`home` 与 `check` 仍会在每次推送后运行，只提醒，不拦截。
 
-| 改动 | 通道 | 谁合并 |
-|---|---|---|
-| 每日数据：`latest_papers.json`、`*-snapshot.json`、`daily-dynamics.json`，以及随之重新生成的 `index.html`、`assets/fonts`、`assets/wechat/thumb` | `update-papers.yml` 用专用部署密钥直推 | 自动 |
-| 自动化的页面修复批次：`db.html`、`scholar/`、`sitemap`、页面 CSS/JS | 推送 `auto/<批次名>` 分支，由 `auto-pr.yml` 建 PR | 检查通过后自动 squash 合并并删除分支 |
-| `.github/`、`scripts/`、根目录 `*.py`、`edgeone.json`、`AGENTS.md`，以及需要先看效果的改版 | 其他名称的分支，手动开 PR | 用户同意后合并 |
+推送前：
+1. `git fetch origin && git rebase origin/main`。`db.html` 冲突时以 main 的加载规则（规则 11、12）为准，只补回自己的改动。
+2. `python3 scripts/build-home.py && python3 scripts/build-site-theme.py`，有变化就一并提交。
+3. `python3 scripts/build-home.py --check && python3 scripts/build-site-theme.py --check && node scripts/cache-bust.mjs --check`，三项都通过再推送。
 
-- 推送 `auto/` 即表示可以上线。还没做完、需要验收的改动不要用这个前缀。
-- 推送前先变基：`git fetch origin && git rebase origin/main && python3 scripts/build-site-theme.py`，有变化就一并提交。`db.html` 冲突时以 main 的加载规则（规则 11、12）为准，只补回自己的改动。
-- 一批只做一件事，尽快推送。页面批次不要改每日数据文件，也不要手改 `index.html`。
-- 部署密钥只供每日更新使用。不要把账号或管理员角色加进规则集的绕过名单。
+- 不要强推 main：会抹掉其他工具已上线的改动。推送被拒说明 main 有新提交，重新变基即可。
+- 推送后检查变红，由推送方尽快修复。
+- 一批只做一件事，尽快推送。页面批次不要改每日数据文件（`latest_papers.json`、`*-snapshot.json`、`daily-dynamics.json`），也不要手改 `index.html`。
+- 可选：推送 `auto/<批次名>` 分支，检查通过后由 `auto-pr.yml` 自动合并上线。
+- 部署密钥只供每日更新使用。
 
 ## 规则
 1. 不要直接编辑 `index.html`：每日自动任务会重新生成并覆盖手改内容。
