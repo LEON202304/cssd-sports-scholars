@@ -6,7 +6,7 @@
   var SITE_ROOT=SCRIPT&&SCRIPT.src?new URL('../../',SCRIPT.src).href:'/';
   var host=document.createElement('div');host.id='site-header';host.className=isDb?'on-db wait':'wait';
   var root=host.attachShadow({mode:'open'});
-  root.innerHTML=('<link id="hcss" rel="stylesheet" href="__ROOT__assets/css/home-editorial.css?v=9a07fa9f">'+
+  root.innerHTML=('<link id="hcss" rel="stylesheet" href="__ROOT__assets/css/home-editorial.css?v=5ab3c07b">'+
     '<style>:host{--navy:#0a1b31;--ink:#10213f;--mute:#646d7e;--line:#dde1e8;--link:#3d5a80;--gold:#b8975a;--gold-l:#d9bd84;--bg2:#f5f7fa;--serif:"HeaderSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;font:16px/1.6 var(--serif);color:var(--ink);text-align:left;letter-spacing:normal}'+
     '.top{position:static;margin:0;background:var(--navy)}:host(.wait) .top{height:76px;overflow:hidden}:host(.wait) .nav{visibility:hidden}:host(.wait.on-db) .top{height:68px}.nav{border-bottom:0}.nav ul a[aria-current]{color:#fff;border-color:var(--gold-l)}'+
     '.tool{background:none;border:1px solid rgba(217,189,132,.5);color:var(--gold-l);font:13px var(--serif);padding:4px 12px;cursor:pointer;white-space:nowrap;margin:0}'+
@@ -146,4 +146,26 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildProfileHero);
   else buildProfileHero();
+})();
+
+/* 学者/院校详情页：标题区上方的全局搜索框（联想组件 assets/js/site-search.js，与首页共用） */
+(function () {
+  if (!/\/scholar\/|\/institution\//.test(location.pathname)) return;
+  var SCRIPT = document.currentScript, ROOT = SCRIPT && SCRIPT.src ? new URL('../../', SCRIPT.src).href : '/';
+  function mount() {
+    var main = document.querySelector('body > main.wrap');
+    if (!main || document.querySelector('form.ed-sub-search')) return;
+    var f = document.createElement('form');
+    f.className = 'search ed-sub-search'; f.action = ROOT + 'db.html'; f.method = 'get'; f.setAttribute('role', 'search');
+    f.innerHTML = '<label class="ed-sr" for="ss-sub-q">检索</label>' +
+      '<input id="ss-sub-q" name="q" type="search" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">' +
+      '<button type="submit">检索</button>';
+    var hero = main.querySelector('.ed-profile-hero');
+    if (hero) { f.classList.add('on-hero'); hero.insertBefore(f, hero.firstChild); }
+    else main.insertBefore(f, main.firstChild);
+    var s = document.createElement('script');
+    s.src = ROOT + 'assets/js/site-search.js?v=2b010f60'; s.setAttribute('data-index', 'assets/data/search-index.json?v=69241ce9'); s.defer = true;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

@@ -275,3 +275,4 @@ html{scroll-padding-top:110px}
 .foot .foot-row{margin-top:14px}
 @media (max-width:1023px){.foot-cols{grid-template-columns:1fr 1fr}.fc-nav{grid-column:1 / -1}}
 @media (max-width:640px){.foot-cols{grid-template-columns:1fr;gap:20px}.fc-nav{grid-column:auto}.foot .r{text-align:left}}
+

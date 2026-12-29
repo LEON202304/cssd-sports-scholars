@@ -137,6 +137,11 @@ def menu():
     return "".join(cols)
 
 
+# 全局搜索索引：随首页一起生成/校验（脚本 scripts/build-search-index.py）
+import subprocess as _sp
+_sp.run([sys.executable, str(ROOT / "scripts/build-search-index.py")] + (["--check"] if "--check" in sys.argv else []), check=True)
+
+
 def ver(path):
     """静态资源带内容指纹，避免浏览器沿用长缓存的旧文件。"""
     return f"{path}?v={hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]}"
@@ -323,6 +328,7 @@ def tpl():
 </div>
 <script src="{ver("assets/js/home-consent.js")}" defer></script>
 <script src="{ver("assets/js/home-menu.js")}" defer></script>
+<script src="{ver("assets/js/site-search.js")}" data-index="{ver("assets/data/search-index.json")}" defer></script>
 <script src="assets/js/analytics-consent.js" defer></script>
 </body>
 </html>
