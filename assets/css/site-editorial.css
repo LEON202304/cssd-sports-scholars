@@ -1428,11 +1428,14 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-sub-search button{height:42px;padding:0 18px;border:0;background:#0a1b31;color:#fff;font:15px inherit;cursor:pointer}
 .ed-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ed-profile-hero .ed-sub-search{position:relative;z-index:5;margin:0 0 22px}
-.ed-sub-search.on-hero input{background:rgba(255,255,255,.08);border:1px solid rgba(217,189,132,.55);color:#fff}
-.ed-sub-search.on-hero input::placeholder{color:rgba(255,255,255,.6)}
-.ed-sub-search.on-hero input::-webkit-search-cancel-button{filter:invert(1)}
-.ed-sub-search.on-hero input:focus{outline:2px solid #d9bd84;outline-offset:1px;background:rgba(255,255,255,.12)}
 .ed-sub-search.on-hero button{width:150px;padding:0;border:0;background:#b8975a;color:#0a1b31;font:700 17px "HomeSerif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;letter-spacing:.35em;cursor:pointer}
 .ed-sub-search.on-hero button:hover{background:#b8975a;filter:brightness(1.06)}
 @media (max-width:700px){.ed-sub-search.on-hero button{width:76px;font-size:15px;letter-spacing:.1em}}
 .ed-profile-hero:has(.ed-sub-search){overflow:visible!important;z-index:20}
+.ed-sub-search.on-hero{gap:0;max-width:800px;padding:4px;background:#fff}
+.ed-sub-search.on-hero:focus-within{outline:2px solid #b8975a;outline-offset:1px}
+.ed-sub-search.on-hero input{height:auto;min-height:46px;padding:12px 20px;border:0;background:transparent;color:#10213f;font:17px "HomeSerif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif}
+.ed-sub-search.on-hero input:focus{outline:0}
+.ed-sub-search.on-hero input::placeholder{color:#737c8c}
+.ed-sub-search.on-hero button{height:auto}
+@media (max-width:700px){.ed-sub-search.on-hero input{padding:10px 12px;font-size:15px}}
