@@ -1219,8 +1219,6 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body :is(#dpTabA,#dpTabB,#
 html:is(.theme-editorial,.theme-editorial.cssd-light) body :is(#dpTabA,#dpTabB,#dpTabC,#scTab1,#scTab2,#scTab3)[style*="background: transparent"]{color:var(--ed-mute)!important;-webkit-text-fill-color:var(--ed-mute)!important}
 
 /* ---------- 11. 学者目录 / 科研项目：选中态与导出按钮 ---------- */
-html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-scholars#vw-scholars .sch-branch-tab.on{background:var(--ed-navy)!important;border-color:var(--ed-navy)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-scholars#vw-scholars .sch-branch-tab.on b{color:var(--ed-gold-l)!important;-webkit-text-fill-color:var(--ed-gold-l)!important}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-projects#vw-projects .cssd-tb-btn.nssfc-active{background:var(--ed-navy)!important;border-color:var(--ed-navy)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-academicnews#vw-academicnews h3{color:var(--ed-navy)!important;-webkit-text-fill-color:var(--ed-navy)!important;font-family:var(--ed-head)!important}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body .ndd-ico{background:#f5f7fa!important;color:var(--ed-gold-ink)!important;-webkit-text-fill-color:var(--ed-gold-ink)!important;border:1px solid var(--ed-line)!important;border-radius:0!important}

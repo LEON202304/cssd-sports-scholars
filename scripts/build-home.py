@@ -294,16 +294,25 @@ def tpl():
 
 <footer class="foot"><div class="wrap">
   <p class="foot-claim"><span><b>学者档案认领</b>　建立个人学术主页，展示研究方向、成果与项目</span><span class="fc-r">已收录 {fmt(C["scholars"])} 位学者 · <a href="db.html#claim">立即认领 →</a></span></p>
-  <div class="foot-row">
-    <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="76" height="76" decoding="async" onerror="this.remove()">
+  <div class="foot-cols">
+    <div class="fc-brand">
+      <div class="fc-t">中国体育学人数据库</div>
+      <p>体育学人 · 中国体育学术资源数据库：收录学者档案、院校机构、期刊、科研项目与学术动态。数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考。</p>
+    </div>
+    <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="84" height="84" decoding="async" onerror="this.remove()">
       <p><b>体育学人前沿</b>微信扫码关注，接收最新论文、学界动态与院校资讯</p></div>
-    <p class="r">数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考<br><a href="db.html#privacy">隐私政策</a></p>
+    <nav class="fc-nav" aria-label="站内索引">
+      <a href="db.html#scholars">学者目录</a><a href="db.html#institutions">院校机构</a><a href="db.html#journals">期刊数据库</a>
+      <a href="db.html#projects">科研项目</a><a href="db.html#academicnews">学术动态</a><a href="thinktanks.html">体育智库</a>
+      <a href="db.html#founders">学科溯源</a><a href="db.html#classify">分类统计</a><a href="db.html#privacy">隐私政策</a>
+    </nav>
   </div>
+  <div class="foot-row"><p class="r">数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考 · © 2026 体育学人</p></div>
 </div></footer>
 <div class="consent" id="consent" role="region" aria-label="隐私与数据说明" hidden>
-  <p>本平台数据来自高校及医院官方公开网站，仅供学术研究与师资参考。经您同意后，本站使用百度统计以匿名方式收集访问量、来源渠道、访问时长等信息，用于改进内容与服务，不用于识别个人身份。<a href="db.html#privacy">了解更多</a></p>
+  <p>经您同意后，本站使用百度统计匿名收集访问量、来源渠道、访问时长等信息，用于改进内容与服务，不识别个人身份。<a href="db.html#privacy">了解更多</a></p>
   <button type="button" class="consent-reject">仅浏览</button>
-  <button type="button" class="consent-accept">我已了解，继续</button>
+  <button type="button" class="consent-accept">同意并继续</button>
 </div>
 <script src="{ver("assets/js/home-consent.js")}" defer></script>
 <script src="{ver("assets/js/home-menu.js")}" defer></script>
