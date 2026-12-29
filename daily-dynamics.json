@@ -1,8 +1,32 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
+    {
+      "cat": "院校",
+      "source": "首都体育学院",
+      "section": "新闻网",
+      "title": "[媒体聚焦] 首都体育学院附属医院正式揭牌",
+      "date": "2026-12-30",
+      "link": "https://news.cupes.edu.cn/cmst/f89b1a889c844c789ab6290d24923652.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "绿茵鏖战，勇闯四强——2026 “省长杯” 我校男足主场对阵扬州职业技术大学",
+      "date": "2026-12-29",
+      "link": "https://www.nsi.edu.cn/73/31/c2342a95025/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "我校召开第五届教代会执委会会议",
+      "date": "2026-12-29",
+      "link": "https://www.nsi.edu.cn/73/2c/c2347a95020/page.htm"
+    },
     {
       "cat": "院校",
       "source": "广州体育学院",
@@ -10,6 +34,62 @@
       "title": "▸ 学校召开2026年度二级党组织书记抓基层党建工作述职评议会",
       "date": "2026-12-29",
       "link": "http://news.gzsport.edu.cn:80/info/18605"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "（立项公示）南门体育馆配电设备安装工程",
+      "date": "2026-12-29",
+      "link": "http://www.gzsport.edu.cn:80/info/18619"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "（立项公示）南门体育馆屋面室外球场改造工程",
+      "date": "2026-12-29",
+      "link": "http://www.gzsport.edu.cn:80/info/18618"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "关于2026年度省级一流本科课程评审结果的公示",
+      "date": "2026-12-29",
+      "link": "http://www.gzsport.edu.cn:80/info/18616"
+    },
+    {
+      "cat": "院校",
+      "source": "首都体育学院",
+      "section": "新闻网",
+      "title": "荣耀绽放！首体院学子夏焱入围中国五人制金球奖候选名单！",
+      "date": "2026-12-29",
+      "link": "https://news.cupes.edu.cn/jjxy/7a0bafd4e9ff4ca985a9bc17228ad250.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "首都体育学院",
+      "section": "新闻网",
+      "title": "[媒体聚焦]首都体育学院举办建校70周年高质量发展大会",
+      "date": "2026-12-29",
+      "link": "https://news.cupes.edu.cn/cmst/6e25453ddc914016b5df9b0f5bd45f94.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "首都体育学院",
+      "section": "新闻网",
+      "title": "[媒体聚焦] 2026中俄体育发展论坛在首都体育学院召开",
+      "date": "2026-12-29",
+      "link": "https://news.cupes.edu.cn/cmst/300137da156f4b079dbf31b7d6931c32.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "公告栏",
+      "title": "关于2026年度省级、校级高等教育教学改革项目评审结果的公示",
+      "date": "2026-12-29",
+      "link": "http://www.gzsport.edu.cn:80/info/18615"
     },
     {
       "cat": "院校",
@@ -26,22 +106,6 @@
       "title": "体操学院专题部署冬季安全工作 多措并举推进隐患排查与安全教育",
       "date": "2026-12-28",
       "link": "https://www.nsi.edu.cn/73/1f/c2343a95007/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "中国高等教育学会教育信息化分会常务副秘书长宋式斌一行莅临我校调研指导",
-      "date": "2026-12-28",
-      "link": "https://www.nsi.edu.cn/73/21/c2347a95009/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "公告栏",
-      "title": "关于公示我校交流团赴香港学术交流相关情况的通知",
-      "date": "2026-12-28",
-      "link": "http://www.gzsport.edu.cn:80/info/18600"
     },
     {
       "cat": "院校",
@@ -69,6 +133,14 @@
     },
     {
       "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "中国高等教育学会教育信息化分会常务副秘书长宋式斌一行莅临我校调研指导",
+      "date": "2026-12-28",
+      "link": "https://www.nsi.edu.cn/73/21/c2347a95009/page.htm"
+    },
+    {
+      "cat": "院校",
       "source": "首都体育学院",
       "section": "新闻网",
       "title": "体育教育训练学院召开专业学位硕士研究生实习总结表彰暨动员大会",
@@ -77,43 +149,11 @@
     },
     {
       "cat": "院校",
-      "source": "首都体育学院",
-      "section": "新闻网",
-      "title": "我校男足征战学体联 2026 年全国大学生五人制足球一级联赛男子组总决赛",
-      "date": "2026-12-28",
-      "link": "https://news.cupes.edu.cn/jjxy/6baa598693cd43c69ea149d3f7b71854.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "主场再奏凯歌 绿茵尽显担当——2026“省长杯”南体男足主场迎战常州大学",
-      "date": "2026-12-27",
-      "link": "https://www.nsi.edu.cn/73/03/c2347a94979/page.htm"
-    },
-    {
-      "cat": "院校",
       "source": "山东体育学院",
       "section": "学校主页",
       "title": "山东体育学院济南校区举行2026年学生年终评优表彰大会",
       "date": "2026-12-27",
       "link": "https://www.sdpei.edu.cn/2026/1228/c592a103123/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 广体女足夺得省青少年校园足球联赛（大学组）总决赛乙组冠军",
-      "date": "2026-12-26",
-      "link": "http://news.gzsport.edu.cn:80/info/18598"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
-      "title": "凝心聚力促交流，踏浪远航启新程——体育产业与休闲学院召开赴罗克福德大学深造学生座谈会",
-      "date": "2026-12-26",
-      "link": "https://www.nsi.edu.cn/73/1e/c2342a95006/page.htm"
     },
     {
       "cat": "院校",
@@ -138,14 +178,6 @@
       "title": "关于举办第二十二届高等学校体育学院院长/系主任研讨会暨第三届高校体育学院院长联席会议的通知（山东体育学院济南校区）",
       "date": "2026-12-25",
       "link": "https://www.sdpei.edu.cn/2026/1203/c1393a101318/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 党委书记米银俊率团赴西班牙、葡萄牙访问交流",
-      "date": "2026-12-25",
-      "link": "http://news.gzsport.edu.cn:80/info/18596"
     },
     {
       "cat": "院校",
@@ -186,22 +218,6 @@
       "title": "我校6项案例入选全国体育专业学位研究生教育教学案例库 本网讯…",
       "date": "2026-12-25",
       "link": "https://www.xaipe.edu.cn/info/1081/137134.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "首都体育学院",
-      "section": "新闻网",
-      "title": "这十年，首体院“以体育人”铸思政之魂",
-      "date": "2026-12-25",
-      "link": "https://news.cupes.edu.cn/zhxw/1baedb168516406eac00ec0ed1912749.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "广州体育学院",
-      "section": "广体要闻",
-      "title": "▸ 副校长李裕和一行到国家体育总局武术运动管理中心调研交流",
-      "date": "2026-12-25",
-      "link": "http://news.gzsport.edu.cn:80/info/18595"
     },
     {
       "cat": "院校",
@@ -261,14 +277,6 @@
     },
     {
       "cat": "院校",
-      "source": "首都体育学院",
-      "section": "新闻网",
-      "title": "首都体育学院召开学习传达全国高校思政工作会议精神座谈会",
-      "date": "2026-12-24",
-      "link": "https://news.cupes.edu.cn/zhxw/c4ac964ad0ea426092e92efb3ddb9789.htm"
-    },
-    {
-      "cat": "院校",
       "source": "吉林体育学院",
       "section": "吉体要闻",
       "title": "学校教学指导委员会召开2026年第二次会议…",
@@ -282,14 +290,6 @@
       "title": "党委委员、副院长刘敏带队走访五洲传播中心和国家体育总局有关项目管理中心",
       "date": "2026-12-24",
       "link": "https://www.sdpei.edu.cn/2026/1225/c592a103111/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "首都体育学院",
-      "section": "通知公告",
-      "title": "首都体育学院18平米通讯基站场地租赁项目比选结果公示",
-      "date": "2026-12-24",
-      "link": "https://www.cupes.edu.cn/docs/2026-12/91cbe56ba420428eb5b3ee94bc064b32.pdf"
     },
     {
       "cat": "院校",
@@ -450,14 +450,6 @@
       "title": "北京体育大学校园自行车修理场地招租公告",
       "date": "2026-12-15",
       "link": "https://www.bsu.edu.cn/tzgg/ba8e923b81e94632ab575c3db0ad7810.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "哈尔滨体育学院",
-      "section": "学校主页",
-      "title": "哈尔滨体育学院出席第28届ANOC全体大会 深化国际交流与港澳科教合作 哈尔滨体育学院出席第28届ANOC全体大会…",
-      "date": "2026-12-15",
-      "link": "https://www.hrbipe.edu.cn/info/1045/8822.htm"
     },
     {
       "cat": "期刊",
@@ -786,6 +778,14 @@
       "title": "凝心铸魂 聚力育人——党委书记樊战备与海南校区师生座谈思想政治工作",
       "date": "",
       "link": "https://www.bsu.edu.cn/xyyw/20bca7440b7b4ee48a65da6faa3835c1.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "哈尔滨体育学院",
+      "section": "学校主页",
+      "title": "09 19 国家冰雪运动学院建设 哈尔滨体育学院建校70周年高质量发展大会隆重举行",
+      "date": "",
+      "link": "https://www.hrbipe.edu.cn/info/1045/8624.htm"
     }
   ]
 }
