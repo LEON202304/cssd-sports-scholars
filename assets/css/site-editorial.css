@@ -1443,3 +1443,4 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-profile-hero:has(.ed-sub-search){text-align:center}
 .ed-profile-hero:has(.ed-sub-search) h1::after,.ed-profile-hero:has(.ed-sub-search)::after{left:calc(50% - 23px)!important;right:auto!important;margin:0!important;transform:none!important}
 .ed-profile-hero:has(.ed-sub-search) .ed-sub-search{text-align:left}
+html body.ed-profile:has(form.ed-sub-search)>header.site nav.crumb{flex:1 1 auto!important;width:100%!important;margin-left:0!important;margin-right:0!important;text-align:center!important}
