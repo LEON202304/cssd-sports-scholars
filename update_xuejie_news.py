@@ -21,6 +21,7 @@ import json
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -161,6 +162,7 @@ def clean_title(t: str) -> str:
     t = re.sub(r"[（(]\s*[）)]", " ", t)
     t = clean(t).strip(" ·|，,、;；:：")
     t = re.sub(r"[\s\-—~～]+$", "", t)
+    t = re.sub(r"\s+\d{1,2}\s*/$", "", t)  # 日期块残留的“22 /”
     if place and place not in t:
         t = f"{t}（{place}）"
     return t
@@ -240,6 +242,9 @@ def extract_list_items(soup: BeautifulSoup, base_url: str) -> list[dict]:
         p = a.parent
         for _ in range(4):
             if not p:
+                break
+            # 祖先节点已包含多条链接时停止上溯，避免借用相邻新闻的日期
+            if len({x["href"] for x in p.find_all("a", href=True)}) > 1:
                 break
             ctx = p.get_text(" ", strip=True)
             if DATE_RE.search(ctx):
@@ -337,6 +342,32 @@ SOURCES: list[tuple[str, str, str, str | None]] = [
 ]
 
 
+PUB_DATE_RE = re.compile(
+    r"发布(?:时间|日期)\s*[:：]?\s*(20\d{2}\s*[年\-/.]\s*\d{1,2}\s*[月\-/.]\s*\d{1,2})"
+)
+
+
+def publish_date(link: str) -> str:
+    """读原文页标注的“发布时间/发布日期”；读不到返回空串。单次短超时，不重试。"""
+    try:
+        r = SESSION.get(link, timeout=(5, 10))
+        r.raise_for_status()
+        r.encoding = r.apparent_encoding
+        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+    except Exception:  # noqa: BLE001
+        return ""
+    m = PUB_DATE_RE.search(text)
+    return normalize_date(m.group(1)) if m else ""
+
+
+def apply_publish_dates(items: list[dict]) -> None:
+    """列表页日期可能有误，以原文标注的发布时间为准。"""
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for it, d in zip(items, pool.map(publish_date, [i.get("link", "") for i in items])):
+            if d:
+                it["date"] = d
+
+
 def dedupe(items: list[dict]) -> list[dict]:
     seen: set[str] = set()
     out: list[dict] = []
@@ -413,6 +444,8 @@ def main() -> int:
     # 与旧数据合并（保留仍有效的旧条目链接，避免一天波动清空）
     old = load_old()
     merged = dedupe(collected + old)
+    # 列表页取不到日期的条目先读原文页，避免被排到末尾后截掉
+    apply_publish_dates([it for it in merged if not it.get("date")])
     merged.sort(key=sort_key, reverse=True)
     # 每单位上限，避免单校讲座刷屏
     capped: list[dict] = []
@@ -426,6 +459,8 @@ def main() -> int:
         if len(capped) >= MAX_ITEMS:
             break
     merged = capped
+    apply_publish_dates(merged)
+    merged.sort(key=sort_key, reverse=True)
 
     if not collected and not old:
         log("::warning::所有源均失败或 0 条，且无旧数据，不写文件。")
