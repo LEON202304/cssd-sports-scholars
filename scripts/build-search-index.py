@@ -13,10 +13,35 @@ def load_js_array(p):
     t = p.read_text(encoding="utf-8")
     return json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
 
-def py_keys(en):
-    """'Liu Yu' -> ['liuyu', 'ly']，用于拼音与首字母匹配。"""
-    parts = [w for w in re.split(r"[^a-z]+", (en or "").lower()) if w]
-    return [ "".join(parts), "".join(w[0] for w in parts) ] if parts else []
+_PY = None
+def _pytab():
+    """读取 sports-univ-catalog.<hash>.js 的拼音表（scripts/build-pinyin.py 生成），与数据库检索 cssdSearchRank 同源。"""
+    global _PY
+    if _PY is None:
+        src = pathlib.Path(glob.glob(str(ROOT / "sports-univ-catalog.*.js"))[0]).read_text("utf-8")
+        tab = json.loads(re.search(r"var CSSD_PY_TABLE=(\".*?\");", src).group(1))
+        alt = json.loads(re.search(r"var CSSD_PY_ALT=(\{.*?\});", src).group(1))
+        sur = json.loads(re.search(r"var CSSD_PY_SURNAME=(\{.*?\});", src).group(1))
+        py = {}
+        for part in tab.split(" "):
+            k, v = part.split(":", 1)
+            for c in v:
+                py.setdefault(c, [k])
+        _PY = (py, alt, sur)
+    return _PY
+
+def py_syl(name, en):
+    """'王家宏' -> 'wang jia hong'：逐字拼音，多读音用 / 分隔（姓氏读音在前）。
+    表内缺字时退回英文名字段。前端按此做全拼、首字母与混合匹配。"""
+    py, alt, sur = _pytab()
+    out = []
+    for i, c in enumerate(name):
+        o = list(dict.fromkeys((sur.get(c, []) if i == 0 else []) + py.get(c, []) + alt.get(c, [])))
+        if not o:
+            parts = [w for w in re.split(r"[^a-z]+", (en or "").lower()) if w]
+            return " ".join(parts) if len(parts) == len(name) else ""
+        out.append("/".join(o))
+    return " ".join(out)
 
 def build():
     scholars, inst = {}, {}
@@ -29,7 +54,7 @@ def build():
             org = s.get("institution") or ""
             kw = " ".join(x for x in [s.get("dL"), s.get("r"), s.get("dept")] if x)
             scholars[s["id"]] = {"t": "s", "id": s["id"], "n": s["n"], "o": org,
-                                 "ti": s.get("title") or "", "k": kw[:80], "p": py_keys(s.get("e")),
+                                 "ti": s.get("title") or "", "k": kw[:80], "p": py_syl(s["n"], s.get("e")),
                                  "h": len(s.get("hats") or [])}
             if org:
                 i = inst.setdefault(org, {"t": "i", "n": org, "a": set(), "c": 0})

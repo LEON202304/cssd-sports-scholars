@@ -13,17 +13,35 @@
       d.items.forEach(function (it) {
         it._n = norm(it.n);
         it._x = norm([it.o, it.w, it.ti, it.k, (it.a || []).join(' ')].join(' '));
-        it._p = it.p || [];
+        it._p = it.p ? it.p.split(' ').map(function (x) { return x.split('/'); }) : null;
       });
       IDX = d; return d;
     }).catch(function () { loading = null; });
     return loading;
   }
 
+  // 拼音匹配：每个字写全拼或首字母，末字可写全拼前缀，按顺序连写（wangjiahong、wjh、wangjh、wang jia）
+  // 完整匹配 75 起，前缀匹配 60 起；写成全拼的字越多分越高
+  function pyMatch(syl, q) {
+    function go(i, p, full) {
+      if (p === q.length) return (i === syl.length ? 75 : 60) + full;
+      if (i === syl.length) return 0;
+      var best = 0, opts = syl[i], rest = q.slice(p);
+      for (var k = 0; k < opts.length; k++) {
+        var o = opts[k];
+        if (rest.indexOf(o) === 0) best = Math.max(best, go(i + 1, p + o.length, full + 0.4));
+        else if (rest.length > 1 && o.indexOf(rest) === 0) best = Math.max(best, 60 + full + 0.2);
+        if (o.charAt(0) === rest.charAt(0)) best = Math.max(best, go(i + 1, p + 1, full));
+      }
+      return best;
+    }
+    return go(0, 0, 0);
+  }
+
   function score(it, q) {
     if (it._n === q) return 100;
     if (it._n.indexOf(q) === 0) return 80;
-    for (var i = 0; i < it._p.length; i++) if (it._p[i] === q) return 75; else if (q.length > 1 && it._p[i].indexOf(q) === 0) return 60;
+    if (it._p && q.length > 1 && /^[a-z]+$/.test(q)) { var m = pyMatch(it._p, q); if (m) return m; }
     if (it._n.indexOf(q) > 0) return 50;
     if ((it.a || []).some(function (a) { return norm(a) === q; })) return 70;
     if (it._x.indexOf(q) >= 0) return 20;
