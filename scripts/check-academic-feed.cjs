@@ -115,7 +115,7 @@ assert.equal(marathon[0].title, '《马拉松赛事组织导则》在京出版�
 assert.equal(marathon[0].date, '2026-12-25');
 assert.equal(marathon[0].source, '国家体育总局');
 assert.equal(marathon[0].summary, byLink(marathonUrl).summary);
-assert.equal(marathon[0].cover, 'assets/curated/2026-12-25-02-marathon.png');
+assert.equal(marathon[0].cover, 'assets/curated/2026-12-25-02-marathon.jpg');
 assert.equal(marathon[0].category, 'community');
 assert.equal(marathon[0].summary.split('\n\n').length, 2, 'Marathon brief keeps its two paragraphs');
 assert.match(marathon[0].summary, /行业实操工具书/);
@@ -146,8 +146,25 @@ assert.equal(actual.filter(r => r.title === '体育院校通用教材《匹克�
 assert.equal(feed.filter(actual, {cat:'all', q:'三级责任'}).length, 1, 'Marathon brief is searchable');
 assert.equal(feed.filter(actual, {cat:'all', q:'限额80人'}).length, 1, 'Sociology brief is searchable');
 assert.equal(feed.filter(actual, {cat:'all', q:'尚未出版'}).length, 1, 'Pickleball brief is searchable');
-for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png','assets/curated/2026-12-25-01-sociology.png','assets/curated/2026-12-25-02-marathon.png','assets/curated/2026-12-25-03-pickleball.png']) {
+for (const file of ['assets/curated/01-standards-seminar-cover.png','assets/curated/02-health-data-standards-cover.png','assets/curated/2026-11-19-01-chengguo.png','assets/curated/2026-11-19-02-lianheti.png','assets/curated/2026-11-19-03-zhili.png','assets/curated/2026-12-25-01-sociology.png','assets/curated/2026-12-25-02-marathon.jpg','assets/curated/2026-12-25-03-pickleball.png']) {
   const buf = fs.readFileSync(path.join(root, file));
+  if (file.endsWith('.jpg')) {
+    assert.equal(buf[0], 0xFF); assert.equal(buf[1], 0xD8);
+    let p = 2, dims = null;
+    while (p + 9 < buf.length && !dims) {
+      if (buf[p] !== 0xFF) { p++; continue; }
+      const m = buf[p + 1];
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) {
+        dims = { h: buf.readUInt16BE(p + 5), w: buf.readUInt16BE(p + 7) };
+      } else {
+        p += 2 + buf.readUInt16BE(p + 2);
+      }
+    }
+    assert(dims, file + ' is a valid JPEG');
+    assert.equal(dims.w, 1800, file + ' width');
+    assert.equal(dims.h, 600, file + ' height');
+    continue;
+  }
   assert.equal(buf.readUInt32BE(16), 1200, file + ' width');
   assert.equal(buf.readUInt32BE(20), 400, file + ' height');
 }
