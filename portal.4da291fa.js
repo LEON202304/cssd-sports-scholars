@@ -693,7 +693,7 @@ function start(){
       '<p class="sp-slogan">发现学者 · 洞见研究 · 连接合作</p>'+
       '<form class="sp-search" onsubmit="event.preventDefault();spSearch()">'+
         '<span>学者检索</span>'+
-        '<input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…">'+
+        '<input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、拼音、院校机构、研究方向、人才称号…">'+
         '<button type="submit" class="sp-btn sp-btn--primary">搜索</button>'+
       '</form>'+
       '<div class="sp-hot"><span>研究主题：</span>'+

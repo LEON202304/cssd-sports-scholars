@@ -87,7 +87,11 @@
     { start: '2027-06-21', end: '2027-06-25', cfp: '摘要与注册已开放（截止待官方公布）', notice: '待官方公布', reg: '已开放', hold: '2027年06月21-25日', title: '国际适应体育活动研讨会 (ISAPA 2027，50周年)', shortTitle: 'ISAPA 2027 适应体育研讨会', type: '国际权威会议', level: 'intl', loc: '约旦安曼 (Amman)', host: 'IFAPA / MEFAPA / JSSREC', status: '2027国际会议预告', url: 'https://isapa2027.com/', featured: 0 },
     { start: '2027-05-14', end: '2027-05-16', cfp: '待官方公布', notice: '待官方公布', reg: '注册已开放（早鸟截止待官网核）', hold: '2027年05月14-16日', title: '世界物理治疗联盟大会 (World Physiotherapy Congress 2027)', shortTitle: 'World Physiotherapy 2027 物理治疗大会', type: '国际权威会议', level: 'intl', loc: '墨西哥瓜达拉哈拉 (Guadalajara)', host: 'World Physiotherapy / AMEFI（墨西哥物理治疗协会）', status: '2027国际会议预告', url: 'https://www.world.physio/congress/future-congresses', featured: 0 },
     { start: '2027-03-22', end: '2027-03-25', cfp: '待官方公布', notice: '待官方公布', reg: '已开放', hold: '2027年03月22-25日', title: '第21届国际假肢矫形学会世界大会 (ISPO 2027)', shortTitle: 'ISPO 2027 假肢矫形大会', type: '国际权威会议', level: 'intl', loc: '泰国曼谷 (Bangkok, IMPACT Forum)', host: 'International Society for Prosthetics and Orthotics (ISPO)', status: '2027国际会议预告', url: 'https://www.ispo-congress.com/en/', featured: 0 },
-    { start: '2027-10-13', end: '2027-10-16', cfp: '待官方公布', notice: '待官方公布', reg: '待官方公布', hold: '2027年10月13-16日', title: '第42届应用运动心理学会年会 (AASP 2027)', shortTitle: 'AASP 2027 应用运动心理年会', type: '国际权威会议', level: 'intl', loc: '美国丹佛 (Denver, CO)', host: 'Association for Applied Sport Psychology (AASP)', status: '2027国际会议预告', url: 'https://www.appliedsportpsych.org/', featured: 0 }
+    { start: '2027-10-13', end: '2027-10-16', cfp: '待官方公布', notice: '待官方公布', reg: '待官方公布', hold: '2027年10月13-16日', title: '第42届应用运动心理学会年会 (AASP 2027)', shortTitle: 'AASP 2027 应用运动心理年会', type: '国际权威会议', level: 'intl', loc: '美国丹佛 (Denver, CO)', host: 'Association for Applied Sport Psychology (AASP)', status: '2027国际会议预告', url: 'https://www.appliedsportpsych.org/', featured: 0 },
+    { start: '2027-06-08', end: '2027-06-11', cfp: '2026年11月01日（摘要截止，已截止）', notice: '待官方公布', reg: '2027年03月31日（早鸟截止）', hold: '2027年06月08-11日', title: '2027北美体育管理学会年会 (NASSM 2027)', shortTitle: 'NASSM 2027 北美体育管理年会', type: '国际权威会议', level: 'intl', loc: '加拿大温哥华 (Vancouver, BC, JW Marriott Parq Vancouver)', host: 'North American Society for Sport Management (NASSM)', status: '2027国际会议预告', url: 'https://nassm.org/conference/2027', featured: 0 },
+    { start: '2027-06-23', end: '2027-06-25', cfp: '2027年02月05日（摘要截止）', notice: '2027年03月01日（录用通知）', reg: '2027年05月21日（早鸟截止）', hold: '2027年06月23-25日（青年学者暑期学校 21-22日）', title: '国际体育与体育教育史学会大会 (ISHPES 2027)', shortTitle: 'ISHPES 2027 体育史大会', type: '国际专题会议', level: 'intl', loc: '法国贝桑松 (Besançon, Université Marie & Louis Pasteur)', host: 'International Society for the History of Physical Education and Sport (ISHPES)', status: '2027国际会议预告', url: 'https://ishpes2027.sciencesconf.org/?lang=en', featured: 0 },
+    { start: '2027-09-07', end: '2027-09-10', cfp: '待官方公布', notice: '待官方公布', reg: '待官方公布', hold: '2027年09月07-10日', title: '第35届欧洲体育管理大会 (EASM 2027)', shortTitle: 'EASM 2027 欧洲体育管理大会', type: '国际区域会议', level: 'intl', loc: '意大利里米尼 (Rimini, Italy)', host: 'European Association for Sport Management (EASM)', status: '2027国际会议预告', url: 'https://easm.net/', featured: 0 },
+    { start: '2027-11-30', end: '2027-12-03', cfp: '2027年06月01日（摘要截止）', notice: '待官方公布', reg: '2027年10月01日（注册截止；早鸟 07月01日）', hold: '2027年11月30日-12月03日', title: '2027国际体育社会学学会世界大会 (ISSA 2027)', shortTitle: 'ISSA 2027 体育社会学世界大会', type: '国际顶级会议', level: 'intl', loc: '澳大利亚墨尔本 (Melbourne, Victoria University, Footscray)', host: 'International Sociology of Sport Association (ISSA)', status: '2027国际顶会预告', url: 'https://event.fourwaves.com/issa2027', featured: 0 }
   ];
 
   function setTxt(el, val) {
@@ -391,10 +395,19 @@
         var scholars = getS() || [];
         var nssfcList = getNSSFC2026Data().list;
 
-        var matchedSch = scholars.filter(function(s) {
-          if (!q) return s.hats && s.hats.length > 0;
-          return ((s.n || '') + ' ' + (s.e || '') + ' ' + (s.eIdx || '') + ' ' + (s.institution || s.s || '') + ' ' + (s.dL || '') + ' ' + (s.r || '')).toLowerCase().indexOf(q) >= 0;
-        }).slice(0, 6);
+        /* 与学者库同一套检索规则（姓名、拼音、首字母） */
+        var matchedSch;
+        if (q && typeof window.cssdSearchRank === 'function') {
+          matchedSch = scholars.map(function(s) { return { s: s, r: window.cssdSearchRank(s, q) }; })
+            .filter(function(x) { return x.r.ok; })
+            .sort(function(a, b) { return b.r.score - a.r.score; })
+            .slice(0, 6).map(function(x) { return x.s; });
+        } else {
+          matchedSch = scholars.filter(function(s) {
+            if (!q) return s.hats && s.hats.length > 0;
+            return ((s.n || '') + '|' + (s.institution || s.s || '') + '|' + (s.dL || '') + '|' + (s.r || '')).toLowerCase().indexOf(q) >= 0;
+          }).slice(0, 6);
+        }
 
         var matchedNssfc = nssfcList.filter(function(r) {
           if (!q) return r.pType === '重点项目';

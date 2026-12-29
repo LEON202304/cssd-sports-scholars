@@ -1,0 +1,680 @@
+{
+  "version": "0.2",
+  "updated": "2026-12-29",
+  "entries": [
+    {
+      "type": "institution",
+      "aliases": [
+        "北体",
+        "北体大",
+        "BSU"
+      ],
+      "ambiguous": false,
+      "canonical": "北京体育大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "上体",
+        "上体大",
+        "上海体院",
+        "SUS"
+      ],
+      "ambiguous": false,
+      "canonical": "上海体育大学",
+      "note": "2023 年由上海体育学院更名"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "武体",
+        "武汉体院"
+      ],
+      "ambiguous": false,
+      "canonical": "武汉体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "成体",
+        "成都体院"
+      ],
+      "ambiguous": false,
+      "canonical": "成都体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "西体",
+        "西安体院"
+      ],
+      "ambiguous": false,
+      "canonical": "西安体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "沈体",
+        "沈阳体院"
+      ],
+      "ambiguous": false,
+      "canonical": "沈阳体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "天体",
+        "天津体院"
+      ],
+      "ambiguous": false,
+      "canonical": "天津体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "广体",
+        "广州体院"
+      ],
+      "ambiguous": false,
+      "canonical": "广州体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "首体",
+        "首都体院"
+      ],
+      "ambiguous": false,
+      "canonical": "首都体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "南体",
+        "南京体院"
+      ],
+      "ambiguous": false,
+      "canonical": "南京体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "山体",
+        "山东体院"
+      ],
+      "ambiguous": false,
+      "canonical": "山东体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "哈体",
+        "哈尔滨体院"
+      ],
+      "ambiguous": false,
+      "canonical": "哈尔滨体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "吉体",
+        "吉林体院"
+      ],
+      "ambiguous": false,
+      "canonical": "吉林体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "河北体院"
+      ],
+      "ambiguous": false,
+      "canonical": "河北体育学院"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "苏大"
+      ],
+      "ambiguous": false,
+      "canonical": "苏州大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "北师大",
+        "北师"
+      ],
+      "ambiguous": false,
+      "canonical": "北京师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "华东师大",
+        "华师大"
+      ],
+      "ambiguous": false,
+      "canonical": "华东师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "华中师大"
+      ],
+      "ambiguous": false,
+      "canonical": "华中师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "华南师大"
+      ],
+      "ambiguous": false,
+      "canonical": "华南师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "华师"
+      ],
+      "ambiguous": true,
+      "candidates": [
+        "华东师范大学",
+        "华中师范大学",
+        "华南师范大学"
+      ],
+      "note": "返回三者"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "福师大",
+        "福建师大"
+      ],
+      "ambiguous": false,
+      "canonical": "福建师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "湖南师大",
+        "湖师大"
+      ],
+      "ambiguous": false,
+      "canonical": "湖南师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "陕师大",
+        "陕西师大"
+      ],
+      "ambiguous": false,
+      "canonical": "陕西师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "东北师大"
+      ],
+      "ambiguous": false,
+      "canonical": "东北师范大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "西南大学",
+        "西大"
+      ],
+      "ambiguous": true,
+      "candidates": [
+        "西南大学"
+      ],
+      "note": "“西大”也可指西北大学、广西大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "地大"
+      ],
+      "ambiguous": true,
+      "candidates": [
+        "中国地质大学（武汉）/ 中国地质大学（北京）"
+      ]
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "地大武汉",
+        "中地大"
+      ],
+      "ambiguous": false,
+      "canonical": "中国地质大学（武汉）"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "扬大"
+      ],
+      "ambiguous": false,
+      "canonical": "扬州大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "宁大"
+      ],
+      "ambiguous": true,
+      "candidates": [
+        "宁波大学"
+      ],
+      "note": "也可指宁夏大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "清华"
+      ],
+      "ambiguous": false,
+      "canonical": "清华大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "北大"
+      ],
+      "ambiguous": false,
+      "canonical": "北京大学"
+    },
+    {
+      "type": "institution",
+      "aliases": [
+        "浙大"
+      ],
+      "ambiguous": false,
+      "canonical": "浙江大学"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "国社科",
+        "国家社科"
+      ],
+      "ambiguous": false,
+      "canonical": "国家社会科学基金"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "国社科重大",
+        "社科重大"
+      ],
+      "ambiguous": false,
+      "canonical": "国家社会科学基金重大项目"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "国自然",
+        "国家自然",
+        "NSFC"
+      ],
+      "ambiguous": false,
+      "canonical": "国家自然科学基金"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "教育部人文",
+        "教育部人文社科"
+      ],
+      "ambiguous": false,
+      "canonical": "教育部人文社会科学研究项目"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "总局社科",
+        "体育总局项目"
+      ],
+      "ambiguous": false,
+      "canonical": "国家体育总局体育哲学社会科学研究项目"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "省社科"
+      ],
+      "ambiguous": false,
+      "canonical": "省级社会科学基金",
+      "note": "按省份展开"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "博后基金"
+      ],
+      "ambiguous": false,
+      "canonical": "中国博士后科学基金"
+    },
+    {
+      "type": "fund",
+      "aliases": [
+        "青年基金",
+        "青年项目"
+      ],
+      "ambiguous": true,
+      "candidates": [
+        "国家社科青年项目",
+        "国自然青年基金",
+        "教育部青年基金"
+      ]
+    },
+    {
+      "type": "talent",
+      "aliases": [
+        "长江",
+        "长江学者"
+      ],
+      "ambiguous": false,
+      "canonical": "教育部长江学者奖励计划"
+    },
+    {
+      "type": "talent",
+      "aliases": [
+        "杰青"
+      ],
+      "ambiguous": false,
+      "canonical": "国家杰出青年科学基金"
+    },
+    {
+      "type": "talent",
+      "aliases": [
+        "优青"
+      ],
+      "ambiguous": false,
+      "canonical": "国家优秀青年科学基金"
+    },
+    {
+      "type": "talent",
+      "aliases": [
+        "万人计划"
+      ],
+      "ambiguous": false,
+      "canonical": "国家高层次人才特殊支持计划"
+    },
+    {
+      "type": "journal",
+      "canonical": "北京体育大学学报",
+      "aliases": [
+        "北体学报",
+        "北体大学报",
+        "北京体育学院学报"
+      ],
+      "former_names": [
+        {
+          "name": "北京体育学院学报",
+          "note": "北京体育学院学报（1993 年更名）",
+          "pending_review": false
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "https://bjtd.cbpt.cnki.net/WKG/WebPublication/index.aspx?mid=bjtd",
+        "https://www.ncpssd.cn/journal/details?gch=96907A",
+        "http://www.nopss.gov.cn/n/2013/0407/c352080-21045441.html"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "上海体育大学学报",
+      "aliases": [
+        "上体学报",
+        "上海体育学院学报"
+      ],
+      "former_names": [
+        {
+          "name": "上海体育学院学报",
+          "note": "上海体育学院学报（2024 年第 1 期起启用新名，新 ISSN 2097-3799）",
+          "pending_review": false
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "https://styb.cbpt.cnki.net/portal",
+        "https://jourtrics.hep.com.cn/journal?journalId=1058778483315781639&basicId=1"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "体育学研究",
+      "aliases": [
+        "南京体育学院学报（社会科学版）",
+        "南京体育学院学报社会科学版",
+        "南体学报社科版"
+      ],
+      "former_names": [
+        {
+          "name": "南京体育学院学报（社会科学版）",
+          "note": "南京体育学院学报（社会科学版）（2018 年 1 月更名）",
+          "pending_review": false
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "https://ntxb.nsi.edu.cn/tyxyj/njtyxyxbsk/site/menu/20130326033528001",
+        "http://ntxb.nsi.edu.cn/tyxyj/njtyxyxbsk/news/view/20180209121706985"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "南京体育学院学报",
+      "aliases": [
+        "南体学报",
+        "南京体育学院学报（自然科学版）",
+        "南京体育学院学报自然科学版"
+      ],
+      "former_names": [
+        {
+          "name": "南京体育学院学报（自然科学版）",
+          "note": "南京体育学院学报（自然科学版）（2018 年更名）",
+          "pending_review": false
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "http://ntxb.nsi.edu.cn/tyxyj/njtyxyxbsk/news/view/20180209121706985"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "首都体育学院学报",
+      "aliases": [
+        "首体学报",
+        "北京体育师范学院学报"
+      ],
+      "former_names": [
+        {
+          "name": "北京体育师范学院学报",
+          "note": "北京体育师范学院学报（2000 年随学校更名）",
+          "pending_review": false
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "https://www.ncpssd.cn/journal/details?gch=97316A",
+        "http://sdtyxyxb.magtechjournal.com/CN/column/column1.shtml"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "广州体育学院学报",
+      "aliases": [
+        "广体学报"
+      ],
+      "former_names": [
+        {
+          "name": "广州体院学报",
+          "note": "广州体院学报（1990 年改名）",
+          "pending_review": true
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "https://gtxb.gzsport.edu.cn/CN/column/column1.shtml",
+        "http://gztyxyxb.juqk.net/"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "天津体育学院学报",
+      "aliases": [
+        "天体学报",
+        "体育教学与科研"
+      ],
+      "former_names": [
+        {
+          "name": "体育教学与科研",
+          "note": "体育教学与科研（1981 年试刊名，1988 年停刊）",
+          "pending_review": false
+        }
+      ],
+      "verified": true,
+      "sources": [
+        "https://tjty.cbpt.cnki.net/portal/journal/portal/client/news/tjty_db922688-adf9-430b-94cd-def1f4845b4d"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "武汉体育学院学报",
+      "aliases": [
+        "武体学报"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://wtxb.cbpt.cnki.net/wkg/WebPublication/index.aspx?mid=wtxb",
+        "https://qks.whsu.edu.cn/info/1015/1088.htm"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "成都体育学院学报",
+      "aliases": [
+        "成体学报"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://cdtyxb.cdsu.edu.cn/cdtyxyxb/journal-introduction",
+        "https://www.ncpssd.org/journal/details?gch=97169X"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "西安体育学院学报",
+      "aliases": [
+        "西体学报"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://xaty.cbpt.cnki.net/portal/journal/portal/client/index"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "沈阳体育学院学报",
+      "aliases": [
+        "沈体学报"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://stxb.magtech.com.cn/CN/column/column305.shtml"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "体育科学",
+      "aliases": [
+        "体科"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://tykx.xml-journal.net/about-journal"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "中国体育科技",
+      "aliases": [
+        "中体科技"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://zgty.cbpt.cnki.net/portal/journal/portal/client/news/ZGTY_db922688-adf9-430b-94cd-def1f4845b4d"
+      ]
+    },
+    {
+      "type": "journal",
+      "canonical": "Journal of Sport and Health Science",
+      "aliases": [
+        "JSHS"
+      ],
+      "former_names": [],
+      "verified": true,
+      "sources": [
+        "https://publishmedia.cbpt.cnki.net/portal/minio/webs/schj/media/web/2025/10/31/2025%E5%B9%B4%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%A0%B8%E5%BF%83%E6%9C%9F%E5%88%8A%E7%9B%AE%E5%BD%95.pdf"
+      ]
+    },
+    {
+      "type": "topic",
+      "aliases": [
+        "自闭症",
+        "ASD",
+        "孤独症"
+      ],
+      "ambiguous": false,
+      "canonical": "孤独症谱系障碍"
+    },
+    {
+      "type": "topic",
+      "aliases": [
+        "体医结合"
+      ],
+      "ambiguous": false,
+      "canonical": "体医融合"
+    },
+    {
+      "type": "topic",
+      "aliases": [
+        "体教结合"
+      ],
+      "ambiguous": false,
+      "canonical": "体教融合"
+    },
+    {
+      "type": "topic",
+      "aliases": [
+        "运动处方",
+        "运动干预"
+      ],
+      "ambiguous": false,
+      "canonical": "运动干预",
+      "note": "双向扩展"
+    },
+    {
+      "type": "topic",
+      "aliases": [
+        "青少年体质",
+        "学生体质"
+      ],
+      "ambiguous": false,
+      "canonical": "青少年体质健康"
+    }
+  ]
+}

@@ -110,7 +110,7 @@
     patchVersion();
     ['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){
       var el=document.getElementById(id);
-      if(el&&!el.__cssdV48Bound){el.addEventListener(id==='ovQ'?'input':'change',function(){setTimeout(renderEnhanced,0);});el.__cssdV48Bound=true;}
+      if(el&&!el.__cssdV48Bound){el.addEventListener(id==='ovQ'?'input':'change',function(){if(!el.__cssdV49Bound)setTimeout(renderEnhanced,0);});el.__cssdV48Bound=true;}
     });
     var reset=document.getElementById('ovReset');
     if(reset&&!reset.__cssdV48Bound){reset.addEventListener('click',function(){setTimeout(renderEnhanced,0);});reset.__cssdV48Bound=true;}

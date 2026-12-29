@@ -220,21 +220,30 @@
       note.__v49=true;
     }
   }
+  /* 检索规则与学者库一致（cssdSearchPool，见 sports-univ-catalog.js）；主脚本未就绪时退回包含匹配 */
+  var pool=null;
+  function searchAll(raw){
+    if(!raw||typeof window.cssdSearchPool!=='function')return null;
+    if(!pool)pool=window.cssdSearchPool(function(){return window.CSSD_OVERSEAS_SCHOLARS;},function(d){
+      return {n:d.cn,e:d.en,institution:d.univ,r:d.field,title:d.title,tags:[d.id,d.role,d.source,d.cred,d.bio,d.urlNote]};
+    });
+    return pool(raw);
+  }
   function render(){
     var DATA=patchData();if(!DATA.length)return;
     patchStats(DATA);
     var list=document.getElementById('ovList');if(!list)return;
-    var q=norm(document.getElementById('ovQ')&&document.getElementById('ovQ').value);
+    var raw=String((document.getElementById('ovQ')||{}).value||'').trim(),q=norm(raw),hits=searchAll(raw);
     var univ=document.getElementById('ovUniv')&&document.getElementById('ovUniv').value;
     var field=document.getElementById('ovField')&&document.getElementById('ovField').value;
     var cred=document.getElementById('ovCred')&&document.getElementById('ovCred').value;
-    var rows=DATA.filter(function(d){
+    var rows=(hits?hits.list:DATA).filter(function(d){
       var blob=norm([d.id,d.cn,d.en,d.title,d.univ,d.role,d.field,d.source,d.cred,d.bio,d.urlNote].join(' '));
-      return (!q||blob.indexOf(q)>-1)&&(!univ||d.univ===univ)&&(!field||fieldBucket(d.field)===field)&&(!cred||String(d.cred).charAt(0)===cred);
+      return (!q||hits||blob.indexOf(q)>-1)&&(!univ||d.univ===univ)&&(!field||fieldBucket(d.field)===field)&&(!cred||String(d.cred).charAt(0)===cred);
     });
     var info=document.getElementById('ovInfo');
     var withPh=rows.filter(function(d){return !!(d.ph||(window.CSSD_OV_PH||{})[d.id]);}).length;
-    if(info)info.innerHTML='当前显示 <b>'+rows.length+'</b> / '+DATA.length+' 位海外华人学者 · 其中 <b>'+withPh+'</b> 位配官网页人像 · 可用上方搜索/高校/方向/可信度筛选（名单变长后勿一屏硬翻）';
+    if(info)info.innerHTML='当前显示 <b>'+rows.length+'</b> / '+DATA.length+' 位海外华人学者 · 其中 <b>'+withPh+'</b> 位配官网页人像 · 可用上方搜索/高校/方向/可信度筛选（名单变长后勿一屏硬翻）'+(rows.length&&hits&&hits.loose?'<br>'+esc(window.cssdLooseText(hits.loose,'本名录')):'');
     if(!rows.length){list.innerHTML='<div class="ov-empty">没有匹配的学者，请调整关键词或筛选条件。</div>';return;}
     list.innerHTML=rows.map(function(d){
       var ph=d.ph||(window.CSSD_OV_PH||{})[d.id]||'';
