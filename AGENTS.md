@@ -13,6 +13,11 @@ python3 scripts/build-home.py           # 生成 index.html
 python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一致（CI 同款）
 ```
 
+## 提交方式（main 已受保护）
+- 不能直接推送 main，也不能强推或删除 main。先建分支，再开 PR：`git switch -c fix/xxx`，`git push -u origin HEAD`，`gh pr create --base main`。
+- PR 的 `home` 与 `check` 两项检查都通过后才能合并。
+- 唯一例外是每日自动更新（`update-papers.yml`），它用专用部署密钥推送。不要把该密钥用于其他用途。
+
 ## 规则
 1. 不要直接编辑 `index.html`：每日自动任务会重新生成并覆盖手改内容。
 2. 改了首页数据源（`data/stats.json`、`wechat-articles.json`、`nssf2026.html`、`curated-dynamics.json`、`news-snapshot.json`、`xuejie-snapshot.json`、`db.html` 中的院校源流卡片）后，重新生成并一起提交。
