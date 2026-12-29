@@ -26,7 +26,7 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "体育学人 · 中国体育学术资源数据库", "url": "https://tiyuxueren.com/", "inLanguage": "zh-CN", "description": "收录 6,273 位体育学领域学者，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://tiyuxueren.com/db.html?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "Dataset", "name": "中国体育学者与国家级科研课题数据库", "description": "收录 6,273 位体育学领域学者，覆盖 595 家高校、医院与科研机构，汇总 3,164 项国家社科基金项目记录，支持学科、院校、人才称号交叉检索。", "url": "https://tiyuxueren.com/db.html", "license": "https://creativecommons.org/licenses/by-nc/4.0/", "dateModified": "2026-12-29", "creator": {"@type": "Organization", "name": "体育学人"}}]}
 </script>
 <link rel="preload" as="image" href="assets/wechat/wx-20261222-wangjian-story.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/home-editorial.css?v=9a07fa9f">
+<link rel="stylesheet" href="assets/css/home-editorial.css?v=00e2b901">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/home-serif.a599de04.woff2" crossorigin>
 <style>@font-face{font-family:"HomeSerif";src:url(assets/fonts/home-serif.a599de04.woff2) format("woff2");font-weight:400 700;font-display:swap}</style>
 </head>
@@ -60,8 +60,9 @@
     <h1>中国体育学术资源数据库</h1>
     <form class="search" action="db.html" method="get" role="search">
       <label class="sr" for="q">检索</label>
-      <input id="q" name="q" type="search" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">
+      <input id="q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-sug" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">
       <button type="submit">检索</button>
+      <ul id="q-sug" class="sug" role="listbox" aria-label="学者姓名联想" hidden></ul>
     </form>
     <p class="hot"><span>热门</span><a href="db.html?q=青少年体育">青少年体育</a><a href="db.html?q=运动心理">运动心理</a><a href="db.html?q=体育教育">体育教育</a><a href="db.html?q=运动训练">运动训练</a><a href="db.html?q=全民健身">全民健身</a><a href="db.html?q=体育产业">体育产业</a></p>
     <dl class="kpi">
@@ -196,6 +197,7 @@
 </div>
 <script src="assets/js/home-consent.js?v=10dac46c" defer></script>
 <script src="assets/js/home-menu.js?v=35d21cca" defer></script>
+<script src="assets/js/home-suggest.js?v=1e2bbae7" data-src="assets/data/home-suggest.json?v=e9033c71" defer></script>
 <script src="assets/js/analytics-consent.js" defer></script>
 </body>
 </html>

@@ -142,6 +142,34 @@ def ver(path):
     return f"{path}?v={hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]}"
 
 
+def suggest():
+    """首页姓名联想索引 assets/data/home-suggest.json：[姓名, 单位, 每字拼音(多读音用/分隔)]。
+    拼音取自 sports-univ-catalog.<hash>.js 的拼音表（scripts/build-pinyin.py 生成），与数据库检索一致。"""
+    import glob as _g
+    src = type(ROOT)(_g.glob(str(ROOT / "sports-univ-catalog.*.js"))[0]).read_text("utf-8")
+    tab = json.loads(re.search(r"var CSSD_PY_TABLE=(\".*?\");", src).group(1))
+    alt = json.loads(re.search(r"var CSSD_PY_ALT=(\{.*?\});", src).group(1))
+    sur = json.loads(re.search(r"var CSSD_PY_SURNAME=(\{.*?\});", src).group(1))
+    py = {}
+    for part in tab.split(" "):
+        k, v = part.split(":", 1)
+        for c in v:
+            py.setdefault(c, [k])
+    t = (ROOT / "scholars-index.js").read_text("utf-8")
+    rows, seen = [], set()
+    for r in json.JSONDecoder().raw_decode(t[t.index("["):])[0]:
+        n, inst = (r.get("n") or "").strip(), (r.get("institution") or "").strip()
+        if not n or (n, inst) in seen:
+            continue
+        seen.add((n, inst))
+        syl = []
+        for i, c in enumerate(n):
+            o = list(dict.fromkeys((sur.get(c, []) if i == 0 else []) + py.get(c, []) + alt.get(c, [])))
+            syl.append("/".join(o) if o else c.lower())
+        rows.append([n, inst, " ".join(syl)])
+    return json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+
+
 def tpl():
     side_html = "".join(f'''
         <li><a href="{E(a["url"])}" target="_blank" rel="noopener">
@@ -234,8 +262,9 @@ def tpl():
     <h1>中国体育学术资源数据库</h1>
     <form class="search" action="db.html" method="get" role="search">
       <label class="sr" for="q">检索</label>
-      <input id="q" name="q" type="search" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">
+      <input id="q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-sug" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">
       <button type="submit">检索</button>
+      <ul id="q-sug" class="sug" role="listbox" aria-label="学者姓名联想" hidden></ul>
     </form>
     <p class="hot"><span>热门</span>{"".join(f'<a href="db.html?q={E(t)}">{E(t)}</a>' for t in ["青少年体育", "运动心理", "体育教育", "运动训练", "全民健身", "体育产业"])}</p>
     <dl class="kpi">
@@ -323,6 +352,7 @@ def tpl():
 </div>
 <script src="{ver("assets/js/home-consent.js")}" defer></script>
 <script src="{ver("assets/js/home-menu.js")}" defer></script>
+<script src="{ver("assets/js/home-suggest.js")}" data-src="{ver("assets/data/home-suggest.json")}" defer></script>
 <script src="assets/js/analytics-consent.js" defer></script>
 </body>
 </html>
@@ -361,6 +391,12 @@ def subset_font(chars, target):
     font.save(target)
 
 
+SUG = ROOT / "assets/data/home-suggest.json"
+if "--check" not in sys.argv:
+    SUG.parent.mkdir(exist_ok=True)
+    SUG.write_text(suggest(), encoding="utf-8")
+elif not SUG.exists() or SUG.read_text(encoding="utf-8") != suggest():
+    sys.exit("assets/data/home-suggest.json 已过期：请运行 python3 scripts/build-home.py")
 out = with_font(tpl())
 if "--check" in sys.argv:
     if (ROOT / "index.html").read_text(encoding="utf-8") != out:
