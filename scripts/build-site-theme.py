@@ -85,6 +85,16 @@ for p in PAGES:
     tag = f'<script src="{rel}{ver("assets/js/site-header.js")}"></script>'
     s = s.replace("</head>", link + nl + "</head>", 1) if nl + link not in s else s
     s = re.sub(r"(<body[^>]*>)", lambda m: m[1] + nl + tag, s, count=1)
+    # 顶栏样式提前加载；文件名不带哈希的脚本/样式一律加内容版本号，避免浏览器用一年前的旧缓存
+    s = re.sub(r'\r?\n?<link rel="preload" as="style" href="[^"]*home-editorial\.css[^>]*>', "", s)
+    s = s.replace(link, f'<link rel="preload" as="style" href="{rel}{ver("assets/css/home-editorial.css")}">' + nl + link, 1)
+    if p == "db.html":
+        def bust(m):
+            f = m[2]
+            if re.search(r"\.[0-9a-f]{8}\.(?:js|css)$", f) or f.startswith(("http", "//")) or not (ROOT / f).is_file():
+                return m[0]
+            return f'{m[1]}"{ver(f)}"'
+        s = re.sub(r'((?:src|href)=)"([^"?]+\.(?:js|css))(?:\?[^"]*)?"', bust, s)
     emit(p, s)
 
 if CHECK and stale:

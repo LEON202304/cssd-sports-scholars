@@ -59,7 +59,30 @@
   </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<link rel="stylesheet" href="assets/css/seg-foucguard-01.d13bcef2.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-foucguard-01.d13bcef2.css"></noscript>
+<style id="db-boot-css">html.db-boot body>*:not(#site-header){opacity:0!important;transition:none!important;animation:none!important;pointer-events:none!important}
+html.db-boot body::after{content:"";position:fixed;z-index:9;top:68px;left:0;width:30%;height:2px;background:#b8975a;animation:dbBoot 1.1s ease-in-out infinite}
+@keyframes dbBoot{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@media (max-width:700px){html.db-boot body::after{top:60px}}
+@media (prefers-reduced-motion:reduce){html.db-boot body::after{animation:none;width:100%}}</style>
+<script id="db-boot-gate">/* 目标栏目渲染完成前不显示正文，避免旧首页与半成品样式闪现 */
+(function(){
+  var e=document.documentElement,h=location.hash.slice(1),t0=0,since=0,last=0;
+  if(!h&&!location.search){h='scholars';history.replaceState(null,'',location.pathname+'#scholars');}
+  var want=h==='confcal'?'home':/^(privacy|claim)$/.test(h)||/^scholar-/.test(h)?'':h,deep=/[?&]menu=/.test(location.search);
+  if(deep)want='';
+  e.classList.add('db-boot');
+  new MutationObserver(function(l){for(var i=0;i<l.length;i++){var t=l[i].target;if(t.closest&&t.closest('.vw.on')){last=performance.now();return;}}}).observe(e,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  var timer=setInterval(function(){
+    var now=performance.now(),loading=document.readyState==='loading';if(!loading)t0=t0||now;
+    var v=document.querySelector('.vw.on'),id=v?v.id.slice(3):'';
+    var there=want?(id===want||t0&&!document.getElementById('vw-'+want)&&now-t0>1500):(id&&id!=='home');
+    if(deep&&!window.__dbDeepDone)there=false;
+    since=there?(since||now):0;
+    if(loading)return;
+    if((there&&(now-last>150||now-since>1500))||now-t0>7000){clearInterval(timer);e.classList.remove('db-boot');}
+  },50);
+})();</script>
+<link rel="stylesheet" href="assets/css/seg-foucguard-01.d13bcef2.css">
 <style id="cssd-critical">
 /* 首屏关键 CSS（构建期从原内联样式抽取：命中 4 视口首屏的规则 + 全局基线）
    语义：只是「再抄一份」，原始规则仍按原位置以外部文件加载，层叠结果与拆分前逐字节等价。
@@ -1520,9 +1543,9 @@ html.cssd-light body .proj-link{
 body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp-font,system-ui,"PingFang SC","Microsoft YaHei",sans-serif)}
 /* === academic-feed.c8ee4c61.css 内联关键规则（0 条） ===
 </style>
-<link rel="stylesheet" href="portal.c53466f2.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="portal.c53466f2.css"></noscript> <link rel="stylesheet" href="portal.polish.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="portal.polish.css"></noscript>
-<link rel="stylesheet" href="portal.premium.f1877c77.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="portal.premium.f1877c77.css"></noscript>
-<link rel="stylesheet" href="home-thinktanks.2e60de61.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="home-thinktanks.2e60de61.css"></noscript> <link rel="preload" as="script" href="sports-univ-catalog.637f82d2.js">
+<link rel="stylesheet" href="portal.c53466f2.css"> <link rel="stylesheet" href="portal.polish.css?v=9379f838">
+<link rel="stylesheet" href="portal.premium.f1877c77.css">
+<link rel="stylesheet" href="home-thinktanks.2e60de61.css"> <link rel="preload" as="script" href="sports-univ-catalog.637f82d2.js">
 <link rel="preload" as="script" href="portal.c751df24.js"> <title>体育学人 · 中国体育学术资源数据库</title>
 <link rel="preload" as="script" href="assets/js/theme.1e4f6aed.js">
 <link rel="preload" as="script" href="assets/js/theme-lock-light.9aafa663.js">
@@ -1558,25 +1581,26 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="preload" as="script" href="assets/js/v46-106-nav-mobile-js.e2966781.js">
 <link rel="preload" as="script" href="assets/js/hmt-directory-js.f74a5f5e.js">
 <link rel="preload" as="script" href="assets/js/quick-dock-js.8c28cf65.js">
-<link rel="preload" as="script" href="assets/js/inline-39.beb3b73f.js"> <link rel="stylesheet" href="assets/css/seg-core-02.8071706d.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-core-02.8071706d.css"></noscript> <meta name="theme-color" content="#F5F7FA"> <script src="assets/js/theme.1e4f6aed.js"></script> <script id="cssd-theme-lock-light" src="assets/js/theme-lock-light.9aafa663.js"></script>
-<link rel="stylesheet" href="academic-feed.c8ee4c61.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="academic-feed.c8ee4c61.css"></noscript> <link rel="stylesheet" href="assets/polish/design-polish.c107fe8c.css"><link rel="stylesheet" href="assets/css/a11y-tap-targets.css">
+<link rel="preload" as="script" href="assets/js/inline-39.beb3b73f.js"> <link rel="stylesheet" href="assets/css/seg-core-02.8071706d.css"> <meta name="theme-color" content="#F5F7FA"> <script src="assets/js/theme.1e4f6aed.js"></script> <script id="cssd-theme-lock-light" src="assets/js/theme-lock-light.9aafa663.js"></script>
+<link rel="stylesheet" href="academic-feed.c8ee4c61.css"> <link rel="stylesheet" href="assets/polish/design-polish.c107fe8c.css"><link rel="stylesheet" href="assets/css/a11y-tap-targets.css?v=4dfaf007">
 <link rel="stylesheet" href="assets/polish/nav-hero-3.a3e6ac71.css">
-<link rel="stylesheet" href="assets/css/seg-status-19.css">
-<link rel="stylesheet" href="assets/css/seg-projgrid-20.css">
-<link rel="stylesheet" href="assets/css/seg-scholargrid-21.css">
-<link rel="stylesheet" href="assets/css/seg-mobile-22.css">
+<link rel="stylesheet" href="assets/css/seg-status-19.css?v=f952d39c">
+<link rel="stylesheet" href="assets/css/seg-projgrid-20.css?v=69f3a4ef">
+<link rel="stylesheet" href="assets/css/seg-scholargrid-21.css?v=3bccf642">
+<link rel="stylesheet" href="assets/css/seg-mobile-22.css?v=6ccf8b94">
 <link rel="stylesheet" href="assets/css/home-fix-a.fa0b0b47.css">
 <link rel="stylesheet" href="assets/css/home-fix-b.12c2a07e.css">
 <!-- 编辑部主题层：开关在 <html class="theme-editorial">，去掉即回落到原视觉 -->
 <link rel="stylesheet" href="assets/theme/editorial.b09d3d6a.css">
 <!-- 科研项目页 A 批（隐私条入流 / KPI 分组与口径 / 来源列死链文案） -->
 <link rel="stylesheet" href="assets/css/db-projects-a.996ced42.css">
+<link rel="preload" as="style" href="assets/css/home-editorial.css?v=e25a9ba4">
 <link rel="stylesheet" href="assets/css/site-editorial.css?v=a73a1aca">
 </head>
 <body>
-<script src="assets/js/site-header.js?v=56851c2d"></script>
+<script src="assets/js/site-header.js?v=912f9ffe"></script>
 <script src="assets/js/inline-03.25bbddce.js"></script>
-<script src="filter-options-lazy.js"></script> <div class="cssd-static-entry" id="cssdStaticEntry">
+<script src="filter-options-lazy.js?v=cdbfd607"></script> <div class="cssd-static-entry" id="cssdStaticEntry">
 <p class="cssd-se-title"> 体育学人 · 中国体育学术资源数据库</p>
 <p class="cssd-se-desc">面向体育学学科建设、师资队伍分析、院校对标与人才评价的综合知识库，持续收录全国体育学者，支持按学科方向、院校类型、人才项目、学位授权点与研究方向交叉检索。</p>
 <nav class="cssd-se-nav" aria-label="主要板块">
@@ -1603,13 +1627,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <label>项目省份：<select id="projProv-ns"><option value="all">全部省份</option><option value="安徽">安徽</option><option value="北京">北京</option><option value="福建">福建</option><option value="甘肃">甘肃</option><option value="广东">广东</option><option value="广西">广西</option><option value="贵州">贵州</option><option value="海南">海南</option><option value="河北">河北</option><option value="河南">河南</option><option value="黑龙江">黑龙江</option><option value="湖北">湖北</option><option value="湖南">湖南</option><option value="吉林">吉林</option><option value="江苏">江苏</option><option value="江西">江西</option><option value="辽宁">辽宁</option><option value="内蒙古">内蒙古</option><option value="宁夏">宁夏</option><option value="青海">青海</option><option value="山东">山东</option><option value="山西">山西</option><option value="陕西">陕西</option><option value="上海">上海</option><option value="四川">四川</option><option value="天津">天津</option><option value="西藏">西藏</option><option value="新疆">新疆</option><option value="云南">云南</option><option value="浙江">浙江</option><option value="重庆">重庆</option></select></label>
 </fieldset>
 </div>
-</noscript> <div id="bootSplash" aria-hidden="true" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#10213F;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;transition:opacity .4s ease,visibility .4s ease;visibility:visible;">
-<div style="font-size:30px;font-weight:800;letter-spacing:.08em;color:#10213F;">体育学人</div>
-<div style="font-size:13px;letter-spacing:.22em;color:#646D7E;">中国体育学术资源数据库</div>
-<div style="width:188px;height:3px;border-radius:0;background:rgba(16,33,63,.1);overflow:hidden;margin-top:8px;">
-<div style="height:100%;width:42%;border-radius:0;background:linear-gradient(90deg,#83662a,#83662A);animation:cssdBootBar 1.1s ease-in-out infinite;"></div>
-</div>
-</div> <div id="pageProgress" style="width:0%;opacity:0;"></div> <div id="toastContainer"></div> <button id="backToTop" class="sp-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-tooltip="回到顶部" aria-label="回到顶部">
+</noscript> <div id="pageProgress" style="width:0%;opacity:0;"></div> <div id="toastContainer"></div> <button id="backToTop" class="sp-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" data-tooltip="回到顶部" aria-label="回到顶部">
 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button> <div id="globalSearchOverlay" role="dialog" aria-modal="true" aria-label="全站搜索" onclick="if(event.target===this)closeGlobalSearch()">
 <div id="globalSearchBox">
@@ -1764,7 +1782,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 </button>
 </nav> <div class="vw on" id="vw-home"> <!-- 静态首屏骨架：与 portal.c751df24.js 注入的 #sportsPortal 类名/层级/文案一致；脚本启动后复用同一 <main> 并 innerHTML 覆盖，LCP 元素在 HTML 到达时即存在、可绘制。 -->
 <main id="sportsPortal" tabindex="-1"> <section class="sp-banner"> <div class="sp-wrap"> <h1>中国体育学术资源数据库</h1> <p class="sp-slogan">发现学者 · 洞见研究 · 连接合作</p> <form class="sp-search" onsubmit="event.preventDefault();spSearch()"> <span>学者检索</span> <input id="sp-query" aria-label="检索姓名、院校或研究方向" placeholder="搜索姓名、院校机构、研究方向、人才称号…"> <button type="submit" class="sp-btn sp-btn--primary">搜索</button> </form> <div class="sp-hot"> <span>研究主题：</span> <button type="button" onclick="spSearch('青少年体育')">青少年体育</button> <button type="button" onclick="spSearch('运动心理')">运动心理</button> <button type="button" onclick="spSearch('体育教育')">体育教育</button> <button type="button" onclick="spSearch('运动训练')">运动训练</button> <button type="button" onclick="spSearch('全民健身')">全民健身</button> <button type="button" onclick="spSearch('体育产业')">体育产业</button> </div> </div> </section> <div class="sp-wrap"> <div class="sp-metrics" id="sp-metrics"></div> </div>
-</main> <link rel="stylesheet" href="assets/css/seg-home-03.1ac55ce0.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-home-03.1ac55ce0.css"></noscript> <!-- 公众号精选（活块）：运行时由 home-projects-showcase.js 按 #wechat-section 搬进 portal 的 .sp-wrap，故必须是 #vw-home 的直属子节点，不能随旧首页容器一起删 -->
+</main> <link rel="stylesheet" href="assets/css/seg-home-03.1ac55ce0.css"> <!-- 公众号精选（活块）：运行时由 home-projects-showcase.js 按 #wechat-section 搬进 portal 的 .sp-wrap，故必须是 #vw-home 的直属子节点，不能随旧首页容器一起删 -->
 <section class="cssd-card" id="wechat-section">
 <div class="cssd-sec-head">
 <div class="ico" style="background:rgba(184,151,90,.12);color:#83662a">
@@ -1882,7 +1900,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <div class="sg" id="scgrid"></div>
 <div class="empty" id="scempty" role="status" aria-live="polite" style="display:none"><div class="emico"></div><h3>未找到相关学者</h3><p style="margin-top:5px">请调整搜索词或筛选条件</p></div>
 </div>
-<footer class="ft"><div class="fti"><div class="ftn">中国体育学人数据库</div><button class="bs2" style="padding:6px 13px;font-size:.82rem" onclick="go('home')">← 首页</button></div></footer>
+<footer class="ft"><div class="fti"><div class="ftn">中国体育学人数据库</div><button class="bs2" style="padding:6px 13px;font-size:.82rem" onclick="location.href='./'">← 首页</button></div></footer>
 </div> <div class="vw" id="vw-disciplines">
 <div style="max-width:1100px;margin:0 auto;padding:24px 16px;">
 <div style="background:#F5F7FA;border-radius:0;padding:28px 32px;margin-bottom:20px;">
@@ -2040,7 +2058,7 @@ oninput="mcFilter()">
 <div class="phi"><div class="sey" style="margin-bottom:7px">SCHOLAR CLASSIFICATION</div><h2 class="cssd-h2v">学者分类总览</h2><p>按学科 · 按职务 · 按机构类型 · 按人才计划 · 按性别 · 多维交叉分析</p></div>
 </div>
 <div class="sec"><div class="inn" id="classify-content"></div></div>
-<footer class="ft"><div class="fti"><div class="ftn">中国体育学人数据库</div><button class="bs2" style="padding:6px 13px;font-size:.82rem" onclick="go('home')">← 首页</button></div></footer>
+<footer class="ft"><div class="fti"><div class="ftn">中国体育学人数据库</div><button class="bs2" style="padding:6px 13px;font-size:.82rem" onclick="location.href='./'">← 首页</button></div></footer>
 </div>
 <div class="ov" id="ov" onclick="handleOv(event)" data-upgraded="1">
 <div class="mo">
@@ -2461,7 +2479,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 <div class="proj-pager" id="cnkiPager"></div>
 </div> </div>
-</div> <link rel="stylesheet" href="assets/css/seg-nopssprojectstyle-04.47322b6c.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-nopssprojectstyle-04.47322b6c.css"></noscript> <div class="vw" id="vw-projects">
+</div> <link rel="stylesheet" href="assets/css/seg-nopssprojectstyle-04.47322b6c.css"> <div class="vw" id="vw-projects">
 <section class="proj-hero">
 <div class="sp-panel-titles">
 <div class="proj-eyebrow">NOPSS PROJECT DATABASE · 国家社科基金</div>
@@ -2960,26 +2978,26 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 </div>
 </div> <script src="assets/js/consent.f7abfd54.js"></script>
-<link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"></noscript> <script src="assets/js/inline-07.b38dfd01.js"></script> <script src="assets/js/inline-08.2ac13507.js"></script> <script id="cssd-v46-40-dark-polish-js" src="assets/js/v46-40-dark-polish-js.a36088eb.js"></script> <link rel="stylesheet" href="assets/css/seg-focusedfixes-06.6838e046.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-focusedfixes-06.6838e046.css"></noscript> <script id="cssd-v46-41-focused-fixes-js" src="assets/js/v46-41-focused-fixes-js.f602ca15.js"></script> <script id="cssd-v46-42-home-dedupe-js" src="assets/js/v46-42-home-dedupe-js.2c3c10f5.js"></script> <script id="cssd-v46-43-hero-metrics-js" src="assets/js/v46-43-hero-metrics-js.e8b51121.js"></script> <script id="cssd-v46-44-reduced-motion-js" src="assets/js/v46-44-reduced-motion-js.c0fe9a6b.js"></script> <script id="cssd-v46-44-final-override-js" src="assets/js/v46-44-final-override-js.f5069e12.js"></script> <link rel="stylesheet" href="assets/css/seg-navpolish-07.435a8588.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-navpolish-07.435a8588.css"></noscript> <script id="cssd-v46-45-nav-polish-js" src="assets/js/v46-45-nav-polish-js.ab139c03.js"></script> <script id="cssd-v46-45-final-version-js" src="assets/js/v46-45-final-version-js.2f26a7ce.js"></script> <script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.8fd02c1c.js"></script> <script id="cssd-v46-47-scholar-overseas-js" src="assets/js/v46-47-scholar-overseas-js.26895419.js"></script> <script id="cssd-v46-48-overseas-profile-js" src="assets/js/v46-48-overseas-profile-js.7bb612b7.js"></script> <script id="cssd-v46-49-overseas-screenshot-candidates-js" src="assets/js/v46-49-overseas-screenshot-candidates-js.280b8a63.js"></script> <link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css"></noscript> <script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.a3a5cb79.js"></script> <script id="cssd-v46-51-aitools-js" src="assets/js/v46-51-aitools-js.bbd65c98.js"></script> <script id="cssd-v46-52-datafill" src="assets/js/v46-52-datafill.6cd2ba4f.js"></script> <script id="cssd-v46-53-optimization-js" src="assets/js/v46-53-optimization-js.69989d58.js"></script> <link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/light-auto.40bcf0cb.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/light-auto.40bcf0cb.css"></noscript>
-<link rel="stylesheet" href="assets/css/seg-themeswitch-09.928d1565.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-themeswitch-09.928d1565.css"></noscript> <script id="cssd-v46-55-theme-switch-js" src="assets/js/v46-55-theme-switch-js.13c9704c.js"></script>
-<link rel="stylesheet" href="assets/css/seg-fontcontrastfixes-10.e297bdcf.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-fontcontrastfixes-10.e297bdcf.css"></noscript> <link rel="stylesheet" href="assets/css/seg-designsystem-11.0ca6aab5.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-designsystem-11.0ca6aab5.css"></noscript> <script id="cssd-v46-80-final-js" src="assets/js/v46-80-final-js.85055de3.js"></script> <link rel="stylesheet" href="assets/css/seg-final-12.c9801425.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-final-12.c9801425.css"></noscript> <link rel="stylesheet" href="assets/css/seg-viewslightfix-13.d1868e12.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-viewslightfix-13.d1868e12.css"></noscript> <link rel="stylesheet" href="assets/css/seg-viewslightfix3-14.4b91a24b.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-viewslightfix3-14.4b91a24b.css"></noscript> <link rel="stylesheet" href="assets/css/seg-ds83-15.d61edc22.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-ds83-15.d61edc22.css"></noscript> <link rel="stylesheet" href="assets/css/seg-scholarsdirectorypolish-16.e048315d.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-scholarsdirectorypolish-16.e048315d.css"></noscript> <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.b3cce65f.js"></script> <script defer src="portal.c751df24.js"></script>
-<script defer src="academic-feed.2cd06149.js"></script> <script id="cssd-boot-reveal" src="assets/js/boot-reveal.2e09dd58.js"></script> <link rel="stylesheet" href="assets/css/seg-h1hierarchy-17.234c08b8.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-h1hierarchy-17.234c08b8.css"></noscript>
-<script src="scholars-index.js"></script><script src="assets/js/scholar.1431bdf5.js"></script><script src="scholars-core.js?v=11d6d66f"></script><script src="enhanced-scholars.js?v=213dfa3"></script> <script id="cssd-v46-103-cnki-author-deleg" src="assets/js/v46-103-cnki-author-deleg.147e0d29.js"></script>
+<link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"> <script src="assets/js/inline-07.b38dfd01.js"></script> <script src="assets/js/inline-08.2ac13507.js"></script> <script id="cssd-v46-40-dark-polish-js" src="assets/js/v46-40-dark-polish-js.a36088eb.js"></script> <link rel="stylesheet" href="assets/css/seg-focusedfixes-06.6838e046.css"> <script id="cssd-v46-41-focused-fixes-js" src="assets/js/v46-41-focused-fixes-js.f602ca15.js"></script> <script id="cssd-v46-42-home-dedupe-js" src="assets/js/v46-42-home-dedupe-js.2c3c10f5.js"></script> <script id="cssd-v46-43-hero-metrics-js" src="assets/js/v46-43-hero-metrics-js.e8b51121.js"></script> <script id="cssd-v46-44-reduced-motion-js" src="assets/js/v46-44-reduced-motion-js.c0fe9a6b.js"></script> <script id="cssd-v46-44-final-override-js" src="assets/js/v46-44-final-override-js.f5069e12.js"></script> <link rel="stylesheet" href="assets/css/seg-navpolish-07.435a8588.css"> <script id="cssd-v46-45-nav-polish-js" src="assets/js/v46-45-nav-polish-js.ab139c03.js"></script> <script id="cssd-v46-45-final-version-js" src="assets/js/v46-45-final-version-js.2f26a7ce.js"></script> <script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.8fd02c1c.js"></script> <script id="cssd-v46-47-scholar-overseas-js" src="assets/js/v46-47-scholar-overseas-js.26895419.js"></script> <script id="cssd-v46-48-overseas-profile-js" src="assets/js/v46-48-overseas-profile-js.7bb612b7.js"></script> <script id="cssd-v46-49-overseas-screenshot-candidates-js" src="assets/js/v46-49-overseas-screenshot-candidates-js.280b8a63.js"></script> <link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css"> <script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.a3a5cb79.js"></script> <script id="cssd-v46-51-aitools-js" src="assets/js/v46-51-aitools-js.bbd65c98.js"></script> <script id="cssd-v46-52-datafill" src="assets/js/v46-52-datafill.6cd2ba4f.js"></script> <script id="cssd-v46-53-optimization-js" src="assets/js/v46-53-optimization-js.69989d58.js"></script> <link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/light-auto.40bcf0cb.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/light-auto.40bcf0cb.css"></noscript>
+<link rel="stylesheet" href="assets/css/seg-themeswitch-09.928d1565.css"> <script id="cssd-v46-55-theme-switch-js" src="assets/js/v46-55-theme-switch-js.13c9704c.js"></script>
+<link rel="stylesheet" href="assets/css/seg-fontcontrastfixes-10.e297bdcf.css"> <link rel="stylesheet" href="assets/css/seg-designsystem-11.0ca6aab5.css"> <script id="cssd-v46-80-final-js" src="assets/js/v46-80-final-js.85055de3.js"></script> <link rel="stylesheet" href="assets/css/seg-final-12.c9801425.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix-13.d1868e12.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix3-14.4b91a24b.css"> <link rel="stylesheet" href="assets/css/seg-ds83-15.d61edc22.css"> <link rel="stylesheet" href="assets/css/seg-scholarsdirectorypolish-16.e048315d.css"> <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.b3cce65f.js"></script> <script defer src="portal.c751df24.js"></script>
+<script defer src="academic-feed.2cd06149.js"></script> <script id="cssd-boot-reveal" src="assets/js/boot-reveal.2e09dd58.js"></script> <link rel="stylesheet" href="assets/css/seg-h1hierarchy-17.234c08b8.css">
+<script src="scholars-index.js?v=175b4672"></script><script src="assets/js/scholar.1431bdf5.js"></script><script src="scholars-core.js?v=9df9050e"></script><script src="enhanced-scholars.js?v=163a1646"></script> <script id="cssd-v46-103-cnki-author-deleg" src="assets/js/v46-103-cnki-author-deleg.147e0d29.js"></script>
 <!-- Cloudflare Web Analytics（无 cookie）。token 由用户在 Cloudflare 后台生成后替换占位；占位期间不注入。
 等价于 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>-->
 <script id="cssd-cf-web-analytics" src="assets/js/cf-web-analytics.777f1a8b.js"></script>
 <!-- 访问统计（百度统计）。站点 ID 已内置；仅在用户同意后由 analytics-consent.js 加载，未同意不注入。 -->
-<script id="cssd-analytics-consent" src="assets/js/analytics-consent.js"></script> <script id="cssd-v46-106-nav-mobile-js" src="assets/js/v46-106-nav-mobile-js.e2966781.js"></script> <link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css"></noscript> <script id="cssd-hmt-directory-js" src="assets/js/hmt-directory-js.f74a5f5e.js"></script> <script id="cssd-quick-dock-js" src="assets/js/quick-dock-js.8c28cf65.js"></script> <script src="scholars-chunk-loader.js"></script><script src="home-rec-cards.js"></script>
-<script src="scholar-key-diff.js"></script>
-<script src="scholar-card.js"></script> <div id="scholar-card-demo" style="max-width:1100px;margin:20px auto;padding:0 20px;display:none;">
+<script id="cssd-analytics-consent" src="assets/js/analytics-consent.js?v=6bfc3b72"></script> <script id="cssd-v46-106-nav-mobile-js" src="assets/js/v46-106-nav-mobile-js.e2966781.js"></script> <link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css"> <script id="cssd-hmt-directory-js" src="assets/js/hmt-directory-js.f74a5f5e.js"></script> <script id="cssd-quick-dock-js" src="assets/js/quick-dock-js.8c28cf65.js"></script> <script src="scholars-chunk-loader.js?v=88df8407"></script><script src="home-rec-cards.js?v=8b53f3ec"></script>
+<script src="scholar-key-diff.js?v=a5656e01"></script>
+<script src="scholar-card.js?v=875ce1b7"></script> <div id="scholar-card-demo" style="max-width:1100px;margin:20px auto;padding:0 20px;display:none;">
 <h3 style="font-size:1rem;margin-bottom:10px;">Shadow DOM 卡片示例</h3>
 <div id="scholar-card-demo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;"></div>
-</div> <script src="assets/js/inline-39.beb3b73f.js"></script> <script src="assets/polish/design-polish.js?v=20261228"></script>
-<script src="assets/js/display-guard.js" defer></script>
+</div> <script src="assets/js/inline-39.beb3b73f.js"></script> <script src="assets/polish/design-polish.js?v=dbd6a797"></script>
+<script src="assets/js/display-guard.js?v=c55d46ea" defer></script>
 <script>new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});</script>
 <script src="assets/js/home-fix-a.812b9da4.js"></script>
 <script src="assets/js/home-fix-b.0e0ee353.js"></script>
 <script src="assets/theme/editorial.d31edaaa.js" defer></script>
-<script src="assets/js/db-deeplinks.js?v=3"></script>
+<script src="assets/js/db-deeplinks.js?v=eaf3424b"></script>
 <script src="assets/js/db-projects-a.22c7da6b.js"></script> </body>
 </html>

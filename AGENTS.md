@@ -31,3 +31,5 @@ python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一�
 
 9. 子页面与首页共用顶部栏和主题：`assets/js/site-header.js`（由首页顶部栏生成，勿手改，模板在 `scripts/site-header.template.js`）和 `assets/css/site-editorial.css`。改了首页顶部、主题样式，或重新生成 `scholar/`、`institution/` 页面后，运行 `python3 scripts/build-site-theme.py`（页面新增汉字时加 `--font`）。青绿色与大圆角由 `site-header.js` 在运行时统一换成首页配色。
 10. 人物志“全部篇目”指向公众号“体育学人前沿”的人物志合集（`build-home.py` 里的 `ALBUM`）。
+11. db.html 的加载规则（防止旧界面闪现）：`#db-boot-gate` 在目标栏目渲染完成前不显示正文；样式表一律普通阻塞加载，不要再用 `media="print" onload` 异步挂载；`vw-home` 是旧首页，站内“首页”一律链接到 `./`。
+12. 文件名不带哈希的 JS/CSS 在 EdgeOne 上缓存一年，改动后必须运行 `python3 scripts/build-site-theme.py`，由它更新 db.html 里的 `?v=`。

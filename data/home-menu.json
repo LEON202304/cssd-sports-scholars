@@ -2,10 +2,6 @@
  "_note": "首页“全部栏目”：对应 db.html 顶部导航（含运行时插入项）。db.html 增删栏目时同步改这里；点击由 assets/js/db-deeplinks.js 按组 id + 名称匹配。",
  "links": [
   [
-   "首页总览",
-   "db.html#home"
-  ],
-  [
    "组谱",
    "db.html#groupmap"
   ],
