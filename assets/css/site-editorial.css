@@ -1439,3 +1439,4 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-sub-search.on-hero input::placeholder{color:#737c8c}
 .ed-sub-search.on-hero button{height:auto}
 @media (max-width:700px){.ed-sub-search.on-hero input{padding:10px 12px;font-size:15px}}
+.ed-profile-hero .ed-sub-search.on-hero{margin:4px auto 26px}
