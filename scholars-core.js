@@ -554,11 +554,16 @@ function cssdRouteRecord(name,opts){
   if(CSSD_ROUTE_LOCK||opts.fromHistory)return;
   try{
     if(opts.replace) history.replaceState({view:name},'',location.href);
-    else if(name!==CSSD_ROUTE_CURRENT) history.pushState({view:name},'',location.href);
+    else if(name!==CSSD_ROUTE_CURRENT){
+      /* 地址同步当前栏目：刷新、后退、分享都回到同一栏目 */
+      var u=location.hash.slice(1)===name?location.href:location.pathname+'#'+name;
+      history[location.hash.slice(1)===name?'replaceState':'pushState']({view:name},'',u);
+    }
   }catch(e){}
 }
 window.addEventListener('popstate',function(e){
-  var name=e.state&&e.state.view?e.state.view:'home';
+  var name=e.state&&e.state.view?e.state.view:(location.hash.slice(1)||'scholars');
+  if(name==='confcal'||/^scholar-/.test(name))return;
   if(!document.getElementById('vw-'+name))name='home';
   CSSD_ROUTE_LOCK=true;
   go(name,{fromHistory:true});

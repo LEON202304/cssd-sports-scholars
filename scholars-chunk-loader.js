@@ -17,7 +17,7 @@
 
   function loadScript(src, readyTest){
     return new Promise(function(resolve, reject){
-      var existing = document.querySelector('script[src="'+src+'"]');
+      var existing = document.querySelector('script[src="'+src+'"],script[src^="'+src+'?"]');
       if (existing) {
         if (existing.getAttribute('data-loaded') === '1') return resolve();
         // 脚本此前已由 HTML 同步加载并执行：就绪全局已存在则直接放行
