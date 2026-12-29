@@ -391,10 +391,19 @@
         var scholars = getS() || [];
         var nssfcList = getNSSFC2026Data().list;
 
-        var matchedSch = scholars.filter(function(s) {
-          if (!q) return s.hats && s.hats.length > 0;
-          return ((s.n || '') + ' ' + (s.e || '') + ' ' + (s.eIdx || '') + ' ' + (s.institution || s.s || '') + ' ' + (s.dL || '') + ' ' + (s.r || '')).toLowerCase().indexOf(q) >= 0;
-        }).slice(0, 6);
+        /* 与学者库同一套检索规则（姓名、拼音、首字母） */
+        var matchedSch;
+        if (q && typeof window.cssdSearchRank === 'function') {
+          matchedSch = scholars.map(function(s) { return { s: s, r: window.cssdSearchRank(s, q) }; })
+            .filter(function(x) { return x.r.ok; })
+            .sort(function(a, b) { return b.r.score - a.r.score; })
+            .slice(0, 6).map(function(x) { return x.s; });
+        } else {
+          matchedSch = scholars.filter(function(s) {
+            if (!q) return s.hats && s.hats.length > 0;
+            return ((s.n || '') + '|' + (s.institution || s.s || '') + '|' + (s.dL || '') + '|' + (s.r || '')).toLowerCase().indexOf(q) >= 0;
+          }).slice(0, 6);
+        }
 
         var matchedNssfc = nssfcList.filter(function(r) {
           if (!q) return r.pType === '重点项目';

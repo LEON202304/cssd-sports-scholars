@@ -58,6 +58,9 @@
     return v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length);
   }
 
+  // 残缺的英文名（如“w家斌”，拼音转换不全留下的）不采用
+  function _brokenEn(v){ return /[\u3400-\u9fff]/.test(v || ''); }
+
   // 按 id 原地补全（非空补丁合并）：
   // 分片的非空字段覆盖索引/兜底/手工 FILL 记录；分片空字段不得回写覆盖已有值；
   // 未命中的记录（含 MOE 补充）原样保留。
@@ -72,6 +75,7 @@
         if (old) {
           for (var f in c) {
             if (!c.hasOwnProperty(f)) continue;
+            if (f === 'e' && _brokenEn(c[f])) continue;
             if (_isEmpty(c[f])) continue;   // 分片空值不覆盖已填字段
             old[f] = c[f];
           }
@@ -79,6 +83,7 @@
         } else { byId.set(c.id, c); existing.push(c); }
       });
     });
+    existing.forEach(function(x){ if (_brokenEn(x.e)) { x.e = ''; x.eIdx = ''; } });
     window.S = existing;
     return existing;
   }
