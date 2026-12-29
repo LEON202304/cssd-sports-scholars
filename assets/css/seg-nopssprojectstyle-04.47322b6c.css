@@ -137,8 +137,8 @@
 .col-badge.free{border:1px solid rgba(46,154,137,.3);background:rgba(46,154,137,.1);color:#1f7a6b}
 .col-badge.paid{border:1px solid rgba(184,151,90,.4);background:rgba(184,151,90,.12);color:#83662a}
 .col-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:4px}
-.col-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ed-navy,#0a1b31);background:var(--ed-navy,#0a1b31);color:#fff;border-radius:8px;padding:8px 14px;font-size:.78rem;font-weight:600;font-family:inherit;text-decoration:none;cursor:pointer;transition:opacity .15s}
-.col-btn:hover{opacity:.88}
-.col-btn.ghost{border-color:var(--ed-line,#dde1e8);background:transparent;color:var(--ed-ink,#10213f)}
+#annual-collection .col-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ed-navy,#0a1b31);background:var(--ed-navy,#0a1b31);color:#fff!important;border-radius:8px;padding:8px 14px;font-size:.78rem;font-weight:600;font-family:inherit;text-decoration:none;cursor:pointer;transition:opacity .15s}
+#annual-collection .col-btn:hover{opacity:.88}
+#annual-collection .col-btn.ghost{border-color:var(--ed-line,#dde1e8);background:transparent;color:var(--ed-ink,#10213f)!important}
 @media(max-width:760px){.col-grid{grid-template-columns:1fr}}
 .sn-link-plain:hover{color:#DCE6F0;text-decoration:underline;}
