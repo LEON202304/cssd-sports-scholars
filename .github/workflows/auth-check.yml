@@ -1,0 +1,35 @@
+name: Auth Safety Check
+on:
+  pull_request:
+    paths:
+      - 'account/**'
+      - 'assets/js/auth-entry.*.js'
+      - 'supabase/**'
+      - 'tests/auth-*'
+      - 'scripts/*auth*'
+      - 'db.html'
+      - 'edgeone.json'
+      - '.github/workflows/auth-check.yml'
+permissions:
+  contents: read
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/auth-client.test.mjs
+      - run: |
+          python3 -m py_compile scripts/auth-export-catalog.py scripts/configure-auth.py
+          python3 -m json.tool edgeone.json > /dev/null
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Test account UI with isolated API fixtures
+        run: node tests/auth-ui-smoke.mjs

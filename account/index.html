@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://evijldogbvtlxeqfexby.supabase.co">
+<title>账号中心 · 体育学人</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="./account.css?v=20261229.1">
+<script type="module" src="./account.mjs?v=20261229.1"></script>
+</head>
+<body>
+<header class="masthead"><div class="header-inner">
+<a class="brand" href="../"><img src="../assets/logo/emblem-192.png" width="48" height="48" alt=""><span><strong>体育学人</strong><small>SPORTS SCHOLARS</small></span></a>
+<nav aria-label="网站导航"><a href="../">返回首页</a><a href="../db.html#scholars">学者库</a></nav>
+</div></header>
+<main class="layout">
+<section class="intro"><h1>账号中心</h1><p>访问个人账号、学者认领和会员权益。</p></section>
+<div id="global-status" role="status" aria-live="polite" class="status" hidden></div>
+<section id="unavailable" class="panel" hidden><h2>账号服务暂未启用</h2><p>公开学术资源仍可正常浏览。请在认证服务完成配置后使用账号功能。</p><a class="button secondary" href="../db.html#scholars">继续浏览学者库</a></section>
+<section id="auth-panel" class="panel auth-panel" hidden>
+<div class="tabs" role="group" aria-label="选择账号操作"><button id="login-mode" type="button" aria-pressed="true">登录</button><button id="register-mode" type="button" aria-pressed="false">注册</button></div>
+<form id="email-form"><h2 id="auth-heading">邮箱验证码登录</h2><p>使用您可以访问的邮箱。认证服务将向该地址发送验证码，并保存已验证的账号邮箱用于身份认证。认领学者建议使用机构官方邮箱。</p>
+<label for="email">邮箱地址</label><input id="email" required maxlength="254" type="email" autocomplete="email" placeholder="name@university.edu.cn">
+<button id="send-code" type="submit" class="button primary">发送验证码</button></form>
+<form id="code-form" hidden><h2>验证邮箱</h2><p id="code-info"></p><label for="otp">六位验证码</label><input id="otp" type="text" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+<button id="verify-code" type="submit" class="button primary">验证并进入账号</button><div class="form-actions"><button id="back-email" type="button" class="text-button">更换邮箱</button><button id="resend" type="button" class="text-button">重新发送</button></div></form>
+<p class="fineprint">仅在当前账号页面保留会话，关闭或刷新后需重新验证。不会保存密码、验证码或 Token 到浏览器持久存储。 <a href="../db.html#privacy">查看数据使用说明</a></p>
+</section>
+<section id="dashboard" hidden>
+<div class="account-summary panel"><div><h2 id="account-email"></h2><p id="account-created" class="muted"></p></div><button type="button" id="logout" class="button secondary">退出登录</button></div>
+<div class="member-grid">
+<section class="panel"><h2>会员权益</h2><div class="tier" id="tier"></div><p id="tier-expiry"></p><ul id="permissions" class="permission-list"></ul><p class="fineprint">会员由管理员审核授权，暂不支持线上支付。</p></section>
+<section class="panel"><h2>已认领档案</h2><div id="owned-list"></div><p class="fineprint">认领通过后建立账号与学者档案的对应关系；公开数据修改仍由平台审核发布。</p></section>
+</div>
+<section id="claims" class="panel"><h2>学者认领 / 信息纠错</h2><p>请选择数据库中的已有档案，填写可核验的说明。邮箱验证不等同于学者身份核验，所有认领需人工审批。</p>
+<form id="search-form" class="search-form"><label for="scholar-query">按学者姓名或档案 ID 查询</label><div class="inline-fields"><input id="scholar-query" required maxlength="120" type="search" placeholder="姓名或档案 ID"><button id="search-button" class="button secondary" type="submit">查询</button></div></form>
+<div id="scholar-results" class="results" aria-live="polite"></div>
+<form id="claim-form" hidden><p id="selected-scholar" class="selected"></p><label for="claim-kind">申请类型</label><select id="claim-kind"><option value="claim">本人认领档案</option><option value="correct">信息纠错</option><option value="remove">申请移除信息</option></select>
+<label for="claim-note">核验说明（10–2000 字）</label><textarea id="claim-note" required minlength="10" maxlength="2000" rows="4" placeholder="说明与档案的关系、官方机构主页或需要纠错的信息。请勿提交身份证号码、密码或其他敏感材料。"></textarea>
+<label class="checkbox"><input type="checkbox" id="claim-consent" required>我同意平台使用已验证邮箱及申请说明进行人工核验。</label>
+<button class="button primary" id="submit-claim" type="submit">提交审核</button></form>
+<h3>我的申请记录</h3><div id="my-claims" class="results"></div></section>
+<section id="admin-panel" class="panel admin" hidden><h2>管理工作台</h2><p>管理员权限由服务端核验。本人申请不能由本人审批。</p>
+<h3>认领审核队列</h3><button id="load-queue" type="button" class="button secondary">刷新待审核申请</button><div id="admin-queue" class="results"></div>
+<div id="review-panel" hidden><h4 id="review-title"></h4><form id="review-form"><label for="decision">审核决定</label><select id="decision"><option value="approved">通过</option><option value="rejected">退回</option></select><label for="review-note">核验依据及处理说明</label><textarea id="review-note" required minlength="5" maxlength="2000" rows="3" placeholder="人工核验记录，不要粘贴敏感证件。"></textarea><button id="review-submit" type="submit" class="button primary">提交审核决定</button></form></div>
+<h3>会员权限维护</h3><form id="member-search"><label for="member-email">已验证用户的完整邮箱</label><div class="inline-fields"><input id="member-email" type="email" required maxlength="254"><button type="submit" class="button secondary" id="member-search-btn">查找用户</button></div></form><form id="membership-form" hidden><p id="member-target" class="selected"></p><label for="membership-tier">会员级别</label><select id="membership-tier"><option value="free">普通用户</option><option value="professional">专业会员</option><option value="institution">机构会员</option></select><div id="expiry-group" hidden><label for="membership-expiry">有效期至（北京时间当日结束）</label><input id="membership-expiry" type="date"></div><label for="membership-reason">授权依据</label><input id="membership-reason" required minlength="5" maxlength="500"><button type="submit" class="button primary" id="membership-submit">确认授权</button></form></section>
+</section>
+</main>
+<footer><a href="../">体育学人</a><span>学术资源 · 账号与权限服务</span></footer>
+</body></html>
