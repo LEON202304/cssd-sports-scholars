@@ -75,6 +75,7 @@
             if (_isEmpty(c[f])) continue;   // 分片空值不覆盖已填字段
             old[f] = c[f];
           }
+          delete old._cssdSearchIndex;   // 字段补齐后重建检索索引
         } else { byId.set(c.id, c); existing.push(c); }
       });
     });
@@ -127,24 +128,25 @@
     .then(function(){
       if (gen !== currentGen) return;
       var keys = keysFor(wantedDisc);
-      var pending = keys.filter(function(k){ return !loadedChunks[k] && !loading[k]; });
-
-      var promises = pending.map(function(k){
-        loading[k] = true;
+      /* loading[k] 存的是在途 Promise。后发起的调用会等它，而不是当作“已处理”跳过；
+         分片一到就合并，不看是哪一次调用发起的。旧写法下两次调用交错时，
+         先发起的那批分片会被整批丢弃，学者的方向、部门等字段一直是空的。 */
+      var promises = keys.filter(function(k){ return !loadedChunks[k]; }).map(function(k){
+        if (loading[k]) return loading[k];
         var file = manifest.chunks[k] && manifest.chunks[k].file;
-        if (!file) { delete loading[k]; return Promise.resolve(); }
+        if (!file) return Promise.resolve();
         var varName = 'CSSD_SCHOLAR_CHUNK_' + k.toUpperCase().replace(/-/g,'_');
-        return loadScript(file, function(){ return !!window[varName]; }).then(function(){
-          if (gen !== currentGen) { delete loading[k]; return; }
+        loading[k] = loadScript(file, function(){ return !!window[varName]; }).then(function(){
           loadedChunks[k] = window[varName] || [];
           delete loading[k];
           // 增量：分片到达即按 id 合并，并防抖触发渲染
-          assembleS(keys);
-          scheduleRender(gen);
+          assembleS([k]);
+          scheduleRender(currentGen);
         }).catch(function(e){
           delete loading[k];
-          if (gen === currentGen) console.warn('[CSSD] chunk failed', k, e);
+          console.warn('[CSSD] chunk failed', k, e);
         });
+        return loading[k];
       });
 
       return Promise.all(promises).then(function(){

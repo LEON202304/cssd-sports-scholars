@@ -288,6 +288,7 @@ window.spExportScholarsCsv=function(){
   let list=S.slice();
   if(q){
     list=list.filter(s=>{
+      if(typeof cssdSearchMatch==='function')return cssdSearchMatch(s,q);   /* 导出与页面所见一致 */
       const blob=((s.n||'')+' '+(s.institution||'')+' '+(s.s||'')+' '+(s.dL||'')+' '+(s.title||'')+' '+((s.hats||[]).join(' '))).toLowerCase();
       return blob.includes(q);
     });
@@ -423,14 +424,12 @@ function spCmdBuild(query){
     }
   });
   if(typeof S!=='undefined' && S && q){
-    let n=0;
-    for(let i=0;i<S.length && n<12;i++){
-      const s=S[i];
-      const blob=((s.n||'')+' '+(s.institution||'')+' '+(s.s||'')+' '+(s.dL||'')).toLowerCase();
-      if(blob.includes(q)){
-        items.push({kind:'scholar',id:s.id,label:s.n||'学者',sub:(s.institution||s.s||'')+' · '+(s.dL||'')});
-        n++;
-      }
+    const add=s=>items.push({kind:'scholar',id:s.id,label:s.n||'学者',sub:(s.institution||s.s||'')+' · '+(s.dL||'')});
+    if(typeof cssdSearchRank==='function'){
+      /* 与学者库同一套规则：姓名只认完整姓名 */
+      S.map(s=>({s,r:cssdSearchRank(s,q)})).filter(x=>x.r.ok).sort((a,b)=>b.r.score-a.r.score).slice(0,12).forEach(x=>add(x.s));
+    }else{
+      S.filter(s=>((s.n||'')+'|'+(s.institution||'')+'|'+(s.s||'')+'|'+(s.dL||'')).toLowerCase().includes(q)).slice(0,12).forEach(add);
     }
   }
   if(!q){

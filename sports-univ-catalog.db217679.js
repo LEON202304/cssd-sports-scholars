@@ -638,66 +638,117 @@ window._ucTp='all';
     });
     return {raw:base,tokens:tokens,expanded:Array.from(new Set(expanded.filter(Boolean)))};
   }
-  function cssdScholarText(s){
-    return [s.n,s.e,s.eIdx,s.institution,s.s,s.dept,s.title,s.r,s.dL,s.edu,s.ach,s.academicCommittee,s.dL,RL[s.role]||"",s.g==="female"||s.g===0?"女 female":"男 male"].concat(s.hats||[],s.hon||[],s.tags||[]).join(" ");
+  /* ── 检索规则（2026-12-29）──
+     1. 姓名只认完整姓名：输入“王健”只出姓名就是“王健”的学者。
+     2. 库里没有这个姓名时，才退到“姓名中包含这几个字”，并在结果上方说明。
+     3. 不做“差一个字也算”的近似匹配。
+     4. 机构、院系、研究方向、称号等照常按包含匹配；各字段分开比对，不跨字段拼接。
+        输入的词若恰好也是某位学者的姓名（如“高原”），只再查机构、院系和研究方向。
+     5. 拼音和首字母只对字母输入生效，同样先认完整拼音。 */
+  function cssdFieldNorm(list){
+    return "|"+list.map(function(v){return String(v||"").split(/[、，,;；/|。\n]+/).map(cssdNorm).filter(Boolean).join("|");}).filter(Boolean).join("|")+"|";
+  }
+  function cssdNamePinyin(s){
+    var parts=String(s.eIdx||"").split(" "),own=cssdFullPinyin(s.n),ini=[];
+    if(parts.length>1&&parts[0].length>1)ini.push(cssdNorm(parts[0]));
+    if(own.ini.length>1&&ini.indexOf(own.ini)<0)ini.push(own.ini);
+    return {full:parts.length>1?cssdNorm(parts.slice(1).join("")):s.e?cssdNorm(s.e):own.full,ini:ini};
+  }
+  function cssdFullPinyin(str){
+    str=String(str||"");
+    return str&&str.split("").every(function(c){return CSSD_PINYIN[c];})?{full:cssdPinyin(str),ini:cssdInitials(str)}:{full:"",ini:""};
   }
   function cssdIndexScholar(s){
     if(s._cssdSearchIndex)return s._cssdSearchIndex;
-    var text=cssdScholarText(s);
-    var alias=[];
-    Object.keys(CSSD_ALIAS).forEach(function(k){
-      CSSD_ALIAS[k].forEach(function(v){ if(text.indexOf(v)>=0) alias.push(k); });
-    });
-    var py=[s.e,s.eIdx,cssdPinyin(s.n),cssdPinyin(s.institution),cssdPinyin(s.s),cssdPinyin(s.dL),cssdPinyin(s.r)].join(" ");
-    var initials=[cssdInitials(s.n),cssdInitials(s.institution),cssdInitials(s.s),cssdInitials(s.dL)].join(" ");
+    var py=cssdNamePinyin(s),org=cssdFullPinyin(s.institution);
     s._cssdSearchIndex={
-      raw:text+" "+alias.join(" "),
-      norm:cssdNorm(text+" "+alias.join(" ")),
-      py:cssdNorm(py),
-      initials:cssdNorm(initials)
+      name:cssdNorm(s.n),
+      pyFull:py.full,pyIni:py.ini,orgFull:org.full,orgIni:org.ini,
+      topic:cssdFieldNorm([s.institution,s.s,s.dept,s.r,s.dL]),
+      field:cssdFieldNorm([s.title,s.region,RL[s.role]||"",s.sourceName,s.edu,s.ach,s.academicCommittee].concat(s.hats||[],s.hon||[],s.tags||[],s.sourceRole||[])),
+      gender:s.g==="female"||s.g===0?"女":s.g==="male"||s.g===1?"男":""
     };
     return s._cssdSearchIndex;
   }
-  function cssdEditDistance(a,b){
-    a=String(a||"");b=String(b||"");
-    if(Math.abs(a.length-b.length)>1)return 9;
-    var m=[],i,j;
-    for(i=0;i<=a.length;i++){m[i]=[i];}
-    for(j=1;j<=b.length;j++){m[0][j]=j;}
-    for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
-    return m[a.length][b.length];
+  var CSSD_GENDER={"女":"女","女性":"女","女学者":"女","男":"男","男性":"男","男学者":"男"};
+  var _cssdNames=null,_cssdPlan=null;
+  /* 全库姓名表：判断输入是不是某位学者的完整姓名（或完整拼音、首字母） */
+  function cssdNameSets(){
+    if(_cssdNames&&_cssdNames.src===S&&_cssdNames.len===S.length)return _cssdNames;
+    var full=new Set(),py=new Set();
+    S.forEach(function(s){
+      full.add(cssdNorm(s.n));
+      var p=cssdNamePinyin(s);
+      if(p.full)py.add(p.full);
+      p.ini.forEach(function(v){py.add(v);});
+    });
+    _cssdNames={src:S,len:S.length,full:full,py:py};
+    return _cssdNames;
+  }
+  /* 机构简称：师大→师范大学，体大→体育大学，体院→体育学院 */
+  function cssdVariants(t){
+    var out=[t].concat(CSSD_ALIAS[t]||[]);
+    [[/师大$/,"师范大学"],[/体大$/,"体育大学"],[/体院$/,"体育学院"]].forEach(function(r){
+      if(t.length>2&&r[0].test(t))out.push(t.replace(r[0],r[1]));
+    });
+    return Array.from(new Set(out.map(cssdNorm).filter(Boolean)));
+  }
+  function cssdQueryPlan(raw){
+    var names=cssdNameSets();
+    if(_cssdPlan&&_cssdPlan.raw===raw&&_cssdPlan.names===names)return _cssdPlan;
+    var query=cssdExpandQuery(raw),tokens=query.tokens,joined=cssdNorm(query.raw);
+    /* “wang jian”“王 健”这类带空格的写法，合起来是完整姓名就按一个姓名处理 */
+    if(tokens.length>1&&(names.full.has(joined)||(/^[a-z]+$/.test(joined)&&names.py.has(joined))))tokens=[query.raw];
+    _cssdPlan={raw:raw,names:names,empty:!query.raw,tokens:tokens.map(function(t){
+      var n=cssdNorm(t),latin=/^[a-z0-9]+$/.test(n);
+      return {text:t,n:n,latin:latin,gender:CSSD_GENDER[t]||"",variants:cssdVariants(t),
+        exact:names.full.has(n)||(latin&&names.py.has(n))};
+    }).filter(function(t){return t.n;})};
+    return _cssdPlan;
+  }
+  function cssdMatchToken(idx,t){
+    if(idx.name===t.n)return [120,"姓名一致"];
+    if(t.gender)return idx.gender===t.gender?[30,"性别匹配"]:null;
+    if(t.latin){
+      if(idx.pyFull===t.n)return [110,"拼音一致"];
+      if(idx.pyIni.indexOf(t.n)>=0)return [100,"首字母一致"];
+      if(t.exact)return null;
+      if(t.n.length>1&&idx.pyFull.indexOf(t.n)===0)return [80,"拼音匹配"];
+      if(t.n.length>1&&idx.name.includes(t.n))return [80,"姓名包含"];
+      if(t.n.length>1&&(idx.topic.includes(t.n)||idx.field.includes(t.n)))return [45,"字段匹配"];
+      if(t.n.length>3&&idx.orgFull.includes(t.n))return [38,"机构拼音"];
+      if(t.n.length>2&&idx.orgIni.indexOf(t.n)===0)return [30,"机构首字母"];
+      return null;
+    }
+    if(t.n.length===1)return !t.exact&&idx.name.indexOf(t.n)===0?[90,"姓氏匹配"]:null;
+    if(!t.exact&&idx.name.includes(t.n))return [90,"姓名包含"];
+    if(t.variants.some(function(v){return idx.topic.includes(v);}))return [45,"字段匹配"];
+    if(!t.exact&&t.variants.some(function(v){return idx.field.includes(v);}))return [45,"字段匹配"];
+    return null;
   }
   window.cssdSearchRank=function(s,raw){
-    var query=cssdExpandQuery(raw);
-    if(!query.raw)return {ok:true,score:1,reason:"热门学者"};
-    var idx=cssdIndexScholar(s);
-    var score=0,reasons=[];
-    var required=query.tokens.length?query.tokens:query.expanded;
-    var allRequired=required.every(function(t){
-      var variants=[t].concat(CSSD_ALIAS[t]||[]);
-      return variants.some(function(v){
-        var n=cssdNorm(v), py=cssdNorm(cssdPinyin(v)), ini=cssdNorm(cssdInitials(v));
-        if(!n)return false;
-        if(cssdNorm(s.n)===n){score+=120;reasons.push("姓名精确匹配");return true;}
-        if(cssdNorm(s.n).includes(n)){score+=90;reasons.push("姓名匹配");return true;}
-        if(n.length>=2&&cssdEditDistance(cssdNorm(s.n),n)<=1){score+=78;reasons.push("姓名近似匹配");return true;}
-        if(idx.norm.includes(n)){score+=45;reasons.push("字段匹配");return true;}
-        if(idx.py.includes(n)||idx.py.includes(py)){score+=38;reasons.push("拼音匹配");return true;}
-        if(idx.initials.includes(n)||idx.initials.includes(ini)){score+=30;reasons.push("首字母匹配");return true;}
-        return false;
-      });
-    });
-    if(!allRequired)return {ok:false,score:0,reason:""};
-    query.expanded.forEach(function(t){
-      var n=cssdNorm(t);
-      if(cssdNorm(s.institution).includes(n)||cssdNorm(s.s).includes(n))score+=16;
-      if(cssdNorm(s.dL).includes(n)||cssdNorm(s.r).includes(n))score+=12;
-      if((s.hats||[]).concat(s.hon||[]).some(function(h){return cssdNorm(h).includes(n);}))score+=18;
-    });
+    var plan=cssdQueryPlan(String(raw||""));
+    if(plan.empty)return {ok:true,score:1,reason:"热门学者"};
+    if(!s||!plan.tokens.length)return {ok:false,score:0,reason:""};
+    var idx=cssdIndexScholar(s),score=0,reasons=[];
+    for(var i=0;i<plan.tokens.length;i++){
+      var hit=cssdMatchToken(idx,plan.tokens[i]);
+      if(!hit)return {ok:false,score:0,reason:""};
+      score+=hit[0];
+      if(reasons.indexOf(hit[1])<0)reasons.push(hit[1]);
+      if(plan.tokens[i].variants.some(function(v){return idx.topic.includes(v);}))score+=14;
+    }
     if((s.hats&&s.hats.length)||(s.hon&&s.hon.length))score+=4;
-    return {ok:true,score:score||10,reason:Array.from(new Set(reasons)).slice(0,2).join(" · ")||"组合检索匹配"};
+    return {ok:true,score:score,reason:reasons.slice(0,2).join(" · ")};
   };
   window.cssdSearchMatch=function(s,raw){return cssdSearchRank(s,raw).ok;};
+  /* 没有完全同名学者、改按“姓名包含”给结果时，返回那个词，用于结果上方的说明 */
+  window.cssdLooseName=function(raw,list){
+    var t=cssdQueryPlan(String(raw||"")).tokens.find(function(t){
+      return !t.exact&&!t.latin&&t.n.length>1&&list.some(function(s){return cssdIndexScholar(s).name.includes(t.n);});
+    });
+    return t?t.text:"";
+  };
   window.cssdApplySearchPreset=function(term){
     var input=document.getElementById("globalSearchInput");
     if(input){input.value=term;renderGSR(term);input.focus();}
@@ -724,7 +775,10 @@ window._ucTp='all';
       if(q&&!cssdSearchMatch(s,q))return false;
       return true;
     });
-    if(q) list.sort(function(a,b){return cssdSearchRank(b,q).score-cssdSearchRank(a,q).score;});
+    if(q){
+      var sc=new Map(list.map(function(s){return [s,cssdSearchRank(s,q).score];}));
+      list.sort(function(a,b){return sc.get(b)-sc.get(a);});
+    }
     else if(sortMode==='name') list.sort(function(a,b){return a.n.localeCompare(b.n,'zh');});
     else if(sortMode==='inst') list.sort(function(a,b){return (_INST_COUNT[b.institution]||0)-(_INST_COUNT[a.institution]||0);});
     else if(sortMode==='disc') list.sort(function(a,b){return a.disc.localeCompare(b.disc);});
@@ -742,6 +796,13 @@ window._ucTp='all';
     var inf=document.getElementById("rinfo");
     if(inf&&q){
       var presets=["运动训练学 北体大","长江学者 上海体育大学","青年 华东师大","运动康复 博士点"];
+      var loose=cssdLooseName(q,filt());
+      if(loose){
+        var note=document.createElement('div');
+        note.className='search-name-note';note.style.cssText='margin-top:6px;font-size:13px;line-height:1.6;color:#4A5B70';
+        note.textContent='库中没有姓名正好是“'+loose+'”的学者，已列出姓名中包含“'+loose+'”的学者。';
+        inf.appendChild(note);
+      }
       inf.innerHTML += '<div class="search-suggest-row">'+presets.map(function(p){return '<button onclick="cssdScholarSearchPreset(this.textContent)">'+p+'</button>';}).join('')+'</div>';
     }
   };
