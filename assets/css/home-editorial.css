@@ -276,3 +276,6 @@ html{scroll-padding-top:110px}
 @media (max-width:1023px){.foot-cols{grid-template-columns:1fr 1fr}.fc-nav{grid-column:1 / -1}}
 @media (max-width:640px){.foot-cols{grid-template-columns:1fr;gap:20px}.fc-nav{grid-column:auto}.foot .r{text-align:left}}
 
+/* 搜索框聚焦描边，与学者页、机构页一致 */
+.hero .search:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+.hero .search input:focus{outline:0}
