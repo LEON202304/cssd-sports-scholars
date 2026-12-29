@@ -15,7 +15,7 @@ on:
   workflow_dispatch:         # 支持在 Actions 页面或 `gh workflow run update-papers.yml` 手动触发
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: update-latest-papers
@@ -27,6 +27,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main 已受保护，每日更新用专用部署密钥推送
+          ssh-key: ${{ secrets.DAILY_UPDATE_DEPLOY_KEY }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
