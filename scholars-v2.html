@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="体育学人学者库体验版。在真实学者索引中按姓名、院校、学科或职称检索。">
+  <meta name="theme-color" content="#142e4d">
+  <title>学者库 · 体育学人</title>
+  <link rel="stylesheet" href="assets/css/scholars-v2.css">
+  <script defer src="scholars-index.js"></script>
+  <script defer src="assets/js/scholars-v2-model.js"></script>
+  <script defer src="assets/js/scholars-v2.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">跳到搜索结果</a>
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="index.html" aria-label="体育学人首页"><span>体育学人</span><small>CSSD</small></a>
+      <nav class="navigation" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="scholars-v2.html" aria-current="page">学者库</a>
+        <a href="db.html#institutions">院校库</a>
+        <a href="db.html#projects">科研项目</a>
+        <a href="papers.html">期刊论文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <a class="back" href="db.html#scholars"><span aria-hidden="true">‹</span> 返回原版学者库</a>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">学者库</h1>
+      <p>按姓名、院校、学科查找体育学者。</p>
+    </section>
+    <form class="search" id="search-form" role="search">
+      <label class="sr-only" for="query">检索学者</label>
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="query" name="q" type="search" autocomplete="off" placeholder="输入学者姓名、英文名、院校或职称">
+      <button type="submit" class="primary">搜索</button>
+    </form>
+    <div class="workspace">
+      <aside class="filters" aria-labelledby="filters-title">
+        <div class="filters-heading"><h2 id="filters-title">筛选条件</h2><button class="text-btn" id="reset" type="button">清空</button></div>
+        <div class="filter-fields">
+          <label for="discipline">学科方向</label><select id="discipline"><option value="">全部学科</option></select>
+          <label for="institution">所属机构</label><select id="institution"><option value="">全部机构</option></select>
+          <label for="category">院校类别</label><select id="category"><option value="">全部类别</option></select>
+          <label for="hat">人才称号</label><select id="hat"><option value="">全部</option><option value="1">索引标记有称号</option><option value="0">索引未标记称号</option></select>
+        </div>
+        <div class="source-note">
+          <p>数据来源：体育学人学者索引。</p>
+          <p>本页为独立体验版，仅收录索引中的记录，不含运行时新增及专题分库。<a href="db.html#scholars">完整目录</a></p>
+        </div>
+      </aside>
+      <section class="results" id="results" aria-label="学者检索结果" tabindex="-1">
+        <div class="toolbar">
+          <div class="result-count" role="status" aria-live="polite"><strong id="result-number">—</strong> 位学者</div>
+          <div class="toolbar-controls">
+            <label class="sr-only" for="sort">排序</label><select id="sort"><option value="original">保持原顺序</option><option value="name">姓名升序</option><option value="institution">机构升序</option></select>
+            <div class="view-group" aria-label="结果视图">
+              <button id="list-view" class="view-btn active" type="button" aria-pressed="true"><span class="list-icon" aria-hidden="true"></span>列表</button>
+              <button id="card-view" class="view-btn" type="button" aria-pressed="false"><span class="grid-icon" aria-hidden="true"></span>卡片</button>
+            </div>
+          </div>
+        </div>
+        <div id="filter-summary" class="filter-summary" hidden></div>
+        <div id="result-list" class="result-list" aria-busy="true"><p class="state">正在加载真实学者索引…</p></div>
+        <nav id="pagination" class="pagination" aria-label="搜索结果分页"></nav>
+        <noscript><p>请启用 JavaScript，或打开 <a href="db.html#scholars">原版学者库</a>。</p></noscript>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>体育学人 · 中国体育学人才综合数据库</span><a href="db.html#claim">信息认领与纠错</a></div></footer>
+  <dialog id="profile" aria-labelledby="profile-name">
+    <article class="profile-box">
+      <header class="profile-head"><h2 id="profile-name"></h2><button class="close-btn" type="button" id="close-profile" aria-label="关闭档案">×</button></header>
+      <div id="profile-body" class="profile-body"></div>
+    </article>
+  </dialog>
+</body>
+</html>

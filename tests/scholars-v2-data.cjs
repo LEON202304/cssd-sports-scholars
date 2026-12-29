@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const root=path.resolve(__dirname,'..');
+const model=require(path.join(root,'assets/js/scholars-v2-model.js'));
+global.window={};
+require(path.join(root,'scholars-index.js'));
+const original=window.CSSD_SCHOLAR_INDEX;
+const snapshot=JSON.stringify(original);
+const records=model.prepare(original);
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'scholars-manifest.json'),'utf8'));
+const chunkIds=new Set();let count=0;
+for(const [key,chunk] of Object.entries(manifest.chunks)){
+ require(path.join(root,chunk.file));
+ const rows=window['CSSD_SCHOLAR_CHUNK_'+key.toUpperCase().replace(/-/g,'_')];
+ assert.equal(rows.length,chunk.count,key);count+=rows.length;
+ for(const r of rows){assert(!chunkIds.has(r.id),'duplicate chunk id '+r.id);chunkIds.add(r.id);}
+}
+assert.equal(records.length,manifest.total);
+assert.equal(chunkIds.size,records.length);
+assert.equal(count,records.length);
+assert(records.every(r=>chunkIds.has(r.id)));
+const defaults={query:'',disc:'',institution:'',category:'',hat:'',sort:'original'};
+const run=state=>model.query(records,{...defaults,...state});
+assert.equal(run({}).length,original.length);
+const user=run({query:'董良山'});
+assert(user.some(r=>r.n==='董良山'&&r.institution==='中国地质大学（武汉）'));
+assert(run({query:'LIU YU'}).some(r=>r.n==='刘宇'));
+assert(run({query:'上海体育大学 教授'}).every(r=>r.institution==='上海体育大学'&&r.title.includes('教授')));
+assert.equal(run({disc:'psych'}).length,original.filter(r=>r.disc==='psych').length);
+assert.equal(run({disc:'psych',category:'sports'}).length,original.filter(r=>r.disc==='psych'&&r.cat==='sports').length);
+assert(run({institution:'北京体育大学',hat:'1'}).every(r=>r.institution==='北京体育大学'&&r.hasHat===1));
+assert.equal(run({query:'无此人000000000000000'}).length,0);
+assert.equal(run({disc:'other'}).length,original.filter(r=>!r.disc||r.disc==='other').length);
+assert.equal(run({})[10].id,original[10].id);
+const sorted=run({sort:'name'});
+assert(sorted.every((r,i)=>i===0||model.collator.compare(sorted[i-1].n,r.n)<=0));
+assert.equal(model.mergeDetail({title:'原始值'},{title:'',r:'详情'}).title,'原始值');
+assert.equal(model.mergeDetail({title:'原始值'},{title:'新值'}).title,'新值');
+assert.equal(JSON.stringify(original),snapshot,'index mutated');
+console.log(JSON.stringify({records:records.length,uniqueChunkIds:chunkIds.size,chunkCount:Object.keys(manifest.chunks).length,tests:'PASS',queryUserHits:user.length,psych:run({disc:'psych'}).length,psychSports:run({disc:'psych',category:'sports'}).length},null,2));
