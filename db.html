@@ -1570,6 +1570,8 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <!-- 编辑部主题层：开关在 <html class="theme-editorial">，去掉即回落到原视觉 -->
 <link rel="stylesheet" href="assets/theme/editorial.b09d3d6a.css">
 <link rel="stylesheet" href="assets/css/site-editorial.css?v=b3a3870e">
+<!-- 科研项目页 A 批（隐私条入流 / KPI 分组与口径 / 来源列死链文案） -->
+<link rel="stylesheet" href="assets/css/db-projects-a.996ced42.css">
 </head>
 <body>
 <script src="assets/js/site-header.js?v=ba67ad7a"></script>
@@ -2470,15 +2472,16 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <div class="proj-kpi"><b>3,164</b><span>项目数据库记录</span></div>
 <div class="proj-kpi"><b>2,420</b><span>项目获得者入库</span></div>
 <div class="proj-kpi"><b>636</b><span>对应学者项目</span></div>
-<div class="proj-kpi"><b>6,273</b><span>学者目录总量</span></div>
+<div class="proj-kpi proj-kpi--scholar"><b>6,273</b><span>学者目录总量</span></div>
 </div>
+<p class="proj-kpi-scope">口径：<b>3,164</b> = 国家社科基金项目数据库 <b>3,056</b> 项 + 2026 教育部人文社科（规划 / 青年 / 西部）<b>108</b> 项；<b>2,420</b> 为已匹配到具体负责人的记录数，<b>636</b> 为已关联学者档案的项目数。</p>
 </section> <section class="proj-panel">
 <div class="proj-hd">
 <div>
 <h3>立项查询</h3>
 <p>可按姓名、年份、学校/单位、批准号、项目名称进行组合查询；每页显示 40 条。</p>
 </div>
-<div id="projCount" role="status" aria-live="polite" style="color:#10213F;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div>
+<div class="proj-count-wrap"><div id="projCount" role="status" aria-live="polite" style="color:#10213F;font-family:'DM Mono',monospace;font-weight:700;">2949 项</div><span class="proj-count-scope">国家社科基金·体育学</span></div>
 </div>
 <div class="proj-tools">
 <input id="projSearch" class="proj-search" aria-label="搜索项目名称、批准号、负责人或单位" placeholder="关键词：项目名称 / 批准号 / 姓名 / 学校单位" oninput="dProjS()">
@@ -2977,5 +2980,6 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <script src="assets/js/home-fix-a.812b9da4.js"></script>
 <script src="assets/js/home-fix-b.0e0ee353.js"></script>
 <script src="assets/theme/editorial.d31edaaa.js" defer></script>
-<script src="assets/js/db-deeplinks.js?v=3"></script> </body>
+<script src="assets/js/db-deeplinks.js?v=3"></script>
+<script src="assets/js/db-projects-a.22c7da6b.js"></script> </body>
 </html>
