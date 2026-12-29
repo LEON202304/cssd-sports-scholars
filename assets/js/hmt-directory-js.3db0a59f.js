@@ -47,10 +47,10 @@
       '<p class="hmt-foot">人像取自各院系官网原图，统一裁切为 4:5，版权归各校院系，此处仅作学术名录索引。</p>'+'</div>'+
       '<div class="hmt-panel">'+
         '<div class="hmt-tools">'+
-          '<input class="hmt-input" id="hmtQ" type="search" aria-label="搜索姓名、拼音、院校或方向" placeholder="搜索姓名 / 拼音 / 院校 / 方向 / 职称">'+
-          '<select class="hmt-select" id="hmtRegion" aria-label="按地区筛选"></select>'+
-          '<select class="hmt-select" id="hmtUniv" aria-label="按院校筛选"></select>'+
-          '<select class="hmt-select" id="hmtTier" aria-label="按职称筛选"></select>'+
+          '<input class="hmt-input" id="hmtQ" type="search" aria-label="搜索姓名、拼音、院校或方向" placeholder="搜索姓名（简繁均可）/ 拼音 / 院校 / 方向 / 职称">'+
+          '<select class="hmt-select" id="hmtRegion" aria-label="按地区筛选"><option value="">全部地区</option></select>'+
+          '<select class="hmt-select" id="hmtUniv" aria-label="按院校筛选"><option value="">全部院校</option></select>'+
+          '<select class="hmt-select" id="hmtTier" aria-label="按职称筛选"><option value="">全部职称</option></select>'+
         '</div>'+
         '<div class="hmt-meta"><span id="hmtInfo"></span><button class="hmt-reset" id="hmtReset" type="button">重置筛选</button></div>'+
         '<div class="hmt-list" id="hmtList"></div>'+
@@ -103,11 +103,25 @@
       '</details>';
   }
 
-  function match(p,u,q,region,univ,tier){
+  /* 检索规则与学者库一致（cssdSearchPool，见 sports-univ-catalog.js）；主脚本未就绪时退回包含匹配 */
+  var ALL=null,pool=null;
+  function searchAll(raw){
+    if(!raw||typeof window.cssdSearchPool!=='function')return null;
+    if(!pool){
+      ALL=[];D.units.forEach(function(u){u.p.forEach(function(p){ALL.push({p:p,u:u});});});
+      pool=window.cssdSearchPool(function(){return ALL;},function(x){
+        return {n:x.p.n,e:x.p.e,institution:x.u.u,dept:x.u.d,r:x.p.f,title:x.p.t,tags:[/^https?:/i.test(x.p.x||'')?'':x.p.x,x.p.g,x.p.mail,REG[x.u.r]?REG[x.u.r][0]:'']};
+      });
+    }
+    var r=pool(raw);
+    return {set:new Set(r.list.map(function(x){return x.p;})),loose:r.loose};
+  }
+  function match(p,u,q,region,univ,tier,hits){
     if(region&&u.r!==region)return false;
     if(univ&&u.u!==univ)return false;
     if(tier&&tierOf(p)!==tier)return false;
     if(!q)return true;
+    if(hits)return hits.set.has(p);
     var blob=norm([p.n,p.e,p.t,p.f,p.x,u.u,u.d].join(' '));
     return blob.indexOf(q)>-1;
   }
@@ -143,14 +157,14 @@
 
   function render(){
     rendered=true;
-    var q=norm((document.getElementById('hmtQ')||{}).value);
+    var raw=String((document.getElementById('hmtQ')||{}).value||'').trim(),q=norm(raw),hits=searchAll(raw);
     var region=(document.getElementById('hmtRegion')||{}).value;
     var univ=(document.getElementById('hmtUniv')||{}).value;
     var tierV=(document.getElementById('hmtTier')||{}).value;
     var list=document.getElementById('hmtList');if(!list)return;
     var shown=0,parts=[];
     D.units.forEach(function(u,ui){
-      var ps=u.p.filter(function(p){return match(p,u,q,region,univ,tierV);});
+      var ps=u.p.filter(function(p){return match(p,u,q,region,univ,tierV,hits);});
       if(!ps.length)return;
       shown+=ps.length;
       var ru=REG[u.r]||['',''];
@@ -183,7 +197,7 @@
         people+'</article>');
     });
     var info=document.getElementById('hmtInfo');
-    if(info)info.innerHTML='当前显示 <b>'+shown+'</b> / '+TOTAL+' 位官网直采教师 · '+D.units.length+' 个院系（另 B 级补充 '+SUPP+' 条）';
+    if(info)info.innerHTML='当前显示 <b>'+shown+'</b> / '+TOTAL+' 位官网直采教师 · '+D.units.length+' 个院系（另 B 级补充 '+SUPP+' 条）'+(shown&&hits&&hits.loose?'<br>'+esc(window.cssdLooseText(hits.loose,'本名录')):'');
     list.innerHTML=parts.length?parts.join(''):'<div class="hmt-empty">没有匹配的教师，请调整关键词或筛选条件。</div>';
   }
 

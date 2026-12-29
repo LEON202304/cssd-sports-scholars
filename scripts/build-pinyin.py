@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """生成检索用的汉字拼音表，写入 sports-univ-catalog.<hash>.js 的 PINYIN 标记之间。
 
-用法：pip install pypinyin && python3 scripts/build-pinyin.py [--check]
+用法：pip install pypinyin opencc-python-reimplemented && python3 scripts/build-pinyin.py [--check]
 之后照常运行 node scripts/cache-bust.mjs。
 
-覆盖范围：GB2312 全部汉字 + 学者索引中出现的姓名、机构用字。
+覆盖范围：GB2312 全部汉字 + 学者索引、港澳台名录、海外名录中出现的字。
+同时生成繁转简对照（CSSD_T2S），让“沈剑威”能搜到“沈劍威”。
 新学者的姓名用字在表内时自动可搜，不必重跑；--check 只报告索引里的姓名缺字。
 """
 import glob, json, re, sys
@@ -12,6 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+EXTRA = ["assets/js/hmt-directory-js.*.js", "assets/js/v46-46-overseas-js.*.js", "assets/js/v46-49-overseas-*.js"]
 HAN = re.compile(r"[\u3400-\u9fff]")
 # 人名语境下的读音（覆盖默认读音）
 FIX = {"长": "chang", "行": "xing", "重": "chong", "曾": "zeng", "藏": "zang", "乐": "le", "朝": "chao", "晟": "sheng",
@@ -42,13 +44,24 @@ def main():
     if "--check" in sys.argv:
         m = re.search(r"/\* PINYIN:START.*?\*/(.*?)/\* PINYIN:END \*/", src, re.S)
         miss = [r["n"] for r in rows if any(c not in m.group(1) for c in HAN.findall(r["n"]))]
+        miss += sorted({c for f in EXTRA for c in HAN.findall(Path(glob.glob(str(ROOT / f))[0]).read_text("utf-8"))} - set(m.group(0)))
         print("姓名用字均已覆盖" if not miss else "拼音表缺字：" + "、".join(miss))
         sys.exit(1 if miss else 0)
+    from opencc import OpenCC
     from pypinyin import Style, pinyin
+    s2t, t2s = OpenCC("s2t"), OpenCC("t2s")
     chars = {bytes([h, l]).decode("gb2312") for h in range(0xB0, 0xF8) for l in range(0xA1, 0xFF)
              if not (h == 0xD7 and l > 0xF9)}
+    gb = set(chars)
     for r in rows:
         chars.update(HAN.findall(r["n"] + (r.get("institution") or "")))
+    extra = set()
+    for f in EXTRA:
+        extra.update(HAN.findall(Path(glob.glob(str(ROOT / f))[0]).read_text("utf-8")))
+    # 繁体字：两个名录里出现的，加上主库姓名用字的繁体写法。本身也是规范字的（如“乾”）不转。
+    trad = {c: t2s.convert(c) for c in chars | extra | {s2t.convert(c) for r in rows for c in HAN.findall(r["n"])}}
+    trad = {c: s for c, s in trad.items() if c not in gb and HAN.fullmatch(s) and len(s) == 1 and s != c}  # 扩展区汉字在 JS 里占两位，会使对照表错位
+    chars |= (extra - set(trad)) | set(trad.values())
     by = defaultdict(list)
     for c in sorted(chars):
         p = FIX.get(c) or pinyin(c, style=Style.NORMAL)[0][0].replace("ü", "v")
@@ -57,7 +70,7 @@ def main():
     j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
     block = ("/* PINYIN:START 由 scripts/build-pinyin.py 生成，勿手改 */\n"
              f"  var CSSD_PY_TABLE={j(' '.join(k + ':' + ''.join(v) for k, v in sorted(by.items())))};\n"
-             f"  var CSSD_PY_ALT={j(ALT)};\n  var CSSD_PY_SURNAME={j(SURNAME)};\n  /* PINYIN:END */")
+             f"  var CSSD_PY_ALT={j(ALT)};\n  var CSSD_PY_SURNAME={j(SURNAME)};\n  var CSSD_T2S_TABLE={j(''.join(k + v for k, v in sorted(trad.items())))};\n  /* PINYIN:END */")
     if "PINYIN:START" in src:
         src = re.sub(r"/\* PINYIN:START.*?PINYIN:END \*/", lambda _: block, src, flags=re.S)
     else:
@@ -65,7 +78,7 @@ def main():
         b = src.index("  };\n", a) + 5
         src = src[:a] + "  " + block + "\n" + src[b:]
     cat.write_text(src, "utf-8")
-    print(f"已写入 {len(chars)} 字")
+    print(f"已写入 {len(chars)} 字，繁简对照 {len(trad)} 组")
 
 
 main()

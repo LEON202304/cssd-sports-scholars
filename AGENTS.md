@@ -43,4 +43,4 @@ python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一�
 11. db.html 的加载规则（防止旧界面闪现）：`#db-boot-gate` 在目标栏目渲染完成前不显示正文；样式表一律普通阻塞加载，不要再用 `media="print" onload` 异步挂载；`vw-home` 是旧首页，站内“首页”一律链接到 `./`。
 12. 文件名不带哈希的 JS/CSS 在 EdgeOne 上缓存一年，改动后必须运行 `python3 scripts/build-site-theme.py`，由它更新 db.html 里的 `?v=`。
 13. 会议日历是独立栏目 `#vw-confcal`（`db.html#confcal`），由 `enhanced-scholars.js` 挂载，不要再放回 `vw-home`。站内不要新增指向 `db.html#home` 的链接；统计口径说明在新首页 `./#scope`。
-14. 学者检索统一走 `cssdSearchRank`（`sports-univ-catalog.<hash>.js`）：姓名只认完整姓名，拼音、首字母由表内逐字生成。拼音表由 `scripts/build-pinyin.py` 生成，新增学者后可用 `python3 scripts/build-pinyin.py --check` 查缺字；多音字姓氏改脚本里的 `SURNAME`。
+14. 学者检索统一走 `cssdSearchRank`（`sports-univ-catalog.<hash>.js`）：姓名只认完整姓名，拼音、首字母由表内逐字生成。拼音表由 `scripts/build-pinyin.py` 生成，新增学者后可用 `python3 scripts/build-pinyin.py --check` 查缺字；多音字姓氏改脚本里的 `SURNAME`。海外华人、港澳台名录用同一套规则（`cssdSearchPool`，各查各的姓名表），繁体按同一脚本生成的 `CSSD_T2S_TABLE` 转简体后比对；不要在名录脚本里另写包含匹配。`assets/js/` 下带指纹的文件改动后需手动改名（内容 sha256 前 8 位）并更新 `db.html` 引用。
