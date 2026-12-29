@@ -1432,6 +1432,7 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-sub-search.on-hero input::placeholder{color:rgba(255,255,255,.6)}
 .ed-sub-search.on-hero input::-webkit-search-cancel-button{filter:invert(1)}
 .ed-sub-search.on-hero input:focus{outline:2px solid #d9bd84;outline-offset:1px;background:rgba(255,255,255,.12)}
-.ed-sub-search.on-hero button{background:#b8975a;color:#0a1b31;font-weight:600}
-.ed-sub-search.on-hero button:hover{background:#d9bd84}
+.ed-sub-search.on-hero button{width:150px;padding:0;border:0;background:#b8975a;color:#0a1b31;font:700 17px "HomeSerif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;letter-spacing:.35em;cursor:pointer}
+.ed-sub-search.on-hero button:hover{background:#b8975a;filter:brightness(1.06)}
+@media (max-width:700px){.ed-sub-search.on-hero button{width:76px;font-size:15px;letter-spacing:.1em}}
 .ed-profile-hero:has(.ed-sub-search){overflow:visible!important;z-index:20}
