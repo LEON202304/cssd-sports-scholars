@@ -36,7 +36,9 @@ header = re.search(r'<header class="top" id="top">.*?</header>', read("index.htm
 header = re.sub(r'(href|src)="(?!https?:|__ROOT__|#)(\./)?', r'\1="__ROOT__', header)
 tpl = read("scripts/site-header.template.js")
 emit("assets/js/site-header.js", tpl.replace("__HEADER__", json.dumps(header, ensure_ascii=False))
-     .replace("__CSS__", "__ROOT__" + ver("assets/css/home-editorial.css")))
+     .replace("__CSS__", "__ROOT__" + ver("assets/css/home-editorial.css"))
+     .replace("__SEARCHJS__", ver("assets/js/site-search.js"))
+     .replace("__SEARCHIDX__", ver("assets/data/search-index.json")))
 
 # ── 标题字体（收录各页面静态文字，缺字回退系统宋体） ──
 if "--font" in sys.argv:

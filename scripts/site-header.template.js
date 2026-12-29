@@ -147,3 +147,23 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildProfileHero);
   else buildProfileHero();
 })();
+
+/* 学者/院校详情页：标题区上方的全局搜索框（联想组件 assets/js/site-search.js，与首页共用） */
+(function () {
+  if (!/\/scholar\/|\/institution\//.test(location.pathname)) return;
+  var SCRIPT = document.currentScript, ROOT = SCRIPT && SCRIPT.src ? new URL('../../', SCRIPT.src).href : '/';
+  function mount() {
+    var main = document.querySelector('body > main.wrap');
+    if (!main || document.querySelector('form.ed-sub-search')) return;
+    var f = document.createElement('form');
+    f.className = 'search ed-sub-search'; f.action = ROOT + 'db.html'; f.method = 'get'; f.setAttribute('role', 'search');
+    f.innerHTML = '<label class="ed-sr" for="ss-sub-q">检索</label>' +
+      '<input id="ss-sub-q" name="q" type="search" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">' +
+      '<button type="submit">检索</button>';
+    main.insertBefore(f, main.firstChild);
+    var s = document.createElement('script');
+    s.src = ROOT + '__SEARCHJS__'; s.setAttribute('data-index', '__SEARCHIDX__'); s.defer = true;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
