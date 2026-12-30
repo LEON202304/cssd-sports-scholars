@@ -362,3 +362,15 @@ html{scroll-padding-top:110px}
 
 /* 深底 hero → 浅底内容：46×3 古金短线（与学者/院校/立项页一致，居中 hero 居中） */
 .hero::before{content:"";display:block;position:absolute;left:50%;bottom:0;width:46px;height:3px;transform:translateX(-50%);background:#b8975a;z-index:2;pointer-events:none}
+
+/* 文案规范 v1：首屏眉题、副文案、行动按钮与人物志栏目说明 */
+.hero .eye{margin-top:26px;text-align:center;font-size:14px;letter-spacing:.12em;color:var(--gold-l)}
+.hero h1{margin:6px 0 8px}
+.hero .lede{margin-bottom:18px;text-align:center;font-size:16px;color:#d3d9e4}
+.cta{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.cta a{padding:9px 26px;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:15px}
+.cta a.p{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.cta a:hover{border-color:var(--gold-l);color:var(--gold-l)}
+.cta a.p:hover{background:var(--gold-l);color:var(--navy)}
+.sec .intro{margin:-10px 0 18px;font-size:15px;color:#5a6577}
+@media (max-width:700px){.hero .eye{margin-top:16px;font-size:12px;letter-spacing:.06em}.hero h1{margin:4px 0 6px}.hero .lede{font-size:14px;margin-bottom:14px}.cta a{padding:8px 20px;font-size:14px}}

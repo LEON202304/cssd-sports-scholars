@@ -265,18 +265,21 @@ def tpl():
 </header>
 <div class="hero">
   <div class="wrap">
-    <h1>中国体育学术资源数据库</h1>
+    <p class="eye">体育学人 · 中国体育学术资源数据库</p>
+    <h1>体育学术资源，一处在手</h1>
+    <p class="lede">查学者、找机构、看期刊、跟会议，为体育学研究与教学提供线索。</p>
     <form class="search" action="db.html" method="get" role="search">
-      <label class="sr" for="q">检索</label>
-      <input id="q" name="q" type="search" placeholder="搜索学者、院校、期刊、立项或研究方向" autocomplete="off" enterkeyhint="search">
-      <button type="submit">检索</button>
+      <label class="sr" for="q">搜索</label>
+      <input id="q" name="q" type="search" placeholder="搜索学者、机构、期刊或立项" autocomplete="off" enterkeyhint="search">
+      <button type="submit">搜索</button>
     </form>
     <p class="hot"><span>热门</span>{"".join(f'<a href="db.html?q={E(t)}">{E(t)}</a>' for t in ["青少年体育", "运动心理", "体育教育", "运动训练", "全民健身", "体育产业"])}</p>
+    <p class="cta"><a class="p" href="db.html#scholars">查找学者</a><a href="db.html#confcal">浏览学术会议</a></p>
     <dl class="kpi">
-      <div><dt>位学者</dt><dd>{fmt(C["scholars"])}</dd></div>
-      <div><dt>家机构</dt><dd>{fmt(C["institutions"])}</dd></div>
+      <div><dt>学者</dt><dd>{fmt(C["scholars"])}</dd></div>
+      <div><dt>机构</dt><dd>{fmt(C["institutions"])}</dd></div>
       <div><dt>种期刊</dt><dd>{fmt(C["journals"])}</dd></div>
-      <div><dt>条国社科立项记录</dt><dd>{fmt(C["nopss_projects"])}</dd></div>
+      <div><dt>条立项</dt><dd>{fmt(C["nopss_projects"] + C["moe_projects"])}</dd></div>
       <p class="upd">动态更新至 <time datetime="{updated}">{updated}</time></p>
     </dl>
   </div>
@@ -285,6 +288,7 @@ def tpl():
 <main id="main">
   <section class="sec wrap" aria-labelledby="h-rwz">
     <div class="sh"><h2 id="h-rwz">人物志</h2><a href="{E(ALBUM)}" target="_blank" rel="noopener">全部篇目 →</a></div>
+    <p class="intro">记录中国体育学者的治学轨迹与学术贡献。</p>
     <div class="rwz">
       <a class="lead" href="{E(lead["url"])}" target="_blank" rel="noopener">
         <img src="{E(cover(lead["cover"]))}" alt="{E(lead["title"])}" width="{lead.get("coverW", 1280)}" height="{lead.get("coverH", 544)}" fetchpriority="high" decoding="async">
@@ -326,7 +330,7 @@ def tpl():
       <ul>
         <li>学者、机构、期刊与立项数为 {stats["generated_at"][:10]} 的站内收录快照，不代表全国总量。</li>
         <li>学科版图按每位学者的主要研究方向计数，每人只计一次；占比以所列方向合计 {fmt(dsum)} 人为分母，相对规模以人数最多的方向为基准；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
-        <li>立项记录含国家社科基金体育学项目，以及 2026 年教育部人文社科体育学项目。</li>
+        <li>立项记录含国家社科基金体育学项目 {fmt(C["nopss_projects"])} 条，以及 2026 年教育部人文社科体育学项目 {fmt(C["moe_projects"])} 条。</li>
       </ul>
     </details>
   </section>
