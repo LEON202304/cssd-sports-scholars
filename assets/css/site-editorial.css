@@ -1628,3 +1628,9 @@ body.ed-list .tbl-x-hint{display:none}
 /* 学者卡直角去投影：压过 portal.c53466f2.css 的 #vw-scholars .sc2{box-shadow:var(--sp-shadow)!important}（ID 级优先级） */
 html body #vw-scholars .sc2.sdc{box-shadow:none!important;border-radius:0!important}
 html body #vw-scholars .sc2.sdc:hover{border-color:#b8975a!important;background:#faf7f1!important;box-shadow:none!important;transform:none!important}
+
+/* 对比度收口（2026-12-30）：projects 年报卡副文字/图例说明等小字加深到 ≥4.5:1 */
+html.theme-editorial body .col-chip,
+html.theme-editorial body .col-meta{color:#5B6474!important}
+html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-legend__t,
+html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-legend__caret{color:#4B5666!important}

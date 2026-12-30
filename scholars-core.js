@@ -10,42 +10,42 @@ const RL={dean:'院长/系主任',vdean:'副院长/副系主任',lead:'学科带
 const RC={dean:'rb-dean',vdean:'rb-vdean',lead:'rb-lead',former:'rb-former',vp:'rb-vp',govt:'rb-govt',teacher:'rb-lead'};
 const HATS_P=[
   {key:'长江学者',icon:'🏅',color:'#83662A',title:'长江学者奖励计划',sub:'教育部',desc:'1998年设立，含特聘教授、讲座教授和青年学者，体育学科目前有10余位入选。'},
-  {key:'万人计划',icon:'🌟',color:'#C8A24B',title:'国家高层次人才特殊支持计划',sub:'中组部（万人计划）',desc:'2012年启动，含领军人才、科技创新领军人才及青年拔尖人才等类别。'},
+  {key:'万人计划',icon:'🌟',color:'#B8975A',title:'国家高层次人才特殊支持计划',sub:'中组部（万人计划）',desc:'2012年启动，含领军人才、科技创新领军人才及青年拔尖人才等类别。'},
   {key:'国家杰出',icon:'🔬',color:'#A23B4E',title:'国家杰出青年科学基金（杰青）',sub:'国家自然科学基金委员会',desc:'1994年设立，2025年起更名为青年科学基金A类，每年约200人入选，素有"小院士"之称。'},
-  {key:'国家优秀青年',icon:'⭐',color:'#2C6E9E',title:'国家优秀青年科学基金（优青）',sub:'国家自然科学基金委员会',desc:'2012年设立，2025年起更名为青年科学基金B类，每年约600人。体育学科入选人数持续增长。'},
-  {key:'院士',icon:'👑',color:'#2C6E9E',title:'院士荣誉',sub:'中国科学院/工程院/国际机构',desc:'包含中国两院院士及美国国家体育科学院（NAK）外籍院士等国际荣誉。'},
-  {key:'国务院特殊津贴',icon:'📜',color:'#10B981',title:'国务院政府特殊津贴',sub:'国务院',desc:'对专业技术工作做出突出贡献的专家发放，是重要的学术荣誉和人才评价指标。'},
-  {key:'东方学者',icon:'🌏',color:'#F97316',title:'上海高校特聘教授（东方学者）',sub:'上海市教育委员会',desc:'上海市省部级高层次引才计划，涵盖特聘教授和浦江学者，待遇参照长江学者。'},
+  {key:'国家优秀青年',icon:'⭐',color:'#1E3550',title:'国家优秀青年科学基金（优青）',sub:'国家自然科学基金委员会',desc:'2012年设立，2025年起更名为青年科学基金B类，每年约600人。体育学科入选人数持续增长。'},
+  {key:'院士',icon:'👑',color:'#1E3550',title:'院士荣誉',sub:'中国科学院/工程院/国际机构',desc:'包含中国两院院士及美国国家体育科学院（NAK）外籍院士等国际荣誉。'},
+  {key:'国务院特殊津贴',icon:'📜',color:'#3F6B54',title:'国务院政府特殊津贴',sub:'国务院',desc:'对专业技术工作做出突出贡献的专家发放，是重要的学术荣誉和人才评价指标。'},
+  {key:'东方学者',icon:'🌏',color:'#A66030',title:'上海高校特聘教授（东方学者）',sub:'上海市教育委员会',desc:'上海市省部级高层次引才计划，涵盖特聘教授和浦江学者，待遇参照长江学者。'},
   {key:'珠江学者',icon:'🌺',color:'#A23B4E',title:'广东省高校"珠江学者"特聘教授',sub:'广东省教育厅',desc:'广东省面向全球引进高层次人才的省级重大人才计划，是"东方学者"的南方对应项目。'},
-  {key:'青年长江',icon:'🌊',color:'#2C6E9E',title:'青年长江学者',sub:'教育部',desc:'2015年新增，面向38岁以下优秀青年，是长江学者奖励计划的青年梯队培养项目。'},
-  {key:'百千万人才',icon:'💫',color:'#2C6E9E',title:'百千万人才工程国家级人选',sub:'人力资源和社会保障部等',desc:'国家人才引进与培养重点项目，支持科技创新领域有突出贡献的中青年人才。'},
+  {key:'青年长江',icon:'🌊',color:'#1E3550',title:'青年长江学者',sub:'教育部',desc:'2015年新增，面向38岁以下优秀青年，是长江学者奖励计划的青年梯队培养项目。'},
+  {key:'百千万人才',icon:'💫',color:'#1E3550',title:'百千万人才工程国家级人选',sub:'人力资源和社会保障部等',desc:'国家人才引进与培养重点项目，支持科技创新领域有突出贡献的中青年人才。'},
   /* ── 省级特聘学者计划 ── */
-  {key:'楚天学者',icon:'🌸',color:'#E879F9',title:'湖北省高等学校楚天学者计划',sub:'湖北省教育厅',desc:'湖北省最高层次省级引才计划，含特聘教授和讲座教授，是湖北省对标长江学者设立的省级旗舰人才项目。'},
-  {key:'泰山学者',icon:'⛰️',color:'#10B981',title:'山东省泰山学者特聘专家计划',sub:'山东省委组织部',desc:'山东省面向国内外引进高层次人才的重点计划，为山东省高校和科研机构提供一流人才支撑。'},
-  {key:'天府学者',icon:'🏔',color:'#2C6E9E',title:'四川省天府峨眉计划·天府学者',sub:'四川省教育厅',desc:'四川省高水平人才培育与引进专项计划，含天府学者特聘教授，支持四川省高校学科建设与创新研究。'},
+  {key:'楚天学者',icon:'🌸',color:'#8C4B7A',title:'湖北省高等学校楚天学者计划',sub:'湖北省教育厅',desc:'湖北省最高层次省级引才计划，含特聘教授和讲座教授，是湖北省对标长江学者设立的省级旗舰人才项目。'},
+  {key:'泰山学者',icon:'⛰️',color:'#3F6B54',title:'山东省泰山学者特聘专家计划',sub:'山东省委组织部',desc:'山东省面向国内外引进高层次人才的重点计划，为山东省高校和科研机构提供一流人才支撑。'},
+  {key:'天府学者',icon:'🏔',color:'#1E3550',title:'四川省天府峨眉计划·天府学者',sub:'四川省教育厅',desc:'四川省高水平人才培育与引进专项计划，含天府学者特聘教授，支持四川省高校学科建设与创新研究。'},
   {key:'芙蓉学者',icon:'🌺',color:'#A23B4E',title:'湖南省高校芙蓉学者奖励计划',sub:'湖南省教育厅',desc:'湖南省省级最高层次学术荣誉，是湖南省对标教育部长江学者设立的省级人才计划，助力中部崛起战略。'},
-  {key:'三秦学者',icon:'🏯',color:'#C8A24B',title:'陕西省"三秦学者"特聘教授计划',sub:'陕西省教育厅',desc:'陕西省面向国内外引进高层次人才计划，支持陕西高校学科建设和科学研究，打造西部人才高地。'},
-  {key:'燕赵学者',icon:'🕊️',color:'#3E82B0',title:'河北省燕赵文化英才计划·燕赵学者',sub:'河北省委组织部',desc:'河北省高层次人才培育引进工程，致力于为河北省高等学校打造高水平师资队伍和学科领军人才团队。'},
-  {key:'钱江学者',icon:'🌊',color:'#06B6D4',title:'浙江省钱江学者特聘教授计划',sub:'浙江省教育厅',desc:'浙江省高等院校引育高层次创新人才的重要计划，以提升浙江省高校整体学术水平为目标。'},
-  {key:'赣鄱学者',icon:'🌿',color:'#22C55E',title:'江西省高等学校赣鄱学者奖励计划',sub:'江西省教育厅',desc:'江西省旨在建设高水平学术人才团队的省级重点人才计划，推动江西省高校学科建设提升。'},
-  {key:'闽江学者',icon:'🌉',color:'#F97316',title:'福建省高校闽江学者奖励计划',sub:'福建省教育厅',desc:'福建省高校人才引育旗舰计划，含特聘教授和讲座教授，是福建省对标东方学者设立的省级高层次人才项目。'},
-  {key:'中原学者',icon:'🌾',color:'#EAB308',title:'河南省中原学者特聘计划',sub:'河南省委组织部',desc:'河南省高层次创新人才培引计划，中原学者工作室首席专家，是河南省科技创新领域最高层次学术称号之一。'},
-  {key:'龙江学者',icon:'🐉',color:'#2C6E9E',title:'黑龙江省龙江学者特聘教授计划',sub:'黑龙江省教育厅',desc:'黑龙江省高校高层次人才引育计划，为黑龙江省高校吸引和培养高水平学术带头人和学科领军人才。'},
-  {key:'云岭学者',icon:'☁️',color:'#0EA5E9',title:'云南省云岭学者计划',sub:'云南省委人才工作领导小组',desc:'云南省面向省内外引进高层次创新人才的重点项目，助力云南省高校科研实力与学科影响力提升。'},
-  {key:'天山学者',icon:'🏔',color:'#84CC16',title:'新疆"天山学者"计划',sub:'新疆维吾尔自治区教育厅',desc:'新疆维吾尔自治区高校高层次人才引进计划，面向全疆高校引进高水平学术带头人，助力边疆教育发展。'},
-  {key:'长白山学者',icon:'❄️',color:'#3E82B0',title:'吉林省"长白山学者"特聘教授计划',sub:'吉林省委组织部',desc:'吉林省高等学校高层次人才培育与引进重点计划，支持吉林省高校学科建设与创新人才培养工程。'},
-  {key:'草原英才',icon:'🌾',color:'#4ADE80',title:'内蒙古自治区"草原英才"工程',sub:'内蒙古自治区委组织部',desc:'内蒙古自治区选拔和培养高层次人才的旗舰工程，是内蒙古最高级别省级人才计划之一。'},
-  {key:'南海学者',icon:'🐠',color:'#FB923C',title:'海南省"南海学者"特聘岗位计划',sub:'海南省委组织部',desc:'海南省面向全球引进高层次人才的旗舰项目，服务海南自由贸易港建设和体育产业发展需求。'},
-  {key:'巴渝学者',icon:'🔥',color:'#EF4444',title:'重庆市高校"巴渝学者"特聘教授计划',sub:'重庆市教育委员会',desc:'重庆市省级高层次人才引进核心项目，面向国内外高层次人才，致力于提升重庆市高校整体学科水平。'},
-  {key:'黄河学者',icon:'🌊',color:'#F97316',title:'宁夏高等学校"黄河学者"支持计划',sub:'宁夏回族自治区教育厅',desc:'宁夏回族自治区区属高校培育高水平学科带头人的重点计划，助力宁夏高校科研与教学水平提升。'},
-  {key:'海峡学者',icon:'🌊',color:'#2DD4BF',title:'福建省"海峡学者"特聘教授',sub:'福建省人才工作办公室',desc:'福建省加强两岸学术交流与高层次人才引进的重要项目，以增进闽台学术合作与区域科研能力为目标。'},
-  {key:'桂派学者',icon:'🌿',color:'#34D399',title:'广西高校高水平创新团队及卓越学者计划',sub:'广西壮族自治区教育厅',desc:'广西壮族自治区高层次学术人才培育旗舰项目，简称"桂派学者"，致力于提升广西高校整体科研实力。'},
+  {key:'三秦学者',icon:'🏯',color:'#B8975A',title:'陕西省"三秦学者"特聘教授计划',sub:'陕西省教育厅',desc:'陕西省面向国内外引进高层次人才计划，支持陕西高校学科建设和科学研究，打造西部人才高地。'},
+  {key:'燕赵学者',icon:'🕊️',color:'#3D5A80',title:'河北省燕赵文化英才计划·燕赵学者',sub:'河北省委组织部',desc:'河北省高层次人才培育引进工程，致力于为河北省高等学校打造高水平师资队伍和学科领军人才团队。'},
+  {key:'钱江学者',icon:'🌊',color:'#3D5A80',title:'浙江省钱江学者特聘教授计划',sub:'浙江省教育厅',desc:'浙江省高等院校引育高层次创新人才的重要计划，以提升浙江省高校整体学术水平为目标。'},
+  {key:'赣鄱学者',icon:'🌿',color:'#3F6B54',title:'江西省高等学校赣鄱学者奖励计划',sub:'江西省教育厅',desc:'江西省旨在建设高水平学术人才团队的省级重点人才计划，推动江西省高校学科建设提升。'},
+  {key:'闽江学者',icon:'🌉',color:'#A66030',title:'福建省高校闽江学者奖励计划',sub:'福建省教育厅',desc:'福建省高校人才引育旗舰计划，含特聘教授和讲座教授，是福建省对标东方学者设立的省级高层次人才项目。'},
+  {key:'中原学者',icon:'🌾',color:'#B8975A',title:'河南省中原学者特聘计划',sub:'河南省委组织部',desc:'河南省高层次创新人才培引计划，中原学者工作室首席专家，是河南省科技创新领域最高层次学术称号之一。'},
+  {key:'龙江学者',icon:'🐉',color:'#1E3550',title:'黑龙江省龙江学者特聘教授计划',sub:'黑龙江省教育厅',desc:'黑龙江省高校高层次人才引育计划，为黑龙江省高校吸引和培养高水平学术带头人和学科领军人才。'},
+  {key:'云岭学者',icon:'☁️',color:'#3D5A80',title:'云南省云岭学者计划',sub:'云南省委人才工作领导小组',desc:'云南省面向省内外引进高层次创新人才的重点项目，助力云南省高校科研实力与学科影响力提升。'},
+  {key:'天山学者',icon:'🏔',color:'#4E6B3F',title:'新疆"天山学者"计划',sub:'新疆维吾尔自治区教育厅',desc:'新疆维吾尔自治区高校高层次人才引进计划，面向全疆高校引进高水平学术带头人，助力边疆教育发展。'},
+  {key:'长白山学者',icon:'❄️',color:'#3D5A80',title:'吉林省"长白山学者"特聘教授计划',sub:'吉林省委组织部',desc:'吉林省高等学校高层次人才培育与引进重点计划，支持吉林省高校学科建设与创新人才培养工程。'},
+  {key:'草原英才',icon:'🌾',color:'#3F6B54',title:'内蒙古自治区"草原英才"工程',sub:'内蒙古自治区委组织部',desc:'内蒙古自治区选拔和培养高层次人才的旗舰工程，是内蒙古最高级别省级人才计划之一。'},
+  {key:'南海学者',icon:'🐠',color:'#A66030',title:'海南省"南海学者"特聘岗位计划',sub:'海南省委组织部',desc:'海南省面向全球引进高层次人才的旗舰项目，服务海南自由贸易港建设和体育产业发展需求。'},
+  {key:'巴渝学者',icon:'🔥',color:'#A23B4E',title:'重庆市高校"巴渝学者"特聘教授计划',sub:'重庆市教育委员会',desc:'重庆市省级高层次人才引进核心项目，面向国内外高层次人才，致力于提升重庆市高校整体学科水平。'},
+  {key:'黄河学者',icon:'🌊',color:'#A66030',title:'宁夏高等学校"黄河学者"支持计划',sub:'宁夏回族自治区教育厅',desc:'宁夏回族自治区区属高校培育高水平学科带头人的重点计划，助力宁夏高校科研与教学水平提升。'},
+  {key:'海峡学者',icon:'🌊',color:'#3F6B54',title:'福建省"海峡学者"特聘教授',sub:'福建省人才工作办公室',desc:'福建省加强两岸学术交流与高层次人才引进的重要项目，以增进闽台学术合作与区域科研能力为目标。'},
+  {key:'桂派学者',icon:'🌿',color:'#3F6B54',title:'广西高校高水平创新团队及卓越学者计划',sub:'广西壮族自治区教育厅',desc:'广西壮族自治区高层次学术人才培育旗舰项目，简称"桂派学者"，致力于提升广西高校整体科研实力。'},
 ];
-const CATS={sports:{label:'体育类专门院校',icon:'🏅',color:'#83662A'},normal:{label:'师范类院校',icon:'📐',color:'#A23B4E'},comprehensive:{label:'综合类院校',icon:'🎓',color:'#10B981'},medical:{label:'医学院/附属医院',icon:'🏥',color:'#F97316'},gov:{label:'国家研究机构',icon:'🔭',color:'#2C6E9E'}};
+const CATS={sports:{label:'体育类专门院校',icon:'🏅',color:'#83662A'},normal:{label:'师范类院校',icon:'📐',color:'#A23B4E'},comprehensive:{label:'综合类院校',icon:'🎓',color:'#3F6B54'},medical:{label:'医学院/附属医院',icon:'🏥',color:'#A66030'},gov:{label:'国家研究机构',icon:'🔭',color:'#1E3550'}};
 
 /* ═══ STATE ═══ */
 let disc='',discGroup='',hat='',inst='',gender='',q='',role='',cat='';
-const GRAD_DISC_GROUPS={edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['pe','train']},human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['hu','mgmt']},science:{label:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['sci','rehab','psych','eng']},trad:{label:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['trad']}};
+const GRAD_DISC_GROUPS={edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#1E3550',disc:['pe','train']},human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#1E3550',disc:['hu','mgmt']},science:{label:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',icon:'\u25cf',color:'#1E3550',disc:['sci','rehab','psych','eng']},trad:{label:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',icon:'\u25cf',color:'#1E3550',disc:['trad']}};
 
 /* ═══ HELPERS ═══ */
 function hS(h){
@@ -470,7 +470,7 @@ var nopssProjectPageSize=40;
 var nopssProjectFiltered=[];
 var projSortCol='year';var projSortDir='desc';var nopssProjectProv='all';
 function projEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function projHL(v,q){var s=projEsc(v);if(!q||q.length<1)return s;try{return s.replace(new RegExp(q.replace(/[.*+?^${}()|\\[\\]\\\\]/g,'\\\\' + '$' + '&'),'gi'),function(m){return '<mark style="background:rgba(251,191,36,.28);color:#D4AE5A;border-radius:2px;padding:0 1px;">'+m+'</mark>';});}catch(e){return s;}}
+function projHL(v,q){var s=projEsc(v);if(!q||q.length<1)return s;try{return s.replace(new RegExp(q.replace(/[.*+?^${}()|\\[\\]\\\\]/g,'\\\\' + '$' + '&'),'gi'),function(m){return '<mark style="background:rgba(184,151,90,.28);color:#D4AE5A;border-radius:2px;padding:0 1px;">'+m+'</mark>';});}catch(e){return s;}}
 function setNopssProjectProv(p){nopssProjectProv=p;renderProjects();}
 function setNopssProjectCat(cat){
   nopssProjectCat=cat||'all';
@@ -673,7 +673,7 @@ function renderSc(){
   g.style.display='';e.style.display='none';
   var _instN=(list===S&&typeof _INST_COUNT==='object')?Object.keys(_INST_COUNT).length:new Set(list.map(function(s){return s.institution;}).filter(Boolean)).size;
   inf.innerHTML='共找到 <b>'+list.length.toLocaleString('zh-CN')+'</b> 位学者'
-    +'<span style="color:var(--mu);font-size:.75rem;margin-left:10px">'+_instN.toLocaleString('zh-CN')+' 所机构</span>'
+    +'<span style="color:#5B6474!important;font-size:.75rem;margin-left:10px">'+_instN.toLocaleString('zh-CN')+' 所机构</span>'
     +'<button onclick="exportScholarsCSV(filt())" style="margin-left:10px;padding:3px 10px;border-radius:5px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#8A94A8;cursor:pointer;font-size:.72rem;font-family:inherit">↓ 导出CSV</button>';
   var displayList=list.slice(0,_scholarsLimit);
   if(scholarsViewMode==='table'){
@@ -880,7 +880,7 @@ function _showQsugg(v){
   var H='<div class="qsugg-hdr">匹配学者 · 支持拼音/首字母/别名</div>';
   H+=top.map(function(item,i){
     var s=item.s;
-    var hats=s.hats.length?'<span style="font-size:.6rem;color:#C8A24B;margin-left:4px;">'+['🎓'][0]+(s.hats.length>1?'×'+s.hats.length:'')+'</span>':'';
+    var hats=s.hats.length?'<span style="font-size:.6rem;color:#B8975A;margin-left:4px;">'+['🎓'][0]+(s.hats.length>1?'×'+s.hats.length:'')+'</span>':'';
     return '<div class="qsugg-item" data-idx="'+i+'" onclick="_closeQsugg();openCardById(\''+s.id+'\')">'
       +'<div class="qsugg-av" style="background:'+s.c+'22;color:'+s.c+'">'+s.i+'</div>'
       +'<div style="flex:1;min-width:0">'
@@ -921,7 +921,7 @@ document.getElementById('fgen').addEventListener('change',e=>{gender=e.target.va
 
 /* ═══ DISCIPLINES ═══ */
 function renderDisc(){
-  var detail={psych:{name:'\u8fd0\u52a8\u5fc3\u7406\u5b66',color:'#2C6E9E',lab:'psychlab'},sci:{name:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',color:'#2C6E9E',lab:'scilab'},hu:{name:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',color:'#2C6E9E',lab:'hulab'},train:{name:'\u8fd0\u52a8\u8bad\u7ec3\u5b66',color:'#2C6E9E',lab:'trainlab'},trad:{name:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',color:'#2C6E9E',lab:'tradlab'},mgmt:{name:'\u4f53\u80b2\u7ba1\u7406\u5b66',color:'#2C6E9E',lab:'mgmtlab'},rehab:{name:'\u8fd0\u52a8\u533b\u5b66\u4e0e\u5eb7\u590d',color:'#2C6E9E',lab:'rehablab'},pe:{name:'\u4f53\u80b2\u6559\u80b2\u5b66',color:'#2C6E9E',lab:'pelab'},eng:{name:'\u4f53\u80b2\u5de5\u7a0b\u5b66',color:'#2C6E9E',lab:'englab'},outdoor:{name:'\u6237\u5916\u8fd0\u52a8',color:'#2C6E9E',lab:'scholars'}};
+  var detail={psych:{name:'\u8fd0\u52a8\u5fc3\u7406\u5b66',color:'#1E3550',lab:'psychlab'},sci:{name:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',color:'#1E3550',lab:'scilab'},hu:{name:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',color:'#1E3550',lab:'hulab'},train:{name:'\u8fd0\u52a8\u8bad\u7ec3\u5b66',color:'#1E3550',lab:'trainlab'},trad:{name:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',color:'#1E3550',lab:'tradlab'},mgmt:{name:'\u4f53\u80b2\u7ba1\u7406\u5b66',color:'#1E3550',lab:'mgmtlab'},rehab:{name:'\u8fd0\u52a8\u533b\u5b66\u4e0e\u5eb7\u590d',color:'#1E3550',lab:'rehablab'},pe:{name:'\u4f53\u80b2\u6559\u80b2\u5b66',color:'#1E3550',lab:'pelab'},eng:{name:'\u4f53\u80b2\u5de5\u7a0b\u5b66',color:'#1E3550',lab:'englab'},outdoor:{name:'\u6237\u5916\u8fd0\u52a8',color:'#1E3550',lab:'scholars'}};
   var el=document.getElementById('discg');if(!el)return;var H='';
   Object.entries(GRAD_DISC_GROUPS).forEach(function(e){
     var key=e[0],g=e[1];
@@ -947,7 +947,7 @@ function renderDisc(){
       +'<span class="l3-disc-arrow" aria-label="\u8fdb\u5165"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>'
       +'</div>';
   });
-  H+='<div class="l3-disc-note" style="grid-column:1/-1;margin-top:8px;padding:14px 16px;border:1px solid rgba(10,42,67,.10);background:#FFFFFF;border-radius:12px;color:#5A6575;font-size:.78rem;line-height:1.75;">本科层面请使用 <button data-v="majorcat" onclick="go(this.dataset.v)" style="border:1px solid rgba(27,79,156,.25);background:#F0F5FB;color:#1B4F9C;border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600;">0402 体育学类 · 18个本科专业目录</button>；运动心理、运动康复、体育工程等按本库专题继续保留，不再作为顶部第一层学科分类。</div>';
+  H+='<div class="l3-disc-note" style="grid-column:1/-1;margin-top:8px;padding:14px 16px;border:1px solid rgba(16,33,63,.10);background:#FFFFFF;border-radius:12px;color:#5A6575;font-size:.78rem;line-height:1.75;">本科层面请使用 <button data-v="majorcat" onclick="go(this.dataset.v)" style="border:1px solid rgba(30,53,80,.25);background:#F0F5FB;color:#1E3550;border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit;font-weight:600;">0402 体育学类 · 18个本科专业目录</button>；运动心理、运动康复、体育工程等按本库专题继续保留，不再作为顶部第一层学科分类。</div>';
   el.innerHTML=H;
 }
 
@@ -955,35 +955,35 @@ function renderDisc(){
 function renderHats(){
   var HDEFS=[
     {"k":"长江学者","icon":"🌊","color":"#83662A","sub":"教育部·特聘/青年长江学者"},
-    {"k":"万人计划","icon":"🌟","color":"#C8A24B","sub":"中组部·领军/青年拔尖人才"},
+    {"k":"万人计划","icon":"🌟","color":"#B8975A","sub":"中组部·领军/青年拔尖人才"},
     {"k":"国家杰出","icon":"🔬","color":"#A23B4E","sub":"国自然·杰出青年科学基金"},
-    {"k":"国家优秀青年","icon":"⭐","color":"#2C6E9E","sub":"国自然·优秀青年科学基金"},
-    {"k":"百千万人才","icon":"💫","color":"#2C6E9E","sub":"人社部等·百千万人才工程"},
-    {"k":"东方学者","icon":"🌏","color":"#F97316","sub":"上海市·高校特聘教授"},
+    {"k":"国家优秀青年","icon":"⭐","color":"#1E3550","sub":"国自然·优秀青年科学基金"},
+    {"k":"百千万人才","icon":"💫","color":"#1E3550","sub":"人社部等·百千万人才工程"},
+    {"k":"东方学者","icon":"🌏","color":"#A66030","sub":"上海市·高校特聘教授"},
     {"k":"珠江学者","icon":"🌺","color":"#A23B4E","sub":"广东省·高校特聘教授"},
-    {"k":"国务院特殊津贴","icon":"📜","color":"#10B981","sub":"国务院·政府特殊津贴"},
-    {"k":"院士","icon":"👑","color":"#2C6E9E","sub":"中科院/工程院/国际机构"},
+    {"k":"国务院特殊津贴","icon":"📜","color":"#3F6B54","sub":"国务院·政府特殊津贴"},
+    {"k":"院士","icon":"👑","color":"#1E3550","sub":"中科院/工程院/国际机构"},
     /* 省级特聘学者 */
-    {"k":"楚天学者","icon":"🌸","color":"#E879F9","sub":"湖北省·省级特聘教授"},
-    {"k":"泰山学者","icon":"⛰️","color":"#10B981","sub":"山东省·省级特聘专家"},
-    {"k":"天府学者","icon":"🏔","color":"#2C6E9E","sub":"四川省·天府峨眉计划"},
+    {"k":"楚天学者","icon":"🌸","color":"#8C4B7A","sub":"湖北省·省级特聘教授"},
+    {"k":"泰山学者","icon":"⛰️","color":"#3F6B54","sub":"山东省·省级特聘专家"},
+    {"k":"天府学者","icon":"🏔","color":"#1E3550","sub":"四川省·天府峨眉计划"},
     {"k":"芙蓉学者","icon":"🌺","color":"#A23B4E","sub":"湖南省·省级特聘教授"},
-    {"k":"三秦学者","icon":"🏯","color":"#C8A24B","sub":"陕西省·省级特聘教授"},
-    {"k":"燕赵学者","icon":"🕊️","color":"#3E82B0","sub":"河北省·省级人才计划"},
-    {"k":"钱江学者","icon":"🌊","color":"#06B6D4","sub":"浙江省·省级特聘教授"},
-    {"k":"赣鄱学者","icon":"🌿","color":"#22C55E","sub":"江西省·省级学者计划"},
-    {"k":"闽江学者","icon":"🌉","color":"#F97316","sub":"福建省·省级特聘教授"},
-    {"k":"中原学者","icon":"🌾","color":"#EAB308","sub":"河南省·省级特聘计划"},
-    {"k":"龙江学者","icon":"🐉","color":"#2C6E9E","sub":"黑龙江省·省级特聘教授"},
-    {"k":"长白山学者","icon":"❄️","color":"#3E82B0","sub":"吉林省·省级特聘教授"},
-    {"k":"草原英才","icon":"🌾","color":"#4ADE80","sub":"内蒙古·草原英才工程"},
-    {"k":"巴渝学者","icon":"🔥","color":"#EF4444","sub":"重庆市·市级特聘教授"},
-    {"k":"云岭学者","icon":"☁️","color":"#0EA5E9","sub":"云南省·省级人才计划"},
-    {"k":"天山学者","icon":"🏔","color":"#84CC16","sub":"新疆·天山学者计划"},
-    {"k":"南海学者","icon":"🐠","color":"#FB923C","sub":"海南省·省级特聘计划"},
-    {"k":"黄河学者","icon":"🌊","color":"#F97316","sub":"宁夏·黄河学者计划"},
-    {"k":"海峡学者","icon":"🌊","color":"#2DD4BF","sub":"福建省·海峡学者"},
-    {"k":"桂派学者","icon":"🌿","color":"#34D399","sub":"广西·卓越学者计划"},
+    {"k":"三秦学者","icon":"🏯","color":"#B8975A","sub":"陕西省·省级特聘教授"},
+    {"k":"燕赵学者","icon":"🕊️","color":"#3D5A80","sub":"河北省·省级人才计划"},
+    {"k":"钱江学者","icon":"🌊","color":"#3D5A80","sub":"浙江省·省级特聘教授"},
+    {"k":"赣鄱学者","icon":"🌿","color":"#3F6B54","sub":"江西省·省级学者计划"},
+    {"k":"闽江学者","icon":"🌉","color":"#A66030","sub":"福建省·省级特聘教授"},
+    {"k":"中原学者","icon":"🌾","color":"#B8975A","sub":"河南省·省级特聘计划"},
+    {"k":"龙江学者","icon":"🐉","color":"#1E3550","sub":"黑龙江省·省级特聘教授"},
+    {"k":"长白山学者","icon":"❄️","color":"#3D5A80","sub":"吉林省·省级特聘教授"},
+    {"k":"草原英才","icon":"🌾","color":"#3F6B54","sub":"内蒙古·草原英才工程"},
+    {"k":"巴渝学者","icon":"🔥","color":"#A23B4E","sub":"重庆市·市级特聘教授"},
+    {"k":"云岭学者","icon":"☁️","color":"#3D5A80","sub":"云南省·省级人才计划"},
+    {"k":"天山学者","icon":"🏔","color":"#4E6B3F","sub":"新疆·天山学者计划"},
+    {"k":"南海学者","icon":"🐠","color":"#A66030","sub":"海南省·省级特聘计划"},
+    {"k":"黄河学者","icon":"🌊","color":"#A66030","sub":"宁夏·黄河学者计划"},
+    {"k":"海峡学者","icon":"🌊","color":"#3F6B54","sub":"福建省·海峡学者"},
+    {"k":"桂派学者","icon":"🌿","color":"#3F6B54","sub":"广西·卓越学者计划"},
   ];
   var KPI=document.getElementById("hatKpiRow");
   var L1=document.getElementById("hatL1Tabs");
@@ -991,9 +991,9 @@ function renderHats(){
     KPI.dataset.init="1";
     var allU=S.filter(function(s){return s.hats.length>0||s.hon.length>0;}).length;
     var p1=document.createElement("span"),p2=document.createElement("span");
-    p1.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);color:#3E82B0;white-space:nowrap";
+    p1.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);color:#3D5A80;white-space:nowrap";
     p1.textContent="🏆 "+allU+"位刚性学者";
-    p2.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(200,162,75,.08);border:1px solid rgba(200,162,75,.2);color:#D4AE5A;white-space:nowrap";
+    p2.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);color:#D4AE5A;white-space:nowrap";
     p2.textContent="🌟 "+HDEFS.length+"个人才计划";
     KPI.appendChild(p1);KPI.appendChild(p2);
   }
@@ -1084,16 +1084,16 @@ function renderInst(){
   var PROV_REGION={"北京":"华北","天津":"华北","河北":"华北","山西":"华北","内蒙古":"华北","辽宁":"东北","吉林":"东北","黑龙江":"东北","上海":"华东","江苏":"华东","浙江":"华东","安徽":"华东","福建":"华东","江西":"华东","山东":"华东","河南":"华中","湖北":"华中","湖南":"华中","广东":"华南","广西":"华南","海南":"华南","重庆":"西南","四川":"西南","贵州":"西南","云南":"西南","西藏":"西南","陕西":"西北","甘肃":"西北","青海":"西北","宁夏":"西北","新疆":"西北","香港":"香港","澳门":"澳门","台湾":"台湾"};
   var REGIONS_LIST=[
     {k:'all',label:'全国',icon:'',color:'#8A94A8'},
-    {k:'华北',label:'华北',icon:'',color:'#60a5fa',provs:['北京','天津','河北','山西','内蒙古']},
-    {k:'东北',label:'东北',icon:'',color:'#3E82B0',provs:['辽宁','吉林','黑龙江']},
-    {k:'华东',label:'华东',icon:'',color:'#34d399',provs:['上海','江苏','浙江','安徽','福建','江西','山东']},
-    {k:'华中',label:'华中',icon:'',color:'#f472b6',provs:['河南','湖北','湖南']},
-    {k:'华南',label:'华南',icon:'',color:'#fb923c',provs:['广东','广西','海南']},
-    {k:'西南',label:'西南',icon:'',color:'#2C6E9E',provs:['重庆','四川','贵州','云南','西藏']},
+    {k:'华北',label:'华北',icon:'',color:'#3D5A80',provs:['北京','天津','河北','山西','内蒙古']},
+    {k:'东北',label:'东北',icon:'',color:'#3D5A80',provs:['辽宁','吉林','黑龙江']},
+    {k:'华东',label:'华东',icon:'',color:'#3F6B54',provs:['上海','江苏','浙江','安徽','福建','江西','山东']},
+    {k:'华中',label:'华中',icon:'',color:'#A23B4E',provs:['河南','湖北','湖南']},
+    {k:'华南',label:'华南',icon:'',color:'#A66030',provs:['广东','广西','海南']},
+    {k:'西南',label:'西南',icon:'',color:'#1E3550',provs:['重庆','四川','贵州','云南','西藏']},
     {k:'西北',label:'西北',icon:'',color:'#D4AE5A',provs:['陕西','甘肃','青海','宁夏','新疆']},
     {k:'香港',label:'香港',icon:'',color:'#83662A',provs:['香港']},
-    {k:'澳门',label:'澳门',icon:'',color:'#E0A533',provs:['澳门']},
-    {k:'台湾',label:'台湾',icon:'',color:'#2C6E9E',provs:['台湾']},
+    {k:'澳门',label:'澳门',icon:'',color:'#B8975A',provs:['澳门']},
+    {k:'台湾',label:'台湾',icon:'',color:'#1E3550',provs:['台湾']},
   ];
   /* 机构类型按名称判定（学者的 cat 字段是层次/来源标签，不能用于机构归类） */
   function instTypeOf(n){
@@ -1118,10 +1118,10 @@ function renderInst(){
   });
   var CATS=[
     {k:'sports',icon:'',label:'体育专业院校',color:'#83662A'},
-    {k:'normal',icon:'',label:'师范类院校',color:'#3E82B0'},
-    {k:'comprehensive',icon:'',label:'综合类院校',color:'#10B981'},
+    {k:'normal',icon:'',label:'师范类院校',color:'#3D5A80'},
+    {k:'comprehensive',icon:'',label:'综合类院校',color:'#3F6B54'},
     {k:'medical',icon:'',label:'医疗机构',color:'#A23B4E'},
-    {k:'gov',icon:'',label:'科研机构',color:'#C8A24B'},
+    {k:'gov',icon:'',label:'科研机构',color:'#B8975A'},
   ];
 
   // ── 地区Tab初始化 ──
@@ -1183,10 +1183,10 @@ function renderInst(){
 function instRenderCards(instList,cat,CATS){
   var CATS2=CATS||[
     {k:"sports",icon:"",label:"体育专业院校",color:"#83662A"},
-    {k:"normal",icon:"",label:"师范类院校",color:"#3E82B0"},
-    {k:"comprehensive",icon:"",label:"综合类院校",color:"#10B981"},
+    {k:"normal",icon:"",label:"师范类院校",color:"#3D5A80"},
+    {k:"comprehensive",icon:"",label:"综合类院校",color:"#3F6B54"},
     {k:"medical",icon:"",label:"医疗机构",color:"#A23B4E"},
-    {k:"gov",icon:"",label:"科研机构",color:"#C8A24B"},
+    {k:"gov",icon:"",label:"科研机构",color:"#B8975A"},
   ];
   var filtered=cat==="all"?instList:instList.filter(function(i){return i.cat===cat;});
   var kt=document.getElementById("instKpiTotal");
@@ -1247,7 +1247,7 @@ function instRenderCards(instList,cat,CATS){
   document.getElementById("instg").innerHTML=H;
 }
 function instRenderCardsEx(instList,cat,CATS,regionInfo){
-  var CATS2=CATS||[{k:'sports',icon:'',label:'体育专业院校',color:'#83662A'},{k:'normal',icon:'',label:'师范类院校',color:'#3E82B0'},{k:'comprehensive',icon:'',label:'综合类院校',color:'#10B981'},{k:'medical',icon:'',label:'医疗机构',color:'#A23B4E'},{k:'gov',icon:'',label:'科研机构',color:'#C8A24B'}];
+  var CATS2=CATS||[{k:'sports',icon:'',label:'体育专业院校',color:'#83662A'},{k:'normal',icon:'',label:'师范类院校',color:'#3D5A80'},{k:'comprehensive',icon:'',label:'综合类院校',color:'#3F6B54'},{k:'medical',icon:'',label:'医疗机构',color:'#A23B4E'},{k:'gov',icon:'',label:'科研机构',color:'#B8975A'}];
   var filtered=cat==='all'?instList:instList.filter(function(i){return i.cat===cat;});
   var kt=document.getElementById('instKpiTotal');
   var kp=document.getElementById('instKpiPhd');
@@ -1303,7 +1303,7 @@ function instRenderCardsEx(instList,cat,CATS,regionInfo){
       H+='<span class="l3-inst-links">';
       if(getInstUrl(inst.name)!=='#')H+='<a href="'+getInstUrl(inst.name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.72rem;color:var(--accent);text-decoration:none;border:1px solid rgba(184,151,90,.25);border-radius:6px;padding:3px 8px;">官网 ↗</a>';
       var _dept=getInstDept(inst.name);
-      if(_dept){H+='<a href="'+_dept.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="'+_dept.dept+'官方网站" style="font-size:.72rem;color:#10b981;text-decoration:none;border:1px solid rgba(16,185,129,.3);border-radius:6px;padding:3px 8px;">🔗 '+_dept.dept+' ↗</a>';}
+      if(_dept){H+='<a href="'+_dept.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="'+_dept.dept+'官方网站" style="font-size:.72rem;color:#3F6B54;text-decoration:none;border:1px solid rgba(63,107,84,.3);border-radius:6px;padding:3px 8px;">🔗 '+_dept.dept+' ↗</a>';}
       H+='<span class="l3-inst-more" data-inst="'+inst.name+'" tabindex="0" role="button" aria-label="查看 '+esc(inst.name)+' 全部学者" onclick="filterToInst(this.dataset.inst)">查看全部 →</span>';
       H+='</span>';
       H+='</div></div>';
@@ -1391,7 +1391,7 @@ function renderPsychDir(){
   <div style="margin-top:50px;padding-top:36px;border-top:1px solid var(--bdr)">
     <div style="margin-bottom:20px"><div class="sey" style="color:var(--psych)">OTHER DIRECTIONS · COMING SOON</div><h3 class="set" style="font-size:1.25rem">其他研究方向专题（陆续推出）</h3></div>
     <div class="odir-grid">
-      ${[{i:'🔬',n:'运动人体科学'},{i:'🏥',n:'运动医学与康复'},{i:'🏋️',n:'运动训练学'},{i:'🏫',n:'体育教育学',a:true},{i:'📊',n:'体育管理学'},{i:'🌐',n:'体育人文社会学'}].map(d=>d.a?`<div class="odir-card" style="opacity:1;cursor:pointer;border-color:rgba(44,110,158,.25)" onclick="setPESF('all');setInstView('pe')" onmouseover="this.style.borderColor='rgba(44,110,158,.5)'" onmouseout="this.style.borderColor='rgba(44,110,158,.25)'"><div class="odir-ico">${d.i}</div><div class="odir-name">${d.n}</div><span class="odir-soon" style="background:rgba(44,110,158,.1);border-color:rgba(44,110,158,.3);color:#3E82B0">✅ 已上线 · 点击进入 →</span></div>`:`<div class="odir-card"><div class="odir-ico">${d.i}</div><div class="odir-name">${d.n}</div><span class="odir-soon">专题建设中…</span></div>`).join('')}
+      ${[{i:'🔬',n:'运动人体科学'},{i:'🏥',n:'运动医学与康复'},{i:'🏋️',n:'运动训练学'},{i:'🏫',n:'体育教育学',a:true},{i:'📊',n:'体育管理学'},{i:'🌐',n:'体育人文社会学'}].map(d=>d.a?`<div class="odir-card" style="opacity:1;cursor:pointer;border-color:rgba(30,53,80,.25)" onclick="setPESF('all');setInstView('pe')" onmouseover="this.style.borderColor='rgba(30,53,80,.5)'" onmouseout="this.style.borderColor='rgba(30,53,80,.25)'"><div class="odir-ico">${d.i}</div><div class="odir-name">${d.n}</div><span class="odir-soon" style="background:rgba(30,53,80,.1);border-color:rgba(30,53,80,.3);color:#3D5A80">✅ 已上线 · 点击进入 →</span></div>`:`<div class="odir-card"><div class="odir-ico">${d.i}</div><div class="odir-name">${d.n}</div><span class="odir-soon">专题建设中…</span></div>`).join('')}
     </div>
   </div>`;
 }
@@ -1434,12 +1434,12 @@ function buildPECard(s){
   }).join('');
   const hatTags=(s.hats||[]).slice(0,2).map(function(h){var l=String(hS(h)||'').trim();return l?'<span class="pe-tag pe-t-hat">'+esc(l)+'</span>':'';}).join('');
   const tierIcon=s.pe_tier==='found'?'🏛':s.pe_tier==='young'?'🌱':'⭐';
-  const topHon=s.hon[0]?`<div style="font-size:.71rem;color:#3E82B0;opacity:.85;font-style:italic;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">⭐ ${s.hon[0].length>38?s.hon[0].slice(0,38)+'…':s.hon[0]}</div>`:'';
+  const topHon=s.hon[0]?`<div style="font-size:.71rem;color:#3D5A80;opacity:.85;font-style:italic;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">⭐ ${s.hon[0].length>38?s.hon[0].slice(0,38)+'…':s.hon[0]}</div>`:'';
   const roleLabel=s.role?String(RL[s.role]||'').trim():'';
   const rb=roleLabel?`<div class="${RC[s.role]||''} rbadge" style="margin-bottom:4px">◈ ${esc(roleLabel)}</div>`:'';
-  return`<div class="pcard" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="border-color:rgba(44,110,158,.12)" onmouseover="this.style.borderColor='rgba(44,110,158,.3)'" onmouseout="this.style.borderColor='rgba(44,110,158,.12)'"> 
+  return`<div class="pcard" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="border-color:rgba(30,53,80,.12)" onmouseover="this.style.borderColor='rgba(30,53,80,.3)'" onmouseout="this.style.borderColor='rgba(30,53,80,.12)'"> 
     <div class="pcard-top">
-      <div class="pav" style="background:rgba(44,110,158,.12);color:#3E82B0;border-color:rgba(44,110,158,.25)">${s.i}</div>
+      <div class="pav" style="background:rgba(30,53,80,.12);color:#3D5A80;border-color:rgba(30,53,80,.25)">${s.i}</div>
       <div style="flex:1;min-width:0">${rb}
         <div class="pname">${tierIcon} ${s.n}</div>
         <div class="pen">${s.e}</div>
@@ -1453,7 +1453,7 @@ function buildPECard(s){
     </div>
     <div class="pcard-foot">
       <span class="ptitle-badge">${s.title.split('、')[0]}</span>
-      ${s.url?`<a href="${s.url}" target="_blank" style="font-size:.7rem;font-weight:600;color:#3E82B0;padding:3px 9px;border:1px solid rgba(44,110,158,.22);border-radius:4px;transition:var(--tr)" onclick="event.stopPropagation()">${scholarLinkLabel(s)} ↗</a>`:''}
+      ${s.url?`<a href="${s.url}" target="_blank" style="font-size:.7rem;font-weight:600;color:#3D5A80;padding:3px 9px;border:1px solid rgba(30,53,80,.22);border-radius:4px;transition:var(--tr)" onclick="event.stopPropagation()">${scholarLinkLabel(s)} ↗</a>`:''}
     </div>
   </div>`;
 }
@@ -1467,7 +1467,7 @@ function renderPEDir(){
   const insts=new Set(allPE.map(s=>s.institution)).size;
   const policy=allPE.filter(s=>(s.pe_sf||[]).includes('policy')).length;
 
-  const sfBar=Object.entries(PE_SF_LABELS).map(([k,v])=>`<button class="psych-sf" style="${peSF===k?'border-color:#3E82B0;color:#3E82B0;background:rgba(44,110,158,.07)':''}" onclick="setPESF('${k}')">${v}</button>`).join('');
+  const sfBar=Object.entries(PE_SF_LABELS).map(([k,v])=>`<button class="psych-sf" style="${peSF===k?'border-color:#3D5A80;color:#3D5A80;background:rgba(30,53,80,.07)':''}" onclick="setPESF('${k}')">${v}</button>`).join('');
   const buildCards=(arr)=>arr.filter(s=>matchPESF(s,peSF)).map(buildPECard).join('');
   const fCount=(arr)=>arr.filter(s=>matchPESF(s,peSF)).length;
 
@@ -1486,9 +1486,9 @@ function renderPEDir(){
   ];
 
   document.getElementById('instpe').innerHTML=`
-  <div class="dir-hero" style="background:linear-gradient(135deg,rgba(44,110,158,.07),rgba(20,71,110,.04));border-color:rgba(44,110,158,.18)">
+  <div class="dir-hero" style="background:linear-gradient(135deg,rgba(30,53,80,.07),rgba(10,27,49,.04));border-color:rgba(30,53,80,.18)">
     <div class="dir-hero-content">
-      <div class="dir-eyebrow" style="background:rgba(44,110,158,.1);border-color:rgba(44,110,158,.22);color:#3E82B0"><span class="dir-dot" style="background:#3E82B0"></span>研究方向专栏 · 体育教育学 · PHYSICAL EDUCATION</div>
+      <div class="dir-eyebrow" style="background:rgba(30,53,80,.1);border-color:rgba(30,53,80,.22);color:#3D5A80"><span class="dir-dot" style="background:#3D5A80"></span>研究方向专栏 · 体育教育学 · PHYSICAL EDUCATION</div>
       <h2 class="dir-title">🏫 中国<span style="background:var(--gpe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">体育教育学</span>学科人才图谱</h2>
       <p class="dir-desc">系统梳理中国体育教育学科奠基人、领军学者与青年新生力量，覆盖课程标准研制、学校体育政策、体质健康促进、体育教师教育等核心方向</p>
       <div class="dir-stats">
@@ -1505,7 +1505,7 @@ function renderPEDir(){
   <div class="psych-sfbar">${sfBar}</div>
   <div class="tier-sec">
     <div class="tier-hd">
-      <span class="tier-badge" style="background:rgba(200,162,75,.1);color:var(--gold);border:1px solid rgba(200,162,75,.28)">🏛 奠基领军 · 课标研制 / 政策主导 / 学科开创</span>
+      <span class="tier-badge" style="background:rgba(184,151,90,.1);color:var(--gold);border:1px solid rgba(184,151,90,.28)">🏛 奠基领军 · 课标研制 / 政策主导 / 学科开创</span>
       <div class="tier-line"></div>
       <span class="tier-cnt">${fCount(found)} 人</span>
     </div>
@@ -1513,7 +1513,7 @@ function renderPEDir(){
   </div>
   <div class="tier-sec">
     <div class="tier-hd">
-      <span class="tier-badge" style="background:rgba(44,110,158,.1);color:#3E82B0;border:1px solid rgba(44,110,158,.28)">⭐ 学科带头人 · 各院校领军 / 课程改革核心</span>
+      <span class="tier-badge" style="background:rgba(30,53,80,.1);color:#3D5A80;border:1px solid rgba(30,53,80,.28)">⭐ 学科带头人 · 各院校领军 / 课程改革核心</span>
       <div class="tier-line"></div>
       <span class="tier-cnt">${fCount(lead)} 人</span>
     </div>
@@ -1521,7 +1521,7 @@ function renderPEDir(){
   </div>
   <div class="tier-sec">
     <div class="tier-hd">
-      <span class="tier-badge" style="background:rgba(16,185,129,.1);color:var(--em);border:1px solid rgba(16,185,129,.28)">🌱 青年骨干 · 新世纪优秀人才 / 青年长江 / 新兴方向</span>
+      <span class="tier-badge" style="background:rgba(63,107,84,.1);color:var(--em);border:1px solid rgba(63,107,84,.28)">🌱 青年骨干 · 新世纪优秀人才 / 青年长江 / 新兴方向</span>
       <div class="tier-line"></div>
       <span class="tier-cnt">${fCount(young)} 人</span>
     </div>
@@ -1530,13 +1530,13 @@ function renderPEDir(){
 
   <div style="margin-top:50px;padding-top:36px;border-top:1px solid var(--bdr)">
     <div style="margin-bottom:28px">
-      <div class="sey" style="color:#3E82B0">DEVELOPMENT TIMELINE</div>
+      <div class="sey" style="color:#3D5A80">DEVELOPMENT TIMELINE</div>
       <h3 class="set" style="font-size:1.2rem">中国学校体育与体育教育学发展脉络</h3>
     </div>
     <div class="timeline">
       ${TL.map(t=>`<div class="tl-item">
-        <div class="tl-dot" style="background:var(--gpe);box-shadow:0 0 10px rgba(44,110,158,.4)"></div>
-        <div class="tl-year" style="color:#3E82B0">${t.year}</div>
+        <div class="tl-dot" style="background:var(--gpe);box-shadow:0 0 10px rgba(30,53,80,.4)"></div>
+        <div class="tl-year" style="color:#3D5A80">${t.year}</div>
         <div class="tl-title">${t.t}</div>
         <div class="tl-desc">${t.d}</div>
       </div>`).join('')}
@@ -1544,7 +1544,7 @@ function renderPEDir(){
   </div>
 
   <div style="margin-top:50px;padding-top:36px;border-top:1px solid var(--bdr)">
-    <div style="margin-bottom:20px"><div class="sey" style="color:#3E82B0">OTHER DIRECTIONS · COMING SOON</div><h3 class="set" style="font-size:1.25rem">其他研究方向专栏（陆续推出）</h3></div>
+    <div style="margin-bottom:20px"><div class="sey" style="color:#3D5A80">OTHER DIRECTIONS · COMING SOON</div><h3 class="set" style="font-size:1.25rem">其他研究方向专栏（陆续推出）</h3></div>
     <div class="odir-grid">
       ${[{i:'🧠',n:'运动心理学'},{i:'🔬',n:'运动人体科学'},{i:'🏥',n:'运动医学与康复'},{i:'🏋️',n:'运动训练学'},{i:'📊',n:'体育管理学'},{i:'🌐',n:'体育人文社会学'}].map(d=>`<div class="odir-card"><div class="odir-ico">${d.i}</div><div class="odir-name">${d.n}</div><span class="odir-soon">专栏建设中…</span></div>`).join('')}
     </div>
@@ -1566,21 +1566,21 @@ function renderClassify(){
   }
 
   const DISC_META = {
-    psych:{icon:'🧠',label:'运动心理学',color:'#2C6E9E'},sci:{icon:'🔬',label:'运动人体科学',color:'#2C6E9E'},
-    hu:{icon:'🌐',label:'体育人文社会学',color:'#2C6E9E'},train:{icon:'🏋️',label:'运动训练学',color:'#2C6E9E'},
-    trad:{icon:'🥋',label:'民族传统体育学',color:'#2C6E9E'},mgmt:{icon:'📊',label:'体育管理学',color:'#2C6E9E'},
-    rehab:{icon:'🏥',label:'运动医学与康复',color:'#2C6E9E'},pe:{icon:'🏫',label:'体育教育学',color:'#2C6E9E'},
-    eng:{icon:'🔧',label:'体育工程学',color:'#2C6E9E'}
+    psych:{icon:'🧠',label:'运动心理学',color:'#1E3550'},sci:{icon:'🔬',label:'运动人体科学',color:'#1E3550'},
+    hu:{icon:'🌐',label:'体育人文社会学',color:'#1E3550'},train:{icon:'🏋️',label:'运动训练学',color:'#1E3550'},
+    trad:{icon:'🥋',label:'民族传统体育学',color:'#1E3550'},mgmt:{icon:'📊',label:'体育管理学',color:'#1E3550'},
+    rehab:{icon:'🏥',label:'运动医学与康复',color:'#1E3550'},pe:{icon:'🏫',label:'体育教育学',color:'#1E3550'},
+    eng:{icon:'🔧',label:'体育工程学',color:'#1E3550'}
   };
   const CAT_META = {
-    sports:{icon:'🏅',label:'体育类专门院校',color:'#C8A24B'},normal:{icon:'🏛',label:'师范类院校',color:'#3E82B0'},
-    comprehensive:{icon:'🎓',label:'综合性大学',color:'#10B981'},medical:{icon:'🏥',label:'医学机构',color:'#F97316'},
-    gov:{icon:'🏢',label:'国家机构/政府',color:'#2C6E9E'}
+    sports:{icon:'🏅',label:'体育类专门院校',color:'#B8975A'},normal:{icon:'🏛',label:'师范类院校',color:'#3D5A80'},
+    comprehensive:{icon:'🎓',label:'综合性大学',color:'#3F6B54'},medical:{icon:'🏥',label:'医学机构',color:'#A66030'},
+    gov:{icon:'🏢',label:'国家机构/政府',color:'#1E3550'}
   };
   const ROLE_META = {
-    dean:{icon:'🎯',label:'院长',color:'#A23B4E'},vdean:{icon:'📋',label:'副院长',color:'#F97316'},
-    vp:{icon:'👑',label:'校/副校长',color:'#2C6E9E'},lead:{icon:'⭐',label:'学者/带头人',color:'#10B981'},
-    former:{icon:'🏆',label:'前任/荣退',color:'#2C6E9E'}
+    dean:{icon:'🎯',label:'院长',color:'#A23B4E'},vdean:{icon:'📋',label:'副院长',color:'#A66030'},
+    vp:{icon:'👑',label:'校/副校长',color:'#1E3550'},lead:{icon:'⭐',label:'学者/带头人',color:'#3F6B54'},
+    former:{icon:'🏆',label:'前任/荣退',color:'#1E3550'}
   };
 
   // Dimension tabs
@@ -1676,18 +1676,18 @@ function renderClassify(){
 
   else if(classifyDim==='hat'){
     const hatGroups = [
-      {key:'长江',label:'🌊 长江学者（含青年长江）',color:'#3E82B0'},
-      {key:'万人计划',label:'💎 万人计划教学名师',color:'#2C6E9E'},
+      {key:'长江',label:'🌊 长江学者（含青年长江）',color:'#3D5A80'},
+      {key:'万人计划',label:'💎 万人计划教学名师',color:'#1E3550'},
       {key:'杰出青年',label:'🔬 国家杰出青年科学基金',color:'#83662A'},
-      {key:'国务院特殊津贴',label:'📜 国务院政府特殊津贴',color:'#C8A24B'},
-      {key:'百千万人才',label:'🌟 百千万人才工程国家级',color:'#10B981'},
-      {key:'百人计划',label:'🏅 国家体育总局百人计划',color:'#F97316'},
+      {key:'国务院特殊津贴',label:'📜 国务院政府特殊津贴',color:'#B8975A'},
+      {key:'百千万人才',label:'🌟 百千万人才工程国家级',color:'#3F6B54'},
+      {key:'百人计划',label:'🏅 国家体育总局百人计划',color:'#A66030'},
       {key:'国家社科基金重大',label:'🏆 国家社科重大首席（标签）',color:'#A23B4E'},
       {key:'爱思唯尔',label:'⭐ 爱思唯尔高被引学者',color:'#A23B4E'},
-      {key:'泰山学者',label:'⛰️ 泰山学者特聘',color:'#10B981'},
+      {key:'泰山学者',label:'⛰️ 泰山学者特聘',color:'#3F6B54'},
       {key:'珠江学者',label:'🌊 珠江学者特聘',color:'#83662A'},
       {key:'东方学者',label:'🌅 东方学者特聘',color:'#A23B4E'},
-      {key:'全球前2%',label:'🌏 全球前2%顶尖科学家',color:'#2C6E9E'},
+      {key:'全球前2%',label:'🌏 全球前2%顶尖科学家',color:'#1E3550'},
     ];
     // No-hat scholars
     const noHat = S.filter(s=>!s.hats||s.hats.length===0);
@@ -1717,13 +1717,13 @@ function renderClassify(){
     const pct = (n=>Math.round(n/total*100));
     body = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px">
-      <div style="padding:24px;background:rgba(44,110,158,.06);border:1px solid rgba(44,110,158,.18);border-radius:var(--r14);text-align:center">
+      <div style="padding:24px;background:rgba(30,53,80,.06);border:1px solid rgba(30,53,80,.18);border-radius:var(--r14);text-align:center">
         <div style="font-size:2.5rem;margin-bottom:6px">👨‍🏫</div>
-        <div style="font-size:2rem;font-weight:700;color:#3E82B0;font-family:'DM Mono',monospace">${male.length}</div>
+        <div style="font-size:2rem;font-weight:700;color:#3D5A80;font-family:'DM Mono',monospace">${male.length}</div>
         <div style="font-size:.85rem;color:var(--mu)">男性学者</div>
-        <div style="font-size:.75rem;color:#3E82B0;margin-top:4px">${pct(male.length)}%</div>
+        <div style="font-size:.75rem;color:#3D5A80;margin-top:4px">${pct(male.length)}%</div>
       </div>
-      <div style="padding:24px;background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.18);border-radius:var(--r14);text-align:center">
+      <div style="padding:24px;background:rgba(162,59,78,.06);border:1px solid rgba(162,59,78,.18);border-radius:var(--r14);text-align:center">
         <div style="font-size:2.5rem;margin-bottom:6px">👩‍🏫</div>
         <div style="font-size:2rem;font-weight:700;color:#A23B4E;font-family:'DM Mono',monospace">${female.length}</div>
         <div style="font-size:.85rem;color:var(--mu)">女性学者</div>
@@ -1733,7 +1733,7 @@ function renderClassify(){
     <div style="margin-bottom:28px;padding:20px;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r14)">
       <div style="font-weight:700;margin-bottom:14px;color:#A23B4E">👩‍🏫 女性学者（${female.length}人）</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
-        ${female.map(s=>`<div class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:9px 12px;background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.15);border-radius:6px;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='rgba(244,63,94,.1)'" onmouseout="this.style.background='rgba(244,63,94,.05)'">
+        ${female.map(s=>`<div class="cls-schol-link" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.n)}，查看学者详情" onclick="openCardById(this.dataset.id)" style="padding:9px 12px;background:rgba(162,59,78,.05);border:1px solid rgba(162,59,78,.15);border-radius:6px;cursor:pointer;transition:var(--tr)" onmouseover="this.style.background='rgba(162,59,78,.1)'" onmouseout="this.style.background='rgba(162,59,78,.05)'">
           <div style="font-weight:600;font-size:.82rem">${s.n}</div>
           ${classifyLine(s)?'<div style="font-size:.68rem;color:var(--mu);margin-top:2px">'+classifyLine(s)+'</div>':''}
         </div>`).join('')}
@@ -1745,7 +1745,7 @@ function renderClassify(){
     const instMap = {};
     S.forEach(s=>{ instMap[s.institution]=instMap[s.institution]||{s:s.s,cat:s.cat,scholars:[]}; instMap[s.institution].scholars.push(s); });
     const sorted = Object.entries(instMap).sort((a,b)=>b[1].scholars.length-a[1].scholars.length);
-    const CAT_COLOR={sports:'#C8A24B',normal:'#3E82B0',comprehensive:'#10B981',medical:'#F97316',gov:'#2C6E9E'};
+    const CAT_COLOR={sports:'#B8975A',normal:'#3D5A80',comprehensive:'#3F6B54',medical:'#A66030',gov:'#1E3550'};
     body = `<div style="margin-bottom:16px;font-size:.8rem;color:var(--mu)">共 ${sorted.length} 所机构 · 按收录学者数量排序</div>
     <div style="display:flex;flex-direction:column;gap:10px">
       ${sorted.map(([inst,{s,cat,scholars}],idx)=>{
@@ -1829,7 +1829,7 @@ function openMod(s){
     <div class="ml">官方链接</div>
     ${s.url?`<a href="${s.url}" target="_blank" class="mlb">🎓 查看${scholarLinkLabel(s)} ↗</a>`:`<span class="mlb" style="opacity:.4;cursor:default;pointer-events:none;">🔗 暂无可用官方链接</span>`}
     ${s.institution&&getInstUrl(s.institution,s)!=='#'?`<a href="${getInstUrl(s.institution,s)}" target="_blank" class="mib">🏛 访问 ${s.institution} 官网</a>`:''}
-    <div class="mn">ℹ️ 数据来源：${srcHtml} · 仅供学术参考 · <button onclick="openClaimModal(${s.id})" style="background:none;border:none;color:#2C6E9E;font-size:.7rem;cursor:pointer;font-family:inherit;padding:0;text-decoration:underline;">信息有误？点此认领/纠错 ✏️</button></div>
+    <div class="mn">ℹ️ 数据来源：${srcHtml} · 仅供学术参考 · <button onclick="openClaimModal(${s.id})" style="background:none;border:none;color:#1E3550;font-size:.7rem;cursor:pointer;font-family:inherit;padding:0;text-decoration:underline;">信息有误？点此认领/纠错 ✏️</button></div>
   `;
   // ── 认领提示条 ──
   var _nb=document.getElementById('claim-notice-bar');
@@ -1945,7 +1945,7 @@ const CJ={
 function cjCard(s,isYouth,rank){
   const barCls=isYouth?'cj-card-bar violet':'cj-card-bar';
   const discCls=isYouth?'cj-disc violet-disc':'cj-disc';
-  const gIcon=(s.g===1||s.g==='male')?'<span style="color:#60a5fa;font-size:.85rem;">♂</span>':'<span style="color:#f472b6;font-size:.85rem;">♀</span>';
+  const gIcon=(s.g===1||s.g==='male')?'<span style="color:#3D5A80;font-size:.85rem;">♂</span>':'<span style="color:#A23B4E;font-size:.85rem;">♀</span>';
   return `<div class="cj-card">
     <div class="${barCls}"></div>
     <div class="cj-card-inner">
@@ -1974,13 +1974,13 @@ function renderYangtze(){
   ts.innerHTML=`
     <div class="cj-sec-hd gold">
       <span>长江学者特聘教授</span>
-      <span class="cj-badge" style="background:#C9A956;color:#1a1a2e;">Yangtze Distinguished Professor</span>
+      <span class="cj-badge" style="background:#B8975A;color:#1a1a2e;">Yangtze Distinguished Professor</span>
     </div>
     <div class="cj-grid">${CJ.tenured.map((s,i)=>cjCard(s,false,i+1)).join('')}</div>`;
   ys.innerHTML=`
     <div class="cj-sec-hd violet">
       <span>青年长江学者</span>
-      <span class="cj-badge" style="background:#2C6E9E;color:#fff;">Young Yangtze Scholar · 2015年设立</span>
+      <span class="cj-badge" style="background:#1E3550;color:#fff;">Young Yangtze Scholar · 2015年设立</span>
     </div>
     <div class="cj-grid">${CJ.youth.map((s,i)=>cjCard(s,true,i+1)).join('')}</div>`;
 }
@@ -2088,13 +2088,13 @@ const PHD_SET=new Set(PHD_INSTS.map(p=>p.n));
 
 /* ══ 运动人体科学专栏 JS ══ */
 var SCI_TOPICS=[
-  {id:"all",  icon:"🔬",name:"全部学者",     desc:"运动人体科学领域全部学者",  keys:null,              color:"#3E82B0"},
-  {id:"physio",icon:"❤️", name:"运动生理学",   desc:"骨骼肌、心肺功能、代谢适应、高原训练",keys:["生理","心肺","代谢","肌肉","骨骼肌","线粒体"],  color:"#f87171"},
-  {id:"bioch", icon:"⚗️", name:"运动生物化学",  desc:"分子机制、信号通路、运动基因组学、表观遗传",keys:["生化","分子","基因","蛋白","信号","表观","组学"],   color:"#fb923c"},
-  {id:"biomech",icon:"⚙️",name:"运动生物力学",  desc:"动作分析、运动技术诊断、损伤生物力学",keys:["生物力学","动作","技术诊断","动力学"], color:"#facc15"},
-  {id:"nutri", icon:"🥗",name:"运动营养学",   desc:"营养支持、体重管理、补充剂、运动饮食策略",keys:["营养","饮食","补充","体重"],          color:"#4ade80"},
-  {id:"health",icon:"💪",name:"体质健康与促进",  desc:"体能测评、身体活动流行病学、慢病运动干预",keys:["体质","健康促进","慢病","流行病","全民健身"],color:"#34d399"},
-  {id:"neuro", icon:"🧬",name:"运动神经科学",  desc:"脑神经机制、认知神经、运动控制神经基础",keys:["神经","脏","EEG","fMRI","认知神经"],  color:"#2C6E9E"},
+  {id:"all",  icon:"🔬",name:"全部学者",     desc:"运动人体科学领域全部学者",  keys:null,              color:"#3D5A80"},
+  {id:"physio",icon:"❤️", name:"运动生理学",   desc:"骨骼肌、心肺功能、代谢适应、高原训练",keys:["生理","心肺","代谢","肌肉","骨骼肌","线粒体"],  color:"#A23B4E"},
+  {id:"bioch", icon:"⚗️", name:"运动生物化学",  desc:"分子机制、信号通路、运动基因组学、表观遗传",keys:["生化","分子","基因","蛋白","信号","表观","组学"],   color:"#A66030"},
+  {id:"biomech",icon:"⚙️",name:"运动生物力学",  desc:"动作分析、运动技术诊断、损伤生物力学",keys:["生物力学","动作","技术诊断","动力学"], color:"#B8975A"},
+  {id:"nutri", icon:"🥗",name:"运动营养学",   desc:"营养支持、体重管理、补充剂、运动饮食策略",keys:["营养","饮食","补充","体重"],          color:"#3F6B54"},
+  {id:"health",icon:"💪",name:"体质健康与促进",  desc:"体能测评、身体活动流行病学、慢病运动干预",keys:["体质","健康促进","慢病","流行病","全民健身"],color:"#3F6B54"},
+  {id:"neuro", icon:"🧬",name:"运动神经科学",  desc:"脑神经机制、认知神经、运动控制神经基础",keys:["神经","脏","EEG","fMRI","认知神经"],  color:"#1E3550"},
 ];
 var sciView="topic";
 var sciTopic="all";
@@ -2167,7 +2167,7 @@ function sciEliteView(Ss){
     .sort(function(a,b){return (b.hats.length+b.hon.length)-(a.hats.length+a.hon.length);});
   return "<div class=\"sci-sec-hd\"><h3>⭐ 人才计划入选者</h3>"
     +"<span class=\"sci-sec-badge\">"+list.length+"位</span></div>"
-    +"<div class=\"sci-scholar-grid\">"+list.map(function(s){return sciCard(s,"#3E82B0");}).join("")+"</div>";
+    +"<div class=\"sci-scholar-grid\">"+list.map(function(s){return sciCard(s,"#3D5A80");}).join("")+"</div>";
 }
 function sciInstView(Ss){
   var iMap={};
@@ -2191,10 +2191,10 @@ function sciAllView(Ss){
   var list=Ss.slice().sort(function(a,b){return (b.hats.length+b.hon.length)-(a.hats.length+a.hon.length);});
   return "<div class=\"sci-sec-hd\"><h3>👥 全部学者</h3>"
     +"<span class=\"sci-sec-badge\">"+list.length+"位</span></div>"
-    +"<div class=\"sci-scholar-grid\">"+list.map(function(s){return sciCard(s,"#3E82B0");}).join("")+"</div>";
+    +"<div class=\"sci-scholar-grid\">"+list.map(function(s){return sciCard(s,"#3D5A80");}).join("")+"</div>";
 }
 function sciCard(s,clr){
-  var ac=clr||"#3E82B0";
+  var ac=clr||"#3D5A80";
   var tags=s.hats.slice(0,2).map(function(h){return "<span class=\"sp-hat-pill\"><span class=\"sp-star\" aria-hidden=\"true\">\u2605</span>"+h.slice(0,10)+"</span>";}).join("")
     +s.hon.filter(function(h){return !dictRoleLabel(h);}).slice(0,1).map(function(h){return "<span class=\"sp-hat-pill sp-hon-pill\">"+h.slice(0,12)+"</span>";}).join("")
     +sourceRoleTags(s);
@@ -2213,7 +2213,7 @@ function sciCard(s,clr){
 
 function goFirstDisc(){go('scilab');}
 
-var DCFG={"psych":{"key":"psych","name":"运动心理学","icon":"🧠","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🧠","name":"全部","desc":"运动心理学领域全部学者","keys":null},{"id":"perf","icon":"🎯","name":"竞技心理","desc":"注意调控、压力管理、运动表现优化","keys":["竞技","表现","压力","心理调控","注意"]},{"id":"cog","icon":"🧬","name":"认知神经","desc":"运动认知、脑功能成像、神经机制","keys":["认知","神经","脑","EEG","fMRI"]},{"id":"ex","icon":"💪","name":"锻炼心理","desc":"锻炼动机、情绪调节、心理健康促进","keys":["锻炼","动机","情绪","心理健康"]},{"id":"dev","icon":"👶","name":"青少年心理","desc":"青少年运动心理、体育教育心理","keys":["青少年","发展","儿童","学校"]}]},"pe":{"key":"pe","name":"体育教育学","icon":"🏫","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🏫","name":"全部","desc":"体育教育学领域全部学者","keys":null},{"id":"curri","icon":"📝","name":"课程与教学","desc":"体育课程设计、教学理论与方法、教学评价","keys":["课程","教学","教材","体育课"]},{"id":"school","icon":"🏫","name":"学校体育","desc":"学校体育政策、素质教育、学生体质","keys":["学校","素质","学生","中小学"]},{"id":"pe_health","icon":"❤️","name":"体育与健康","desc":"体育促进健康、运动干预、体质监测","keys":["健康","体质","干预","促进"]},{"id":"teach","icon":"👨‍🏫","name":"教师发展","desc":"教师专业发展、教学技能、培训","keys":["教师","培训","专业发展","师资"]}]},"hu":{"key":"hu","name":"体育人文社会学","icon":"📖","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"📖","name":"全部","desc":"体育人文社会学领域全部学者","keys":null},{"id":"hist","icon":"🏛","name":"体育史学","desc":"中国体育史、奥林匹克史、体育文化遗产","keys":["历史","体育史","奥林匹克","文化遗产"]},{"id":"soc","icon":"🌍","name":"体育社会学","desc":"体育与社会、体育政策、体育文化","keys":["社会学","社会","政策","文化"]},{"id":"phil","icon":"🎭","name":"体育哲学","desc":"体育本质、体育价值、体育伦理","keys":["哲学","价值","伦理","本质"]},{"id":"law","icon":"⚖️","name":"体育法学","desc":"体育法律、反兴奋剂法律、体育纠纷","keys":["法学","法律","仲裁","纠纷"]}]},"mgmt":{"key":"mgmt","name":"体育管理学","icon":"📊","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"📊","name":"全部","desc":"体育管理学领域全部学者","keys":null},{"id":"industry","icon":"💹","name":"体育产业","desc":"体育市场、体育经济、赛事运营","keys":["产业","经济","市场","赛事"]},{"id":"policy","icon":"📋","name":"体育政策","desc":"体育体制改革、政府体育政策、体育治理","keys":["政策","治理","改革","政府","体制"]},{"id":"event","icon":"🏟","name":"赛事管理","desc":"大型赛事、场馆运营、体育联赛","keys":["赛事管理","场馆","联赛","奥运会"]},{"id":"fitness","icon":"🎿","name":"全民健身","desc":"社会体育、群众体育、健身休闲","keys":["全民健身","群众","社会体育","休闲"]}]},"train":{"key":"train","name":"运动训练学","icon":"🏃","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🏃","name":"全部","desc":"运动训练学领域全部学者","keys":null},{"id":"theory","icon":"📐","name":"训练理论","desc":"训练负荷、周期化、训练方法与手段","keys":["训练理论","负荷","周期","方法"]},{"id":"strength","icon":"💪","name":"体能训练","desc":"力量、速度、耐力体能开发","keys":["体能","力量","速度","耐力"]},{"id":"tech","icon":"⚽","name":"技战术","desc":"竞技项目技战术分析与训练","keys":["技战术","战术","技术分析"]},{"id":"elite","icon":"🥇","name":"竞技备战","desc":"奥运备战、高水平运动员培养","keys":["奥运","高水平","精英","备战"]}]},"trad":{"key":"trad","name":"民族传统体育学","icon":"🥋","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🥋","name":"全部","desc":"民族传统体育学领域全部学者","keys":null},{"id":"wushu","icon":"🐉","name":"武术学","desc":"武术套路、散打、武术文化与传播","keys":["武术","太极","套路","散打"]},{"id":"ethnic","icon":"🌿","name":"民族体育","desc":"少数民族传统体育、非遗体育文化","keys":["民族","非遗","少数民族","传统"]},{"id":"yang","icon":"🌱","name":"传统养生","desc":"传统体育养生、气功、健身气功","keys":["养生","气功","导引"]}]},"rehab":{"key":"rehab","name":"运动医学与康复","icon":"🏥","color":"#2C6E9E","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🏥","name":"全部","desc":"运动医学与康复领域全部学者","keys":null},{"id":"med","icon":"🩺","name":"运动医学","desc":"运动损伤诊治、运动员医疗保障","keys":["运动医学","损伤","手术","骨科"]},{"id":"rehab_s","icon":"🔄","name":"运动康复","desc":"运动康复理论与技术、物理治疗","keys":["康复","物理治疗","恢复","功能"]},{"id":"doping","icon":"🧪","name":"反兴奋剂","desc":"反兴奋剂科学、药物检测与防控","keys":["兴奋剂","药物","检测"]}]}};
+var DCFG={"psych":{"key":"psych","name":"运动心理学","icon":"🧠","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🧠","name":"全部","desc":"运动心理学领域全部学者","keys":null},{"id":"perf","icon":"🎯","name":"竞技心理","desc":"注意调控、压力管理、运动表现优化","keys":["竞技","表现","压力","心理调控","注意"]},{"id":"cog","icon":"🧬","name":"认知神经","desc":"运动认知、脑功能成像、神经机制","keys":["认知","神经","脑","EEG","fMRI"]},{"id":"ex","icon":"💪","name":"锻炼心理","desc":"锻炼动机、情绪调节、心理健康促进","keys":["锻炼","动机","情绪","心理健康"]},{"id":"dev","icon":"👶","name":"青少年心理","desc":"青少年运动心理、体育教育心理","keys":["青少年","发展","儿童","学校"]}]},"pe":{"key":"pe","name":"体育教育学","icon":"🏫","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🏫","name":"全部","desc":"体育教育学领域全部学者","keys":null},{"id":"curri","icon":"📝","name":"课程与教学","desc":"体育课程设计、教学理论与方法、教学评价","keys":["课程","教学","教材","体育课"]},{"id":"school","icon":"🏫","name":"学校体育","desc":"学校体育政策、素质教育、学生体质","keys":["学校","素质","学生","中小学"]},{"id":"pe_health","icon":"❤️","name":"体育与健康","desc":"体育促进健康、运动干预、体质监测","keys":["健康","体质","干预","促进"]},{"id":"teach","icon":"👨‍🏫","name":"教师发展","desc":"教师专业发展、教学技能、培训","keys":["教师","培训","专业发展","师资"]}]},"hu":{"key":"hu","name":"体育人文社会学","icon":"📖","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"📖","name":"全部","desc":"体育人文社会学领域全部学者","keys":null},{"id":"hist","icon":"🏛","name":"体育史学","desc":"中国体育史、奥林匹克史、体育文化遗产","keys":["历史","体育史","奥林匹克","文化遗产"]},{"id":"soc","icon":"🌍","name":"体育社会学","desc":"体育与社会、体育政策、体育文化","keys":["社会学","社会","政策","文化"]},{"id":"phil","icon":"🎭","name":"体育哲学","desc":"体育本质、体育价值、体育伦理","keys":["哲学","价值","伦理","本质"]},{"id":"law","icon":"⚖️","name":"体育法学","desc":"体育法律、反兴奋剂法律、体育纠纷","keys":["法学","法律","仲裁","纠纷"]}]},"mgmt":{"key":"mgmt","name":"体育管理学","icon":"📊","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"📊","name":"全部","desc":"体育管理学领域全部学者","keys":null},{"id":"industry","icon":"💹","name":"体育产业","desc":"体育市场、体育经济、赛事运营","keys":["产业","经济","市场","赛事"]},{"id":"policy","icon":"📋","name":"体育政策","desc":"体育体制改革、政府体育政策、体育治理","keys":["政策","治理","改革","政府","体制"]},{"id":"event","icon":"🏟","name":"赛事管理","desc":"大型赛事、场馆运营、体育联赛","keys":["赛事管理","场馆","联赛","奥运会"]},{"id":"fitness","icon":"🎿","name":"全民健身","desc":"社会体育、群众体育、健身休闲","keys":["全民健身","群众","社会体育","休闲"]}]},"train":{"key":"train","name":"运动训练学","icon":"🏃","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🏃","name":"全部","desc":"运动训练学领域全部学者","keys":null},{"id":"theory","icon":"📐","name":"训练理论","desc":"训练负荷、周期化、训练方法与手段","keys":["训练理论","负荷","周期","方法"]},{"id":"strength","icon":"💪","name":"体能训练","desc":"力量、速度、耐力体能开发","keys":["体能","力量","速度","耐力"]},{"id":"tech","icon":"⚽","name":"技战术","desc":"竞技项目技战术分析与训练","keys":["技战术","战术","技术分析"]},{"id":"elite","icon":"🥇","name":"竞技备战","desc":"奥运备战、高水平运动员培养","keys":["奥运","高水平","精英","备战"]}]},"trad":{"key":"trad","name":"民族传统体育学","icon":"🥋","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🥋","name":"全部","desc":"民族传统体育学领域全部学者","keys":null},{"id":"wushu","icon":"🐉","name":"武术学","desc":"武术套路、散打、武术文化与传播","keys":["武术","太极","套路","散打"]},{"id":"ethnic","icon":"🌿","name":"民族体育","desc":"少数民族传统体育、非遗体育文化","keys":["民族","非遗","少数民族","传统"]},{"id":"yang","icon":"🌱","name":"传统养生","desc":"传统体育养生、气功、健身气功","keys":["养生","气功","导引"]}]},"rehab":{"key":"rehab","name":"运动医学与康复","icon":"🏥","color":"#1E3550","hero":"linear-gradient(#F5F7FA,#F5F7FA)","subtopics":[{"id":"all","icon":"🏥","name":"全部","desc":"运动医学与康复领域全部学者","keys":null},{"id":"med","icon":"🩺","name":"运动医学","desc":"运动损伤诊治、运动员医疗保障","keys":["运动医学","损伤","手术","骨科"]},{"id":"rehab_s","icon":"🔄","name":"运动康复","desc":"运动康复理论与技术、物理治疗","keys":["康复","物理治疗","恢复","功能"]},{"id":"doping","icon":"🧪","name":"反兴奋剂","desc":"反兴奋剂科学、药物检测与防控","keys":["兴奋剂","药物","检测"]}]}};
 var DS={};
 function renderDiscLab(k){
   var c=DCFG[k];if(!c)return;
@@ -2391,7 +2391,7 @@ function toggleCompare(id,e){
     var bid=parseInt(btn.dataset.sid);
     var active=compareList.includes(bid);
     btn.textContent=active?'\u2713 \u5df2\u9009':'\u2295 \u5bf9\u6bd4';
-    btn.style.color=active?'#10b981':'';btn.style.borderColor=active?'rgba(16,185,129,.4)':'';btn.style.background=active?'rgba(16,185,129,.08)':'';
+    btn.style.color=active?'#3F6B54':'';btn.style.borderColor=active?'rgba(63,107,84,.4)':'';btn.style.background=active?'rgba(63,107,84,.08)':'';
   });
 }
 function updateCompareBar(){
@@ -2412,7 +2412,7 @@ function showCompareTable(){
   scholars.forEach(function(s){H+='<th style="padding:9px 12px;background:#0a1530;color:#e2e8f0;text-align:left;border-bottom:2px solid #1e2d50;min-width:160px;"><div style="font-weight:700;">'+s.n+'</div><div style="font-size:.7rem;color:#64748b;" class="cssd-org-trunc" title="'+esc(orgFull(s))+'">'+esc(orgFull(s))+'</div></th>';});
   H+='</tr></thead><tbody>';
   var dims=[{l:'\u673a\u6784',f:function(s){return s.institution;}},{l:'\u804c\u79f0',f:function(s){return s.title||'\u2014';}},
-    {l:'\u4eba\u624d\u8ba1\u5212',f:function(s){return s.hats.length?s.hats.map(function(h){return '<span style="padding:1px 5px;border-radius:3px;background:rgba(200,162,75,.1);color:#f59e0b;font-size:.7rem;margin:1px;display:inline-block;">'+h+'</span>';}).join(''):'\u2014';}},
+    {l:'\u4eba\u624d\u8ba1\u5212',f:function(s){return s.hats.length?s.hats.map(function(h){return '<span style="padding:1px 5px;border-radius:3px;background:rgba(184,151,90,.1);color:#8A6D2F;font-size:.7rem;margin:1px;display:inline-block;">'+h+'</span>';}).join(''):'\u2014';}},
     {l:'\u5b66\u79d1',f:function(s){return s.dL||'\u2014';}},{l:'\u7814\u7a76\u9886\u57df',f:function(s){return s.r||'\u2014';}}
   ];
   dims.forEach(function(row,ri){
@@ -2423,7 +2423,7 @@ function showCompareTable(){
   });
   H+='</tbody></table></div>';
   H+='<div style="display:flex;gap:8px;justify-content:flex-end;padding-top:12px;">';
-  H+='<button onclick="exportCompareCSV()" style="padding:6px 14px;border-radius:7px;border:1px solid rgba(16,185,129,.3);color:#10b981;background:rgba(16,185,129,.07);cursor:pointer;font-family:inherit;font-size:.8rem;">\uD83D\uDCE5 \u5bfc\u51fa\u5bf9\u6bd4\u8868</button>';
+  H+='<button onclick="exportCompareCSV()" style="padding:6px 14px;border-radius:7px;border:1px solid rgba(63,107,84,.3);color:#3F6B54;background:rgba(63,107,84,.07);cursor:pointer;font-family:inherit;font-size:.8rem;">\uD83D\uDCE5 \u5bfc\u51fa\u5bf9\u6bd4\u8868</button>';
   H+='<button onclick="clearCompare();closeMod();" style="padding:6px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.1);color:#8A94A8;cursor:pointer;font-family:inherit;font-size:.8rem;">\u5173\u95ed</button>';
   H+='</div>';
   var mtp=document.getElementById('mtp');if(mtp)mtp.innerHTML='<div style="font-size:1rem;font-weight:700;color:#f0f4ff;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);">\uD83D\uDCCA \u5b66\u8005\u5bf9\u6bd4\uff08'+scholars.length+'\u4eba\uff09</div>';
@@ -2448,7 +2448,7 @@ function showCtxMenu(e,sid){
   var x=Math.min(e.clientX,window.innerWidth-180);var y=Math.min(e.clientY,window.innerHeight-170);
   ctxMenu=document.createElement('div');
   ctxMenu.className='ctx-menu';
-  ctxMenu.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;z-index:9000;background:#0f1a35;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px;min-width:158px;box-shadow:0 12px 40px rgba(0,0,0,.5);';
+  ctxMenu.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;z-index:9000;background:#0A1B31;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px;min-width:158px;box-shadow:0 12px 40px rgba(0,0,0,.5);';
   var inCmp=compareList.includes(sid);
   var items=[
     ['\uD83D\uDC64','\u67e5\u770b\u8be6\u60c5',function(){openMod(s);}],
@@ -2466,7 +2466,7 @@ function showCtxMenu(e,sid){
   setTimeout(function(){document.addEventListener('click',function rmCtx(){if(ctxMenu){ctxMenu.remove();ctxMenu=null;}document.removeEventListener('click',rmCtx);},{once:true});},50);
 }
 function showToast(msg,type){
-  var cc={success:['rgba(16,185,129,.3)','#10b981'],error:['rgba(244,63,94,.3)','#f43f5e']};
+  var cc={success:['rgba(63,107,84,.3)','#3F6B54'],error:['rgba(162,59,78,.3)','#A23B4E']};
   var c=cc[type]||['rgba(184,151,90,.3)','#83662A'];
   var t=document.createElement('div');
   t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(10,20,48,.96);border:1px solid '+c[0]+';color:'+c[1]+';padding:8px 18px;border-radius:20px;font-size:.8rem;z-index:9999;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3);';
@@ -2550,7 +2550,7 @@ function dpTab(tab){
   var tabs={master:'dpTabA',phd:'dpTabB',timeline:'dpTabC'};
   Object.keys(tabs).forEach(function(k){
     var el=document.getElementById(tabs[k]);if(!el)return;
-    if(k===tab){el.style.background='rgba(10,42,67,.08)';el.style.color='#0A2A43';el.style.fontWeight='600';el.setAttribute('aria-pressed','true');}
+    if(k===tab){el.style.background='rgba(16,33,63,.08)';el.style.color='#10213F';el.style.fontWeight='600';el.setAttribute('aria-pressed','true');}
     else{el.style.background='transparent';el.style.color='#5A6575';el.style.fontWeight='500';el.setAttribute('aria-pressed','false');}
   });
   if(dpActiveTab===tab)return;dpActiveTab=tab;
@@ -2560,15 +2560,15 @@ function dpTab(tab){
 }
 function dpBuildMaster(){
   var stats=[
-    {n:'招生总数',v:'216所',c:'#2C6E9E',i:'🏫'},
-    {n:'A类',v:'172所',c:'#60a5fa',i:'📍'},
+    {n:'招生总数',v:'216所',c:'#1E3550',i:'🏫'},
+    {n:'A类',v:'172所',c:'#3D5A80',i:'📍'},
     {n:'B类',v:'44所',c:'#8A94A8',i:'📍'},
-    {n:'985',v:'24所',c:'#ef4444',i:'🔴'},
-    {n:'211',v:'38所',c:'#f97316',i:'🟠'},
+    {n:'985',v:'24所',c:'#A23B4E',i:'🔴'},
+    {n:'211',v:'38所',c:'#A66030',i:'🟠'},
     {n:'体育类',v:'14所',c:'#83662A',i:'🏆'},
-    {n:'师范类',v:'54所',c:'#10b981',i:'🎓'},
-    {n:'综合类',v:'137所',c:'#2C6E9E',i:'🏛'},
-    {n:'2024新增',v:'+35所',c:'#f59e0b',i:'✨'}
+    {n:'师范类',v:'54所',c:'#3F6B54',i:'🎓'},
+    {n:'综合类',v:'137所',c:'#1E3550',i:'🏛'},
+    {n:'2024新增',v:'+35所',c:'#8A6D2F',i:'✨'}
   ];
   var sLink='https://yz.chsi.com.cn/zyk/';
   var H='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-bottom:20px;">';
@@ -2582,17 +2582,17 @@ function dpBuildMaster(){
   H+='<div style="background:rgba(184,151,90,.05);border:1px solid rgba(184,151,90,.15);border-radius:10px;padding:12px;margin-bottom:18px;">';
   H+='<div style="font-size:.7rem;font-weight:700;color:#83662A;margin-bottom:6px;">📡 官方查询渠道</div>';
   H+='<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-  H+='<a href="https://yz.chsi.com.cn/" target="_blank" style="font-size:.72rem;color:#3E82B0;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);">🔗 研招信息网</a>';
-  H+='<a href="http://www.cdgdc.edu.cn/" target="_blank" style="font-size:.72rem;color:#2C6E9E;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.2);">🔗 教育部学位中心</a>';
+  H+='<a href="https://yz.chsi.com.cn/" target="_blank" style="font-size:.72rem;color:#3D5A80;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(61,90,128,.08);border:1px solid rgba(61,90,128,.2);">🔗 研招信息网</a>';
+  H+='<a href="http://www.cdgdc.edu.cn/" target="_blank" style="font-size:.72rem;color:#1E3550;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(61,90,128,.08);border:1px solid rgba(61,90,128,.2);">🔗 教育部学位中心</a>';
   H+='</div></div>';
-  H+='<div style="background:#ffffff05;border:1px solid rgba(200,162,75,.2);border-radius:12px;padding:14px;">';
+  H+='<div style="background:#ffffff05;border:1px solid rgba(184,151,90,.2);border-radius:12px;padding:14px;">';
   H+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #ffffff0a;">';
   H+='<span>✨</span>';
-  H+='<div style="font-weight:700;color:#f59e0b;font-size:.9rem;">2024年新增体育硕士专业学位授权点</div>';
+  H+='<div style="font-weight:700;color:#8A6D2F;font-size:.9rem;">2024年新增体育硕士专业学位授权点</div>';
   H+='<span style="font-family:DM Mono,monospace;font-size:.68rem;color:#64748b;margin-left:auto;">35所</span></div>';
   H+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;">';
   NEW35_DATA.forEach(function(inst){
-    var clr=inst.lvl==='985'?'#ef4444':inst.lvl==='211'?'#f97316':inst.type==='师范'?'#10b981':inst.type==='医学'?'#ec4899':'#2C6E9E';
+    var clr=inst.lvl==='985'?'#A23B4E':inst.lvl==='211'?'#A66030':inst.type==='师范'?'#3F6B54':inst.type==='医学'?'#A23B4E':'#1E3550';
     var ico=inst.type==='师范'?'🏫':inst.type==='医学'?'🏥':'🏛';
     var instUrl=inst.url||'#';
     H+='<a href="'+instUrl+'" target="_blank" rel="noopener" class="dp-new35-card">';
@@ -2600,7 +2600,7 @@ function dpBuildMaster(){
     H+='<div style="font-size:.8rem;font-weight:600;color:#e2e8f0;">'+inst.n+'</div>';
     H+='<div style="font-size:.62rem;color:#64748b;">'+inst.prov;
     if(inst.lvl)H+=' <span style="color:'+clr+';font-weight:700;">'+inst.lvl+'</span>';
-    H+=' <span style="color:#f59e0b;font-weight:700;">NEW</span></div></div></a>';
+    H+=' <span style="color:#8A6D2F;font-weight:700;">NEW</span></div></div></a>';
   });
   H+='</div></div>';return H;
 }
@@ -2611,23 +2611,23 @@ function dpBuildPhd(){
   var list=PHD_INSTS.slice().sort(function(a,b){return (ro[a.rank4]||99)-(ro[b.rank4]||99);});
   var H='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;">';
   list.forEach(function(p){
-    var isDual=p.phdAcad&&p.phdProf;var lc=isDual?'#3b82f6':p.phdProf?'#f59e0b':'#2C6E9E';
+    var isDual=p.phdAcad&&p.phdProf;var lc=isDual?'#3D5A80':p.phdProf?'#8A6D2F':'#1E3550';
     var sc_cnt=iCnt[p.n]||0;
     H+='<div style="background:#ffffff05;border:1px solid #ffffff0e;border-radius:10px;padding:13px;border-left:3px solid '+lc+';">';
     H+='<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;">';
     H+='<div style="font-weight:600;font-size:.88rem;flex:1;">';
     H+='<a href="'+(p.szdwUrl||p.url||'#')+'" target="_blank" rel="noopener" style="color:#e2e8f0;text-decoration:none;transition:color .15s;" onmouseover="this.style.color=\'#D9BD84\'" onmouseout="this.style.color=\'#e2e8f0\'">'+p.n+'</a>';
     H+='</div>';
-    if(p.rank4)H+='<span style="padding:2px 6px;border-radius:4px;font-size:.63rem;font-weight:700;background:rgba(234,179,8,.1);color:#eab308;border:1px solid rgba(234,179,8,.25);">'+p.rank4+'</span>';
+    if(p.rank4)H+='<span style="padding:2px 6px;border-radius:4px;font-size:.63rem;font-weight:700;background:rgba(184,151,90,.1);color:#B8975A;border:1px solid rgba(184,151,90,.25);">'+p.rank4+'</span>';
     H+='</div><div style="font-size:.67rem;color:#8A94A8;margin-bottom:6px;">'+p.note+'</div>';
     H+='<div style="display:flex;gap:5px;flex-wrap:wrap;">';
-    if(isDual)H+='<span style="padding:2px 6px;border-radius:3px;font-size:.63rem;background:rgba(16,185,129,.1);color:#10b981;border:1px solid rgba(16,185,129,.25);">\u2295\u53cc\u6388\u6743</span>';
+    if(isDual)H+='<span style="padding:2px 6px;border-radius:3px;font-size:.63rem;background:rgba(63,107,84,.1);color:#3F6B54;border:1px solid rgba(63,107,84,.25);">\u2295\u53cc\u6388\u6743</span>';
     if(p.phdAcad)H+='<span style="font-size:.63rem;color:#64748b;">\u5b66\u535a'+p.phdAcad+'</span>';
     if(p.phdProf)H+='<span style="font-size:.63rem;color:#64748b;">\u4e13\u535a'+p.phdProf+'</span>';
     H+='</div>';
     H+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center;">';
-    if(p.szdwUrl)H+='<a href="'+p.szdwUrl+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#10b981;text-decoration:none;border:1px solid rgba(16,185,129,.28);border-radius:5px;padding:2px 7px;">体育学院 ↗</a>';
-    if(p.url)H+='<a href="'+p.url+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#3E82B0;text-decoration:none;border:1px solid rgba(56,189,248,.2);border-radius:5px;padding:2px 7px;">学校官网</a>';
+    if(p.szdwUrl)H+='<a href="'+p.szdwUrl+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#3F6B54;text-decoration:none;border:1px solid rgba(63,107,84,.28);border-radius:5px;padding:2px 7px;">体育学院 ↗</a>';
+    if(p.url)H+='<a href="'+p.url+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#3D5A80;text-decoration:none;border:1px solid rgba(61,90,128,.2);border-radius:5px;padding:2px 7px;">学校官网</a>';
     if(sc_cnt>0)H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="font-size:.68rem;color:#83662A;cursor:pointer;border:1px solid rgba(184,151,90,.18);border-radius:5px;padding:2px 7px;">\uD83D\uDCCB '+sc_cnt+'\u4f4d \u2192</span>';
     H+='</div>';
     H+='</div>';
@@ -2642,11 +2642,11 @@ function dpBuildTimeline(){
   var H='<div style="display:flex;flex-direction:column;">';
   years.forEach(function(yr){
     var items=byYear[yr];
-    H+='<div style="display:flex;"><div style="width:76px;flex-shrink:0;font-family:DM Mono,monospace;font-size:.76rem;color:#2C6E9E;font-weight:700;padding:10px 10px 10px 0;text-align:right;border-right:2px solid rgba(44,110,158,.3);">'+yr+'</div>';
+    H+='<div style="display:flex;"><div style="width:76px;flex-shrink:0;font-family:DM Mono,monospace;font-size:.76rem;color:#1E3550;font-weight:700;padding:10px 10px 10px 0;text-align:right;border-right:2px solid rgba(30,53,80,.3);">'+yr+'</div>';
     H+='<div style="padding:8px 0 8px 14px;display:flex;flex-wrap:wrap;gap:5px;flex:1;">';
     items.forEach(function(p){
       var isDual=p.phdAcad&&p.phdProf;
-      H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="padding:3px 9px;border-radius:5px;font-size:.72rem;cursor:pointer;'+(isDual?'background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#6ee7b7;':'background:rgba(44,110,158,.1);border:1px solid rgba(44,110,158,.2);color:#c7d2fe;')+'">'+p.n+(p.rank4?'<span style="font-size:.58rem;margin-left:2px;opacity:.65">'+p.rank4+'</span>':'')+'</span>';
+      H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="padding:3px 9px;border-radius:5px;font-size:.72rem;cursor:pointer;'+(isDual?'background:rgba(63,107,84,.1);border:1px solid rgba(63,107,84,.2);color:#3F6B54;':'background:rgba(30,53,80,.1);border:1px solid rgba(30,53,80,.2);color:#C7D0DC;')+'">'+p.n+(p.rank4?'<span style="font-size:.58rem;margin-left:2px;opacity:.65">'+p.rank4+'</span>':'')+'</span>';
     });
     H+='</div></div>';
   });
@@ -2679,13 +2679,13 @@ function initMapRegionList(){
   if(!el||el.dataset.init) return;
   el.dataset.init='1';
   var REGS=[
-    {k:'华北',icon:'',c:'#4A8EE0',cnt:23,provs:'北京·天津·河北·山西·内蒙'},
-    {k:'东北',icon:'',c:'#5EC8E5',cnt:12,provs:'辽宁·吉林·黑龙江'},
-    {k:'华东',icon:'',c:'#3DBD8C',cnt:34,provs:'沪·苏·浙·皖·闽·赣·鲁'},
-    {k:'华中',icon:'',c:'#E96FA0',cnt:17,provs:'河南·湖北·湖南'},
-    {k:'华南',icon:'',c:'#F4923C',cnt:7, provs:'广东·广西·海南'},
-    {k:'西南',icon:'',c:'#4DA85E',cnt:8, provs:'渝·川·黔·滇·藏'},
-    {k:'西北',icon:'',c:'#9B7FD4',cnt:8, provs:'陕·甘·青·宁·新'},
+    {k:'华北',icon:'',c:'#3D5A80',cnt:23,provs:'北京·天津·河北·山西·内蒙'},
+    {k:'东北',icon:'',c:'#5B7A9E',cnt:12,provs:'辽宁·吉林·黑龙江'},
+    {k:'华东',icon:'',c:'#3F6B54',cnt:34,provs:'沪·苏·浙·皖·闽·赣·鲁'},
+    {k:'华中',icon:'',c:'#A23B4E',cnt:17,provs:'河南·湖北·湖南'},
+    {k:'华南',icon:'',c:'#A66030',cnt:7, provs:'广东·广西·海南'},
+    {k:'西南',icon:'',c:'#3F6B54',cnt:8, provs:'渝·川·黔·滇·藏'},
+    {k:'西北',icon:'',c:'#5B6B8E',cnt:8, provs:'陕·甘·青·宁·新'},
   ];
   el.innerHTML=REGS.map(function(r){
     return '<div class="map-list-row" data-region="'+r.k+'" tabindex="0" role="button" aria-label="按地区筛选：'+esc(r.k)+'" onclick="mapClickRegion(this.dataset.region)" style="display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;cursor:pointer;border:1px solid transparent;margin-bottom:3px;transition:all .12s;">'
@@ -2724,7 +2724,7 @@ function mapClickRegion(region){
 
 
 /* ══ 专业目录功能 ══ */
-var MAJORS_DATA=[{"code":"040201","name":"体育教育","tag":"","disc":"pe","desc":"培养掌握体育教育基本理论、技能，能在各级各类学校从事体育教学、训练、科研的专门人才。修业4年，授教育学学士学位。","color":"#3E82B0","icon":"🏫","keyFields":["学校体育学","体育课程论","运动技能教学","体育教育心理学"]},{"code":"040202K","name":"运动训练","tag":"K","disc":"train","desc":"培养具备系统运动训练理论与实践能力，能在专业队、体校等从事运动训练工作的专门人才。设置限制，含注册运动员招生资格。","color":"#C8A24B","icon":"🏃","keyFields":["运动训练学","竞技体能","专项理论与实践","运动医学基础"]},{"code":"040203","name":"社会体育指导与管理","tag":"","disc":"mgmt","desc":"培养能在社区、企事业单位、健身俱乐部等从事大众体育指导和体育管理工作的应用型人才。修业4年，授教育学学士学位。","color":"#10B981","icon":"🏊","keyFields":["大众体育学","体育俱乐部管理","健身指导","群众体育政策"]},{"code":"040204K","name":"武术与民族传统体育","tag":"K","disc":"trad","desc":"培养具备武术与民族传统体育理论与实践能力的专门人才，传承与弘扬中华传统体育文化。","color":"#A23B4E","icon":"🥋","keyFields":["武术理论与实践","民族体育学","太极拳推手","民族传统体育史"]},{"code":"040205","name":"运动人体科学","tag":"","disc":"sci","desc":"综合运用生物学、医学及体育学知识，研究人体运动规律的交叉学科。可授理学或教育学学士学位。","color":"#3E82B0","icon":"🔬","keyFields":["运动生理学","运动生物化学","人体解剖学","运动生物力学"]},{"code":"040206T","name":"运动康复","tag":"T","disc":"rehab","desc":"培养运用现代康复技术和运动疗法，对运动损伤及功能障碍进行预防、评估与康复治疗的专业人才。可授教育学或理学学士学位。","color":"#6EE7B7","icon":"🏥","keyFields":["运动损伤康复","康复医学基础","运动疗法","肌肉骨骼评估"]},{"code":"040207T","name":"休闲体育","tag":"T","disc":"mgmt","desc":"培养能规划、组织和指导休闲体育活动，服务于体育旅游和康养产业的应用型人才。","color":"#2C6E9E","icon":"🌄","keyFields":["休闲体育学","体育旅游规划","户外运动指导","休闲产业管理"]},{"code":"040208T","name":"体能训练","tag":"T","disc":"train","desc":"专门培养掌握科学体能训练理论与方法，为运动员和大众提供体能优化方案的专业人才。","color":"#FB923C","icon":"💪","keyFields":["体能训练理论","抗阻训练方法","能量系统训练","运动表现测试"]},{"code":"040209T","name":"冰雪运动","tag":"T","disc":"train","desc":"培养冰雪运动专项人才，推动冰雪产业发展。2022年北京冬奥会背景下加快建设。","color":"#BAE6FD","icon":"⛷","keyFields":["冰雪项目技术","冰雪产业管理","冬季运动生理","冰雪场地管理"]},{"code":"040210TK","name":"电子竞技运动与管理","tag":"TK","disc":"mgmt","desc":"新兴专业，培养电子竞技赛事运营、战队管理、转播制作等综合型人才。","color":"#2C6E9E","icon":"🎮","keyFields":["电竞赛事运营","游戏产业分析","媒体传播","电竞战队管理"]},{"code":"040211TK","name":"智能体育工程","tag":"TK","disc":"eng","desc":"融合人工智能、大数据与体育科学的交叉专业，研发体育科技产品与系统。可授教育学或工学学士学位。","color":"#06B6D4","icon":"🤖","keyFields":["体育大数据分析","运动传感技术","AI辅助训练","体育装备设计"]},{"code":"040212TK","name":"体育旅游","tag":"TK","disc":"mgmt","desc":"培养能策划、开发和运营体育旅游产品，推动体旅融合发展的专业人才。","color":"#34D399","icon":"🏔","keyFields":["体育旅游规划","户外探险管理","赛事旅游运营","体旅产业政策"]},{"code":"040213T","name":"运动能力开发","tag":"T","disc":"sci","desc":"以运动科学为基础，聚焦青少年运动能力培养与评价，服务学校体育和大众健身。可授教育学或理学学士学位。","color":"#FDE68A","icon":"🧠","keyFields":["运动能力测评","青少年体能发展","动作发展规律","运动处方制订"]},{"code":"040214TK","name":"足球运动","tag":"TK","disc":"train","desc":"以足球项目为核心，培养足球教练、裁判、赛事运营等方向的专门人才。","color":"#4ADE80","icon":"⚽","keyFields":["足球技战术","足球教练理论","足球赛事组织","青训体系建设"]},{"code":"040215TK","name":"马术运动与管理","tag":"TK","disc":"mgmt","desc":"培养马术教练、赛事管理和马术产业运营人才，推动马术运动普及。","color":"#D97706","icon":"🐎","keyFields":["马术基础技术","马匹饲养管理","马术赛事运营","骑手培训体系"]},{"code":"040216T","name":"体育康养","tag":"T","disc":"rehab","desc":"融合体育运动与健康养生，服务中老年群体和慢病康复，是体医融合的新兴方向。","color":"#A3E635","icon":"🌿","keyFields":["慢病运动干预","中医体育养生","康养方案设计","运动医学基础"]},{"code":"040217TK","name":"航空运动","tag":"TK","disc":"train","desc":"培养滑翔、跳伞、热气球等航空体育项目的专门人才，推动航空运动产业发展。","color":"#7DD3FC","icon":"🪂","keyFields":["航空运动理论","飞行安全管理","航空体育法规","赛事运营管理"]},{"code":"040218TK","name":"太极拳","tag":"TK","disc":"trad","desc":"专注太极拳传承与推广，培养太极拳教学、竞赛和文化传播的专业人才。","color":"#FCA5A5","icon":"☯","keyFields":["太极拳技术体系","太极拳理论","健身气功","太极文化传播"]},{"code":"040219TK","name":"户外运动","tag":"TK","disc":"outdoor","desc":"以登山、攀岩、皮划艇、野外探险、自然教育为核心，培养户外运动指导、安全管理与产业运营人才。中国地质大学为全国主要培养基地，设有国家级一流本科专业建设点。","color":"#22C55E","icon":"🏔","keyFields":["户外运动指导","攀岩与登山技术","野外生存技能","户外安全管理"]}];
+var MAJORS_DATA=[{"code":"040201","name":"体育教育","tag":"","disc":"pe","desc":"培养掌握体育教育基本理论、技能，能在各级各类学校从事体育教学、训练、科研的专门人才。修业4年，授教育学学士学位。","color":"#3D5A80","icon":"🏫","keyFields":["学校体育学","体育课程论","运动技能教学","体育教育心理学"]},{"code":"040202K","name":"运动训练","tag":"K","disc":"train","desc":"培养具备系统运动训练理论与实践能力，能在专业队、体校等从事运动训练工作的专门人才。设置限制，含注册运动员招生资格。","color":"#B8975A","icon":"🏃","keyFields":["运动训练学","竞技体能","专项理论与实践","运动医学基础"]},{"code":"040203","name":"社会体育指导与管理","tag":"","disc":"mgmt","desc":"培养能在社区、企事业单位、健身俱乐部等从事大众体育指导和体育管理工作的应用型人才。修业4年，授教育学学士学位。","color":"#3F6B54","icon":"🏊","keyFields":["大众体育学","体育俱乐部管理","健身指导","群众体育政策"]},{"code":"040204K","name":"武术与民族传统体育","tag":"K","disc":"trad","desc":"培养具备武术与民族传统体育理论与实践能力的专门人才，传承与弘扬中华传统体育文化。","color":"#A23B4E","icon":"🥋","keyFields":["武术理论与实践","民族体育学","太极拳推手","民族传统体育史"]},{"code":"040205","name":"运动人体科学","tag":"","disc":"sci","desc":"综合运用生物学、医学及体育学知识，研究人体运动规律的交叉学科。可授理学或教育学学士学位。","color":"#3D5A80","icon":"🔬","keyFields":["运动生理学","运动生物化学","人体解剖学","运动生物力学"]},{"code":"040206T","name":"运动康复","tag":"T","disc":"rehab","desc":"培养运用现代康复技术和运动疗法，对运动损伤及功能障碍进行预防、评估与康复治疗的专业人才。可授教育学或理学学士学位。","color":"#3F6B54","icon":"🏥","keyFields":["运动损伤康复","康复医学基础","运动疗法","肌肉骨骼评估"]},{"code":"040207T","name":"休闲体育","tag":"T","disc":"mgmt","desc":"培养能规划、组织和指导休闲体育活动，服务于体育旅游和康养产业的应用型人才。","color":"#1E3550","icon":"🌄","keyFields":["休闲体育学","体育旅游规划","户外运动指导","休闲产业管理"]},{"code":"040208T","name":"体能训练","tag":"T","disc":"train","desc":"专门培养掌握科学体能训练理论与方法，为运动员和大众提供体能优化方案的专业人才。","color":"#A66030","icon":"💪","keyFields":["体能训练理论","抗阻训练方法","能量系统训练","运动表现测试"]},{"code":"040209T","name":"冰雪运动","tag":"T","disc":"train","desc":"培养冰雪运动专项人才，推动冰雪产业发展。2022年北京冬奥会背景下加快建设。","color":"#5B7A9E","icon":"⛷","keyFields":["冰雪项目技术","冰雪产业管理","冬季运动生理","冰雪场地管理"]},{"code":"040210TK","name":"电子竞技运动与管理","tag":"TK","disc":"mgmt","desc":"新兴专业，培养电子竞技赛事运营、战队管理、转播制作等综合型人才。","color":"#1E3550","icon":"🎮","keyFields":["电竞赛事运营","游戏产业分析","媒体传播","电竞战队管理"]},{"code":"040211TK","name":"智能体育工程","tag":"TK","disc":"eng","desc":"融合人工智能、大数据与体育科学的交叉专业，研发体育科技产品与系统。可授教育学或工学学士学位。","color":"#3D5A80","icon":"🤖","keyFields":["体育大数据分析","运动传感技术","AI辅助训练","体育装备设计"]},{"code":"040212TK","name":"体育旅游","tag":"TK","disc":"mgmt","desc":"培养能策划、开发和运营体育旅游产品，推动体旅融合发展的专业人才。","color":"#3F6B54","icon":"🏔","keyFields":["体育旅游规划","户外探险管理","赛事旅游运营","体旅产业政策"]},{"code":"040213T","name":"运动能力开发","tag":"T","disc":"sci","desc":"以运动科学为基础，聚焦青少年运动能力培养与评价，服务学校体育和大众健身。可授教育学或理学学士学位。","color":"#D9BD84","icon":"🧠","keyFields":["运动能力测评","青少年体能发展","动作发展规律","运动处方制订"]},{"code":"040214TK","name":"足球运动","tag":"TK","disc":"train","desc":"以足球项目为核心，培养足球教练、裁判、赛事运营等方向的专门人才。","color":"#3F6B54","icon":"⚽","keyFields":["足球技战术","足球教练理论","足球赛事组织","青训体系建设"]},{"code":"040215TK","name":"马术运动与管理","tag":"TK","disc":"mgmt","desc":"培养马术教练、赛事管理和马术产业运营人才，推动马术运动普及。","color":"#8A6D2F","icon":"🐎","keyFields":["马术基础技术","马匹饲养管理","马术赛事运营","骑手培训体系"]},{"code":"040216T","name":"体育康养","tag":"T","disc":"rehab","desc":"融合体育运动与健康养生，服务中老年群体和慢病康复，是体医融合的新兴方向。","color":"#4E6B3F","icon":"🌿","keyFields":["慢病运动干预","中医体育养生","康养方案设计","运动医学基础"]},{"code":"040217TK","name":"航空运动","tag":"TK","disc":"train","desc":"培养滑翔、跳伞、热气球等航空体育项目的专门人才，推动航空运动产业发展。","color":"#5B7A9E","icon":"🪂","keyFields":["航空运动理论","飞行安全管理","航空体育法规","赛事运营管理"]},{"code":"040218TK","name":"太极拳","tag":"TK","disc":"trad","desc":"专注太极拳传承与推广，培养太极拳教学、竞赛和文化传播的专业人才。","color":"#C08383","icon":"☯","keyFields":["太极拳技术体系","太极拳理论","健身气功","太极文化传播"]},{"code":"040219TK","name":"户外运动","tag":"TK","disc":"outdoor","desc":"以登山、攀岩、皮划艇、野外探险、自然教育为核心，培养户外运动指导、安全管理与产业运营人才。中国地质大学为全国主要培养基地，设有国家级一流本科专业建设点。","color":"#3F6B54","icon":"🏔","keyFields":["户外运动指导","攀岩与登山技术","野外生存技能","户外安全管理"]}];
 var mcActiveTag='all';
 var mcActiveCode=null;
 
@@ -2785,8 +2785,8 @@ function mcRenderGrid(list){
     var instSet=new Set(scholars.map(function(s){return s.institution;}));
     var tagLabel='';
     if(m.tag){
-      var tc=m.tag==='K'?'rgba(44,110,158,.15)':m.tag==='TK'?'rgba(200,162,75,.15)':'rgba(16,185,129,.15)';
-      var tt=m.tag==='K'?'#60a5fa':m.tag==='TK'?'#f59e0b':'#34d399';
+      var tc=m.tag==='K'?'rgba(30,53,80,.15)':m.tag==='TK'?'rgba(184,151,90,.15)':'rgba(63,107,84,.15)';
+      var tt=m.tag==='K'?'#3D5A80':m.tag==='TK'?'#8A6D2F':'#3F6B54';
       tagLabel='<span class="mc-badge" style="background:'+tc+';color:'+tt+'">'+m.tag+'</span>';
     }
     H+='<div class="mc-card" data-code="'+m.code+'" tabindex="0" role="button" aria-label="'+esc(m.name)+'，展开详情" onclick="mcClickCard(this)" style="border-top:3px solid '+m.color+';cursor:pointer;">';
@@ -2840,7 +2840,7 @@ function mcBuildDetail(major,scholars,instMap){
   major.keyFields.forEach(function(f){H+='<span style="padding:4px 11px;border-radius:5px;font-size:.73rem;background:'+major.color+'12;border:1px solid '+major.color+'25;color:'+major.color+';">'+f+'</span>';});
   H+='</div></div>';
   H+='<div style="display:flex;gap:16px;margin-bottom:16px;padding:10px 16px;background:rgba(255,255,255,.03);border-radius:8px;border:1px solid rgba(255,255,255,.06);">';
-  var kpis=[{v:instList.length,l:'开设院校',c:major.color},{v:scholars.length,l:'关联学者',c:'#60a5fa'},{v:eliteCnt,l:'人才计划',c:'#f59e0b'},{v:deanCnt,l:'院长/校长',c:'#ec4899'}];
+  var kpis=[{v:instList.length,l:'开设院校',c:major.color},{v:scholars.length,l:'关联学者',c:'#3D5A80'},{v:eliteCnt,l:'人才计划',c:'#8A6D2F'},{v:deanCnt,l:'院长/校长',c:'#A23B4E'}];
   kpis.forEach(function(kpi){
     H+='<div style="text-align:center;padding:0 8px;"><div style="font-family:DM Mono,monospace;font-size:1.4rem;font-weight:700;color:'+kpi.c+';">'+kpi.v+'</div><div style="font-size:.62rem;color:#64748b;margin-top:1px;">'+kpi.l+'</div></div>';
   });
@@ -2861,7 +2861,7 @@ function mcBuildDetail(major,scholars,instMap){
     H+='<div style="width:22px;height:22px;border-radius:5px;background:'+s.c+'22;color:'+s.c+';display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
     H+='<div style="min-width:0;"><div style="font-size:.77rem;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+s.n+'</div>';
     H+='<div style="font-size:.6rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="cssd-org-trunc" title="'+esc(orgFull(s))+'">'+esc(orgFull(s))+'</div></div></div>';
-    if(s.hats&&s.hats.length)H+='<div style="font-size:.59rem;color:#f59e0b;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">&#x2B50; '+s.hats[0]+'</div>';
+    if(s.hats&&s.hats.length)H+='<div style="font-size:.59rem;color:#8A6D2F;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">&#x2B50; '+s.hats[0]+'</div>';
     H+='</div>';
   });
   H+='</div>';
@@ -2886,7 +2886,7 @@ function filterDisc(disc){
 }
 
 /* ══ 青年学者专栏 ══ */
-var YOUTH_EXTRA_DATA=[{"id":2001,"n":"彭国强","g":"male","institution":"华东师范大学","s":"华东师大","dept":"体育与健康学院","title":"教授、博导","disc":"hu","dL":"体育人文社会学","hats":["青年长江学者"],"hon":["国家优秀青年科学基金获得者"],"r":"体育政策、农村体育公共服务、体育社会学","url":"https://tyxx.ecnu.edu.cn/","iu":"https://www.ecnu.edu.cn","i":"彭","c":"#3E82B0","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2002,"n":"黄海燕","g":"female","institution":"上海体育大学","s":"上体大","dept":"经济管理学院","title":"教授、博导","disc":"mgmt","dL":"体育管理学","hats":["青年长江学者"],"hon":["上海市青年科技启明星"],"r":"体育产业经济、职业体育、体育赛事管理","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"黄","c":"#2C6E9E","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"A","ut":"u"},{"id":2003,"n":"陈爱国","g":"male","institution":"扬州大学","s":"扬大","dept":"体育学院","title":"教授、博导","disc":"psych","dL":"运动心理学","hats":["青年长江学者"],"hon":["国家优秀青年科学基金获得者"],"r":"运动认知神经科学、执行功能、儿童体育","url":"https://tyxy.yzu.edu.cn/","iu":"https://www.yzu.edu.cn","i":"陈","c":"#2C6E9E","role":"scholar","cat":"comprehensive","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2004,"n":"顾耀东","g":"male","institution":"宁波大学","s":"宁波大学","dept":"体育学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["青年长江学者"],"hon":["宁波市领军拔尖人才"],"r":"运动生物力学、足球运动分析、穿戴技术","url":"https://tyxy.nbu.edu.cn/","iu":"https://www.nbu.edu.cn","i":"顾","c":"#C8A24B","role":"scholar","cat":"comprehensive","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2005,"n":"方千华","g":"male","institution":"福建师范大学","s":"福建师大","dept":"体育科学学院","title":"教授、博导","disc":"hu","dL":"体育人文社会学","hats":["青年长江学者"],"hon":["教育部新世纪优秀人才"],"r":"竞技体育社会学、奥运战略、体育文化","url":"https://tky.fjnu.edu.cn/bssds/list.htm","iu":"https://www.fjnu.edu.cn","i":"方","c":"#06B6D4","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"l"},{"id":2007,"n":"刘微娜","g":"female","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"psych","dL":"运动心理学","hats":["青年长江学者"],"hon":["全国青年岗位能手"],"r":"运动情绪调节、运动心理干预、女性运动","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"刘","c":"#A23B4E","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"A","ut":"u"},{"id":2008,"n":"段锐","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["青年长江学者"],"hon":["上海市浦江人才"],"r":"运动生物力学、人体运动分析、体育工程","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"段","c":"#0EA5E9","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"A","ut":"u"},{"id":2009,"n":"赵富学","g":"male","institution":"华中师范大学","s":"华中师大","dept":"体育学院","title":"教授、博导","disc":"trad","dL":"民族传统体育学","hats":["青年长江学者"],"hon":["湖北省楚天学者"],"r":"武术文化传播、民族传统体育、非物质文化遗产","url":"https://ty.ccnu.edu.cn/","iu":"https://www.ccnu.edu.cn","i":"赵","c":"#A23B4E","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2010,"n":"陈元欣","g":"male","institution":"华中师范大学","s":"华中师大","dept":"体育学院","title":"教授、博导","disc":"mgmt","dL":"体育管理学","hats":["青年长江学者"],"hon":["湖北省优秀青年基金"],"r":"体育赛事经济、大型体育赛事评估、体育政策","url":"https://ty.ccnu.edu.cn/info/1446/6790.htm","iu":"https://www.ccnu.edu.cn","i":"陈","c":"#84CC16","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"p"},{"id":2011,"n":"李博","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["上海市青年科技英才"],"hon":["上海市晨光计划"],"r":"运动与代谢健康、肥胖运动干预、运动处方","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"李","c":"#3E82B0","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2013,"n":"刘阳","g":"male","institution":"北京大学","s":"北京大学","dept":"体育教研部","title":"副教授","disc":"pe","dL":"体育教育学","hats":["北京大学青年燕京学者"],"hon":["北大优秀青年教师"],"r":"休闲运动、健康促进政策、运动流行病学","url":"https://pe.pku.edu.cn/","iu":"https://www.pku.edu.cn","i":"刘","c":"#F97316","role":"scholar","cat":"comprehensive","isYouth":true,"_clearedYouthLevel":"B","youthLevel":"C","ut":"d"},{"id":2014,"n":"王雄","g":"male","institution":"成都体育学院","s":"成体","dept":"运动医学与健康学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["四川省青年科技奖"],"hon":["成体优秀青年科研人才"],"r":"运动性骨骼损伤修复、软骨再生、运动康复","url":"https://www.cdsu.edu.cn","iu":"https://www.cdsu.edu.cn","i":"王","c":"#10B981","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2015,"n":"李娜","g":"female","institution":"武汉体育学院","s":"武体","dept":"体育经济与管理学院","title":"副教授","disc":"mgmt","dL":"体育管理学","hats":["湖北省青年拔尖人才"],"hon":["武体优秀青年教师"],"r":"体育产业发展、全民健身政策、体育消费行为","url":"https://www.whsu.edu.cn","iu":"https://www.whsu.edu.cn","i":"李","c":"#2C6E9E","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2016,"n":"孙健","g":"male","institution":"天津体育学院","s":"天体院","dept":"运动与健康科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["天津市优秀青年科学基金"],"hon":["天体院青年骨干教师"],"r":"运动训练监控、心肺耐力、高原训练","url":"https://www.tjus.edu.cn","iu":"https://www.tjus.edu.cn","i":"孙","c":"#0EA5E9","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2017,"n":"张莹","g":"female","institution":"南京体育学院","s":"南体","dept":"体育人文与管理学院","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["江苏省青年科技奖"],"hon":["南体优秀青年教师"],"r":"体育社会学、女性体育参与、社区体育","url":"https://www.nsi.edu.cn","iu":"https://www.nsi.edu.cn","i":"张","c":"#A23B4E","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2018,"n":"周慧敏","g":"female","institution":"北京体育大学","s":"北体大","dept":"运动科学学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["北体大青年骨干教师"],"hon":["中国体育科学学会优秀论文奖"],"r":"运动损伤预防、功能性体能、物理治疗","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"周","c":"#34D399","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"C","ut":"u"},{"id":2019,"n":"吴昊","g":"male","institution":"西安体育学院","s":"西体","dept":"运动科学学院","title":"副教授","disc":"train","dL":"运动训练学","hats":["陕西省青年科技新星"],"hon":["西体优秀青年骨干"],"r":"运动表现分析、冰雪运动训练、高水平竞技","url":"https://www.xaipe.edu.cn","iu":"https://www.xaipe.edu.cn","i":"吴","c":"#60A5FA","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2020,"n":"林华","g":"male","institution":"广州体育学院","s":"广体","dept":"运动与健康学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["广东省青年拔尖人才"],"hon":["广体优秀青年教师"],"r":"运动营养学、竞技表现营养支持、肠道微生物","url":"https://www.gzsport.edu.cn","iu":"https://www.gzsport.edu.cn","i":"林","c":"#FB923C","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2021,"n":"张斌","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["国家自然科学基金优秀青年项目"],"hon":["北体大青年学术骨干"],"r":"运动与免疫功能、高强度运动应激、运动免疫学","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"张","c":"#0EA5E9","isYouth":true,"youthLevel":"A","e":"","cat":"comprehensive","ut":"u"},{"id":2022,"n":"蒋长好","g":"male","institution":"中国人民大学","s":"人大","dept":"体育部","title":"副教授","disc":"psych","dL":"运动心理学","hats":["国家自然科学基金优秀青年项目"],"hon":["中国心理学会优秀青年论文奖"],"r":"身体活动与认知老化、体育锻炼脑机制、老年健康促进","url":"https://tiyu.ruc.edu.cn/","iu":"https://www.ruc.edu.cn","i":"蒋","c":"#2C6E9E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"A","ut":"d"},{"id":2023,"n":"胡扬","g":"male","institution":"首都体育学院","s":"首体","dept":"运动科学与健康学院","title":"教授","disc":"sci","dL":"运动人体科学","hats":["国务院特殊津贴","百人计划"],"hon":["北京市青年英才"],"r":"高原训练生理、有氧代谢能力、耐力项目训练","url":"https://www.cupes.edu.cn/","iu":"https://www.cupes.edu.cn/","i":"胡","c":"#F97316","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2024,"n":"周里","g":"male","institution":"西南大学","s":"西南大学","dept":"体育学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["重庆市青年拔尖人才"],"hon":["西南大学优秀青年教师"],"r":"运动与骨骼健康、儿童青少年骨密度、体力活动干预","url":"http://tyxy.swu.edu.cn/","iu":"https://www.swu.edu.cn","i":"周","c":"#34D399","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"d"},{"id":2025,"n":"牛燕媚","g":"female","institution":"北京体育大学","s":"北体大","dept":"运动人体科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["北京市青年英才"],"hon":["北体大青年科研骨干"],"r":"运动性疲劳机制、骨骼肌可塑性、运动表观遗传学","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"牛","c":"#F472B6","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2026,"n":"黄强民","g":"male","institution":"广州体育学院","s":"广体","dept":"运动科学学院","title":"教授、博导","disc":"rehab","dL":"运动医学与康复","hats":["广东省青年拔尖人才"],"hon":["中华医学会运动医疗分会青年委员"],"r":"肌筋膜疼痛综合征、触发点疗法、运动损伤康复","url":"https://www.gzsport.edu.cn","iu":"https://www.gzsport.edu.cn","i":"黄","c":"#10B981","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2027,"n":"殷恒婵","g":"female","institution":"北京师范大学","s":"北师大","dept":"体育与运动学院","title":"教授、博导","disc":"pe","dL":"体育教育学","hats":["教育部新世纪优秀人才"],"hon":["北京市青年骨干教师"],"r":"学校体育课程改革、身体素养、儿童动作发展","url":"http://www.tyx.bnu.edu.cn/","iu":"https://www.bnu.edu.cn","i":"殷","c":"#3E82B0","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2028,"n":"汪晓赞","g":"male","institution":"华东师范大学","s":"华东师大","dept":"体育与健康学院","title":"教授、博导","disc":"pe","dL":"体育教育学","hats":["教育部新世纪优秀人才"],"hon":["上海市优秀学科带头人"],"r":"体育课程与教学论、身体素养测评、学校体育政策","url":"https://tyxx.ecnu.edu.cn/","iu":"https://www.ecnu.edu.cn","i":"汪","c":"#C8A24B","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2029,"n":"张忠秋","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动心理学教研室","title":"教授、博导","disc":"psych","dL":"运动心理学","hats":["北体大青年学术标兵"],"hon":["中国体育科学学会科学技术奖"],"r":"运动员心理技能训练、注意控制、比赛心理准备","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"张","c":"#2C6E9E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2030,"n":"吴升扣","g":"male","institution":"南京师范大学","s":"南京师大","dept":"体育科学学院","title":"副教授","disc":"pe","dL":"体育教育学","hats":["江苏省青年科技人才"],"hon":["南京师大优秀青年教师"],"r":"体育教师专业发展、学校体育改革、师范生培养","url":"http://tky.njnu.edu.cn/","iu":"https://www.njnu.edu.cn","i":"吴","c":"#60A5FA","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"d"},{"id":2031,"n":"陈国强","g":"male","institution":"中国人民大学","s":"人大","dept":"体育部","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["教育部人文社科青年项目"],"hon":["中国体育哲学学会优秀论文"],"r":"体育哲学、身体理论、体育伦理学","url":"https://tiyu.ruc.edu.cn/","iu":"https://www.ruc.edu.cn","i":"陈","c":"#84CC16","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"d"},{"id":2032,"n":"李艳翎","g":"female","institution":"湖南师范大学","s":"湖南师大","dept":"体育学院","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["湖南省青年科技奖"],"hon":["湖南省社科基金优秀成果奖"],"r":"女性体育参与、体育权利研究、性别与体育","url":"https://tyxy.hunnu.edu.cn/","iu":"https://www.hunnu.edu.cn","i":"李","c":"#A23B4E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2033,"n":"虞重干","g":"male","institution":"上海体育大学","s":"上体大","dept":"体育人文学院","title":"教授、博导","disc":"hu","dL":"体育人文社会学","hats":["百人计划"],"hon":["上海市优秀学科带头人"],"r":"民间体育、体育史、体育文化遗产","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"虞","c":"#06B6D4","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2034,"n":"任慧涛","g":"male","institution":"首都体育学院","s":"首体","dept":"体育传媒与文化学院","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["北京市青年人才"],"hon":["首体优秀青年教师"],"r":"体育新闻传播、媒体体育、数字体育文化","url":"https://www.cupes.edu.cn/","iu":"https://www.cupes.edu.cn/","i":"任","c":"#F97316","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2035,"n":"白晋湘","g":"male","institution":"吉首大学","s":"吉首大学","dept":"体育科学学院","title":"教授、博导","disc":"trad","dL":"民族传统体育学","hats":["百人计划"],"hon":["国家社科基金重大项目首席专家"],"r":"民族传统体育文化、湘西土家族苗族体育、非物质文化遗产","url":"https://tyxy.jsu.edu.cn/","iu":"https://www.jsu.edu.cn","i":"白","c":"#A23B4E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2036,"n":"周晓鸥","g":"male","institution":"北京体育大学","s":"北体大","dept":"武术学院","title":"副教授","disc":"trad","dL":"民族传统体育学","hats":["北体大青年科研骨干"],"hon":["中国武术学会优秀论文"],"r":"太极拳文化传播、武术国际化、武术标准化","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"周","c":"#2C6E9E","isYouth":true,"e":"","cat":"comprehensive","_clearedYouthLevel":"C","youthLevel":"C","ut":"u"},{"id":2037,"n":"牛爱军","g":"male","institution":"武汉体育学院","s":"武体","dept":"武术学院","title":"副教授","disc":"trad","dL":"民族传统体育学","hats":["湖北省青年骨干教师"],"hon":["全国武术科学论文大会优秀论文"],"r":"武术套路技术分析、武术传承与创新、武术段位制","url":"https://www.whsu.edu.cn","iu":"https://www.whsu.edu.cn","i":"牛","c":"#C8A24B","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2038,"n":"陈小平","g":"male","institution":"上海体育大学","s":"上体大","dept":"体育工程与信息技术学院","title":"教授、博导","disc":"eng","dL":"体育工程学","hats":["上海市青年科技启明星"],"hon":["上海市优秀学科带头人"],"r":"运动检测技术、可穿戴传感器、运动人机交互","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"陈","c":"#3E82B0","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2039,"n":"高炳宏","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["上海市育才奖","百人计划"],"hon":["中国奥委会科学委员会委员"],"r":"游泳科学、水中运动表现、游泳技术诊断","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"高","c":"#0EA5E9","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2040,"n":"刘宇","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["教育部新世纪优秀人才","百人计划"],"hon":["上海市领军人才"],"r":"动作控制与学习、运动技能获得、平衡控制机制","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"刘","c":"#2C6E9E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"A","ut":"u"},{"id":2041,"n":"冯连世","g":"male","institution":"国家体育总局体育科学研究所","s":"体科所","dept":"运动生理与生化研究中心","title":"研究员、博导","disc":"train","dL":"运动训练学","hats":["百人计划","国务院特殊津贴"],"hon":["国家体育总局科学技术奖一等奖"],"r":"运动生化监控、血乳酸检测、高水平运动员状态监控","url":"https://www.ciss.cn/","iu":"https://www.ciss.cn/","i":"冯","c":"#F97316","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2042,"n":"熊开宇","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动训练学院","title":"副教授","disc":"train","dL":"运动训练学","hats":["国家体育总局优秀中青年专业技术人才"],"hon":["北体大优秀青年科研骨干"],"r":"力量类项目训练方法、举重科学训练、运动表现诊断","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"熊","c":"#A23B4E","isYouth":true,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","youthLevel":"C","ut":"u"},{"id":2043,"n":"张亚峰","g":"male","institution":"成都体育学院","s":"成体","dept":"运动训练与竞技研究所","title":"副教授","disc":"train","dL":"运动训练学","hats":["四川省青年科技奖"],"hon":["成体优秀科研骨干"],"r":"田径训练理论、短跑技术分析、速度力量训练","url":"https://www.cdsu.edu.cn","iu":"https://www.cdsu.edu.cn","i":"张","c":"#10B981","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2044,"n":"廖远朋","g":"male","institution":"成都体育学院","s":"成体","dept":"体育经济与管理学院","title":"副教授","disc":"mgmt","dL":"体育管理学","hats":["四川省青年人才"],"hon":["西部体育论坛优秀论文"],"r":"体育公共服务、西部体育发展、体育场馆运营","url":"https://www.cdsu.edu.cn","iu":"https://www.cdsu.edu.cn","i":"廖","c":"#84CC16","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2045,"n":"范冬云","g":"female","institution":"北京体育大学","s":"北体大","dept":"管理学院","title":"副教授","disc":"mgmt","dL":"体育管理学","hats":["北体大青年骨干教师"],"hon":["全国体育管理学会优秀论文"],"r":"体育赛事营销、体育品牌管理、体育消费行为","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"范","c":"#2C6E9E","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2046,"n":"苟波","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动康复系","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["北体大青年人才"],"hon":["中华医学会运动医疗分会青年委员"],"r":"膝关节运动损伤、前交叉韧带重建、术后功能康复","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"苟","c":"#34D399","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2047,"n":"武文强","g":"male","institution":"天津体育学院","s":"天体院","dept":"运动康复与健康学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["天津市131人才工程"],"hon":["天体院青年科研骨干"],"r":"运动疲劳恢复、冷热疗法、运动员损伤预防","url":"https://www.tjus.edu.cn","iu":"https://www.tjus.edu.cn","i":"武","c":"#06B6D4","isYouth":true,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","youthLevel":"C","ut":"u"},{"id":2048,"n":"刘晓丹","g":"female","institution":"上海体育大学","s":"上体大","dept":"运动康复学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["上海市青年科技英才"],"hon":["上海市曙光计划"],"r":"慢性肌肉骨骼疼痛、运动疗法、女性运动损伤","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"刘","c":"#A23B4E","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2049,"n":"王石磊","g":"male","institution":"哈尔滨体育学院","s":"哈体院","dept":"运动训练学院","title":"副教授","disc":"train","dL":"运动训练学","hats":["黑龙江省青年科技奖"],"hon":["哈体院冰雪体育优秀青年"],"r":"冰雪运动技术分析、短道速滑训练、冬季项目体能","url":"https://www.hrbipe.edu.cn","iu":"https://www.hrbipe.edu.cn","i":"王","c":"#BAE6FD","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2050,"n":"程文广","g":"male","institution":"沈阳体育学院","s":"沈体","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["辽宁省百千万人才工程"],"hon":["辽宁省高校优秀青年"],"r":"体力活动与健康、学校体育效果评估、青少年体能","url":"https://yjs.syty.edu.cn/info/1037/2562.htm","iu":"https://www.syty.edu.cn","i":"程","c":"#3E82B0","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"p"},{"id":3854,"n":"谢凯","e":"Xie Kai","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"教授、博导","disc":"outdoor","dL":"户外运动学","hats":[],"hon":["全国户外运动专业建设指导委员会委员","中国登山协会科学委员会成员","国家级一流本科专业（户外运动）建设点核心成员"],"r":"户外运动理论体系构建、登山运动科学、户外风险评估与安全管理","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"谢","c":"#22C55E","role":"lead","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3855,"n":"冯骥","e":"Feng Ji","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"副教授","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"攀岩运动教学与训练、户外运动器材与装备安全、运动风险管理","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"冯","c":"#22C55E","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3856,"n":"王晓燕","e":"Wang Xiaoyan","g":"female","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"副教授","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"自然教育课程设计、青少年户外体验教育、户外运动与心理健康","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"王","c":"#22C55E","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3857,"n":"刘洋","e":"Liu Yang","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"野外生存技能、定向越野、地质考察与户外运动融合教育","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"刘","c":"#22C55E","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3858,"n":"陈明","e":"Chen Ming","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"户外运动产业政策研究、体育旅游与生态体育、山地运动科学","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"陈","c":"#22C55E","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3859,"n":"李娜","e":"Li Na","g":"female","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"皮划艇与水上运动、户外体育课程教学、冒险教育理论","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"李","c":"#22C55E","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3860,"n":"张博","e":"Zhang Bo","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"徒步与山地穿越、户外运动安全事故分析、急救技能与应急处置","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"张","c":"#22C55E","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3861,"n":"周丽","e":"Zhou Li","g":"female","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"教师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"户外运动教学法、体育课程改革与评价、学生体质健康促进","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"周","c":"#22C55E","role":"teacher","cat":"comprehensive","isYouth":false,"ut":"d"}];
+var YOUTH_EXTRA_DATA=[{"id":2001,"n":"彭国强","g":"male","institution":"华东师范大学","s":"华东师大","dept":"体育与健康学院","title":"教授、博导","disc":"hu","dL":"体育人文社会学","hats":["青年长江学者"],"hon":["国家优秀青年科学基金获得者"],"r":"体育政策、农村体育公共服务、体育社会学","url":"https://tyxx.ecnu.edu.cn/","iu":"https://www.ecnu.edu.cn","i":"彭","c":"#3D5A80","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2002,"n":"黄海燕","g":"female","institution":"上海体育大学","s":"上体大","dept":"经济管理学院","title":"教授、博导","disc":"mgmt","dL":"体育管理学","hats":["青年长江学者"],"hon":["上海市青年科技启明星"],"r":"体育产业经济、职业体育、体育赛事管理","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"黄","c":"#1E3550","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"A","ut":"u"},{"id":2003,"n":"陈爱国","g":"male","institution":"扬州大学","s":"扬大","dept":"体育学院","title":"教授、博导","disc":"psych","dL":"运动心理学","hats":["青年长江学者"],"hon":["国家优秀青年科学基金获得者"],"r":"运动认知神经科学、执行功能、儿童体育","url":"https://tyxy.yzu.edu.cn/","iu":"https://www.yzu.edu.cn","i":"陈","c":"#1E3550","role":"scholar","cat":"comprehensive","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2004,"n":"顾耀东","g":"male","institution":"宁波大学","s":"宁波大学","dept":"体育学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["青年长江学者"],"hon":["宁波市领军拔尖人才"],"r":"运动生物力学、足球运动分析、穿戴技术","url":"https://tyxy.nbu.edu.cn/","iu":"https://www.nbu.edu.cn","i":"顾","c":"#B8975A","role":"scholar","cat":"comprehensive","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2005,"n":"方千华","g":"male","institution":"福建师范大学","s":"福建师大","dept":"体育科学学院","title":"教授、博导","disc":"hu","dL":"体育人文社会学","hats":["青年长江学者"],"hon":["教育部新世纪优秀人才"],"r":"竞技体育社会学、奥运战略、体育文化","url":"https://tky.fjnu.edu.cn/bssds/list.htm","iu":"https://www.fjnu.edu.cn","i":"方","c":"#3D5A80","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"l"},{"id":2007,"n":"刘微娜","g":"female","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"psych","dL":"运动心理学","hats":["青年长江学者"],"hon":["全国青年岗位能手"],"r":"运动情绪调节、运动心理干预、女性运动","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"刘","c":"#A23B4E","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"A","ut":"u"},{"id":2008,"n":"段锐","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["青年长江学者"],"hon":["上海市浦江人才"],"r":"运动生物力学、人体运动分析、体育工程","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"段","c":"#3D5A80","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"A","ut":"u"},{"id":2009,"n":"赵富学","g":"male","institution":"华中师范大学","s":"华中师大","dept":"体育学院","title":"教授、博导","disc":"trad","dL":"民族传统体育学","hats":["青年长江学者"],"hon":["湖北省楚天学者"],"r":"武术文化传播、民族传统体育、非物质文化遗产","url":"https://ty.ccnu.edu.cn/","iu":"https://www.ccnu.edu.cn","i":"赵","c":"#A23B4E","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"d"},{"id":2010,"n":"陈元欣","g":"male","institution":"华中师范大学","s":"华中师大","dept":"体育学院","title":"教授、博导","disc":"mgmt","dL":"体育管理学","hats":["青年长江学者"],"hon":["湖北省优秀青年基金"],"r":"体育赛事经济、大型体育赛事评估、体育政策","url":"https://ty.ccnu.edu.cn/info/1446/6790.htm","iu":"https://www.ccnu.edu.cn","i":"陈","c":"#4E6B3F","role":"scholar","cat":"normal","isYouth":true,"youthLevel":"A","ut":"p"},{"id":2011,"n":"李博","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["上海市青年科技英才"],"hon":["上海市晨光计划"],"r":"运动与代谢健康、肥胖运动干预、运动处方","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"李","c":"#3D5A80","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2013,"n":"刘阳","g":"male","institution":"北京大学","s":"北京大学","dept":"体育教研部","title":"副教授","disc":"pe","dL":"体育教育学","hats":["北京大学青年燕京学者"],"hon":["北大优秀青年教师"],"r":"休闲运动、健康促进政策、运动流行病学","url":"https://pe.pku.edu.cn/","iu":"https://www.pku.edu.cn","i":"刘","c":"#A66030","role":"scholar","cat":"comprehensive","isYouth":true,"_clearedYouthLevel":"B","youthLevel":"C","ut":"d"},{"id":2014,"n":"王雄","g":"male","institution":"成都体育学院","s":"成体","dept":"运动医学与健康学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["四川省青年科技奖"],"hon":["成体优秀青年科研人才"],"r":"运动性骨骼损伤修复、软骨再生、运动康复","url":"https://www.cdsu.edu.cn","iu":"https://www.cdsu.edu.cn","i":"王","c":"#3F6B54","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2015,"n":"李娜","g":"female","institution":"武汉体育学院","s":"武体","dept":"体育经济与管理学院","title":"副教授","disc":"mgmt","dL":"体育管理学","hats":["湖北省青年拔尖人才"],"hon":["武体优秀青年教师"],"r":"体育产业发展、全民健身政策、体育消费行为","url":"https://www.whsu.edu.cn","iu":"https://www.whsu.edu.cn","i":"李","c":"#1E3550","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2016,"n":"孙健","g":"male","institution":"天津体育学院","s":"天体院","dept":"运动与健康科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["天津市优秀青年科学基金"],"hon":["天体院青年骨干教师"],"r":"运动训练监控、心肺耐力、高原训练","url":"https://www.tjus.edu.cn","iu":"https://www.tjus.edu.cn","i":"孙","c":"#3D5A80","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2017,"n":"张莹","g":"female","institution":"南京体育学院","s":"南体","dept":"体育人文与管理学院","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["江苏省青年科技奖"],"hon":["南体优秀青年教师"],"r":"体育社会学、女性体育参与、社区体育","url":"https://www.nsi.edu.cn","iu":"https://www.nsi.edu.cn","i":"张","c":"#A23B4E","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2018,"n":"周慧敏","g":"female","institution":"北京体育大学","s":"北体大","dept":"运动科学学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["北体大青年骨干教师"],"hon":["中国体育科学学会优秀论文奖"],"r":"运动损伤预防、功能性体能、物理治疗","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"周","c":"#3F6B54","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"C","ut":"u"},{"id":2019,"n":"吴昊","g":"male","institution":"西安体育学院","s":"西体","dept":"运动科学学院","title":"副教授","disc":"train","dL":"运动训练学","hats":["陕西省青年科技新星"],"hon":["西体优秀青年骨干"],"r":"运动表现分析、冰雪运动训练、高水平竞技","url":"https://www.xaipe.edu.cn","iu":"https://www.xaipe.edu.cn","i":"吴","c":"#3D5A80","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2020,"n":"林华","g":"male","institution":"广州体育学院","s":"广体","dept":"运动与健康学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["广东省青年拔尖人才"],"hon":["广体优秀青年教师"],"r":"运动营养学、竞技表现营养支持、肠道微生物","url":"https://www.gzsport.edu.cn","iu":"https://www.gzsport.edu.cn","i":"林","c":"#A66030","role":"scholar","cat":"sports","isYouth":true,"youthLevel":"B","ut":"u"},{"id":2021,"n":"张斌","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["国家自然科学基金优秀青年项目"],"hon":["北体大青年学术骨干"],"r":"运动与免疫功能、高强度运动应激、运动免疫学","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"张","c":"#3D5A80","isYouth":true,"youthLevel":"A","e":"","cat":"comprehensive","ut":"u"},{"id":2022,"n":"蒋长好","g":"male","institution":"中国人民大学","s":"人大","dept":"体育部","title":"副教授","disc":"psych","dL":"运动心理学","hats":["国家自然科学基金优秀青年项目"],"hon":["中国心理学会优秀青年论文奖"],"r":"身体活动与认知老化、体育锻炼脑机制、老年健康促进","url":"https://tiyu.ruc.edu.cn/","iu":"https://www.ruc.edu.cn","i":"蒋","c":"#1E3550","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"A","ut":"d"},{"id":2023,"n":"胡扬","g":"male","institution":"首都体育学院","s":"首体","dept":"运动科学与健康学院","title":"教授","disc":"sci","dL":"运动人体科学","hats":["国务院特殊津贴","百人计划"],"hon":["北京市青年英才"],"r":"高原训练生理、有氧代谢能力、耐力项目训练","url":"https://www.cupes.edu.cn/","iu":"https://www.cupes.edu.cn/","i":"胡","c":"#A66030","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2024,"n":"周里","g":"male","institution":"西南大学","s":"西南大学","dept":"体育学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["重庆市青年拔尖人才"],"hon":["西南大学优秀青年教师"],"r":"运动与骨骼健康、儿童青少年骨密度、体力活动干预","url":"http://tyxy.swu.edu.cn/","iu":"https://www.swu.edu.cn","i":"周","c":"#3F6B54","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"d"},{"id":2025,"n":"牛燕媚","g":"female","institution":"北京体育大学","s":"北体大","dept":"运动人体科学学院","title":"副教授","disc":"sci","dL":"运动人体科学","hats":["北京市青年英才"],"hon":["北体大青年科研骨干"],"r":"运动性疲劳机制、骨骼肌可塑性、运动表观遗传学","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"牛","c":"#A23B4E","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2026,"n":"黄强民","g":"male","institution":"广州体育学院","s":"广体","dept":"运动科学学院","title":"教授、博导","disc":"rehab","dL":"运动医学与康复","hats":["广东省青年拔尖人才"],"hon":["中华医学会运动医疗分会青年委员"],"r":"肌筋膜疼痛综合征、触发点疗法、运动损伤康复","url":"https://www.gzsport.edu.cn","iu":"https://www.gzsport.edu.cn","i":"黄","c":"#3F6B54","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2027,"n":"殷恒婵","g":"female","institution":"北京师范大学","s":"北师大","dept":"体育与运动学院","title":"教授、博导","disc":"pe","dL":"体育教育学","hats":["教育部新世纪优秀人才"],"hon":["北京市青年骨干教师"],"r":"学校体育课程改革、身体素养、儿童动作发展","url":"http://www.tyx.bnu.edu.cn/","iu":"https://www.bnu.edu.cn","i":"殷","c":"#3D5A80","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2028,"n":"汪晓赞","g":"male","institution":"华东师范大学","s":"华东师大","dept":"体育与健康学院","title":"教授、博导","disc":"pe","dL":"体育教育学","hats":["教育部新世纪优秀人才"],"hon":["上海市优秀学科带头人"],"r":"体育课程与教学论、身体素养测评、学校体育政策","url":"https://tyxx.ecnu.edu.cn/","iu":"https://www.ecnu.edu.cn","i":"汪","c":"#B8975A","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2029,"n":"张忠秋","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动心理学教研室","title":"教授、博导","disc":"psych","dL":"运动心理学","hats":["北体大青年学术标兵"],"hon":["中国体育科学学会科学技术奖"],"r":"运动员心理技能训练、注意控制、比赛心理准备","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"张","c":"#1E3550","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2030,"n":"吴升扣","g":"male","institution":"南京师范大学","s":"南京师大","dept":"体育科学学院","title":"副教授","disc":"pe","dL":"体育教育学","hats":["江苏省青年科技人才"],"hon":["南京师大优秀青年教师"],"r":"体育教师专业发展、学校体育改革、师范生培养","url":"http://tky.njnu.edu.cn/","iu":"https://www.njnu.edu.cn","i":"吴","c":"#3D5A80","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"d"},{"id":2031,"n":"陈国强","g":"male","institution":"中国人民大学","s":"人大","dept":"体育部","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["教育部人文社科青年项目"],"hon":["中国体育哲学学会优秀论文"],"r":"体育哲学、身体理论、体育伦理学","url":"https://tiyu.ruc.edu.cn/","iu":"https://www.ruc.edu.cn","i":"陈","c":"#4E6B3F","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"d"},{"id":2032,"n":"李艳翎","g":"female","institution":"湖南师范大学","s":"湖南师大","dept":"体育学院","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["湖南省青年科技奖"],"hon":["湖南省社科基金优秀成果奖"],"r":"女性体育参与、体育权利研究、性别与体育","url":"https://tyxy.hunnu.edu.cn/","iu":"https://www.hunnu.edu.cn","i":"李","c":"#A23B4E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2033,"n":"虞重干","g":"male","institution":"上海体育大学","s":"上体大","dept":"体育人文学院","title":"教授、博导","disc":"hu","dL":"体育人文社会学","hats":["百人计划"],"hon":["上海市优秀学科带头人"],"r":"民间体育、体育史、体育文化遗产","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"虞","c":"#3D5A80","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2034,"n":"任慧涛","g":"male","institution":"首都体育学院","s":"首体","dept":"体育传媒与文化学院","title":"副教授","disc":"hu","dL":"体育人文社会学","hats":["北京市青年人才"],"hon":["首体优秀青年教师"],"r":"体育新闻传播、媒体体育、数字体育文化","url":"https://www.cupes.edu.cn/","iu":"https://www.cupes.edu.cn/","i":"任","c":"#A66030","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2035,"n":"白晋湘","g":"male","institution":"吉首大学","s":"吉首大学","dept":"体育科学学院","title":"教授、博导","disc":"trad","dL":"民族传统体育学","hats":["百人计划"],"hon":["国家社科基金重大项目首席专家"],"r":"民族传统体育文化、湘西土家族苗族体育、非物质文化遗产","url":"https://tyxy.jsu.edu.cn/","iu":"https://www.jsu.edu.cn","i":"白","c":"#A23B4E","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"d"},{"id":2036,"n":"周晓鸥","g":"male","institution":"北京体育大学","s":"北体大","dept":"武术学院","title":"副教授","disc":"trad","dL":"民族传统体育学","hats":["北体大青年科研骨干"],"hon":["中国武术学会优秀论文"],"r":"太极拳文化传播、武术国际化、武术标准化","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"周","c":"#1E3550","isYouth":true,"e":"","cat":"comprehensive","_clearedYouthLevel":"C","youthLevel":"C","ut":"u"},{"id":2037,"n":"牛爱军","g":"male","institution":"武汉体育学院","s":"武体","dept":"武术学院","title":"副教授","disc":"trad","dL":"民族传统体育学","hats":["湖北省青年骨干教师"],"hon":["全国武术科学论文大会优秀论文"],"r":"武术套路技术分析、武术传承与创新、武术段位制","url":"https://www.whsu.edu.cn","iu":"https://www.whsu.edu.cn","i":"牛","c":"#B8975A","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2038,"n":"陈小平","g":"male","institution":"上海体育大学","s":"上体大","dept":"体育工程与信息技术学院","title":"教授、博导","disc":"eng","dL":"体育工程学","hats":["上海市青年科技启明星"],"hon":["上海市优秀学科带头人"],"r":"运动检测技术、可穿戴传感器、运动人机交互","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"陈","c":"#3D5A80","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2039,"n":"高炳宏","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["上海市育才奖","百人计划"],"hon":["中国奥委会科学委员会委员"],"r":"游泳科学、水中运动表现、游泳技术诊断","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"高","c":"#3D5A80","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2040,"n":"刘宇","g":"male","institution":"上海体育大学","s":"上体大","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["教育部新世纪优秀人才","百人计划"],"hon":["上海市领军人才"],"r":"动作控制与学习、运动技能获得、平衡控制机制","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"刘","c":"#1E3550","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"A","ut":"u"},{"id":2041,"n":"冯连世","g":"male","institution":"国家体育总局体育科学研究所","s":"体科所","dept":"运动生理与生化研究中心","title":"研究员、博导","disc":"train","dL":"运动训练学","hats":["百人计划","国务院特殊津贴"],"hon":["国家体育总局科学技术奖一等奖"],"r":"运动生化监控、血乳酸检测、高水平运动员状态监控","url":"https://www.ciss.cn/","iu":"https://www.ciss.cn/","i":"冯","c":"#A66030","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"u"},{"id":2042,"n":"熊开宇","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动训练学院","title":"副教授","disc":"train","dL":"运动训练学","hats":["国家体育总局优秀中青年专业技术人才"],"hon":["北体大优秀青年科研骨干"],"r":"力量类项目训练方法、举重科学训练、运动表现诊断","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"熊","c":"#A23B4E","isYouth":true,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","youthLevel":"C","ut":"u"},{"id":2043,"n":"张亚峰","g":"male","institution":"成都体育学院","s":"成体","dept":"运动训练与竞技研究所","title":"副教授","disc":"train","dL":"运动训练学","hats":["四川省青年科技奖"],"hon":["成体优秀科研骨干"],"r":"田径训练理论、短跑技术分析、速度力量训练","url":"https://www.cdsu.edu.cn","iu":"https://www.cdsu.edu.cn","i":"张","c":"#3F6B54","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2044,"n":"廖远朋","g":"male","institution":"成都体育学院","s":"成体","dept":"体育经济与管理学院","title":"副教授","disc":"mgmt","dL":"体育管理学","hats":["四川省青年人才"],"hon":["西部体育论坛优秀论文"],"r":"体育公共服务、西部体育发展、体育场馆运营","url":"https://www.cdsu.edu.cn","iu":"https://www.cdsu.edu.cn","i":"廖","c":"#4E6B3F","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2045,"n":"范冬云","g":"female","institution":"北京体育大学","s":"北体大","dept":"管理学院","title":"副教授","disc":"mgmt","dL":"体育管理学","hats":["北体大青年骨干教师"],"hon":["全国体育管理学会优秀论文"],"r":"体育赛事营销、体育品牌管理、体育消费行为","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"范","c":"#1E3550","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2046,"n":"苟波","g":"male","institution":"北京体育大学","s":"北体大","dept":"运动康复系","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["北体大青年人才"],"hon":["中华医学会运动医疗分会青年委员"],"r":"膝关节运动损伤、前交叉韧带重建、术后功能康复","url":"https://www.bsu.edu.cn","iu":"https://www.bsu.edu.cn","i":"苟","c":"#3F6B54","isYouth":true,"youthLevel":"C","e":"","cat":"comprehensive","ut":"u"},{"id":2047,"n":"武文强","g":"male","institution":"天津体育学院","s":"天体院","dept":"运动康复与健康学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["天津市131人才工程"],"hon":["天体院青年科研骨干"],"r":"运动疲劳恢复、冷热疗法、运动员损伤预防","url":"https://www.tjus.edu.cn","iu":"https://www.tjus.edu.cn","i":"武","c":"#3D5A80","isYouth":true,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","youthLevel":"C","ut":"u"},{"id":2048,"n":"刘晓丹","g":"female","institution":"上海体育大学","s":"上体大","dept":"运动康复学院","title":"副教授","disc":"rehab","dL":"运动医学与康复","hats":["上海市青年科技英才"],"hon":["上海市曙光计划"],"r":"慢性肌肉骨骼疼痛、运动疗法、女性运动损伤","url":"https://www.sus.edu.cn","iu":"https://www.sus.edu.cn","i":"刘","c":"#A23B4E","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2049,"n":"王石磊","g":"male","institution":"哈尔滨体育学院","s":"哈体院","dept":"运动训练学院","title":"副教授","disc":"train","dL":"运动训练学","hats":["黑龙江省青年科技奖"],"hon":["哈体院冰雪体育优秀青年"],"r":"冰雪运动技术分析、短道速滑训练、冬季项目体能","url":"https://www.hrbipe.edu.cn","iu":"https://www.hrbipe.edu.cn","i":"王","c":"#5B7A9E","isYouth":true,"youthLevel":"B","e":"","cat":"comprehensive","ut":"u"},{"id":2050,"n":"程文广","g":"male","institution":"沈阳体育学院","s":"沈体","dept":"运动科学学院","title":"教授、博导","disc":"sci","dL":"运动人体科学","hats":["辽宁省百千万人才工程"],"hon":["辽宁省高校优秀青年"],"r":"体力活动与健康、学校体育效果评估、青少年体能","url":"https://yjs.syty.edu.cn/info/1037/2562.htm","iu":"https://www.syty.edu.cn","i":"程","c":"#3D5A80","isYouth":false,"e":"","cat":"comprehensive","_clearedYouthLevel":"B","ut":"p"},{"id":3854,"n":"谢凯","e":"Xie Kai","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"教授、博导","disc":"outdoor","dL":"户外运动学","hats":[],"hon":["全国户外运动专业建设指导委员会委员","中国登山协会科学委员会成员","国家级一流本科专业（户外运动）建设点核心成员"],"r":"户外运动理论体系构建、登山运动科学、户外风险评估与安全管理","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"谢","c":"#3F6B54","role":"lead","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3855,"n":"冯骥","e":"Feng Ji","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"副教授","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"攀岩运动教学与训练、户外运动器材与装备安全、运动风险管理","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"冯","c":"#3F6B54","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3856,"n":"王晓燕","e":"Wang Xiaoyan","g":"female","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"副教授","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"自然教育课程设计、青少年户外体验教育、户外运动与心理健康","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"王","c":"#3F6B54","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3857,"n":"刘洋","e":"Liu Yang","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"野外生存技能、定向越野、地质考察与户外运动融合教育","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"刘","c":"#3F6B54","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3858,"n":"陈明","e":"Chen Ming","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"户外运动产业政策研究、体育旅游与生态体育、山地运动科学","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"陈","c":"#3F6B54","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3859,"n":"李娜","e":"Li Na","g":"female","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"皮划艇与水上运动、户外体育课程教学、冒险教育理论","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"李","c":"#3F6B54","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3860,"n":"张博","e":"Zhang Bo","g":"male","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"讲师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"徒步与山地穿越、户外运动安全事故分析、急救技能与应急处置","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"张","c":"#3F6B54","role":"scholar","cat":"comprehensive","isYouth":false,"ut":"d"},{"id":3861,"n":"周丽","e":"Zhou Li","g":"female","institution":"中国地质大学（北京）","s":"地大北京","dept":"体育学院","title":"教师","disc":"outdoor","dL":"户外运动学","hats":["985/211体育单位官网导入"],"hon":["中国地质大学（北京）体育学院户外运动方向教师"],"r":"户外运动教学法、体育课程改革与评价、学生体质健康促进","url":"https://dpe.cugb.edu.cn/","iu":"https://www.cugb.edu.cn","i":"周","c":"#3F6B54","role":"teacher","cat":"comprehensive","isYouth":false,"ut":"d"}];
 var youthViewMode='grid';
 var youthActiveLevel='all';
 var youthActiveDisc='all';
@@ -3079,7 +3079,7 @@ function youthRenderGrid(grid,list){
     H+='<div class="youth-card '+levelClass+'" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(!f){f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});}if(f)openMod(f);">';
     // 顶部：头像 + 姓名 + 级别
     H+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">';
-    H+='<div class="youth-av" style="width:38px;height:38px;border-radius:10px;background:#F5F7FA;color:#0A2A43;border:1px solid #E3E8EF;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;flex-shrink:0;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
+    H+='<div class="youth-av" style="width:38px;height:38px;border-radius:10px;background:#F5F7FA;color:#10213F;border:1px solid #E3E8EF;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;flex-shrink:0;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
     H+='<div style="flex:1;min-width:0;">';
     H+='<div style="font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:4px;">';
     H+='<span class="sn-link" onclick="event.stopPropagation();var _f=S.find(function(x){return x.id==='+s.id+';});if(!_f&&typeof YOUTH_EXTRA_DATA!==\'undefined\')_f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});if(_f)openMod(_f);">'+s.n+'</span>';
@@ -3095,11 +3095,11 @@ function youthRenderGrid(grid,list){
     if(DISC_LABELS[s.disc]) H+='<span class="sp-card-disc">'+DISC_LABELS[s.disc]+'</span>';
     H+='</div>';
     // 人才计划标签
-    if(youthTag) H+='<div style="font-size:.68rem;color:#f59e0b;margin-bottom:6px;">⭐ '+youthTag+'</div>';
+    if(youthTag) H+='<div style="font-size:.68rem;color:#8A6D2F;margin-bottom:6px;">⭐ '+youthTag+'</div>';
     // 研究方向
     if(s.r) H+='<div style="font-size:.7rem;color:#64748b;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">'+s.r+'</div>';
     // 底部：查看详情
-    H+='<div style="margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.06);font-size:.68rem;color:#2C6E9E;">点击查看详情 →</div>';
+    H+='<div style="margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.06);font-size:.68rem;color:#1E3550;">点击查看详情 →</div>';
     H+='</div>';
   });
   H+='</div>';
@@ -3116,10 +3116,10 @@ function youthRenderList(grid,list){
     var _hats=Array.isArray(s.hats)?s.hats:(s.hats?[s.hats]:[]);var _hon=Array.isArray(s.hon)?s.hon:(s.hon?[s.hon]:[]);var allTags=_hats.concat(_hon);
     var youthTag=allTags.find(function(t){return YOUTH_KEYWORDS.some(function(k){return t.includes(k);});})||'—';
     H+='<div class="youth-list-row" data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(s.institution):'')+'，查看学者详情" onclick="var f=S.find(function(x){return x.id==='+s.id+';});if(!f){f=YOUTH_EXTRA_DATA.find(function(x){return x.id==='+s.id+';});}if(f)openMod(f);">';
-    H+='<div class="youth-av" style="width:28px;height:28px;border-radius:7px;background:#F5F7FA;color:#0A2A43;border:1px solid #E3E8EF;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
+    H+='<div class="youth-av" style="width:28px;height:28px;border-radius:7px;background:#F5F7FA;color:#10213F;border:1px solid #E3E8EF;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;">'+(s.ph?'<img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':s.i)+'</div>';
     var youthMeta=[String(orgFull(s)||'').trim()?'<span class="cssd-org-trunc">'+esc(orgFull(s))+'</span>':'', String((s.title||'').split('、')[0]||'').trim()?esc(String(s.title).split('、')[0].trim()):''].filter(Boolean).join(' · ');
-    H+='<div><div style="font-size:.82rem;font-weight:600;color:#e2e8f0;">'+s.n+(s.g==='female'?'<span style="color:#ec4899;margin-left:3px;font-size:.62rem;">♀</span>':'')+'</div>'+(youthMeta?'<div style="font-size:.65rem;color:#64748b;margin-top:1px;" title="'+esc(orgFull(s))+'">'+youthMeta+'</div>':'')+'</div>';
-    H+='<div style="font-size:.68rem;color:#f59e0b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+youthTag+'</div>';
+    H+='<div><div style="font-size:.82rem;font-weight:600;color:#e2e8f0;">'+s.n+(s.g==='female'?'<span style="color:#A23B4E;margin-left:3px;font-size:.62rem;">♀</span>':'')+'</div>'+(youthMeta?'<div style="font-size:.65rem;color:#64748b;margin-top:1px;" title="'+esc(orgFull(s))+'">'+youthMeta+'</div>':'')+'</div>';
+    H+='<div style="font-size:.68rem;color:#8A6D2F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+youthTag+'</div>';
     var discLabel=String(DISC_LABELS[s.disc]||s.dL||'').trim();
     H+='<div>'+(discLabel?'<span class="sp-card-disc">'+esc(discLabel)+'</span>':'')+'</div>';
     H+='<div style="text-align:right;"><span class="sp-level-pill">'+LEVEL_LABELS[s.youthLevel||'C']+'</span></div>';
@@ -3148,7 +3148,7 @@ var SC_UNDERGRAD_ORDER=[
   '河北体育学院','吉林体育学院','河南体育学院'
 ];
 var SC_VOCATIONAL_ORDER=['北京体育职业学院','天津体育职业学院','浙江体育职业技术学院','广东体育职业技术学院','山西体育职业学院','安徽体育运动职业技术学院','福建体育职业技术学院','湖南体育职业学院','湖北体育职业学院','四川体育职业学院','云南体育运动职业技术学院','广州体育职业技术学院','新疆体育职业技术学院','内蒙古体育职业学院','宁夏体育职业学院','贵州体育职业学院','海南体育职业技术学院','黑龙江冰雪体育职业学院','广西体育高等专科学校','郑州体育职业学院','嵩山少林武术职业学院'];
-var RANK_COLORS={'A+':'#f59e0b','A':'#f97316','A-':'#10b981','B+':'#3b82f6','B':'#2C6E9E','B-':'#8A94A8','C':'#64748b'};
+var RANK_COLORS={'A+':'#8A6D2F','A':'#A66030','A-':'#3F6B54','B+':'#3D5A80','B':'#1E3550','B-':'#8A94A8','C':'#64748b'};
 
 function renderSportsColleges(){scTabSwitch('undergrad');}
 
@@ -3157,7 +3157,7 @@ function scTabSwitch(tab){
   var tabs={undergrad:'scTab1',vocational:'scTab2',compare:'scTab3'};
   Object.keys(tabs).forEach(function(k){
     var el=document.getElementById(tabs[k]);if(!el)return;
-    if(k===tab){el.style.background='rgba(10,42,67,.08)';el.style.color='#0A2A43';el.style.fontWeight='600';el.setAttribute('aria-pressed','true');}
+    if(k===tab){el.style.background='rgba(16,33,63,.08)';el.style.color='#10213F';el.style.fontWeight='600';el.setAttribute('aria-pressed','true');}
     else{el.style.background='transparent';el.style.color='#5A6575';el.style.fontWeight='500';el.setAttribute('aria-pressed','false');}
   });
   var c=document.getElementById('scContent');if(!c)return;
@@ -3184,7 +3184,7 @@ function scInstCard(name,d){
   H+='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">';
   H+='<span style="font-size:.62rem;padding:1px 5px;border-radius:3px;background:rgba(255,255,255,.06);color:#64748b;">'+d.level+'</span>';
   if(d.rank4)H+='<span class="sc-rank-badge" style="background:'+rc+'18;color:'+rc+';border:1px solid '+rc+'30;">第四轮评估 '+d.rank4+'</span>';
-  if(d.level_badge)H+='<span style="padding:1px 5px;border-radius:3px;font-size:.6rem;background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2);">'+d.level_badge+'</span>';
+  if(d.level_badge)H+='<span style="padding:1px 5px;border-radius:3px;font-size:.6rem;background:rgba(162,59,78,.1);color:#A23B4E;border:1px solid rgba(162,59,78,.2);">'+d.level_badge+'</span>';
   H+='</div></div>';
   if(iCnt>0)H+='<div data-inst="'+name+'" tabindex="0" role="button" aria-label="查看 '+esc(name)+' 全部学者" onclick="filterToInst(this.dataset.inst)" style="cursor:pointer;text-align:center;padding:4px 10px;border-radius:8px;background:rgba(184,151,90,.06);border:1px solid rgba(184,151,90,.15);flex-shrink:0;"><div style="font-family:DM Mono,monospace;font-size:1rem;font-weight:700;color:#83662A;">'+iCnt+'</div><div style="font-size:.6rem;color:#64748b;">本库学者</div></div>';
   H+='</div>';
@@ -3206,8 +3206,8 @@ function scInstCard(name,d){
     H+='<div style="font-size:.62rem;font-weight:700;color:#83662A;margin-bottom:4px;">&#x1F3DB; 师资队伍简介</div>'+d.intro+'</div>';
   }
   if(d.top_talent){
-    H+='<div style="font-size:.7rem;color:#8A94A8;line-height:1.6;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:6px;border-left:2px solid rgba(200,162,75,.3);margin-top:8px;">';
-    H+='<div style="font-size:.62rem;font-weight:700;color:#f59e0b;margin-bottom:3px;">&#x2B50; 高层次人才</div>'+d.top_talent+'</div>';
+    H+='<div style="font-size:.7rem;color:#8A94A8;line-height:1.6;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:6px;border-left:2px solid rgba(184,151,90,.3);margin-top:8px;">';
+    H+='<div style="font-size:.62rem;font-weight:700;color:#8A6D2F;margin-bottom:3px;">&#x2B50; 高层次人才</div>'+d.top_talent+'</div>';
   }
   if(d.key_people&&d.key_people.length){
     var scholars=d.key_people.map(function(n){return S.find(function(s){return s.n===n;});}).filter(Boolean);
@@ -3235,7 +3235,7 @@ function scBuildUndergrad(){
 }
 
 function scBuildVocational(){
-  var H='<div style="margin-bottom:12px;padding:10px 14px;background:rgba(44,110,158,.05);border:1px solid rgba(44,110,158,.15);border-radius:8px;font-size:.74rem;color:#8A94A8;">';
+  var H='<div style="margin-bottom:12px;padding:10px 14px;background:rgba(30,53,80,.05);border:1px solid rgba(30,53,80,.15);border-radius:8px;font-size:.74rem;color:#8A94A8;">';
   H+='&#x2139; 专科体育院校以实践技能和竞技训练为主，通常不设硕士/博士生导师，师资以高水平教练员和双师型教师为主。</div>';
   H+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;">';
   SC_VOCATIONAL_ORDER.forEach(function(name){
@@ -3249,9 +3249,9 @@ function scBuildVocational(){
 function scBuildCompare(){
   var METRICS=[
     {label:'专任教师总数',key:'teachers',max:900,color:'#83662A',unit:'人'},
-    {label:'硕士生导师数',key:'masters',max:450,color:'#2C6E9E',unit:'人'},
-    {label:'博士生导师数',key:'phd_sup',max:180,color:'#f59e0b',unit:'人'},
-    {label:'博士学位教师数',key:'phd',max:320,color:'#10b981',unit:'人'},
+    {label:'硕士生导师数',key:'masters',max:450,color:'#1E3550',unit:'人'},
+    {label:'博士生导师数',key:'phd_sup',max:180,color:'#8A6D2F',unit:'人'},
+    {label:'博士学位教师数',key:'phd',max:320,color:'#3F6B54',unit:'人'},
   ];
   var orderedInsts=SC_UNDERGRAD_ORDER.filter(function(n){return SPORTS_INST_STATS[n];});
   var H='<div style="margin-bottom:14px;font-size:.72rem;color:#64748b;">本科院校横向对比 · 仅展示有完整数据项 · 以院校官网公布为准</div>';
@@ -3267,7 +3267,7 @@ function scBuildCompare(){
     });
     H+='</div>';
   });
-  H+='<div style="margin-bottom:8px;"><div style="font-size:.8rem;font-weight:700;color:#e2e8f0;margin-bottom:8px;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#f59e0b;margin-right:6px;"></span>学科评估等级（体育学第四轮）</div>';
+  H+='<div style="margin-bottom:8px;"><div style="font-size:.8rem;font-weight:700;color:#e2e8f0;margin-bottom:8px;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#8A6D2F;margin-right:6px;"></span>学科评估等级（体育学第四轮）</div>';
   H+='<div style="display:flex;flex-wrap:wrap;gap:6px;">';
   orderedInsts.forEach(function(n){
     var d=SPORTS_INST_STATS[n];
@@ -3443,7 +3443,7 @@ function renderGSR(q){
 }
 
 function gsrItem(s, i, q){
-  var DISC_COLOR = {sci:'#2C6E9E',psych:'#2C6E9E',hu:'#2C6E9E',train:'#2C6E9E',trad:'#2C6E9E',mgmt:'#2C6E9E',rehab:'#2C6E9E',pe:'#2C6E9E',eng:'#2C6E9E'};
+  var DISC_COLOR = {sci:'#1E3550',psych:'#1E3550',hu:'#1E3550',train:'#1E3550',trad:'#1E3550',mgmt:'#1E3550',rehab:'#1E3550',pe:'#1E3550',eng:'#1E3550'};
   var dc = DISC_COLOR[s.disc] || '#64748b';
   var name = q ? s.n.replace(new RegExp(q,'g'),'<mark>'+q+'</mark>') : s.n;
   var hat = s.hats && s.hats.length ? s.hats[0] : '';
@@ -3659,7 +3659,7 @@ const JNL_CN = [
     issn:'1000-677X', cn:'11-1295/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'体育学领域最权威的综合性学术期刊，刊载运动科学、体育教育、体育社会学等领域高水平研究成果，被誉为体育学"第一刊"。',
-    color:'linear-gradient(90deg,#C8A24B,#D97706)',
+    color:'linear-gradient(90deg,#B8975A,#8A6D2F)',
     url:'https://tykx.xml-journal.net'
   },
   {
@@ -3668,7 +3668,7 @@ const JNL_CN = [
     issn:'1007-3612', cn:'11-3785/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'北体大主办的综合性体育学术期刊，覆盖运动训练、体育教育、运动人体科学等方向，CSSCI核心期刊，在体育学领域影响广泛。',
-    color:'linear-gradient(90deg,#3E82B0,#14476E)',
+    color:'linear-gradient(90deg,#3D5A80,#0A1B31)',
     url:'https://bjtd.cbpt.cnki.net/portal'
   },
   {
@@ -3677,7 +3677,7 @@ const JNL_CN = [
     issn:'1000-5498', cn:'31-1017/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'上海体育大学主办（刊名亦见《上海体育学院学报》旧称），聚焦运动人体科学、体育教育、运动心理学等方向，已被国际多个数据库收录，国际显示度持续提升。',
-    color:'linear-gradient(90deg,#10B981,#059669)',
+    color:'linear-gradient(90deg,#3F6B54,#2F5D4A)',
     url:'https://shtyxyxb.xml-journal.net'
   },
   {
@@ -3686,7 +3686,7 @@ const JNL_CN = [
     issn:'1004-4590', cn:'32-1208/G8',
     tags:['cssci','pku'], field:'综合·人文',
     desc:'创刊于1980年，人文社科类体育期刊，刊载体育哲学、体育社会学、体育史学等方向研究，是CSSCI体育学重要期刊之一。',
-    color:'linear-gradient(90deg,#2C6E9E,#14476E)',
+    color:'linear-gradient(90deg,#1E3550,#0A1B31)',
     url:'https://tyyk.cbpt.cnki.net/'
   },
   {
@@ -3704,7 +3704,7 @@ const JNL_CN = [
     issn:'1002-9826', cn:'11-2284/G8',
     tags:['cssci','pku'], field:'运动训练·科技',
     desc:'国家体育总局体育科学研究所主办，专注竞技体育科学、运动训练理论与实践，承担大量奥运攻关课题研究成果发表。',
-    color:'linear-gradient(90deg,#F97316,#EA580C)',
+    color:'linear-gradient(90deg,#A66030,#A66030)',
     url:'https://zgty.cbpt.cnki.net/portal'
   },
   {
@@ -3713,7 +3713,7 @@ const JNL_CN = [
     issn:'1000-520X', cn:'42-1105/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'武汉体育学院主办，历史悠久，覆盖体育教育、运动训练、体育管理等多学科方向，是中部地区重要的体育学核心期刊。',
-    color:'linear-gradient(90deg,#C8A24B,#C8A24B)',
+    color:'linear-gradient(90deg,#B8975A,#B8975A)',
     url:'https://wtxb.cbpt.cnki.net/wkg/WebPublication/index.aspx?mid=wtxb'
   },
   {
@@ -3722,7 +3722,7 @@ const JNL_CN = [
     issn:'1001-9154', cn:'51-1097/G8',
     tags:['cssci','pku'], field:'综合·武术',
     desc:'成都体育学院主办，在民族传统体育、武术、体育史学等方向具有较强优势，北大核心期刊，西南地区体育学重要刊物。',
-    color:'linear-gradient(90deg,#EF4444,#B91C1C)',
+    color:'linear-gradient(90deg,#A23B4E,#7E2C3A)',
     url:'https://cdtyxb.cdsu.edu.cn/'
   },
   {
@@ -3731,7 +3731,7 @@ const JNL_CN = [
     issn:'1001-747X', cn:'61-1028/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'西安体育学院主办，覆盖体育社会学、运动训练、体育教育等领域，是西北地区重要的体育学北大核心期刊。',
-    color:'linear-gradient(90deg,#10B981,#065F46)',
+    color:'linear-gradient(90deg,#3F6B54,#24473C)',
     url:'https://xaty.cbpt.cnki.net/portal'
   },
   {
@@ -3740,7 +3740,7 @@ const JNL_CN = [
     issn:'1005-0000', cn:'12-1140/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'天津体育学院主办，北方地区重要体育学核心期刊，2025-2026年CSSCI来源期刊，刊载运动训练、体育教育、运动科学等多方向研究。',
-    color:'linear-gradient(90deg,#2C6E9E,#14476E)',
+    color:'linear-gradient(90deg,#1E3550,#0A1B31)',
     url:'https://tjty.cbpt.cnki.net/portal'
   },
   {
@@ -3749,7 +3749,7 @@ const JNL_CN = [
     issn:'1004-0560', cn:'21-1081/G8',
     tags:['cssci','pku'], field:'综合·冬季运动',
     desc:'沈阳体育学院主办，在冬季运动、冰雪体育、北方民族体育研究方向具有特色，北大核心期刊，东北地区重要体育学刊物。',
-    color:'linear-gradient(90deg,#06B6D4,#164E63)',
+    color:'linear-gradient(90deg,#3D5A80,#0A1B31)',
     url:'https://stxb.magtech.com.cn/CN/1004-0560/home.shtml'
   },
   {
@@ -3758,7 +3758,7 @@ const JNL_CN = [
     issn:'2096-5656', cn:'32-1881/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'原《南京体育学院学报（社会科学版）》，2018年更名为《体育学研究》，2025-2026年CSSCI来源期刊，聚焦体育基本理论、体育人文社会学等领域。',
-    color:'linear-gradient(90deg,#10B981,#059669)',
+    color:'linear-gradient(90deg,#3F6B54,#2F5D4A)',
     url:'https://ntxb.nsi.edu.cn/tyxyj/njtyxyxbsk/home'
   },
   // ── CSSCI 扩展版来源期刊（体育学）3 种 ──
@@ -3768,7 +3768,7 @@ const JNL_CN = [
     issn:'1009-783X', cn:'11-4513/G8',
     tags:['cssci_e','pku'], field:'综合·体育管理',
     desc:'首都体育学院主办，聚焦体育管理、体育政策、竞技体育管理等方向，是北京地区重要体育学核心期刊。',
-    color:'linear-gradient(90deg,#F97316,#9A3412)',
+    color:'linear-gradient(90deg,#A66030,#7E4A30)',
     url:'http://sdtyxyxb.magtechjournal.com/CN/1009-783X/home.shtml'
   },
   {
@@ -3777,7 +3777,7 @@ const JNL_CN = [
     issn:'1671-1572', cn:'11-4612/G8',
     tags:['cssci_e','pku'], field:'体育人文·管理',
     desc:'国家体育总局体育文化发展中心主办，刊载体育文化、体育产业、体育政策等人文社科方向研究，CSSCI扩展版来源期刊。',
-    color:'linear-gradient(90deg,#2C6E9E,#2C6E9E)',
+    color:'linear-gradient(90deg,#1E3550,#1E3550)',
     url:'https://www.olympic.cn/museum/tywhdk/'
   },
   {
@@ -3786,7 +3786,7 @@ const JNL_CN = [
     issn:'1006-2076', cn:'37-1013/G8',
     tags:['cssci_e','pku'], field:'综合',
     desc:'山东体育学院主办（部分数据源亦见《体育学报》称谓），CSSCI扩展版来源期刊，刊载体育学各领域学术研究成果。',
-    color:'linear-gradient(90deg,#A23B4E,#9D174D)',
+    color:'linear-gradient(90deg,#A23B4E,#8C3A52)',
     url:'https://tire.cbpt.cnki.net/portal/'
   },
   // ── 已并入「其他」（CSCD/非CSSCI）──
@@ -3796,7 +3796,7 @@ const JNL_CN = [
     issn:'1000-6710', cn:'11-1199/R',
     tags:['cscd'], field:'运动医学·康复',
     desc:'中国体育科学学会主办，专注运动医学、运动创伤、运动生理、运动营养等方向，是运动医学领域最权威的中文期刊，CSCD来源期刊。',
-    color:'linear-gradient(90deg,#06B6D4,#0891B2)',
+    color:'linear-gradient(90deg,#3D5A80,#1E3550)',
     url:'https://ydyx.cbpt.cnki.net/WKD/WebPublication/index.aspx?mid=ydyx'
   },
   {
@@ -3805,7 +3805,7 @@ const JNL_CN = [
     issn:'1007-323X', cn:'44-1129/G8',
     tags:[], field:'综合',
     desc:'广州体育学院主办，华南地区重要体育学核心刊，在岭南体育文化、竞技体育、群众体育研究方向有较强影响力。',
-    color:'linear-gradient(90deg,#3E82B0,#0E3A5C)',
+    color:'linear-gradient(90deg,#3D5A80,#1E3550)',
     url:'https://gtxb.gzsport.edu.cn/CN/1007-323X/home.shtml'
   },
   {
@@ -3814,7 +3814,7 @@ const JNL_CN = [
     issn:'1005-2410', cn:'11-3145/G8',
     tags:[], field:'学校体育·体育教育',
     desc:'北京教育学院主办，专注中小学体育教育、学校体育政策、体育课程改革等领域，是学校体育方向最具影响力的核心刊物。',
-    color:'linear-gradient(90deg,#10B981,#134E4A)',
+    color:'linear-gradient(90deg,#3F6B54,#26443F)',
     url:'https://tyjx.cbpt.cnki.net/'
   },
   // ── 其他 ──
@@ -3824,7 +3824,7 @@ const JNL_CN = [
     issn:'1008-2808', cn:'23-1069/G8',
     tags:[], field:'综合·冰雪',
     desc:'哈尔滨体育学院主办，在冰雪运动、滑雪、滑冰等冬季项目研究领域具有突出优势，黑龙江省重要体育学刊物。',
-    color:'linear-gradient(90deg,#3E82B0,#0C4A6E)',
+    color:'linear-gradient(90deg,#3D5A80,#1E3550)',
     url:'https://hrty.cbpt.cnki.net/portal/'
   },
   {
@@ -3833,7 +3833,7 @@ const JNL_CN = [
     issn:'1002-3488', cn:'23-1011/G8',
     tags:[], field:'冬季运动·冰雪',
     desc:'国家体育总局冬季运动管理中心主办，专注冰雪运动科学、冬季项目技战术等研究，2022北京冬奥后影响力显著提升。',
-    color:'linear-gradient(90deg,#2C6E9E,#312E81)',
+    color:'linear-gradient(90deg,#1E3550,#10213F)',
     url:'https://www.ncpssd.cn/journal/details?gch=82673X'
   },
   {
@@ -3842,125 +3842,125 @@ const JNL_CN = [
     issn:'2096-1839', cn:'14-1387/G8',
     tags:[], field:'武术·民族传统体育',
     desc:'山西省体育局主管、山西体育文化传媒有限公司主办，曾用刊名《搏击》，专注武术、太极拳、散打、传统武艺及民族传统体育研究，是国内武术领域专业性最强的学术期刊。',
-    color:'linear-gradient(90deg,#EF4444,#7F1D1D)',
+    color:'linear-gradient(90deg,#A23B4E,#5E2028)',
     url:'https://www.ncpssd.cn/journal/details?gch=81526A'
   }
 ];
 
 /* ── 国际SSCI/SCI体育期刊数据 ── */
 const JNL_INT = [
-  {"id": "i001", "rank": 1, "name": "British Journal of Sports Medicine", "abbr": "BJSM", "publisher": "BMJ Publishing Group", "country": "英国", "if2023": 15.5, "if5yr": 19.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学1区TOP", "type": ["ssci", "sci"], "issn": "0306-3674", "eissn": "1473-0480", "scope": "运动医学、运动损伤预防、运动康复、竞技体育健康、物理治疗", "tags": ["运动医学", "损伤预防", "康复", "循证医学"], "topColor": "linear-gradient(90deg,#EF4444,#B91C1C)", "ifColor": "if-high", "url": "https://bjsm.bmj.com", "note": "体育医学领域全球影响因子最高期刊，发表运动损伤预防与康复领域顶级研究"},
-  {"id": "i002", "rank": 2, "name": "Journal of Sport and Health Science", "abbr": "JSHS", "publisher": "Elsevier / 上海体育大学", "country": "中国", "if2023": 13.1, "if5yr": 14.8, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学1区TOP", "type": ["ssci", "sci"], "issn": "2095-2546", "eissn": "2213-1035", "scope": "运动科学、健康促进、运动与脑健康、体育锻炼、公共健康", "tags": ["运动科学", "健康促进", "脑健康", "运动流行病学"], "topColor": "linear-gradient(90deg,#10B981,#065F46)", "ifColor": "if-high", "url": "https://www.sciencedirect.com/journal/journal-of-sport-and-health-science", "note": "中国主办SSCI体育期刊中影响因子最高，上海体育大学牵头主办，近年快速跻身全球顶刊"},
-  {"id": "i003", "rank": 3, "name": "Sports Medicine", "abbr": "Sports Med", "publisher": "Springer / Adis", "country": "新西兰", "if2023": 11.0, "if5yr": 11.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学1区TOP", "type": ["ssci", "sci"], "issn": "0112-1642", "eissn": "1179-2035", "scope": "运动生理学、运动药理学、运动营养、运动表现优化、运动医学综述", "tags": ["综述", "运动生理", "运动营养", "表现优化"], "topColor": "linear-gradient(90deg,#F97316,#B5681E)", "ifColor": "if-high", "url": "https://link.springer.com/journal/40279", "note": "以高质量综述文章著称，是运动医学综合性顶刊，发表运动科学领域权威系统评价"},
-  {"id": "i004", "rank": 4, "name": "Arthroscopy-The Journal of Arthroscopic and Related Surgery", "abbr": "", "publisher": "", "country": "", "if2023": 6.9, "if5yr": 6.9, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["关节镜"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/15263231", "note": "2025 JCR Q1 · IF 6.9"},
-  {"id": "i005", "rank": 5, "name": "Journal of Orthopaedic & Sports Physical Therapy", "abbr": "", "publisher": "", "country": "", "if2023": 6.9, "if5yr": 6.9, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["骨科运动医学", "物理治疗"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.jospt.org/journal/jospt", "note": "2025 JCR Q1 · IF 6.9"},
-  {"id": "i006", "rank": 6, "name": "Biology of Sport", "abbr": "", "publisher": "", "country": "", "if2023": 6.4, "if5yr": 6.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生物学", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.termedia.pl/Journal/Biology_of_Sport-78", "note": "2025 JCR Q1 · IF 6.4"},
-  {"id": "i007", "rank": 7, "name": "Sports Medicine-Open", "abbr": "", "publisher": "", "country": "", "if2023": 6.2, "if5yr": 6.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://link.springer.com/journal/40798", "note": "2025 JCR Q1 · IF 6.2"},
-  {"id": "i008", "rank": 8, "name": "Knee Surgery Sports Traumatology Arthroscopy", "abbr": "", "publisher": "", "country": "", "if2023": 5.5, "if5yr": 5.5, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["关节镜", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/14337347", "note": "2025 JCR Q1 · IF 5.5"},
-  {"id": "i009", "rank": 9, "name": "American Journal of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 5.4, "if5yr": 5.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://journals.sagepub.com/home/ajsb", "note": "2025 JCR Q1 · IF 5.4"},
-  {"id": "i010", "rank": 10, "name": "Exercise and Sport Sciences Reviews", "abbr": "ESSR", "publisher": "ACSM / Wolters Kluwer", "country": "美国", "if2023": 5.2, "if5yr": 5.8, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0091-6331", "eissn": "1538-3008", "scope": "运动科学综述、运动生理学、代谢适应、锻炼对健康影响机制", "tags": ["综述", "运动生理", "代谢", "健康"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-mid", "url": "https://journals.lww.com/acsm-essr", "note": "美国运动医学学会(ACSM)官方综述期刊，每期聚焦一个专题，引用率极高"},
-  {"id": "i011", "rank": 11, "name": "Journal of the International Society of Sports Nutrition", "abbr": "", "publisher": "", "country": "", "if2023": 4.9, "if5yr": 4.9, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动营养", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rssn20", "note": "2025 JCR Q1 · IF 4.9"},
-  {"id": "i012", "rank": 12, "name": "Journal of Sport Management", "abbr": "", "publisher": "", "country": "", "if2023": 4.6, "if5yr": 4.6, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育管理", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/jsm/jsm-overview.xml", "note": "2025 JCR Q1 · IF 4.6"},
-  {"id": "i013", "rank": 13, "name": "Exercise Immunology Review", "abbr": "", "publisher": "", "country": "", "if2023": 4.6, "if5yr": 4.6, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.bing.com/search?q=Exercise%20Immunology%20Review%20journal", "note": "2025 JCR Q1 · IF 4.6"},
-  {"id": "i014", "rank": 14, "name": "Journal of Science and Medicine in Sport", "abbr": "JSAMS", "publisher": "Elsevier / Sports Medicine Australia", "country": "澳大利亚", "if2023": 4.5, "if5yr": 4.1, "jcrQ": "Q1", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1440-2440", "eissn": "1878-1861", "scope": "运动医学、运动科学、损伤预防、运动流行病学、公共健康", "tags": ["运动医学", "损伤预防", "公共健康", "流行病学"], "topColor": "linear-gradient(90deg,#EF4444,#991B1B)", "ifColor": "if-mid", "url": "https://www.jsams.org", "note": "澳大利亚运动医学学会旗舰刊，在太平洋-亚洲地区运动医学研究中具有重要地位"},
-  {"id": "i015", "rank": 15, "name": "Journal of Sports Science and Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 4.1, "if5yr": 4.1, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.jssm.org/", "note": "2025 JCR Q1 · IF 4.1"},
-  {"id": "i016", "rank": 16, "name": "Performance Enhancement & Health", "abbr": "", "publisher": "", "country": "", "if2023": 4.1, "if5yr": 4.1, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/22112669", "note": "2025 JCR Q1 · IF 4.1"},
-  {"id": "i017", "rank": 17, "name": "Medicine & Science in Sports & Exercise", "abbr": "MSSE", "publisher": "ACSM / Wolters Kluwer", "country": "美国", "if2023": 4.0, "if5yr": 5.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0195-9131", "eissn": "1530-0315", "scope": "运动生理学、临床运动医学、运动流行病学、锻炼处方、运动营养", "tags": ["运动生理", "临床", "流行病学", "运动处方"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-mid", "url": "https://journals.lww.com/acsm-msse", "note": "ACSM旗舰研究期刊，创刊超50年，是运动医学与运动科学领域最具声誉的原创研究平台"},
-  {"id": "i018", "rank": 18, "name": "Scandinavian Journal of Medicine & Science in Sports", "abbr": "SJMSS", "publisher": "Wiley", "country": "丹麦", "if2023": 4.0, "if5yr": 4.3, "jcrQ": "Q1", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0905-7188", "eissn": "1600-0838", "scope": "运动科学、运动医学、运动生理、肌肉骨骼健康、运动损伤", "tags": ["运动医学", "运动生理", "肌肉骨骼", "康复"], "topColor": "linear-gradient(90deg,#10B981,#1F7A6C)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/16000838", "note": "北欧运动科学重要期刊，在肌肉骨骼损伤、足球科学、耐力运动生理方向发表大量高引研究"},
-  {"id": "i019", "rank": 19, "name": "Archives of Physical Medicine and Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 4.0, "if5yr": 4.0, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/00039993", "note": "2025 JCR Q1 · IF 4.0"},
-  {"id": "i020", "rank": 20, "name": "Journal of Human Kinetics", "abbr": "", "publisher": "", "country": "", "if2023": 4.0, "if5yr": 4.0, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://jhk.termedia.pl/", "note": "2025 JCR Q1 · IF 4.0"},
-  {"id": "i021", "rank": 21, "name": "Psychology of Sport and Exercise", "abbr": "PSE", "publisher": "Elsevier", "country": "英国/荷兰", "if2023": 3.9, "if5yr": 4.6, "jcrQ": "Q1", "casQ": "Q2", "casZone": "心理学2区", "type": ["ssci"], "issn": "1469-0292", "eissn": "1878-5476", "scope": "运动心理学、锻炼心理、动机、认知表现、心理健康与体力活动", "tags": ["运动心理", "动机", "认知", "心理健康"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/journal/psychology-of-sport-and-exercise", "note": "运动心理学领域旗舰SSCI期刊，刊载运动情境中心理过程的高水平实证研究"},
-  {"id": "i022", "rank": 22, "name": "Journal of Exercise Science & Fitness", "abbr": "", "publisher": "", "country": "", "if2023": 3.7, "if5yr": 3.7, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/1728869X", "note": "2025 JCR Q1 · IF 3.7"},
-  {"id": "i023", "rank": 23, "name": "Journal of Applied Physiology", "abbr": "", "publisher": "", "country": "", "if2023": 3.7, "if5yr": 3.7, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生理"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://journals.physiology.org/journal/jappl", "note": "2025 JCR Q1 · IF 3.7"},
-  {"id": "i024", "rank": 24, "name": "Journal of ISAKOS Joint Disorders & Orthopaedic Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 3.7, "if5yr": 3.7, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "骨科运动医学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/20597754", "note": "2025 JCR Q1 · IF 3.7"},
-  {"id": "i025", "rank": 25, "name": "Journal of Applied Sport Psychology", "abbr": "JASP", "publisher": "Taylor & Francis", "country": "美国", "if2023": 3.6, "if5yr": 4.0, "jcrQ": "Q1", "casQ": "Q2", "casZone": "心理学2区", "type": ["ssci"], "issn": "1041-3200", "eissn": "1533-1571", "scope": "应用运动心理学、心理技能训练、运动员心理、教练心理、团队心理", "tags": ["应用心理", "心理技能", "运动员", "教练"], "topColor": "linear-gradient(90deg,#2C6E9E,#0A2A43)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/toc/uasp20/current", "note": "应用运动心理学领域顶级SSCI期刊，发表面向实践的运动心理干预研究"},
-  {"id": "i026", "rank": 26, "name": "Science and Medicine in Football", "abbr": "", "publisher": "", "country": "", "if2023": 3.5, "if5yr": 3.5, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rsmf20", "note": "2025 JCR Q1 · IF 3.5"},
-  {"id": "i027", "rank": 27, "name": "BMC Sports Science Medicine and Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 3.4, "if5yr": 3.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://bmcsportsscimedrehabil.biomedcentral.com/", "note": "2025 JCR Q1 · IF 3.4"},
-  {"id": "i028", "rank": 28, "name": "Journal of Shoulder and Elbow Surgery", "abbr": "", "publisher": "", "country": "", "if2023": 3.4, "if5yr": 3.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/10582746", "note": "2025 JCR Q1 · IF 3.4"},
-  {"id": "i029", "rank": 29, "name": "Qualitative Research in Sport Exercise and Health", "abbr": "", "publisher": "", "country": "", "if2023": 3.4, "if5yr": 3.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rqrs20", "note": "2025 JCR Q1 · IF 3.4"},
-  {"id": "i030", "rank": 30, "name": "Sport Management Review", "abbr": "SMR", "publisher": "Elsevier / SMAANZ", "country": "澳大利亚", "if2023": 3.302, "if5yr": 3.8, "jcrQ": "Q1", "casQ": "Q2", "casZone": "管理学2区", "type": ["ssci"], "issn": "1441-3523", "eissn": "1839-2083", "scope": "体育管理、体育组织、体育营销、体育政策、体育赛事管理", "tags": ["体育管理", "组织", "营销", "政策"], "topColor": "linear-gradient(90deg,#F97316,#7C2D12)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rsmr20", "note": "体育管理领域权威SSCI期刊，聚焦体育组织行为、体育赛事管理与体育政策研究"},
-  {"id": "i031", "rank": 31, "name": "International Journal of Sports Physiology and Performance", "abbr": "IJSPP", "publisher": "Human Kinetics", "country": "美国", "if2023": 3.3, "if5yr": 4.5, "jcrQ": "Q1", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1555-0265", "eissn": "1543-2742", "scope": "运动生理学、竞技表现、训练监控、疲劳恢复、高原训练", "tags": ["运动生理", "竞技表现", "训练监控", "疲劳"], "topColor": "linear-gradient(90deg,#06B6D4,#0E7490)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/ijspp/ijspp-overview.xml", "note": "竞技运动生理领域专业期刊，特别聚焦精英运动员训练监控与表现优化"},
-  {"id": "i032", "rank": 32, "name": "Journal of Activity, Sedentary and Sleep Behaviors", "abbr": "", "publisher": "", "country": "", "if2023": 3.3, "if5yr": 3.3, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://link.springer.com/journal/44167", "note": "2025 JCR Q1 · IF 3.3"},
-  {"id": "i033", "rank": 33, "name": "Sports", "abbr": "", "publisher": "", "country": "", "if2023": 3.2, "if5yr": 3.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.mdpi.com/journal/sports", "note": "2025 JCR Q1 · IF 3.2"},
-  {"id": "i034", "rank": 34, "name": "BMJ Open Sport & Exercise Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 3.2, "if5yr": 3.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动锻炼"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://bmjopensem.bmj.com/", "note": "2025 JCR Q1 · IF 3.2"},
-  {"id": "i035", "rank": 35, "name": "Strength and Conditioning Journal", "abbr": "", "publisher": "", "country": "", "if2023": 3.2, "if5yr": 3.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体能训练"], "topColor": "linear-gradient(90deg,#C8A24B,#D97706)", "ifColor": "if-mid", "url": "https://www.ovid.com/jnls/nsca-scj", "note": "2025 JCR Q1 · IF 3.2"},
-  {"id": "i036", "rank": 36, "name": "European Sport Management Quarterly", "abbr": "ESMQ", "publisher": "Taylor & Francis / EASM", "country": "欧盟", "if2023": 3.124, "if5yr": 3.5, "jcrQ": "Q2", "casQ": "Q2", "casZone": "管理学2区", "type": ["ssci"], "issn": "1618-4742", "eissn": "1746-031X", "scope": "体育管理、欧洲体育政策、赛事运营、体育组织治理、体育营销", "tags": ["体育管理", "治理", "欧洲体育", "赛事"], "topColor": "linear-gradient(90deg,#10B981,#064E3B)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/toc/resm20/current", "note": "欧洲体育管理协会(EASM)官方期刊，专注欧洲体育组织管理与政策实践研究"},
-  {"id": "i037", "rank": 37, "name": "Journal of Sports Sciences", "abbr": "JSS", "publisher": "Taylor & Francis", "country": "英国", "if2023": 3.1, "if5yr": 4.0, "jcrQ": "Q2", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0264-0414", "eissn": "1466-447X", "scope": "运动科学综合、运动生物力学、运动生理、体能训练、运动表现", "tags": ["运动科学", "生物力学", "体能", "表现"], "topColor": "linear-gradient(90deg,#3E82B0,#0E3A5C)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/loi/rjsp20", "note": "英国运动科学综合期刊，涵盖运动科学全学科，对团队项目和精英运动科学支持有深厚积累"},
-  {"id": "i038", "rank": 38, "name": "Sports Medicine and Health Science", "abbr": "", "publisher": "成都体育学院/中国体育科学学会联合主办", "country": "中国", "if2023": 3.1, "if5yr": 3.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "成都体育学院/中国体育科学学会联合主办", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/26663376", "note": "成都体育学院/中国体育科学学会联合主办"},
-  {"id": "i039", "rank": 39, "name": "Sports Health-A Multidisciplinary Approach", "abbr": "", "publisher": "", "country": "", "if2023": 3.1, "if5yr": 3.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-mid", "url": "https://journals.sagepub.com/home/spha", "note": "2025 JCR Q2 · IF 3.1"},
-  {"id": "i040", "rank": 40, "name": "European Journal of Sport Science", "abbr": "EJSS", "publisher": "Taylor & Francis / ECSS", "country": "欧盟", "if2023": 3.0, "if5yr": 3.8, "jcrQ": "Q2", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1746-1391", "eissn": "1536-7290", "scope": "运动科学、运动生理、体能训练、运动表现、健身与健康", "tags": ["运动科学", "体能", "健康", "训练"], "topColor": "linear-gradient(90deg,#10B981,#064E3B)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/15367290", "note": "欧洲运动科学学会(ECSS)官方期刊，是欧洲地区运动科学领域最重要的学术平台之一"},
-  {"id": "i041", "rank": 41, "name": "Frontiers in Sports and Active Living", "abbr": "FSAL", "publisher": "Frontiers Media", "country": "瑞士", "if2023": 3.0, "if5yr": 3.3, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "2624-9367", "eissn": "", "scope": "运动科学、体力活动、健身、运动与健康、青少年体育", "tags": ["体力活动", "运动健康", "青少年", "开放获取"], "topColor": "linear-gradient(90deg,#A23B4E,#9D174D)", "ifColor": "if-mid", "url": "https://www.frontiersin.org/journals/sports-and-active-living", "note": "开放获取期刊，投稿-发表周期较短，在运动与健康促进交叉领域发展迅速"},
-  {"id": "i042", "rank": 42, "name": "Journal of Strength and Conditioning Research", "abbr": "JSCR", "publisher": "NSCA / Wolters Kluwer", "country": "美国", "if2023": 3.0, "if5yr": 3.2, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "1064-8011", "eissn": "1533-4287", "scope": "力量训练、体能训练、阻力训练、运动表现、运动处方", "tags": ["力量训练", "体能", "阻力训练", "NSCA"], "topColor": "linear-gradient(90deg,#EF4444,#7F1D1D)", "ifColor": "if-low", "url": "https://journals.lww.com/nsca-jscr", "note": "美国力量与体能协会(NSCA)旗舰刊，是力量训练与体能科学领域发文量最大的专业期刊"},
-  {"id": "i043", "rank": 43, "name": "Journal of Sport & Exercise Psychology", "abbr": "", "publisher": "", "country": "", "if2023": 3.0, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动心理", "运动锻炼"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/jsep/jsep-overview.xml", "note": "2025 JCR Q2 · IF 3.0"},
-  {"id": "i044", "rank": 44, "name": "Translational Journal of the American College of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 3.0, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-mid", "url": "https://www.ovid.com/jnls/acsm-tj", "note": "2025 JCR Q2 · IF 3.0"},
-  {"id": "i045", "rank": 45, "name": "European Journal of Applied Physiology", "abbr": "", "publisher": "", "country": "", "if2023": 2.9, "if5yr": 2.9, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生理"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://link.springer.com/journal/421", "note": "2025 JCR Q2 · IF 2.9"},
-  {"id": "i046", "rank": 46, "name": "Orthopaedic Journal of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.9, "if5yr": 2.9, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "骨科运动医学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/ojsa", "note": "2025 JCR Q2 · IF 2.9"},
-  {"id": "i047", "rank": 47, "name": "Sport, Exercise, and Performance Psychology", "abbr": "SEPP", "publisher": "APA / Educational Publishing Foundation", "country": "美国", "if2023": 2.731, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q3", "casZone": "心理学3区", "type": ["ssci"], "issn": "2157-3905", "eissn": "2157-3913", "scope": "运动表现心理、专项运动心理、心理技能、运动员身份与心理健康", "tags": ["表现心理", "心理技能", "运动员", "APA期刊"], "topColor": "linear-gradient(90deg,#2C6E9E,#0A2A43)", "ifColor": "if-low", "url": "https://www.apa.org/pubs/journals/spy", "note": "APA主办的运动与锻炼心理学专业期刊，侧重运动员认知心理与心理技能训练实证研究"},
-  {"id": "i048", "rank": 48, "name": "Sport Education and Society", "abbr": "", "publisher": "", "country": "", "if2023": 2.7, "if5yr": 2.7, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育教育", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/cses20", "note": "2025 JCR Q2 · IF 2.7"},
-  {"id": "i049", "rank": 49, "name": "Journal of Electromyography and Kinesiology", "abbr": "", "publisher": "", "country": "", "if2023": 2.7, "if5yr": 2.7, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/10506411", "note": "2025 JCR Q2 · IF 2.7"},
-  {"id": "i050", "rank": 50, "name": "Gait & Posture", "abbr": "", "publisher": "", "country": "", "if2023": 2.7, "if5yr": 2.7, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/09666362", "note": "2025 JCR Q2 · IF 2.7"},
-  {"id": "i051", "rank": 51, "name": "Journal of Athletic Training", "abbr": "JAT", "publisher": "Allen Press / NATA", "country": "美国", "if2023": 2.6, "if5yr": 3.1, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "1062-6050", "eissn": "1938-162X", "scope": "运动防护、运动损伤预防、临床运动医学、运动员救治", "tags": ["运动防护", "损伤预防", "临床", "急救"], "topColor": "linear-gradient(90deg,#C8A24B,#78350F)", "ifColor": "if-low", "url": "https://meridian.allenpress.com/jat", "note": "美国运动防护师协会(NATA)官方期刊，在运动损伤预防和临床处置领域具有专业权威性"},
-  {"id": "i052", "rank": 52, "name": "Adapted Physical Activity Quarterly", "abbr": "", "publisher": "", "country": "", "if2023": 2.6, "if5yr": 2.6, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/apaq/apaq-overview.xml", "note": "2025 JCR Q2 · IF 2.6"},
-  {"id": "i053", "rank": 53, "name": "Physical Activity Review", "abbr": "", "publisher": "", "country": "", "if2023": 2.6, "if5yr": 2.6, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.physactiv.eu/index.php/par", "note": "2025 JCR Q2 · IF 2.6"},
-  {"id": "i054", "rank": 54, "name": "Journal of Physical Activity and Health", "abbr": "JPAH", "publisher": "Human Kinetics", "country": "美国", "if2023": 2.544, "if5yr": 2.9, "jcrQ": "Q2", "casQ": "Q3", "casZone": "公共卫生3区", "type": ["ssci"], "issn": "1543-3080", "eissn": "1543-5474", "scope": "体力活动与健康、健身行为、运动流行病学、公共健康促进", "tags": ["体力活动", "公共卫生", "行为", "流行病学"], "topColor": "linear-gradient(90deg,#10B981,#065F46)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jpah/jpah-overview.xml", "note": "专注体力活动与公共健康关联研究，是运动流行病学和健康促进政策研究的重要平台"},
-  {"id": "i055", "rank": 55, "name": "International Journal of Sport Nutrition and Exercise Metabolism", "abbr": "IJSNEM", "publisher": "Human Kinetics", "country": "美国", "if2023": 2.5, "if5yr": 4.2, "jcrQ": "Q2", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1526-484X", "eissn": "1543-2742", "scope": "运动营养、营养补剂、能量代谢、体重管理、运动恢复营养", "tags": ["运动营养", "代谢", "补剂", "能量"], "topColor": "linear-gradient(90deg,#C8A24B,#92400E)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/ijsnem/ijsnem-overview.xml", "note": "运动营养学领域最具权威的专业期刊，覆盖从基础代谢到实践应用的运动营养全链条"},
-  {"id": "i056", "rank": 56, "name": "Journal of Functional Morphology and Kinesiology", "abbr": "", "publisher": "", "country": "", "if2023": 2.5, "if5yr": 2.5, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.mdpi.com/journal/jfmk", "note": "2025 JCR Q2 · IF 2.5"},
-  {"id": "i057", "rank": 57, "name": "International Journal of Exercise Science", "abbr": "IJES", "publisher": "Western Kentucky University", "country": "美国", "if2023": 2.411, "if5yr": 2.6, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["sci"], "issn": "1939-795X", "eissn": "", "scope": "运动科学、生理适应、体能训练、运动损伤、运动处方", "tags": ["运动科学", "生理", "训练", "开放获取"], "topColor": "linear-gradient(90deg,#06B6D4,#155E75)", "ifColor": "if-low", "url": "https://digitalcommons.wku.edu/ijes/", "note": "开放获取期刊，发表实验性运动科学研究，对新兴研究者较为友好"},
-  {"id": "i058", "rank": 58, "name": "Sociology of Sport Journal", "abbr": "SSJ", "publisher": "Human Kinetics", "country": "美国", "if2023": 2.4, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q3", "casZone": "社会学3区", "type": ["ssci"], "issn": "0741-1235", "eissn": "1543-2785", "scope": "体育社会学、运动与社会、体育种族性别、体育政治、体育全球化", "tags": ["体育社会学", "性别", "种族", "体育政治"], "topColor": "linear-gradient(90deg,#2C6E9E,#0A2A43)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/ssj/ssj-overview.xml", "note": "体育社会学领域权威SSCI期刊，聚焦运动与社会结构、权力关系、身份认同等批判性研究"},
-  {"id": "i059", "rank": 59, "name": "Knee", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/09680160", "note": "2025 JCR Q2 · IF 2.4"},
-  {"id": "i060", "rank": 60, "name": "Applied Physiology Nutrition and Metabolism", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生理", "运动营养"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://cdnsciencepub.com/journal/apnm", "note": "2025 JCR Q2 · IF 2.4"},
-  {"id": "i061", "rank": 61, "name": "International Journal of Sports Physical Therapy", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["物理治疗", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://ijspt.org/", "note": "2025 JCR Q2 · IF 2.4"},
-  {"id": "i062", "rank": 62, "name": "Research in Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/gspm20", "note": "2025 JCR Q2 · IF 2.4"},
-  {"id": "i063", "rank": 63, "name": "Acta Kinesiologica", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://akinesiologica.com/", "note": "2025 JCR Q2 · IF 2.4"},
-  {"id": "i064", "rank": 64, "name": "International Journal of Sports Medicine", "abbr": "IJSM", "publisher": "Georg Thieme Verlag", "country": "德国", "if2023": 2.3, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "0172-4622", "eissn": "1439-3964", "scope": "运动医学、运动生理学、运动生物化学、运动损伤、体能测试", "tags": ["运动医学", "运动生理", "体能测试", "生物化学"], "topColor": "linear-gradient(90deg,#2C6E9E,#312E81)", "ifColor": "if-low", "url": "https://connect.thieme.com/en/journals/international-journal-of-sports-medicine", "note": "历史悠久的欧洲运动医学期刊，创刊于1980年，是运动医学领域的重要传统期刊"},
-  {"id": "i065", "rank": 65, "name": "Physical Therapy in Sport", "abbr": "", "publisher": "", "country": "", "if2023": 2.3, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["物理治疗", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/1466853X", "note": "2025 JCR Q2 · IF 2.3"},
-  {"id": "i066", "rank": 66, "name": "American Journal of Physical Medicine & Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 2.3, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/ajpmr", "note": "2025 JCR Q2 · IF 2.3"},
-  {"id": "i067", "rank": 67, "name": "Journal of Rehabilitation Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.3, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://medicaljournalssweden.se/jrm", "note": "2025 JCR Q2 · IF 2.3"},
-  {"id": "i068", "rank": 68, "name": "Kinesiology Review", "abbr": "", "publisher": "", "country": "", "if2023": 2.2, "if5yr": 2.2, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/krj/krj-overview.xml", "note": "2025 JCR Q2 · IF 2.2"},
-  {"id": "i069", "rank": 69, "name": "Quest", "abbr": "", "publisher": "", "country": "", "if2023": 2.2, "if5yr": 2.2, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/uqst20", "note": "2025 JCR Q2 · IF 2.2"},
-  {"id": "i070", "rank": 70, "name": "Research Quarterly for Exercise and Sport", "abbr": "RQES", "publisher": "Taylor & Francis / SHAPE", "country": "美国", "if2023": 2.1, "if5yr": 2.5, "jcrQ": "Q2", "casQ": "Q3", "casZone": "教育学3区", "type": ["ssci"], "issn": "0270-1367", "eissn": "2168-3824", "scope": "体育教育、运动科学、体能研究、学校体育、体育课程", "tags": ["体育教育", "学校体育", "课程", "体能"], "topColor": "linear-gradient(90deg,#3E82B0,#1E3A8A)", "ifColor": "if-low", "url": "https://www.tandfonline.com/toc/urqe20/current", "note": "美国健康体育舞蹈娱乐联合会(SHAPE)官方刊，在体育教育和学校体育政策研究领域具有较高影响力"},
-  {"id": "i071", "rank": 71, "name": "International Journal of Performance Analysis in Sport", "abbr": "", "publisher": "", "country": "", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/rpan20", "note": "2025 JCR Q2 · IF 2.1"},
-  {"id": "i072", "rank": 72, "name": "Clinical Journal of Sport Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/cjsportsmed", "note": "2025 JCR Q2 · IF 2.1"},
-  {"id": "i073", "rank": 73, "name": "Journal of Science in Sport and Exercise", "abbr": "", "publisher": "北京体育大学主办", "country": "中国", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "北京体育大学主办", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://link.springer.com/journal/42978", "note": "北京体育大学主办"},
-  {"id": "i074", "rank": 74, "name": "Open Access Journal of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3E82B0,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/djsm20", "note": "2025 JCR Q2 · IF 2.1"},
-  {"id": "i075", "rank": 75, "name": "Archives of Budo-Journal of Innovative Agonology", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.bing.com/search?q=Archives%20of%20Budo-Journal%20of%20Innovative%20Agonology%20journal", "note": "2025 JCR Q3 · IF 2.0"},
-  {"id": "i076", "rank": 76, "name": "PM&R", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://onlinelibrary.wiley.com/journal/19341563", "note": "2025 JCR Q3 · IF 2.0"},
-  {"id": "i077", "rank": 77, "name": "Journal of Orthopaedic Trauma", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["骨科运动医学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/jorthotrauma", "note": "2025 JCR Q3 · IF 2.0"},
-  {"id": "i078", "rank": 78, "name": "Apunts Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/26665069", "note": "2025 JCR Q3 · IF 2.0"},
-  {"id": "i079", "rank": 79, "name": "Sports Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/rspb20", "note": "2025 JCR Q3 · IF 2.0"},
-  {"id": "i080", "rank": 80, "name": "Journal of Sports Analytics", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/san", "note": "2025 JCR Q3 · IF 2.0"},
-  {"id": "i081", "rank": 81, "name": "Women in Sport and Physical Activity Journal", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/wspaj/wspaj-overview.xml", "note": "2025 JCR Q3 · IF 1.9"},
-  {"id": "i082", "rank": 82, "name": "ACSMS Health & Fitness Journal", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/acsm-healthfitness", "note": "2025 JCR Q3 · IF 1.9"},
-  {"id": "i083", "rank": 83, "name": "Human Movement Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/01679457", "note": "2025 JCR Q3 · IF 1.9"},
-  {"id": "i084", "rank": 84, "name": "Translational Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://onlinelibrary.wiley.com/journal/25738488", "note": "2025 JCR Q3 · IF 1.9"},
-  {"id": "i085", "rank": 85, "name": "Journal of Sports Economics", "abbr": "JSE", "publisher": "SAGE", "country": "美国", "if2023": 1.842, "if5yr": 2.1, "jcrQ": "Q3", "casQ": "Q3", "casZone": "经济学3区", "type": ["ssci"], "issn": "1527-0025", "eissn": "1552-7794", "scope": "体育经济学、职业体育市场、体育赛事经济影响、运动员薪酬", "tags": ["体育经济", "职业体育", "市场", "薪酬"], "topColor": "linear-gradient(90deg,#C8A24B,#92400E)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/jse", "note": "体育经济学领域专业SSCI期刊，聚焦职业联赛、赛事经济影响及体育劳动力市场研究"},
-  {"id": "i086", "rank": 86, "name": "German Journal of Exercise and Sport Research", "abbr": "", "publisher": "", "country": "", "if2023": 1.8, "if5yr": 1.8, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://link.springer.com/journal/12662", "note": "2025 JCR Q3 · IF 1.8"},
-  {"id": "i087", "rank": 87, "name": "Clinical Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 1.8, "if5yr": 1.8, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/02680033", "note": "2025 JCR Q3 · IF 1.8"},
-  {"id": "i088", "rank": 88, "name": "Journal of Sport Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 1.7, "if5yr": 1.7, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动康复", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jsr/jsr-overview.xml", "note": "2025 JCR Q3 · IF 1.7"},
-  {"id": "i089", "rank": 89, "name": "Asia-Pacific Journal of Sports Medicine Arthroscopy Rehabilitation and Technology", "abbr": "", "publisher": "", "country": "", "if2023": 1.7, "if5yr": 1.7, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "关节镜"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/22146873", "note": "2025 JCR Q3 · IF 1.7"},
-  {"id": "i090", "rank": 90, "name": "Journal of Aging and Physical Activity", "abbr": "", "publisher": "", "country": "", "if2023": 1.7, "if5yr": 1.7, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/japa/japa-overview.xml", "note": "2025 JCR Q3 · IF 1.7"},
-  {"id": "i091", "rank": 91, "name": "Journal of Teaching in Physical Education", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育教育"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jtpe/jtpe-overview.xml", "note": "2025 JCR Q3 · IF 1.6"},
-  {"id": "i092", "rank": 92, "name": "Physician and Sportsmedicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/ipsm20", "note": "2025 JCR Q3 · IF 1.6"},
-  {"id": "i093", "rank": 93, "name": "Measurement in Physical Education and Exercise Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育教育", "运动锻炼"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/hmpe20", "note": "2025 JCR Q3 · IF 1.6"},
-  {"id": "i094", "rank": 94, "name": "Wilderness & Environmental Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/wem", "note": "2025 JCR Q3 · IF 1.6"},
-  {"id": "i095", "rank": 95, "name": "Journal of Applied Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jab/jab-overview.xml", "note": "2025 JCR Q3 · IF 1.6"},
-  {"id": "i096", "rank": 96, "name": "Motor Control", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/mcj/mcj-overview.xml", "note": "2025 JCR Q3 · IF 1.6"},
-  {"id": "i097", "rank": 97, "name": "Journal for the Measurement of Physical Behaviour", "abbr": "", "publisher": "", "country": "", "if2023": 1.5, "if5yr": 1.5, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jmpb/jmpb-overview.xml", "note": "2025 JCR Q3 · IF 1.5"},
-  {"id": "i098", "rank": 98, "name": "Journal of Dance Medicine & Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.5, "if5yr": 1.5, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/dmja", "note": "2025 JCR Q3 · IF 1.5"},
-  {"id": "i099", "rank": 99, "name": "Sports Medicine and Arthroscopy Review", "abbr": "", "publisher": "", "country": "", "if2023": 1.5, "if5yr": 1.5, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "关节镜"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/sportsmedarthro", "note": "2025 JCR Q3 · IF 1.5"},
-  {"id": "i100", "rank": 100, "name": "Sports Engineering", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://link.springer.com/journal/12283", "note": "2025 JCR Q3 · IF 1.4"},
-  {"id": "i101", "rank": 101, "name": "Montenegrin Journal of Sports Science and Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.mjssm.me/", "note": "2025 JCR Q3 · IF 1.4"},
-  {"id": "i102", "rank": 102, "name": "Journal of Motor Learning and Development", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jmld/jmld-overview.xml", "note": "2025 JCR Q3 · IF 1.4"},
-  {"id": "i103", "rank": 103, "name": "Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.mdpi.com/journal/biomechanics", "note": "2025 JCR Q3 · IF 1.4"},
-  {"id": "i104", "rank": 104, "name": "Current Sports Medicine Reports", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/acsm-csmr", "note": "2025 JCR Q3 · IF 1.4"},
-  {"id": "i105", "rank": 105, "name": "Pediatric Exercise Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/pes/pes-overview.xml", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i106", "rank": 106, "name": "Clinics in Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/02785919", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i107", "rank": 107, "name": "Journal of Motor Behavior", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/vjmb20", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i108", "rank": 108, "name": "Journal of Sports Medicine and Physical Fitness", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.minervamedica.it/en/journals/sports-med-physical-fitness/", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i109", "rank": 109, "name": "Sport Psychologist", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动心理", "体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/tsp/tsp-overview.xml", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i110", "rank": 110, "name": "Baltic Journal of Health and Physical Activity", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.balticsportscience.com/journal/", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i111", "rank": 111, "name": "High Altitude Medicine & Biology", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动生物学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://www.liebertpub.com/journal/ham", "note": "2025 JCR Q3 · IF 1.3"},
-  {"id": "i112", "rank": 112, "name": "Sport Sciences for Health", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#2C6E9E,#14476E)", "ifColor": "if-low", "url": "https://link.springer.com/journal/11332", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i001", "rank": 1, "name": "British Journal of Sports Medicine", "abbr": "BJSM", "publisher": "BMJ Publishing Group", "country": "英国", "if2023": 15.5, "if5yr": 19.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学1区TOP", "type": ["ssci", "sci"], "issn": "0306-3674", "eissn": "1473-0480", "scope": "运动医学、运动损伤预防、运动康复、竞技体育健康、物理治疗", "tags": ["运动医学", "损伤预防", "康复", "循证医学"], "topColor": "linear-gradient(90deg,#A23B4E,#7E2C3A)", "ifColor": "if-high", "url": "https://bjsm.bmj.com", "note": "体育医学领域全球影响因子最高期刊，发表运动损伤预防与康复领域顶级研究"},
+  {"id": "i002", "rank": 2, "name": "Journal of Sport and Health Science", "abbr": "JSHS", "publisher": "Elsevier / 上海体育大学", "country": "中国", "if2023": 13.1, "if5yr": 14.8, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学1区TOP", "type": ["ssci", "sci"], "issn": "2095-2546", "eissn": "2213-1035", "scope": "运动科学、健康促进、运动与脑健康、体育锻炼、公共健康", "tags": ["运动科学", "健康促进", "脑健康", "运动流行病学"], "topColor": "linear-gradient(90deg,#3F6B54,#24473C)", "ifColor": "if-high", "url": "https://www.sciencedirect.com/journal/journal-of-sport-and-health-science", "note": "中国主办SSCI体育期刊中影响因子最高，上海体育大学牵头主办，近年快速跻身全球顶刊"},
+  {"id": "i003", "rank": 3, "name": "Sports Medicine", "abbr": "Sports Med", "publisher": "Springer / Adis", "country": "新西兰", "if2023": 11.0, "if5yr": 11.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学1区TOP", "type": ["ssci", "sci"], "issn": "0112-1642", "eissn": "1179-2035", "scope": "运动生理学、运动药理学、运动营养、运动表现优化、运动医学综述", "tags": ["综述", "运动生理", "运动营养", "表现优化"], "topColor": "linear-gradient(90deg,#A66030,#A66030)", "ifColor": "if-high", "url": "https://link.springer.com/journal/40279", "note": "以高质量综述文章著称，是运动医学综合性顶刊，发表运动科学领域权威系统评价"},
+  {"id": "i004", "rank": 4, "name": "Arthroscopy-The Journal of Arthroscopic and Related Surgery", "abbr": "", "publisher": "", "country": "", "if2023": 6.9, "if5yr": 6.9, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["关节镜"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/15263231", "note": "2025 JCR Q1 · IF 6.9"},
+  {"id": "i005", "rank": 5, "name": "Journal of Orthopaedic & Sports Physical Therapy", "abbr": "", "publisher": "", "country": "", "if2023": 6.9, "if5yr": 6.9, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["骨科运动医学", "物理治疗"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.jospt.org/journal/jospt", "note": "2025 JCR Q1 · IF 6.9"},
+  {"id": "i006", "rank": 6, "name": "Biology of Sport", "abbr": "", "publisher": "", "country": "", "if2023": 6.4, "if5yr": 6.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生物学", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.termedia.pl/Journal/Biology_of_Sport-78", "note": "2025 JCR Q1 · IF 6.4"},
+  {"id": "i007", "rank": 7, "name": "Sports Medicine-Open", "abbr": "", "publisher": "", "country": "", "if2023": 6.2, "if5yr": 6.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://link.springer.com/journal/40798", "note": "2025 JCR Q1 · IF 6.2"},
+  {"id": "i008", "rank": 8, "name": "Knee Surgery Sports Traumatology Arthroscopy", "abbr": "", "publisher": "", "country": "", "if2023": 5.5, "if5yr": 5.5, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["关节镜", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/14337347", "note": "2025 JCR Q1 · IF 5.5"},
+  {"id": "i009", "rank": 9, "name": "American Journal of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 5.4, "if5yr": 5.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://journals.sagepub.com/home/ajsb", "note": "2025 JCR Q1 · IF 5.4"},
+  {"id": "i010", "rank": 10, "name": "Exercise and Sport Sciences Reviews", "abbr": "ESSR", "publisher": "ACSM / Wolters Kluwer", "country": "美国", "if2023": 5.2, "if5yr": 5.8, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0091-6331", "eissn": "1538-3008", "scope": "运动科学综述、运动生理学、代谢适应、锻炼对健康影响机制", "tags": ["综述", "运动生理", "代谢", "健康"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-mid", "url": "https://journals.lww.com/acsm-essr", "note": "美国运动医学学会(ACSM)官方综述期刊，每期聚焦一个专题，引用率极高"},
+  {"id": "i011", "rank": 11, "name": "Journal of the International Society of Sports Nutrition", "abbr": "", "publisher": "", "country": "", "if2023": 4.9, "if5yr": 4.9, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动营养", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rssn20", "note": "2025 JCR Q1 · IF 4.9"},
+  {"id": "i012", "rank": 12, "name": "Journal of Sport Management", "abbr": "", "publisher": "", "country": "", "if2023": 4.6, "if5yr": 4.6, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育管理", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/jsm/jsm-overview.xml", "note": "2025 JCR Q1 · IF 4.6"},
+  {"id": "i013", "rank": 13, "name": "Exercise Immunology Review", "abbr": "", "publisher": "", "country": "", "if2023": 4.6, "if5yr": 4.6, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.bing.com/search?q=Exercise%20Immunology%20Review%20journal", "note": "2025 JCR Q1 · IF 4.6"},
+  {"id": "i014", "rank": 14, "name": "Journal of Science and Medicine in Sport", "abbr": "JSAMS", "publisher": "Elsevier / Sports Medicine Australia", "country": "澳大利亚", "if2023": 4.5, "if5yr": 4.1, "jcrQ": "Q1", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1440-2440", "eissn": "1878-1861", "scope": "运动医学、运动科学、损伤预防、运动流行病学、公共健康", "tags": ["运动医学", "损伤预防", "公共健康", "流行病学"], "topColor": "linear-gradient(90deg,#A23B4E,#7E2C3A)", "ifColor": "if-mid", "url": "https://www.jsams.org", "note": "澳大利亚运动医学学会旗舰刊，在太平洋-亚洲地区运动医学研究中具有重要地位"},
+  {"id": "i015", "rank": 15, "name": "Journal of Sports Science and Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 4.1, "if5yr": 4.1, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.jssm.org/", "note": "2025 JCR Q1 · IF 4.1"},
+  {"id": "i016", "rank": 16, "name": "Performance Enhancement & Health", "abbr": "", "publisher": "", "country": "", "if2023": 4.1, "if5yr": 4.1, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/22112669", "note": "2025 JCR Q1 · IF 4.1"},
+  {"id": "i017", "rank": 17, "name": "Medicine & Science in Sports & Exercise", "abbr": "MSSE", "publisher": "ACSM / Wolters Kluwer", "country": "美国", "if2023": 4.0, "if5yr": 5.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0195-9131", "eissn": "1530-0315", "scope": "运动生理学、临床运动医学、运动流行病学、锻炼处方、运动营养", "tags": ["运动生理", "临床", "流行病学", "运动处方"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-mid", "url": "https://journals.lww.com/acsm-msse", "note": "ACSM旗舰研究期刊，创刊超50年，是运动医学与运动科学领域最具声誉的原创研究平台"},
+  {"id": "i018", "rank": 18, "name": "Scandinavian Journal of Medicine & Science in Sports", "abbr": "SJMSS", "publisher": "Wiley", "country": "丹麦", "if2023": 4.0, "if5yr": 4.3, "jcrQ": "Q1", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0905-7188", "eissn": "1600-0838", "scope": "运动科学、运动医学、运动生理、肌肉骨骼健康、运动损伤", "tags": ["运动医学", "运动生理", "肌肉骨骼", "康复"], "topColor": "linear-gradient(90deg,#3F6B54,#2F5D4A)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/16000838", "note": "北欧运动科学重要期刊，在肌肉骨骼损伤、足球科学、耐力运动生理方向发表大量高引研究"},
+  {"id": "i019", "rank": 19, "name": "Archives of Physical Medicine and Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 4.0, "if5yr": 4.0, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/00039993", "note": "2025 JCR Q1 · IF 4.0"},
+  {"id": "i020", "rank": 20, "name": "Journal of Human Kinetics", "abbr": "", "publisher": "", "country": "", "if2023": 4.0, "if5yr": 4.0, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://jhk.termedia.pl/", "note": "2025 JCR Q1 · IF 4.0"},
+  {"id": "i021", "rank": 21, "name": "Psychology of Sport and Exercise", "abbr": "PSE", "publisher": "Elsevier", "country": "英国/荷兰", "if2023": 3.9, "if5yr": 4.6, "jcrQ": "Q1", "casQ": "Q2", "casZone": "心理学2区", "type": ["ssci"], "issn": "1469-0292", "eissn": "1878-5476", "scope": "运动心理学、锻炼心理、动机、认知表现、心理健康与体力活动", "tags": ["运动心理", "动机", "认知", "心理健康"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/journal/psychology-of-sport-and-exercise", "note": "运动心理学领域旗舰SSCI期刊，刊载运动情境中心理过程的高水平实证研究"},
+  {"id": "i022", "rank": 22, "name": "Journal of Exercise Science & Fitness", "abbr": "", "publisher": "", "country": "", "if2023": 3.7, "if5yr": 3.7, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/1728869X", "note": "2025 JCR Q1 · IF 3.7"},
+  {"id": "i023", "rank": 23, "name": "Journal of Applied Physiology", "abbr": "", "publisher": "", "country": "", "if2023": 3.7, "if5yr": 3.7, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生理"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://journals.physiology.org/journal/jappl", "note": "2025 JCR Q1 · IF 3.7"},
+  {"id": "i024", "rank": 24, "name": "Journal of ISAKOS Joint Disorders & Orthopaedic Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 3.7, "if5yr": 3.7, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "骨科运动医学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/20597754", "note": "2025 JCR Q1 · IF 3.7"},
+  {"id": "i025", "rank": 25, "name": "Journal of Applied Sport Psychology", "abbr": "JASP", "publisher": "Taylor & Francis", "country": "美国", "if2023": 3.6, "if5yr": 4.0, "jcrQ": "Q1", "casQ": "Q2", "casZone": "心理学2区", "type": ["ssci"], "issn": "1041-3200", "eissn": "1533-1571", "scope": "应用运动心理学、心理技能训练、运动员心理、教练心理、团队心理", "tags": ["应用心理", "心理技能", "运动员", "教练"], "topColor": "linear-gradient(90deg,#1E3550,#10213F)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/toc/uasp20/current", "note": "应用运动心理学领域顶级SSCI期刊，发表面向实践的运动心理干预研究"},
+  {"id": "i026", "rank": 26, "name": "Science and Medicine in Football", "abbr": "", "publisher": "", "country": "", "if2023": 3.5, "if5yr": 3.5, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rsmf20", "note": "2025 JCR Q1 · IF 3.5"},
+  {"id": "i027", "rank": 27, "name": "BMC Sports Science Medicine and Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 3.4, "if5yr": 3.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://bmcsportsscimedrehabil.biomedcentral.com/", "note": "2025 JCR Q1 · IF 3.4"},
+  {"id": "i028", "rank": 28, "name": "Journal of Shoulder and Elbow Surgery", "abbr": "", "publisher": "", "country": "", "if2023": 3.4, "if5yr": 3.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/10582746", "note": "2025 JCR Q1 · IF 3.4"},
+  {"id": "i029", "rank": 29, "name": "Qualitative Research in Sport Exercise and Health", "abbr": "", "publisher": "", "country": "", "if2023": 3.4, "if5yr": 3.4, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rqrs20", "note": "2025 JCR Q1 · IF 3.4"},
+  {"id": "i030", "rank": 30, "name": "Sport Management Review", "abbr": "SMR", "publisher": "Elsevier / SMAANZ", "country": "澳大利亚", "if2023": 3.302, "if5yr": 3.8, "jcrQ": "Q1", "casQ": "Q2", "casZone": "管理学2区", "type": ["ssci"], "issn": "1441-3523", "eissn": "1839-2083", "scope": "体育管理、体育组织、体育营销、体育政策、体育赛事管理", "tags": ["体育管理", "组织", "营销", "政策"], "topColor": "linear-gradient(90deg,#A66030,#5E3826)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/journals/rsmr20", "note": "体育管理领域权威SSCI期刊，聚焦体育组织行为、体育赛事管理与体育政策研究"},
+  {"id": "i031", "rank": 31, "name": "International Journal of Sports Physiology and Performance", "abbr": "IJSPP", "publisher": "Human Kinetics", "country": "美国", "if2023": 3.3, "if5yr": 4.5, "jcrQ": "Q1", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1555-0265", "eissn": "1543-2742", "scope": "运动生理学、竞技表现、训练监控、疲劳恢复、高原训练", "tags": ["运动生理", "竞技表现", "训练监控", "疲劳"], "topColor": "linear-gradient(90deg,#3D5A80,#1E3550)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/ijspp/ijspp-overview.xml", "note": "竞技运动生理领域专业期刊，特别聚焦精英运动员训练监控与表现优化"},
+  {"id": "i032", "rank": 32, "name": "Journal of Activity, Sedentary and Sleep Behaviors", "abbr": "", "publisher": "", "country": "", "if2023": 3.3, "if5yr": 3.3, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://link.springer.com/journal/44167", "note": "2025 JCR Q1 · IF 3.3"},
+  {"id": "i033", "rank": 33, "name": "Sports", "abbr": "", "publisher": "", "country": "", "if2023": 3.2, "if5yr": 3.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.mdpi.com/journal/sports", "note": "2025 JCR Q1 · IF 3.2"},
+  {"id": "i034", "rank": 34, "name": "BMJ Open Sport & Exercise Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 3.2, "if5yr": 3.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动锻炼"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://bmjopensem.bmj.com/", "note": "2025 JCR Q1 · IF 3.2"},
+  {"id": "i035", "rank": 35, "name": "Strength and Conditioning Journal", "abbr": "", "publisher": "", "country": "", "if2023": 3.2, "if5yr": 3.2, "jcrQ": "Q1", "casQ": "Q1", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体能训练"], "topColor": "linear-gradient(90deg,#B8975A,#8A6D2F)", "ifColor": "if-mid", "url": "https://www.ovid.com/jnls/nsca-scj", "note": "2025 JCR Q1 · IF 3.2"},
+  {"id": "i036", "rank": 36, "name": "European Sport Management Quarterly", "abbr": "ESMQ", "publisher": "Taylor & Francis / EASM", "country": "欧盟", "if2023": 3.124, "if5yr": 3.5, "jcrQ": "Q2", "casQ": "Q2", "casZone": "管理学2区", "type": ["ssci"], "issn": "1618-4742", "eissn": "1746-031X", "scope": "体育管理、欧洲体育政策、赛事运营、体育组织治理、体育营销", "tags": ["体育管理", "治理", "欧洲体育", "赛事"], "topColor": "linear-gradient(90deg,#3F6B54,#1F3D33)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/toc/resm20/current", "note": "欧洲体育管理协会(EASM)官方期刊，专注欧洲体育组织管理与政策实践研究"},
+  {"id": "i037", "rank": 37, "name": "Journal of Sports Sciences", "abbr": "JSS", "publisher": "Taylor & Francis", "country": "英国", "if2023": 3.1, "if5yr": 4.0, "jcrQ": "Q2", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "0264-0414", "eissn": "1466-447X", "scope": "运动科学综合、运动生物力学、运动生理、体能训练、运动表现", "tags": ["运动科学", "生物力学", "体能", "表现"], "topColor": "linear-gradient(90deg,#3D5A80,#1E3550)", "ifColor": "if-mid", "url": "https://www.tandfonline.com/loi/rjsp20", "note": "英国运动科学综合期刊，涵盖运动科学全学科，对团队项目和精英运动科学支持有深厚积累"},
+  {"id": "i038", "rank": 38, "name": "Sports Medicine and Health Science", "abbr": "", "publisher": "成都体育学院/中国体育科学学会联合主办", "country": "中国", "if2023": 3.1, "if5yr": 3.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "成都体育学院/中国体育科学学会联合主办", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-mid", "url": "https://www.sciencedirect.com/science/journal/26663376", "note": "成都体育学院/中国体育科学学会联合主办"},
+  {"id": "i039", "rank": 39, "name": "Sports Health-A Multidisciplinary Approach", "abbr": "", "publisher": "", "country": "", "if2023": 3.1, "if5yr": 3.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-mid", "url": "https://journals.sagepub.com/home/spha", "note": "2025 JCR Q2 · IF 3.1"},
+  {"id": "i040", "rank": 40, "name": "European Journal of Sport Science", "abbr": "EJSS", "publisher": "Taylor & Francis / ECSS", "country": "欧盟", "if2023": 3.0, "if5yr": 3.8, "jcrQ": "Q2", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1746-1391", "eissn": "1536-7290", "scope": "运动科学、运动生理、体能训练、运动表现、健身与健康", "tags": ["运动科学", "体能", "健康", "训练"], "topColor": "linear-gradient(90deg,#3F6B54,#1F3D33)", "ifColor": "if-mid", "url": "https://onlinelibrary.wiley.com/journal/15367290", "note": "欧洲运动科学学会(ECSS)官方期刊，是欧洲地区运动科学领域最重要的学术平台之一"},
+  {"id": "i041", "rank": 41, "name": "Frontiers in Sports and Active Living", "abbr": "FSAL", "publisher": "Frontiers Media", "country": "瑞士", "if2023": 3.0, "if5yr": 3.3, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "2624-9367", "eissn": "", "scope": "运动科学、体力活动、健身、运动与健康、青少年体育", "tags": ["体力活动", "运动健康", "青少年", "开放获取"], "topColor": "linear-gradient(90deg,#A23B4E,#8C3A52)", "ifColor": "if-mid", "url": "https://www.frontiersin.org/journals/sports-and-active-living", "note": "开放获取期刊，投稿-发表周期较短，在运动与健康促进交叉领域发展迅速"},
+  {"id": "i042", "rank": 42, "name": "Journal of Strength and Conditioning Research", "abbr": "JSCR", "publisher": "NSCA / Wolters Kluwer", "country": "美国", "if2023": 3.0, "if5yr": 3.2, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "1064-8011", "eissn": "1533-4287", "scope": "力量训练、体能训练、阻力训练、运动表现、运动处方", "tags": ["力量训练", "体能", "阻力训练", "NSCA"], "topColor": "linear-gradient(90deg,#A23B4E,#5E2028)", "ifColor": "if-low", "url": "https://journals.lww.com/nsca-jscr", "note": "美国力量与体能协会(NSCA)旗舰刊，是力量训练与体能科学领域发文量最大的专业期刊"},
+  {"id": "i043", "rank": 43, "name": "Journal of Sport & Exercise Psychology", "abbr": "", "publisher": "", "country": "", "if2023": 3.0, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动心理", "运动锻炼"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/jsep/jsep-overview.xml", "note": "2025 JCR Q2 · IF 3.0"},
+  {"id": "i044", "rank": 44, "name": "Translational Journal of the American College of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 3.0, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-mid", "url": "https://www.ovid.com/jnls/acsm-tj", "note": "2025 JCR Q2 · IF 3.0"},
+  {"id": "i045", "rank": 45, "name": "European Journal of Applied Physiology", "abbr": "", "publisher": "", "country": "", "if2023": 2.9, "if5yr": 2.9, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生理"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://link.springer.com/journal/421", "note": "2025 JCR Q2 · IF 2.9"},
+  {"id": "i046", "rank": 46, "name": "Orthopaedic Journal of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.9, "if5yr": 2.9, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "骨科运动医学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/ojsa", "note": "2025 JCR Q2 · IF 2.9"},
+  {"id": "i047", "rank": 47, "name": "Sport, Exercise, and Performance Psychology", "abbr": "SEPP", "publisher": "APA / Educational Publishing Foundation", "country": "美国", "if2023": 2.731, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q3", "casZone": "心理学3区", "type": ["ssci"], "issn": "2157-3905", "eissn": "2157-3913", "scope": "运动表现心理、专项运动心理、心理技能、运动员身份与心理健康", "tags": ["表现心理", "心理技能", "运动员", "APA期刊"], "topColor": "linear-gradient(90deg,#1E3550,#10213F)", "ifColor": "if-low", "url": "https://www.apa.org/pubs/journals/spy", "note": "APA主办的运动与锻炼心理学专业期刊，侧重运动员认知心理与心理技能训练实证研究"},
+  {"id": "i048", "rank": 48, "name": "Sport Education and Society", "abbr": "", "publisher": "", "country": "", "if2023": 2.7, "if5yr": 2.7, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育教育", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/cses20", "note": "2025 JCR Q2 · IF 2.7"},
+  {"id": "i049", "rank": 49, "name": "Journal of Electromyography and Kinesiology", "abbr": "", "publisher": "", "country": "", "if2023": 2.7, "if5yr": 2.7, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/10506411", "note": "2025 JCR Q2 · IF 2.7"},
+  {"id": "i050", "rank": 50, "name": "Gait & Posture", "abbr": "", "publisher": "", "country": "", "if2023": 2.7, "if5yr": 2.7, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/09666362", "note": "2025 JCR Q2 · IF 2.7"},
+  {"id": "i051", "rank": 51, "name": "Journal of Athletic Training", "abbr": "JAT", "publisher": "Allen Press / NATA", "country": "美国", "if2023": 2.6, "if5yr": 3.1, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "1062-6050", "eissn": "1938-162X", "scope": "运动防护、运动损伤预防、临床运动医学、运动员救治", "tags": ["运动防护", "损伤预防", "临床", "急救"], "topColor": "linear-gradient(90deg,#B8975A,#5E4630)", "ifColor": "if-low", "url": "https://meridian.allenpress.com/jat", "note": "美国运动防护师协会(NATA)官方期刊，在运动损伤预防和临床处置领域具有专业权威性"},
+  {"id": "i052", "rank": 52, "name": "Adapted Physical Activity Quarterly", "abbr": "", "publisher": "", "country": "", "if2023": 2.6, "if5yr": 2.6, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/apaq/apaq-overview.xml", "note": "2025 JCR Q2 · IF 2.6"},
+  {"id": "i053", "rank": 53, "name": "Physical Activity Review", "abbr": "", "publisher": "", "country": "", "if2023": 2.6, "if5yr": 2.6, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.physactiv.eu/index.php/par", "note": "2025 JCR Q2 · IF 2.6"},
+  {"id": "i054", "rank": 54, "name": "Journal of Physical Activity and Health", "abbr": "JPAH", "publisher": "Human Kinetics", "country": "美国", "if2023": 2.544, "if5yr": 2.9, "jcrQ": "Q2", "casQ": "Q3", "casZone": "公共卫生3区", "type": ["ssci"], "issn": "1543-3080", "eissn": "1543-5474", "scope": "体力活动与健康、健身行为、运动流行病学、公共健康促进", "tags": ["体力活动", "公共卫生", "行为", "流行病学"], "topColor": "linear-gradient(90deg,#3F6B54,#24473C)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jpah/jpah-overview.xml", "note": "专注体力活动与公共健康关联研究，是运动流行病学和健康促进政策研究的重要平台"},
+  {"id": "i055", "rank": 55, "name": "International Journal of Sport Nutrition and Exercise Metabolism", "abbr": "IJSNEM", "publisher": "Human Kinetics", "country": "美国", "if2023": 2.5, "if5yr": 4.2, "jcrQ": "Q2", "casQ": "Q2", "casZone": "医学2区", "type": ["ssci", "sci"], "issn": "1526-484X", "eissn": "1543-2742", "scope": "运动营养、营养补剂、能量代谢、体重管理、运动恢复营养", "tags": ["运动营养", "代谢", "补剂", "能量"], "topColor": "linear-gradient(90deg,#B8975A,#7A5A2A)", "ifColor": "if-mid", "url": "https://journals.humankinetics.com/view/journals/ijsnem/ijsnem-overview.xml", "note": "运动营养学领域最具权威的专业期刊，覆盖从基础代谢到实践应用的运动营养全链条"},
+  {"id": "i056", "rank": 56, "name": "Journal of Functional Morphology and Kinesiology", "abbr": "", "publisher": "", "country": "", "if2023": 2.5, "if5yr": 2.5, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.mdpi.com/journal/jfmk", "note": "2025 JCR Q2 · IF 2.5"},
+  {"id": "i057", "rank": 57, "name": "International Journal of Exercise Science", "abbr": "IJES", "publisher": "Western Kentucky University", "country": "美国", "if2023": 2.411, "if5yr": 2.6, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["sci"], "issn": "1939-795X", "eissn": "", "scope": "运动科学、生理适应、体能训练、运动损伤、运动处方", "tags": ["运动科学", "生理", "训练", "开放获取"], "topColor": "linear-gradient(90deg,#3D5A80,#1E3550)", "ifColor": "if-low", "url": "https://digitalcommons.wku.edu/ijes/", "note": "开放获取期刊，发表实验性运动科学研究，对新兴研究者较为友好"},
+  {"id": "i058", "rank": 58, "name": "Sociology of Sport Journal", "abbr": "SSJ", "publisher": "Human Kinetics", "country": "美国", "if2023": 2.4, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q3", "casZone": "社会学3区", "type": ["ssci"], "issn": "0741-1235", "eissn": "1543-2785", "scope": "体育社会学、运动与社会、体育种族性别、体育政治、体育全球化", "tags": ["体育社会学", "性别", "种族", "体育政治"], "topColor": "linear-gradient(90deg,#1E3550,#10213F)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/ssj/ssj-overview.xml", "note": "体育社会学领域权威SSCI期刊，聚焦运动与社会结构、权力关系、身份认同等批判性研究"},
+  {"id": "i059", "rank": 59, "name": "Knee", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/09680160", "note": "2025 JCR Q2 · IF 2.4"},
+  {"id": "i060", "rank": 60, "name": "Applied Physiology Nutrition and Metabolism", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动生理", "运动营养"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://cdnsciencepub.com/journal/apnm", "note": "2025 JCR Q2 · IF 2.4"},
+  {"id": "i061", "rank": 61, "name": "International Journal of Sports Physical Therapy", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["物理治疗", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://ijspt.org/", "note": "2025 JCR Q2 · IF 2.4"},
+  {"id": "i062", "rank": 62, "name": "Research in Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/gspm20", "note": "2025 JCR Q2 · IF 2.4"},
+  {"id": "i063", "rank": 63, "name": "Acta Kinesiologica", "abbr": "", "publisher": "", "country": "", "if2023": 2.4, "if5yr": 2.4, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://akinesiologica.com/", "note": "2025 JCR Q2 · IF 2.4"},
+  {"id": "i064", "rank": 64, "name": "International Journal of Sports Medicine", "abbr": "IJSM", "publisher": "Georg Thieme Verlag", "country": "德国", "if2023": 2.3, "if5yr": 3.0, "jcrQ": "Q2", "casQ": "Q3", "casZone": "医学3区", "type": ["ssci", "sci"], "issn": "0172-4622", "eissn": "1439-3964", "scope": "运动医学、运动生理学、运动生物化学、运动损伤、体能测试", "tags": ["运动医学", "运动生理", "体能测试", "生物化学"], "topColor": "linear-gradient(90deg,#1E3550,#10213F)", "ifColor": "if-low", "url": "https://connect.thieme.com/en/journals/international-journal-of-sports-medicine", "note": "历史悠久的欧洲运动医学期刊，创刊于1980年，是运动医学领域的重要传统期刊"},
+  {"id": "i065", "rank": 65, "name": "Physical Therapy in Sport", "abbr": "", "publisher": "", "country": "", "if2023": 2.3, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["物理治疗", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/1466853X", "note": "2025 JCR Q2 · IF 2.3"},
+  {"id": "i066", "rank": 66, "name": "American Journal of Physical Medicine & Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 2.3, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/ajpmr", "note": "2025 JCR Q2 · IF 2.3"},
+  {"id": "i067", "rank": 67, "name": "Journal of Rehabilitation Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.3, "if5yr": 2.3, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动康复"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://medicaljournalssweden.se/jrm", "note": "2025 JCR Q2 · IF 2.3"},
+  {"id": "i068", "rank": 68, "name": "Kinesiology Review", "abbr": "", "publisher": "", "country": "", "if2023": 2.2, "if5yr": 2.2, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/krj/krj-overview.xml", "note": "2025 JCR Q2 · IF 2.2"},
+  {"id": "i069", "rank": 69, "name": "Quest", "abbr": "", "publisher": "", "country": "", "if2023": 2.2, "if5yr": 2.2, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/uqst20", "note": "2025 JCR Q2 · IF 2.2"},
+  {"id": "i070", "rank": 70, "name": "Research Quarterly for Exercise and Sport", "abbr": "RQES", "publisher": "Taylor & Francis / SHAPE", "country": "美国", "if2023": 2.1, "if5yr": 2.5, "jcrQ": "Q2", "casQ": "Q3", "casZone": "教育学3区", "type": ["ssci"], "issn": "0270-1367", "eissn": "2168-3824", "scope": "体育教育、运动科学、体能研究、学校体育、体育课程", "tags": ["体育教育", "学校体育", "课程", "体能"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/toc/urqe20/current", "note": "美国健康体育舞蹈娱乐联合会(SHAPE)官方刊，在体育教育和学校体育政策研究领域具有较高影响力"},
+  {"id": "i071", "rank": 71, "name": "International Journal of Performance Analysis in Sport", "abbr": "", "publisher": "", "country": "", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/rpan20", "note": "2025 JCR Q2 · IF 2.1"},
+  {"id": "i072", "rank": 72, "name": "Clinical Journal of Sport Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/cjsportsmed", "note": "2025 JCR Q2 · IF 2.1"},
+  {"id": "i073", "rank": 73, "name": "Journal of Science in Sport and Exercise", "abbr": "", "publisher": "北京体育大学主办", "country": "中国", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "北京体育大学主办", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://link.springer.com/journal/42978", "note": "北京体育大学主办"},
+  {"id": "i074", "rank": 74, "name": "Open Access Journal of Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.1, "if5yr": 2.1, "jcrQ": "Q2", "casQ": "Q2", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#3D5A80,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/djsm20", "note": "2025 JCR Q2 · IF 2.1"},
+  {"id": "i075", "rank": 75, "name": "Archives of Budo-Journal of Innovative Agonology", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.bing.com/search?q=Archives%20of%20Budo-Journal%20of%20Innovative%20Agonology%20journal", "note": "2025 JCR Q3 · IF 2.0"},
+  {"id": "i076", "rank": 76, "name": "PM&R", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://onlinelibrary.wiley.com/journal/19341563", "note": "2025 JCR Q3 · IF 2.0"},
+  {"id": "i077", "rank": 77, "name": "Journal of Orthopaedic Trauma", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["骨科运动医学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/jorthotrauma", "note": "2025 JCR Q3 · IF 2.0"},
+  {"id": "i078", "rank": 78, "name": "Apunts Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/26665069", "note": "2025 JCR Q3 · IF 2.0"},
+  {"id": "i079", "rank": 79, "name": "Sports Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/rspb20", "note": "2025 JCR Q3 · IF 2.0"},
+  {"id": "i080", "rank": 80, "name": "Journal of Sports Analytics", "abbr": "", "publisher": "", "country": "", "if2023": 2.0, "if5yr": 2.0, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/san", "note": "2025 JCR Q3 · IF 2.0"},
+  {"id": "i081", "rank": 81, "name": "Women in Sport and Physical Activity Journal", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/wspaj/wspaj-overview.xml", "note": "2025 JCR Q3 · IF 1.9"},
+  {"id": "i082", "rank": 82, "name": "ACSMS Health & Fitness Journal", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/acsm-healthfitness", "note": "2025 JCR Q3 · IF 1.9"},
+  {"id": "i083", "rank": 83, "name": "Human Movement Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/01679457", "note": "2025 JCR Q3 · IF 1.9"},
+  {"id": "i084", "rank": 84, "name": "Translational Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.9, "if5yr": 1.9, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://onlinelibrary.wiley.com/journal/25738488", "note": "2025 JCR Q3 · IF 1.9"},
+  {"id": "i085", "rank": 85, "name": "Journal of Sports Economics", "abbr": "JSE", "publisher": "SAGE", "country": "美国", "if2023": 1.842, "if5yr": 2.1, "jcrQ": "Q3", "casQ": "Q3", "casZone": "经济学3区", "type": ["ssci"], "issn": "1527-0025", "eissn": "1552-7794", "scope": "体育经济学、职业体育市场、体育赛事经济影响、运动员薪酬", "tags": ["体育经济", "职业体育", "市场", "薪酬"], "topColor": "linear-gradient(90deg,#B8975A,#7A5A2A)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/jse", "note": "体育经济学领域专业SSCI期刊，聚焦职业联赛、赛事经济影响及体育劳动力市场研究"},
+  {"id": "i086", "rank": 86, "name": "German Journal of Exercise and Sport Research", "abbr": "", "publisher": "", "country": "", "if2023": 1.8, "if5yr": 1.8, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://link.springer.com/journal/12662", "note": "2025 JCR Q3 · IF 1.8"},
+  {"id": "i087", "rank": 87, "name": "Clinical Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 1.8, "if5yr": 1.8, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/02680033", "note": "2025 JCR Q3 · IF 1.8"},
+  {"id": "i088", "rank": 88, "name": "Journal of Sport Rehabilitation", "abbr": "", "publisher": "", "country": "", "if2023": 1.7, "if5yr": 1.7, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动康复", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jsr/jsr-overview.xml", "note": "2025 JCR Q3 · IF 1.7"},
+  {"id": "i089", "rank": 89, "name": "Asia-Pacific Journal of Sports Medicine Arthroscopy Rehabilitation and Technology", "abbr": "", "publisher": "", "country": "", "if2023": 1.7, "if5yr": 1.7, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "关节镜"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/22146873", "note": "2025 JCR Q3 · IF 1.7"},
+  {"id": "i090", "rank": 90, "name": "Journal of Aging and Physical Activity", "abbr": "", "publisher": "", "country": "", "if2023": 1.7, "if5yr": 1.7, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/japa/japa-overview.xml", "note": "2025 JCR Q3 · IF 1.7"},
+  {"id": "i091", "rank": 91, "name": "Journal of Teaching in Physical Education", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育教育"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jtpe/jtpe-overview.xml", "note": "2025 JCR Q3 · IF 1.6"},
+  {"id": "i092", "rank": 92, "name": "Physician and Sportsmedicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/ipsm20", "note": "2025 JCR Q3 · IF 1.6"},
+  {"id": "i093", "rank": 93, "name": "Measurement in Physical Education and Exercise Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育教育", "运动锻炼"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/hmpe20", "note": "2025 JCR Q3 · IF 1.6"},
+  {"id": "i094", "rank": 94, "name": "Wilderness & Environmental Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/wem", "note": "2025 JCR Q3 · IF 1.6"},
+  {"id": "i095", "rank": 95, "name": "Journal of Applied Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jab/jab-overview.xml", "note": "2025 JCR Q3 · IF 1.6"},
+  {"id": "i096", "rank": 96, "name": "Motor Control", "abbr": "", "publisher": "", "country": "", "if2023": 1.6, "if5yr": 1.6, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/mcj/mcj-overview.xml", "note": "2025 JCR Q3 · IF 1.6"},
+  {"id": "i097", "rank": 97, "name": "Journal for the Measurement of Physical Behaviour", "abbr": "", "publisher": "", "country": "", "if2023": 1.5, "if5yr": 1.5, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jmpb/jmpb-overview.xml", "note": "2025 JCR Q3 · IF 1.5"},
+  {"id": "i098", "rank": 98, "name": "Journal of Dance Medicine & Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.5, "if5yr": 1.5, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.sagepub.com/home/dmja", "note": "2025 JCR Q3 · IF 1.5"},
+  {"id": "i099", "rank": 99, "name": "Sports Medicine and Arthroscopy Review", "abbr": "", "publisher": "", "country": "", "if2023": 1.5, "if5yr": 1.5, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "关节镜"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/sportsmedarthro", "note": "2025 JCR Q3 · IF 1.5"},
+  {"id": "i100", "rank": 100, "name": "Sports Engineering", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://link.springer.com/journal/12283", "note": "2025 JCR Q3 · IF 1.4"},
+  {"id": "i101", "rank": 101, "name": "Montenegrin Journal of Sports Science and Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.mjssm.me/", "note": "2025 JCR Q3 · IF 1.4"},
+  {"id": "i102", "rank": 102, "name": "Journal of Motor Learning and Development", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/jmld/jmld-overview.xml", "note": "2025 JCR Q3 · IF 1.4"},
+  {"id": "i103", "rank": 103, "name": "Biomechanics", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["生物力学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.mdpi.com/journal/biomechanics", "note": "2025 JCR Q3 · IF 1.4"},
+  {"id": "i104", "rank": 104, "name": "Current Sports Medicine Reports", "abbr": "", "publisher": "", "country": "", "if2023": 1.4, "if5yr": 1.4, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.ovid.com/jnls/acsm-csmr", "note": "2025 JCR Q3 · IF 1.4"},
+  {"id": "i105", "rank": 105, "name": "Pediatric Exercise Science", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/pes/pes-overview.xml", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i106", "rank": 106, "name": "Clinics in Sports Medicine", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.sciencedirect.com/science/journal/02785919", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i107", "rank": 107, "name": "Journal of Motor Behavior", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.tandfonline.com/journals/vjmb20", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i108", "rank": 108, "name": "Journal of Sports Medicine and Physical Fitness", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.minervamedica.it/en/journals/sports-med-physical-fitness/", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i109", "rank": 109, "name": "Sport Psychologist", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动心理", "体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://journals.humankinetics.com/view/journals/tsp/tsp-overview.xml", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i110", "rank": 110, "name": "Baltic Journal of Health and Physical Activity", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.balticsportscience.com/journal/", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i111", "rank": 111, "name": "High Altitude Medicine & Biology", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动医学", "运动生物学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://www.liebertpub.com/journal/ham", "note": "2025 JCR Q3 · IF 1.3"},
+  {"id": "i112", "rank": 112, "name": "Sport Sciences for Health", "abbr": "", "publisher": "", "country": "", "if2023": 1.3, "if5yr": 1.3, "jcrQ": "Q3", "casQ": "Q3", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#1E3550,#0A1B31)", "ifColor": "if-low", "url": "https://link.springer.com/journal/11332", "note": "2025 JCR Q3 · IF 1.3"},
   {"id": "i113", "rank": 113, "name": "Kinesiology", "abbr": "", "publisher": "", "country": "", "if2023": 1.2, "if5yr": 1.2, "jcrQ": "Q4", "casQ": "Q4", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#5A6575,#475569)", "ifColor": "if-low", "url": "https://ojs.srce.hr/index.php/kinesiology", "note": "2025 JCR Q4 · IF 1.2"},
   {"id": "i114", "rank": 114, "name": "Journal of Human Sport and Exercise", "abbr": "", "publisher": "", "country": "", "if2023": 1.2, "if5yr": 1.2, "jcrQ": "Q4", "casQ": "Q4", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["运动锻炼", "体育科学"], "topColor": "linear-gradient(90deg,#5A6575,#475569)", "ifColor": "if-low", "url": "https://www.jhse.es/index.php/jhse", "note": "2025 JCR Q4 · IF 1.2"},
   {"id": "i115", "rank": 115, "name": "Human Movement", "abbr": "", "publisher": "", "country": "", "if2023": 1.2, "if5yr": 1.2, "jcrQ": "Q4", "casQ": "Q4", "casZone": "—", "type": ["sci"], "issn": "", "eissn": "", "scope": "体育科学类 SCI 期刊（2025 JCR 收录）", "tags": ["体育科学"], "topColor": "linear-gradient(90deg,#5A6575,#475569)", "ifColor": "if-low", "url": "https://hummov.awf.wroc.pl/", "note": "2025 JCR Q4 · IF 1.2"},
@@ -4336,8 +4336,8 @@ var FOUNDERS = [
     id:'f01', tier:1, era:'pioneer',
     name:'张伯苓', pinyin:'Zhang Bolin', years:'1876—1951',
     inst:'南开大学', role:'南开大学创办人 · 中国奥运运动先驱',
-    avatar:'苓', avatarBg:'linear-gradient(135deg,#92400E,#C8A24B)',
-    bar:'linear-gradient(90deg,#C8A24B,#D97706,#92400E)',
+    avatar:'苓', avatarBg:'linear-gradient(135deg,#7A5A2A,#B8975A)',
+    bar:'linear-gradient(90deg,#B8975A,#8A6D2F,#7A5A2A)',
     contribs:[
       '提出并发展“项群训练理论”，为竞技运动项目分类训练提供中国原创理论框架',
       '长期主编、参编《运动训练学》等教材与专著，推动运动训练学课程体系成熟',
@@ -4351,8 +4351,8 @@ var FOUNDERS = [
     id:'f02', tier:1, era:'pioneer',
     name:'马约翰', pinyin:'Ma Yuehan (John Ma)', years:'1882—1966',
     inst:'清华大学', role:'清华大学体育部主任（任职52年）· "中国体育之父"',
-    avatar:'马', avatarBg:'linear-gradient(135deg,#1E3A8A,#14476E)',
-    bar:'linear-gradient(90deg,#3E82B0,#14476E,#1E3A8A)',
+    avatar:'马', avatarBg:'linear-gradient(135deg,#0A1B31,#0A1B31)',
+    bar:'linear-gradient(90deg,#3D5A80,#0A1B31,#0A1B31)',
     contribs:[
       '在清华大学推行"强迫体育"制度，凡体育不及格者不得出国留学，影响深远',
       '参与近代中国体育教育与奥林匹克事务，亲历中国早期奥运历史',
@@ -4366,8 +4366,8 @@ var FOUNDERS = [
     id:'f03', tier:1, era:'pioneer',
     name:'徐一冰', pinyin:'Xu Yibing', years:'1881—1922',
     inst:'中国体操学校', role:'中国第一所专业体育学校创始人',
-    avatar:'冰', avatarBg:'linear-gradient(135deg,#065F46,#059669)',
-    bar:'linear-gradient(90deg,#10B981,#059669,#065F46)',
+    avatar:'冰', avatarBg:'linear-gradient(135deg,#24473C,#2F5D4A)',
+    bar:'linear-gradient(90deg,#3F6B54,#2F5D4A,#24473C)',
     contribs:[
       '1905年在上海创办"中国体操学校"，这是中国历史上第一所专业体育院校',
       '系统引进西方近代体育理论与方法，编著中国最早的体育教科书',
@@ -4381,8 +4381,8 @@ var FOUNDERS = [
     id:'f04', tier:2, era:'pioneer',
     name:'吴蕴瑞', pinyin:'Wu Yunrui', years:'1892—1976',
     inst:'上海体育学院', role:'上海体育学院首任院长 · 体育学科理论奠基人',
-    avatar:'蕴', avatarBg:'linear-gradient(135deg,#2C6E9E,#14476E)',
-    bar:'linear-gradient(90deg,#2C6E9E,#2C6E9E)',
+    avatar:'蕴', avatarBg:'linear-gradient(135deg,#1E3550,#0A1B31)',
+    bar:'linear-gradient(90deg,#1E3550,#1E3550)',
     contribs:[
       '主持编著《体育原理》，首次系统构建中国体育学理论体系框架',
       '参与创建华东体育学院（后上海体育学院）并任院长，奠定新中国体育高校学科方向',
@@ -4396,8 +4396,8 @@ var FOUNDERS = [
     id:'f05', tier:2, era:'pioneer',
     name:'袁敦礼', pinyin:'Yuan Dunli', years:'1895—1968',
     inst:'北京师范大学', role:'北师大体育学科奠基人 · 中国本土体育理论开拓者',
-    avatar:'礼', avatarBg:'linear-gradient(135deg,#9A3412,#B5681E)',
-    bar:'linear-gradient(90deg,#F97316,#B5681E)',
+    avatar:'礼', avatarBg:'linear-gradient(135deg,#7E4A30,#A66030)',
+    bar:'linear-gradient(90deg,#A66030,#A66030)',
     contribs:[
       '与吴蕴瑞合著《体育原理》，推动中国本土体育理论体系的早期建构',
       '长期从事体育教育、体育卫生与体育理论研究，传播现代体育科学知识',
@@ -4411,8 +4411,8 @@ var FOUNDERS = [
     id:'f06', tier:2, era:'pioneer',
     name:'董守义', pinyin:'Dong Shouyi', years:'1895—1978',
     inst:'中国奥委会', role:'中国首位国际奥委会委员 · 中国奥运外交奠基人',
-    avatar:'守', avatarBg:'linear-gradient(135deg,#0C4A6E,#14476E)',
-    bar:'linear-gradient(90deg,#0EA5E9,#14476E)',
+    avatar:'守', avatarBg:'linear-gradient(135deg,#1E3550,#0A1B31)',
+    bar:'linear-gradient(90deg,#3D5A80,#0A1B31)',
     contribs:[
       '1931年当选国际奥委会委员，成为中国历史上第一位IOC委员',
       '组织领导中国参加1932、1936、1948年三届奥运会，书写中国奥运早期史',
@@ -4426,8 +4426,8 @@ var FOUNDERS = [
     id:'f07', tier:2, era:'pioneer',
     name:'郝更生', pinyin:'Hao Gengsheng', years:'1899—1975',
     inst:'中华全国体育协进会', role:'中国近代体育史权威 · 体育行政领导者',
-    avatar:'郝', avatarBg:'linear-gradient(135deg,#134E4A,#0F766E)',
-    bar:'linear-gradient(90deg,#14B8A6,#0F766E)',
+    avatar:'郝', avatarBg:'linear-gradient(135deg,#26443F,#2F5D4A)',
+    bar:'linear-gradient(90deg,#2F5D4A,#2F5D4A)',
     contribs:[
       '主持编著《中国体育史》，系统梳理中国体育数千年发展脉络，奠定学科史学基础',
       '长期主持中华全国体育协进会工作，推动民国时期全国体育行政体系建立',
@@ -4443,8 +4443,8 @@ var FOUNDERS = [
     id:'f08', tier:1, era:'founding',
     name:'贺龙', pinyin:'He Long', years:'1896—1969',
     inst:'国家体育运动委员会', role:'新中国第一任国家体委主任 · 新中国体育制度奠基人',
-    avatar:'龙', avatarBg:'linear-gradient(135deg,#7F1D1D,#B91C1C)',
-    bar:'linear-gradient(90deg,#EF4444,#B91C1C,#7F1D1D)',
+    avatar:'龙', avatarBg:'linear-gradient(135deg,#5E2028,#7E2C3A)',
+    bar:'linear-gradient(90deg,#A23B4E,#7E2C3A,#5E2028)',
     contribs:[
       '1952年出任新中国第一任国家体育运动委员会主任，主导建立全国性体育行政体制',
       '推动“发展体育运动，增强人民体质”方针落实为新中国体育工作的核心方向',
@@ -4458,8 +4458,8 @@ var FOUNDERS = [
     id:'f09', tier:1, era:'founding',
     name:'荣高棠', pinyin:'Rong Gaotang', years:'1912—2006',
     inst:'国家体育运动委员会', role:'国家体委长期领导人 · 竞技体育举国体制构建者',
-    avatar:'荣', avatarBg:'linear-gradient(135deg,#78350F,#C8A24B)',
-    bar:'linear-gradient(90deg,#C8A24B,#C8A24B,#78350F)',
+    avatar:'荣', avatarBg:'linear-gradient(135deg,#5E4630,#B8975A)',
+    bar:'linear-gradient(90deg,#B8975A,#B8975A,#5E4630)',
     contribs:[
       '主持国家体委工作长达数十年，亲历并主导中国竞技体育从无到强的历史进程',
       '系统构建"专业队—业余体校—省队—国家队"四级训练体系，影响延续至今',
@@ -4473,8 +4473,8 @@ var FOUNDERS = [
     id:'f10', tier:2, era:'founding',
     name:'钟师统', pinyin:'Zhong Shitong', years:'1908—1994',
     inst:'国家体育运动委员会', role:'新中国体育理论奠基人 · 《体育理论》教材主编',
-    avatar:'统', avatarBg:'linear-gradient(135deg,#312E81,#4338CA)',
-    bar:'linear-gradient(90deg,#2C6E9E,#4338CA)',
+    avatar:'统', avatarBg:'linear-gradient(135deg,#10213F,#1E3550)',
+    bar:'linear-gradient(90deg,#1E3550,#1E3550)',
     contribs:[
       '主持编写新中国第一套统编《体育理论》教材，确立体育学科基本理论框架',
       '系统阐释体育的本质、功能与社会价值，为体育学一级学科独立奠定理论基础',
@@ -4488,8 +4488,8 @@ var FOUNDERS = [
     id:'f11', tier:2, era:'founding',
     name:'蔡龙云', pinyin:'Cai Longyun', years:'1928—2015',
     inst:'上海体育学院', role:'著名武术家、武术教育家 · 中国武术学科建设代表人物',
-    avatar:'龙', avatarBg:'linear-gradient(135deg,#0A2A43,#14476E)',
-    bar:'linear-gradient(90deg,#2C6E9E,#14476E)',
+    avatar:'龙', avatarBg:'linear-gradient(135deg,#10213F,#0A1B31)',
+    bar:'linear-gradient(90deg,#1E3550,#0A1B31)',
     contribs:[
       '少年成名，曾以中国武术迎战外国拳手，被誉为“神拳大龙”',
       '长期在上海体育学院从事武术教学、训练与研究，推动传统武术进入现代体育教育体系',
@@ -4505,8 +4505,8 @@ var FOUNDERS = [
     id:'f12', tier:1, era:'develop',
     name:'田麦久', pinyin:'Tian Maijiu', years:'1940—',
     inst:'北京体育大学', role:'运动训练学重要奠基人 · 项群训练理论创立者',
-    avatar:'田', avatarBg:'linear-gradient(135deg,#0C4A6E,#14476E)',
-    bar:'linear-gradient(90deg,#3E82B0,#14476E,#0C4A6E)',
+    avatar:'田', avatarBg:'linear-gradient(135deg,#1E3550,#0A1B31)',
+    bar:'linear-gradient(90deg,#3D5A80,#0A1B31,#1E3550)',
     contribs:[
       '提出并发展“项群训练理论”，为竞技运动项目分类训练提供中国原创理论框架',
       '长期主编、参编《运动训练学》等教材与专著，推动运动训练学课程体系成熟',
@@ -4520,8 +4520,8 @@ var FOUNDERS = [
     id:'f13', tier:2, era:'develop',
     name:'周西宽', pinyin:'Zhou Xikuan', years:'1930—2018',
     inst:'成都体育学院', role:'体育学理论大家 · 中国体育史学科奠基人',
-    avatar:'宽', avatarBg:'linear-gradient(135deg,#7F1D1D,#B91C1C)',
-    bar:'linear-gradient(90deg,#F87171,#B91C1C)',
+    avatar:'宽', avatarBg:'linear-gradient(135deg,#5E2028,#7E2C3A)',
+    bar:'linear-gradient(90deg,#A23B4E,#7E2C3A)',
     contribs:[
       '主持编写权威《体育史》教材，系统梳理中外体育数千年历史演进脉络',
       '提出体育学的人文科学属性理论，拓展体育学研究的人文视野与方法论',
@@ -4535,8 +4535,8 @@ var FOUNDERS = [
     id:'f14', tier:2, era:'develop',
     name:'熊斗寅', pinyin:'Xiong Douyin', years:'1932—2018',
     inst:'国家体育总局体育科学研究所', role:'中国体育社会学 · 比较体育学双学科奠基人',
-    avatar:'寅', avatarBg:'linear-gradient(135deg,#064E3B,#065F46)',
-    bar:'linear-gradient(90deg,#10B981,#065F46)',
+    avatar:'寅', avatarBg:'linear-gradient(135deg,#1F3D33,#24473C)',
+    bar:'linear-gradient(90deg,#3F6B54,#24473C)',
     contribs:[
       '引进并建立比较体育学研究范式，系统比较世界主要国家体育制度与发展模式',
       '开创中国体育社会学研究领域，将社会学理论方法系统引入体育研究',
@@ -4550,8 +4550,8 @@ var FOUNDERS = [
     id:'f15', tier:2, era:'develop',
     name:'林笑峰', pinyin:'Lin Xiaofeng', years:'1927—',
     inst:'东北师范大学', role:'体育哲学奠基人 · "健身育人"理论创始人',
-    avatar:'峰', avatarBg:'linear-gradient(135deg,#1E3A8A,#14476E)',
-    bar:'linear-gradient(90deg,#60A5FA,#14476E)',
+    avatar:'峰', avatarBg:'linear-gradient(135deg,#0A1B31,#0A1B31)',
+    bar:'linear-gradient(90deg,#3D5A80,#0A1B31)',
     contribs:[
       '系统构建中国体育哲学理论体系，将哲学思辨方法引入体育学研究',
       '提出"体质教育"理论，旗帜鲜明地批判过度竞技化倾向，强调健身本质',
@@ -4565,8 +4565,8 @@ var FOUNDERS = [
     id:'f16', tier:2, era:'develop',
     name:'汪贻荪', pinyin:'Wang Yisun', years:'1909—1999',
     inst:'国家体育总局运动医学研究所', role:'中国运动医学奠基人 · 运动医学学科创始人',
-    avatar:'荪', avatarBg:'linear-gradient(135deg,#134E4A,#0F766E)',
-    bar:'linear-gradient(90deg,#2DD4BF,#0F766E)',
+    avatar:'荪', avatarBg:'linear-gradient(135deg,#26443F,#2F5D4A)',
+    bar:'linear-gradient(90deg,#3F6B54,#2F5D4A)',
     contribs:[
       '创立中国运动医学学科体系，主持建立国家体委运动医学研究所',
       '主编中国第一部《运动医学》专著，奠定运动医学学科教学研究基础',
@@ -4580,8 +4580,8 @@ var FOUNDERS = [
     id:'f17', tier:2, era:'develop',
     name:'徐本力', pinyin:'Xu Benli', years:'1939—2020',
     inst:'山东体育学院', role:'运动选材学奠基人 · 竞技体育理论重要建设者',
-    avatar:'力', avatarBg:'linear-gradient(135deg,#78350F,#92400E)',
-    bar:'linear-gradient(90deg,#FB923C,#92400E)',
+    avatar:'力', avatarBg:'linear-gradient(135deg,#5E4630,#7A5A2A)',
+    bar:'linear-gradient(90deg,#A66030,#7A5A2A)',
     contribs:[
       '创立运动选材学，系统研究遗传、形态、机能与运动才能的科学关系',
       '主编《运动选材学》专著，使竞技体育人才选拔从经验走向科学化',
@@ -4595,8 +4595,8 @@ var FOUNDERS = [
     id:'f18', tier:3, era:'develop',
     name:'孙民治', pinyin:'Sun Minzhi', years:'1938—',
     inst:'南京体育学院', role:'球类运动教学训练理论奠基人',
-    avatar:'治', avatarBg:'linear-gradient(135deg,#1E3A8A,#2C6E9E)',
-    bar:'linear-gradient(90deg,#3E82B0,#2C6E9E)',
+    avatar:'治', avatarBg:'linear-gradient(135deg,#0A1B31,#1E3550)',
+    bar:'linear-gradient(90deg,#3D5A80,#1E3550)',
     contribs:[
       '系统构建球类运动教学训练理论体系，主编系列球类运动教材',
       '提出"战术意识"理论，深刻影响中国篮球、足球等集体项目教学训练',
@@ -4610,8 +4610,8 @@ var FOUNDERS = [
     id:'f19', tier:3, era:'develop',
     name:'曹湘君', pinyin:'Cao Xiangjun', years:'1935—',
     inst:'北京体育大学', role:'体育统计学与测量学奠基人',
-    avatar:'君', avatarBg:'linear-gradient(135deg,#312E81,#3730A3)',
-    bar:'linear-gradient(90deg,#2C6E9E,#3730A3)',
+    avatar:'君', avatarBg:'linear-gradient(135deg,#10213F,#10213F)',
+    bar:'linear-gradient(90deg,#1E3550,#10213F)',
     contribs:[
       '将数理统计学系统引入体育科学研究，奠定体育学定量研究方法论基础',
       '主编《体育测量与评价》教材，创立中国体育测量学学科体系',
@@ -4625,8 +4625,8 @@ var FOUNDERS = [
     id:'f20', tier:3, era:'develop',
     name:'过家兴', pinyin:'Guo Jiaxing', years:'1927—1998',
     inst:'北京体育大学', role:'体育教学论奠基人 · 学校体育理论建设者',
-    avatar:'兴', avatarBg:'linear-gradient(135deg,#064E3B,#1F7A6C)',
-    bar:'linear-gradient(90deg,#34D399,#1F7A6C)',
+    avatar:'兴', avatarBg:'linear-gradient(135deg,#1F3D33,#2F5D4A)',
+    bar:'linear-gradient(90deg,#3F6B54,#2F5D4A)',
     contribs:[
       '系统构建体育教学论学科体系，主编《体育教学论》奠基性教材',
       '提出体育教学目标分类理论，将教学论原理与体育学科特点深度融合',
@@ -4640,8 +4640,8 @@ var FOUNDERS = [
     id:'f21', tier:3, era:'develop',
     name:'吴志超', pinyin:'Wu Zhichao', years:'1935—2012',
     inst:'北京体育大学', role:'现代体育教学理论建设者 · 体育课程论先驱',
-    avatar:'超', avatarBg:'linear-gradient(135deg,#0A2A43,#14476E)',
-    bar:'linear-gradient(90deg,#2C6E9E,#14476E)',
+    avatar:'超', avatarBg:'linear-gradient(135deg,#10213F,#0A1B31)',
+    bar:'linear-gradient(90deg,#1E3550,#0A1B31)',
     contribs:[
       '系统引进并本土化西方现代体育教学理论，推动中国体育教学观念现代化转型',
       '主持编写《现代体育教学》系列著作，开创中国体育课程理论研究新方向',
@@ -4655,8 +4655,8 @@ var FOUNDERS = [
     id:'f22', tier:2, era:'develop',
     name:'卢元镇', pinyin:'Lu Yuanzhen', years:'1942—',
     inst:'华南师范大学', role:'中国体育社会学集大成者 · 体育文化学开创者',
-    avatar:'镇', avatarBg:'linear-gradient(135deg,#134E4A,#065F46)',
-    bar:'linear-gradient(90deg,#10B981,#065F46)',
+    avatar:'镇', avatarBg:'linear-gradient(135deg,#26443F,#24473C)',
+    bar:'linear-gradient(90deg,#3F6B54,#24473C)',
     contribs:[
       '系统建立中国体育社会学理论体系，主编多部权威体育社会学著作与教材',
       '开创体育文化学研究方向，深度阐释体育在中国社会文化变迁中的地位与功能',
@@ -4672,8 +4672,8 @@ var FOUNDERS = [
     id:'f23', tier:2, era:'founding',
     name:'曲绵域', pinyin:'Qu Mianyu', years:'1925—2018',
     inst:'北京大学医学部', role:'新中国运动医学专业奠基人 · 北京大学运动医学研究所创建者',
-    avatar:'曲', avatarBg:'linear-gradient(135deg,#7C2D12,#B5681E)',
-    bar:'linear-gradient(90deg,#FB923C,#EA580C)',
+    avatar:'曲', avatarBg:'linear-gradient(135deg,#5E3826,#A66030)',
+    bar:'linear-gradient(90deg,#A66030,#A66030)',
     contribs:[
       '1955年主持建立北京医学院医疗体育相关教学与进修体系，培养早期运动医学师资',
       '1959年创建北京医学院运动医学研究所，形成我国最早的运动医学研究机构之一',
@@ -4688,8 +4688,8 @@ var FOUNDERS = [
     id:'f24', tier:2, era:'founding',
     name:'郑怀贤', pinyin:'Zheng Huaixian', years:'1897—1981',
     inst:'成都体育学院', role:'武医宗师 · 体育医院与运动创伤学科开拓者',
-    avatar:'郑', avatarBg:'linear-gradient(135deg,#064E3B,#1F7A6C)',
-    bar:'linear-gradient(90deg,#34D399,#059669)',
+    avatar:'郑', avatarBg:'linear-gradient(135deg,#1F3D33,#2F5D4A)',
+    bar:'linear-gradient(90deg,#3F6B54,#2F5D4A)',
     contribs:[
       '创办我国首家体育医院成都体育学院附属体育医院，推动体育院校医学化办学',
       '融合武术、中医骨伤与运动创伤实践，形成郑氏骨科与武医结合特色',
@@ -4704,8 +4704,8 @@ var FOUNDERS = [
     id:'f25', tier:2, era:'develop',
     name:'许豪文', pinyin:'Xu Haowen', years:'1935—2004',
     inst:'华东师范大学', role:'中国运动生物化学奠基人',
-    avatar:'豪', avatarBg:'linear-gradient(135deg,#075985,#0284C7)',
-    bar:'linear-gradient(90deg,#3E82B0,#0284C7)',
+    avatar:'豪', avatarBg:'linear-gradient(135deg,#1E3550,#3D5A80)',
+    bar:'linear-gradient(90deg,#3D5A80,#3D5A80)',
     contribs:[
       '率先将运动生物化学与运动医学理论用于运动员训练和比赛监控',
       '推动华东师范大学建立运动生物化学硕士点和博士点，培养核心学术队伍',
@@ -4720,8 +4720,8 @@ var FOUNDERS = [
     id:'f26', tier:2, era:'develop',
     name:'马启伟', pinyin:'Ma Qiwei', years:'1919—2003',
     inst:'北京体育大学', role:'运动心理学与排球理论重要奠基人',
-    avatar:'启', avatarBg:'linear-gradient(135deg,#0A2A43,#2C6E9E)',
-    bar:'linear-gradient(90deg,#2C6E9E,#2C6E9E)',
+    avatar:'启', avatarBg:'linear-gradient(135deg,#10213F,#1E3550)',
+    bar:'linear-gradient(90deg,#1E3550,#1E3550)',
     contribs:[
       '参与奠基中国体育运动心理学专业组织，推动运动心理学贴近训练实践',
       '主持编写《体育心理学》《体育运动心理学》等教材，影响运动心理学教学体系',
@@ -4736,8 +4736,8 @@ var FOUNDERS = [
     id:'f27', tier:3, era:'pioneer',
     name:'江良规', pinyin:'Jiang Lianggui', years:'1914—1967',
     inst:'中央大学 / 台湾师范学院', role:'中国第一位体育博士 · 体育行政与台湾体育教育奠基者',
-    avatar:'江', avatarBg:'linear-gradient(135deg,#1E3A8A,#2C6E9E)',
-    bar:'linear-gradient(90deg,#60A5FA,#2C6E9E)',
+    avatar:'江', avatarBg:'linear-gradient(135deg,#0A1B31,#1E3550)',
+    bar:'linear-gradient(90deg,#3D5A80,#1E3550)',
     contribs:[
       '1939年获德国莱比锡大学博士学位，被称为中国第一位体育博士',
       '编授《体育行政》等文本，推动中文体育行政与体育管理理论表达',
@@ -4795,11 +4795,11 @@ function fdrGetFiltered() {
 
 var FDR_ERAS = [
   { key:'pioneer',  label:'先驱开创期', sub:'1880s — 1949', note:'现代体育教育肇始 · 奥运梦想点燃',
-    badgeCls:'fdr-t1', color:'rgba(200,162,75,.22)', lineColor:'rgba(200,162,75,.3)' },
+    badgeCls:'fdr-t1', color:'rgba(184,151,90,.22)', lineColor:'rgba(184,151,90,.3)' },
   { key:'founding', label:'建国奠基期', sub:'1949 — 1978', note:'新中国体育制度构建 · 举国体制确立',
-    badgeCls:'fdr-t2', color:'rgba(44,110,158,.18)', lineColor:'rgba(44,110,158,.25)' },
+    badgeCls:'fdr-t2', color:'rgba(30,53,80,.18)', lineColor:'rgba(30,53,80,.25)' },
   { key:'develop',  label:'学科建设期', sub:'1978 — 2000', note:'各学科分支体系建立 · 体育学术全面勃兴',
-    badgeCls:'fdr-t3', color:'rgba(56,189,248,.18)', lineColor:'rgba(56,189,248,.25)' }
+    badgeCls:'fdr-t3', color:'rgba(61,90,128,.18)', lineColor:'rgba(61,90,128,.25)' }
 ];
 
 var FDR_TIER_LABELS = ['', '宗师级', '奠基人', '建设者', '开拓者'];
@@ -4837,7 +4837,7 @@ function fdrRender() {
       '</div>' +
       '<div class="fdr-era-line" style="background:linear-gradient(90deg,' + era.lineColor + ',transparent)"></div>' +
       '<span class="fdr-era-cnt">' + items.length + ' 位先驱</span>' +
-      '<span style="font-size:.65rem;color:rgba(122,132,148,.35);margin-left:6px;font-family:\'DM Mono\',monospace;">' + era.note + '</span>' +
+      '<span style="font-size:.65rem;color:rgba(100,109,126,.35);margin-left:6px;font-family:\'DM Mono\',monospace;">' + era.note + '</span>' +
     '</div>' +
     '<div class="fdr-grid">' +
     items.map(function(f){ return fdrCard(f); }).join('') +
