@@ -24,7 +24,7 @@ test('reviewed sync positive match preserves private source provenance but grant
  assert.equal(r.audit.remoteVerified,1);assert.equal(r.audit.published,1);
  assert.equal(r.catalog[0].sourceTitle,a.sourceTitle);assert.equal(r.catalog[0].id,a.id);
  assert.deepEqual(r.catalog[0].license.actions,['metadata']);assert.equal(r.catalog[0].license.commercial,false);
- assert.equal(permitted(r.catalog[0],'analysis',{verified:true,tier:'pro',expiresAt:license.expiresAt},now),false);
+ assert.equal(permitted(r.catalog[0],'analysis',{verified:true,tier:'professional',expiresAt:license.expiresAt},now),false);
  const result=await liveEvidencePage(r.catalog,{q:'Synthetic'},{client,clock});
  assert.equal(result.status,'partial');assert.equal(result.total,1);assert.equal(result.conclusions_supported,false);
  assert.deepEqual(Object.keys(result.items[0]).sort(),['authors','journal','title','year']);

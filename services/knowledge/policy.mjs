@@ -1,4 +1,6 @@
-const paidTiers = new Set(['student', 'pro', 'institution']);
+// 会员等级与统一身份认证（PR #109，cssd_memberships.tier）一致：free / professional / institution。
+// free 不含付费分析权限；其他取值一律拒绝。
+const paidTiers = new Set(['professional', 'institution']);
 
 // Accept only explicit calendar dates (UTC midnight) or ISO timestamps with
 // timezone. Date.parse alone coerces arrays and normalizes impossible dates.
