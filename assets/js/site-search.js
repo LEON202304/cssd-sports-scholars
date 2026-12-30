@@ -89,12 +89,22 @@
     var input = form.querySelector('input[name="q"]'); if (!input || form._ss) return; form._ss = 1;
     var box = document.createElement('div'), id = 'ss-list-' + Math.random().toString(36).slice(2, 7), active = -1, timer;
     box.className = 'ss-pop'; box.id = id; box.setAttribute('role', 'listbox'); box.hidden = true;
-    form.classList.add('ss-host'); form.appendChild(box);
+    form.classList.add('ss-host'); document.body.appendChild(box); // 挂在 body 下，不受首屏层叠与裁剪影响
     input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
     input.setAttribute('aria-controls', id); input.setAttribute('aria-expanded', 'false');
 
     function opts() { return box.querySelectorAll('[role="option"]'); }
-    function show(html) { box.innerHTML = html; box.hidden = !html; input.setAttribute('aria-expanded', html ? 'true' : 'false'); active = -1; }
+    // 首页首屏 .hero 为 overflow:hidden，列表改用 fixed 定位贴在搜索框下方，高度按可视区剩余空间（含手机软键盘）自适应
+    function place() {
+      var r = form.getBoundingClientRect(), vv = window.visualViewport, vh = vv ? vv.height + vv.offsetTop : innerHeight;
+      box.style.left = r.left + 'px'; box.style.width = r.width + 'px'; box.style.top = (r.bottom + 6) + 'px';
+      box.style.maxHeight = Math.min(460, Math.max(160, vh - r.bottom - 18)) + 'px';
+    }
+    function show(html) { box.innerHTML = html; box.hidden = !html; if (html) place(); input.setAttribute('aria-expanded', html ? 'true' : 'false'); active = -1; }
+    ['resize', 'scroll'].forEach(function (ev) {
+      addEventListener(ev, function () { if (!box.hidden) place(); }, { passive: true });
+      if (window.visualViewport) visualViewport.addEventListener(ev, function () { if (!box.hidden) place(); });
+    });
     function setActive(n) {
       var o = opts(); if (!o.length) return;
       active = (n + o.length) % o.length;
@@ -132,10 +142,10 @@
     });
     box.addEventListener('mousedown', function (e) { if (e.target.closest('.ss-opt')) remember(input.value); });
     form.addEventListener('submit', function () { remember(input.value); });
-    document.addEventListener('click', function (e) { if (!form.contains(e.target)) show(''); });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target) && !box.contains(e.target)) show(''); });
   }
 
-  var CSS = '.ss-host{position:relative}.ss-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:min(70vh,460px);overflow:auto;background:#fff;color:#1d2a2a;border:1px solid rgba(0,0,0,.12);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px 0;text-align:left}.ss-g{display:flex;justify-content:space-between;padding:8px 14px 4px;font-size:12px;color:#6b7676;letter-spacing:.05em}.ss-g span{font-variant-numeric:tabular-nums}.ss-opt{display:block;padding:8px 14px;color:inherit;text-decoration:none;line-height:1.4}.ss-opt[aria-selected="true"],.ss-opt:hover{background:#eef3f1}.ss-main{display:block;font-size:15px}.ss-main mark{background:none;color:#a23b2a;font-weight:600}.ss-sub{display:block;font-size:12.5px;color:#6b7676;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ss-opt:last-child{border-top:1px solid rgba(0,0,0,.08);margin-top:4px;font-size:14px;color:#2d5e57}.ss-empty{padding:12px 14px;font-size:14px;color:#6b7676}@media (max-width:640px){.ss-pop{max-height:55vh}}';
+  var CSS = '.ss-host{position:relative}.ss-pop{position:fixed;z-index:60;max-height:min(70vh,460px);overflow:auto;background:#fff;color:#1d2a2a;border:1px solid rgba(0,0,0,.12);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px 0;text-align:left}.ss-g{display:flex;justify-content:space-between;padding:8px 14px 4px;font-size:12px;color:#6b7676;letter-spacing:.05em}.ss-g span{font-variant-numeric:tabular-nums}.ss-opt{display:block;padding:8px 14px;color:inherit;text-decoration:none;line-height:1.4}.ss-opt[aria-selected="true"],.ss-opt:hover{background:#eef3f1}.ss-main{display:block;font-size:15px}.ss-main mark{background:none;color:#a23b2a;font-weight:600}.ss-sub{display:block;font-size:12.5px;color:#6b7676;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ss-opt:last-child{border-top:1px solid rgba(0,0,0,.08);margin-top:4px;font-size:14px;color:#2d5e57}.ss-empty{padding:12px 14px;font-size:14px;color:#6b7676}';
   function injectCss() {
     if (document.getElementById('ss-css')) return;
     var s = document.createElement('style'); s.id = 'ss-css'; s.textContent = CSS; document.head.appendChild(s);
