@@ -1652,3 +1652,6 @@ html::-webkit-scrollbar{width:10px;height:10px}
 html::-webkit-scrollbar-track{background:#EEF1F5}
 html::-webkit-scrollbar-thumb{background:#B8975A;border:2px solid #EEF1F5}
 html::-webkit-scrollbar-thumb:hover{background:#83662A}
+
+/* 排版细节（2026-12-30）：同机构卡片副文字避免单字孤行 */
+body.ed-page .linklist .meta{text-wrap:pretty}

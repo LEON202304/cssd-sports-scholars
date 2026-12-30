@@ -255,6 +255,12 @@ body:has(.consent:not([hidden])){padding-bottom:48px}
   .all{font-size:13px}
   .all summary{padding:4px 8px;gap:6px}
 }
+@media (min-width:701px) and (max-width:900px){
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:14px 0;justify-items:center}
+  .kpi div{padding:0 10px;justify-content:center}
+  .kpi div:nth-child(3){border-left:0}
+  .upd{grid-column:1/-1;border-left:0;padding:6px 0 0;text-align:center}
+}
 @media (max-width:700px){
   .hero h1{margin:22px 0 14px;letter-spacing:.06em}
   .search input{padding:10px 12px;font-size:15px}
