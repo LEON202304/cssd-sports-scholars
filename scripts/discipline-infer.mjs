@@ -59,7 +59,19 @@ export function cleanDirection(r = '') {
 // 来源说明类字段（如“…教师队伍（2026-05-08采集）”“官网导入”）不参与打分
 const NOISE = /采集|导入|补录|教师队伍/;
 
+// 明确归类规则：体育教育训练学、体育法独立成类，优先于打分和原有 disc。
+// 只看本人方向/单位/标签/学科名；荣誉、学历、学会兼职不触发。
+const EXPLICIT = { law: /体育法(?!国)|体育仲裁/, pet: /体育教育训练/ };
+export function explicitDiscipline(s, fields = ['r', 'dept', 'tags', 'dL']) {
+  const text = fields.map(f => toText(s[f])).join('|');
+  const hit = Object.keys(EXPLICIT).filter(c => EXPLICIT[c].test(text));
+  return hit.length ? { code: hit[0], others: hit.slice(1), src: 'rule' } : null;
+}
+
 export function inferDiscipline(s) {
+  // 推断时不看 dL（它就是现有标注）
+  const rule = explicitDiscipline(s, ['r', 'dept', 'tags']);
+  if (rule) return { ...rule, tie: false, confidence: 1, scores: {}, evidence: [{ word: rule.code === 'law' ? '体育法' : '体育教育训练学' }] };
   s = { ...s, r: cleanDirection(s.r),
         hon: [].concat(s.hon || []).filter(x => !NOISE.test(toText(x))),
         hats: [].concat(s.hats || []).filter(x => !NOISE.test(toText(x))) };
@@ -89,6 +101,8 @@ export function inferDiscipline(s) {
 
 // 已声明学科优先，缺失时才推断
 export function resolveDiscipline(s) {
+  const rule = explicitDiscipline(s);
+  if (rule) return rule;
   if (s.disc && CONF.rules[s.disc]) return { code: s.disc, others: [], src: 'declared' };
   return inferDiscipline(s);
 }

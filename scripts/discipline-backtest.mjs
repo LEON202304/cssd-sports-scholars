@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { inferDiscipline, RULES_VERSION } from './discipline-infer.mjs';
+import { inferDiscipline, explicitDiscipline, RULES_VERSION } from './discipline-infer.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = { window: {} }; vm.createContext(ctx);
@@ -12,6 +12,15 @@ for (const f of fs.readdirSync(ROOT).filter(f => /^scholars-chunk-(?!loader).+\.
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
 const all = Object.values(ctx.window).flat();
 
+// 按归类规则修正真值（不改线上数据），并输出改标名单
+const changes = [];
+for (const s of all) {
+  const r = explicitDiscipline(s);
+  if (r && s.disc !== r.code) { changes.push({ id: s.id, n: s.n, from: s.disc || '', to: r.code, both: r.others.length > 0, r: s.r || '' }); s.disc = r.code; }
+}
+const csv = v => `"${String(v).replace(/"/g, '""')}"`;
+fs.writeFileSync(path.join(ROOT, 'docs/discipline-relabel.csv'), '\uFEFFid,姓名,原学科,新学科,两类都命中,研究方向\n' +
+  changes.map(c => [c.id, c.n, c.from, c.to, c.both ? '是' : '', c.r].map(csv).join(',')).join('\n') + '\n');
 const labeled = all.filter(s => s.disc), unlabeled = all.filter(s => !s.disc);
 const per = {}, confusion = {};
 let ok = 0, okLoose = 0, miss = 0, wrong = 0;
@@ -39,6 +48,12 @@ L.push(`| 覆盖率（达到阈值、给出推断） | ${pct(covered / labeled.l
 L.push(`| 命中准确率（给出推断中主学科正确） | ${pct(ok / covered)} |`);
 L.push(`| 宽松准确率（并列时次学科正确也算） | ${pct(okLoose / covered)} |`);
 L.push(`| 整体正确率（正确 / 全部已标注） | ${pct(ok / labeled.length)} |`, '');
+// pet/law 的真值与规则同源，单列其余学科的准确率
+let on = 0, ook = 0;
+for (const [c, p] of Object.entries(per)) if (c !== 'pet' && c !== 'law') { on += p.n - p.miss; ook += p.ok; }
+L.splice(L.length - 1, 0, `| 其余 10 个学科命中准确率（不含 pet、law） | ${pct(ook / on)} |`);
+const moves = {}; changes.forEach(c => { const k = `${c.from || '未分类'}→${c.to}`; moves[k] = (moves[k] || 0) + 1; });
+L.push('## 按归类规则改标', '', `共 ${changes.length} 位（名单见 discipline-relabel.csv，尚未写回线上数据）：${Object.entries(moves).map(([k, v]) => `${k} ${v}`).join('，')}。`, '');
 L.push('## 分学科', '', '| 学科 | 样本 | 覆盖率 | 命中准确率 |', '|---|---|---|---|');
 for (const [c, p] of Object.entries(per).sort((a, b) => b[1].n - a[1].n))
   L.push(`| ${c} | ${p.n} | ${pct((p.n - p.miss) / p.n)} | ${p.n - p.miss ? pct(p.ok / (p.n - p.miss)) : '—'} |`);
