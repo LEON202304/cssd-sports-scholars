@@ -127,19 +127,23 @@
 .cj-name .sn-link{font-size:inherit;font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;}
 
 /* ── 年报专栏 ── */
-.col-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:4px;padding:0 20px}
-.col-card{position:relative;background:transparent;border:0;border-top:1px solid #eef1f5;padding-top:12px;display:flex;flex-direction:column;gap:6px}
-.col-card.paid{background:transparent;border-top:1px solid #eef1f5}
+.col-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:6px;padding:0 20px}
+.col-card{position:relative;background:transparent;border:0;border-top:1px solid var(--ed-line,#dde1e8);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.col-card.paid{background:transparent;border-top:1px solid var(--ed-line,#dde1e8)}
 .col-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.col-top h4{margin:0;color:#10213f;font-size:.92rem;font-weight:700;font-family:var(--ed-head,Georgia,serif);line-height:1.4;letter-spacing:.01em}
-.col-card p{margin:0;color:#5a6474;font-size:.74rem;line-height:1.7}
+.col-top h4{margin:0;color:#10213f;font-size:.92rem;font-weight:700;font-family:var(--ed-head,Georgia,serif);line-height:1.4;letter-spacing:.03em}
+#annual-collection .col-grid .col-card p{margin:0;color:var(--ed-mute,#646d7e)!important;font-size:.74rem;line-height:1.75}
 .col-meta{color:#8a93a3;font-size:.69rem;letter-spacing:.03em}
 .col-chip{display:inline-flex;border-radius:0;padding:0;font-size:.68rem;white-space:nowrap;letter-spacing:.02em;color:#8a93a3}
-.col-chip.free{color:#8a93a3!important;background:transparent!important}
-.col-chip.paid{color:#8a93a3!important;background:transparent!important}
+.col-chip.free{color:#9aa3b2!important;background:transparent!important}
+.col-chip.paid{color:#5f6875!important;background:transparent!important}
 .col-actions{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;padding-top:2px}
 #annual-collection .col-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#10213f!important;border-radius:0;padding:0;font-size:.74rem;font-weight:600;font-family:inherit;text-decoration:none;cursor:pointer}
 #annual-collection .col-btn.ghost{border:0;background:transparent;color:#5a6474!important;font-weight:500}
 #annual-collection .col-btn:hover{color:#83662a!important;text-decoration:underline}
-@media(max-width:760px){.col-grid{grid-template-columns:1fr;padding:0 16px}}
+@media(max-width:760px){.col-grid{grid-template-columns:1fr;padding:0 16px}
+#annual-collection .proj-hd{display:flex;flex-wrap:wrap;gap:6px 12px}
+#annual-collection .proj-hd>div{flex:1 1 100%}
+#annual-collection .proj-hd .col-chip{margin-left:auto}
+#annual-collection .proj-hd p{margin-top:6px;line-height:1.75}}
 .sn-link-plain:hover{color:#DCE6F0;text-decoration:underline;}
