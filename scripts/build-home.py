@@ -124,7 +124,8 @@ def atlas_svg():
         if v / dsum >= .06:
             x, y = at(179, (a + z) / 2).split()
             label = f'<text x="{x}" y="{y}">{v / dsum * 100:.1f}%</text>'
-        out.append(f'<g class="sg{' lt' if i in ATLAS_LIGHT else ''}" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(146, e)}A146 146 0 {big} 0 {at(146, s)}Z"/>{label}</g>')
+        cls = "sg lt" if i in ATLAS_LIGHT else "sg"
+        out.append(f'<g class="{cls}" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(146, e)}A146 146 0 {big} 0 {at(146, s)}Z"/>{label}</g>')
         a = z
     return '<svg viewBox="0 0 500 500" aria-hidden="true" focusable="false">' + "".join(out) + "</svg>"
 
