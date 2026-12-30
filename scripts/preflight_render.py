@@ -12,7 +12,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 VIEWPORTS = [(320, 800), (375, 812), (768, 1024), (1280, 900)]
-ROUTES = ["scholars", "institutions", "projects", "journals", "classify", "hats", "home"]
+ROUTES = ["scholars", "institutions", "projects", "journals", "classify", "hats", "home", "confcal"]
 KPI_CELLS = 6
 
 
