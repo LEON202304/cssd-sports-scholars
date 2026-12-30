@@ -1,1 +1,0 @@
-new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});

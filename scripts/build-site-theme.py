@@ -89,7 +89,9 @@ for p in PAGES:
     s = re.sub(r"(<body[^>]*>)", lambda m: m[1] + nl + tag, s, count=1)
     # 顶栏样式提前加载；文件名不带哈希的脚本/样式一律加内容版本号，避免浏览器用一年前的旧缓存
     s = re.sub(r'\r?\n?<link rel="preload" as="style" href="[^"]*home-editorial\.css[^>]*>', "", s)
-    s = s.replace(link, f'<link rel="preload" as="style" href="{rel}{ver("assets/css/home-editorial.css")}">' + nl + link, 1)
+    # 仅当页面真正以 stylesheet 引用 home-editorial.css（目前仅 index.html）时才预载，避免空预载与浏览器警告
+    if re.search(r'rel="stylesheet" href="[^"]*home-editorial\.css', s):
+        s = s.replace(link, f'<link rel="preload" as="style" href="{rel}{ver("assets/css/home-editorial.css")}">' + nl + link, 1)
     if p == "db.html":
         def bust(m):
             f = m[2]

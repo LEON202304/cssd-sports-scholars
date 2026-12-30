@@ -110,7 +110,7 @@ body.ed-list .badge{border-color:rgba(184,151,90,.45)!important;background:#faf7
 body.ed-list footer{max-width:1280px;margin:0 auto;color:var(--ed-mute);font-size:12.5px;line-height:1.9}
 @media (max-width:700px){
   body.ed-list>header{padding:34px 18px 52px!important}
-  body.ed-list>header h1{font-size:25px!important}
+  body.ed-list>header h1{font-size:26px!important}
   body.ed-list .cards{gap:8px!important;margin-top:-30px!important}
   body.ed-list .card{padding:12px 15px!important;min-width:104px!important}
   body.ed-list .card .n{font-size:24px!important}
@@ -1608,12 +1608,13 @@ body.ed-page :is(button,input,select,textarea):disabled{opacity:.5!important;cur
 html:is(.theme-editorial,.theme-editorial.cssd-light) body :is(button,input,select,textarea):disabled{background-image:none!important}
 
 /* nssf2026 / nse2026 窄屏表格：横向滚动容器 + 「左右滑动」提示条（不引入新色） */
-body.ed-list .tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+body.ed-list .tbl-x{overflow-x:visible;max-width:100%}
+body.ed-list .tbl-x table{border-left:0;border-right:0}
 body.ed-list .tbl-x:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
 body.ed-list .tbl-x-hint{display:none}
 @media(max-width:700px){
   body.ed-list .tbl-x-hint{display:block;margin:0 0 8px;font-size:12px;line-height:1.6;letter-spacing:.04em;color:var(--ed-mute);text-align:center;border:1px solid var(--ed-line);background:#faf7f1;padding:5px 8px}
-  body.ed-list .tbl-x{margin:0 -14px;padding:0 14px 2px}
+  body.ed-list .tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 2px}
   body.ed-list .tbl-x table{min-width:560px}
   body.ed-list .tbl-x::-webkit-scrollbar{height:5px}
   body.ed-list .tbl-x::-webkit-scrollbar-thumb{background:rgba(184,151,90,.55)}
@@ -1633,4 +1634,21 @@ html body #vw-scholars .sc2.sdc:hover{border-color:#b8975a!important;background:
 html.theme-editorial body .col-chip,
 html.theme-editorial body .col-meta{color:#5B6474!important}
 html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-legend__t,
-html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-legend__caret{color:#4B5666!important}
+html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-legend__caret{color:#3F4A5A!important}
+html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-legend__i{color:#515C6E!important}
+html.theme-editorial body :is(#vw-projects,#vw-scholars) .cssd-st--todo{color:#7B5C12!important}
+html.theme-editorial body #vw-scholars #rinfo,
+html.theme-editorial body #vw-scholars #rinfo.ri,
+html.theme-editorial body #vw-scholars #rinfo span{color:#4F5C70!important}
+html.theme-editorial body #vw-scholars #compareHint{color:#4F5C70!important}
+
+/* 节奏收齐（2026-12-30）：学者/机构页区块标题 17px→20px，与 papers 详情标题、全站 12/14/16/20/28/36 页阶一致 */
+body.ed-page .section h2{font-size:20px;line-height:1.5}
+body.ed-page .section h2::before{height:18px}
+
+/* 滚动条统一（2026-12-30）：页面级滚动条统一为古金细条，替代系统默认样式 */
+html{scrollbar-width:thin;scrollbar-color:#B8975A #EEF1F5}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:#EEF1F5}
+html::-webkit-scrollbar-thumb{background:#B8975A;border:2px solid #EEF1F5}
+html::-webkit-scrollbar-thumb:hover{background:#83662A}

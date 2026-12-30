@@ -10,26 +10,23 @@
   html,body{height:100%}
   body{
     font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
-    background:#F5F7FA;color:#0A2A43;
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;line-height:1.7;
+    background:#FFFFFF;color:#0A1B31;
+    display:block;padding:0;line-height:1.7;
   }
   .card{
-    width:min(560px,100%);background:#FFFFFF;border:1px solid rgba(10,42,67,.08);
-    border-radius:18px;padding:48px 44px;text-align:center;
-    box-shadow:0 2px 10px rgba(10,42,67,.05),0 18px 48px rgba(10,42,67,.06);
+    width:min(560px,calc(100% - 32px));margin:128px auto 56px;background:#FFFFFF;border:1px solid rgba(10,27,49,.12);
+    border-radius:0;padding:44px 40px;text-align:center;
+    box-shadow:none;
     position:relative;overflow:hidden;
   }
   .card::before{
     content:'';position:absolute;inset:0 0 auto 0;height:4px;
-    background:linear-gradient(90deg,#2E9A89,#2C6E9E);
+    background:#B8975A;
   }
   .code{
     font-family:Consolas,"Courier New",monospace;font-size:66px;font-weight:800;
     letter-spacing:.02em;line-height:1;
-    background:linear-gradient(92deg,#2E9A89,#2C6E9E);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:#2E9A89;
+    background:none;-webkit-text-fill-color:#0A1B31;color:#0A1B31;
     margin-bottom:18px;
   }
   h1{font-size:21px;font-weight:700;letter-spacing:.01em;margin-bottom:12px}
@@ -41,27 +38,25 @@
     transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
   }
   .primary{
-    background:linear-gradient(92deg,#2E9A89,#2C6E9E);color:#fff;
-    box-shadow:0 4px 14px rgba(46,154,137,.28);
+    background:#0A1B31;color:#fff;box-shadow:none;
   }
-  .primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(46,154,137,.34)}
+  .primary:hover{background:#1E3550;transform:none;box-shadow:none}
   .ghost{
     background:#F5F7FA;color:#0A2A43;border:1px solid rgba(10,42,67,.12);
   }
-  .ghost:hover{background:#EDF2F7;transform:translateY(-2px)}
+  .ghost:hover{background:#F5F7FA;transform:none}
   .brand{
     margin-top:34px;padding-top:20px;border-top:1px solid rgba(10,42,67,.08);
-    font-size:12.5px;color:#8A98A8;letter-spacing:.06em;
+    font-size:12.5px;color:#5B6474;letter-spacing:.06em;
   }
   .brand b{color:#0A2A43;font-weight:700;letter-spacing:.08em}
   @media(max-width:480px){
-    .card{padding:36px 24px}
+    .card{padding:32px 20px;margin:110px auto 40px}
     .code{font-size:54px}
     h1{font-size:18px}
   }
 </style>
-<link rel="preload" as="style" href="assets/css/home-editorial.css?v=dcefe8ad">
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=176dffee">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=7f41022e">
 </head>
 <body class="ed-page ed-404">
 <script src="assets/js/site-header.js?v=edcfca88"></script>
