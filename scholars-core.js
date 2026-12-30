@@ -4141,7 +4141,19 @@ function jnlCoverHtml(j, small) {
   var c = JNL_COVERS[j.id];
   if (!c) return '';
   return '<img class="' + (small ? 'jnl-cover-sm' : 'jnl-cover') + '" src="assets/journals/' + c[0] + '" width="' + c[1] + '" height="' + c[2] +
-    '" alt="' + (small ? '' : '《' + j.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '》封面') + '" loading="lazy" decoding="async">';
+    '" alt="' + (small ? '' : '《' + j.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '》封面') + '" loading="lazy" decoding="async" onerror="jnlCoverRetry(this)">';
+}
+/* 封面偶发加载失败：隔 0.8/1.6/2.4 秒重试，仍失败则收起封面位 */
+function jnlCoverRetry(img) {
+  var n = +(img.dataset.retry || 0) + 1, src = img.getAttribute('src').split('?')[0];
+  if (n > 3) {
+    var box = img.closest('.has-cover');
+    if (box) box.classList.remove('has-cover');
+    img.remove();
+    return;
+  }
+  img.dataset.retry = n;
+  setTimeout(function() { img.src = src + '?r=' + n; }, 800 * n);
 }
 
 function renderJnlCn(list) {
