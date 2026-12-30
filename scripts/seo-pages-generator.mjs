@@ -345,7 +345,7 @@ function renderScholar(r) {
       ${title ? `<dt>职称职务</dt><dd>${esc(title)}</dd>` : ''}
       ${r.dL ? `<dt>学科方向</dt><dd>${esc(r.dL)}</dd>` : ''}
       ${r.r ? `<dt>研究领域</dt><dd>${esc(r.r)}</dd>` : ''}
-      ${url ? `<dt>个人主页</dt><dd><a href="${esc(url)}" rel="noopener nofollow">${esc(url)}</a></dd>` : ''}
+      ${url ? `<dt>${{l:'师资名单页',d:'院系官网',u:'单位官网'}[r.ut]||'个人主页'}</dt><dd><a href="${esc(url)}" rel="noopener nofollow">${esc(url)}</a></dd>` : ''}
     </dl>
     ${Array.isArray(r.hon) && r.hon.length ? `<div class="section"><h2>荣誉与成果记录</h2><div>${r.hon.filter(Boolean).map((h) => `<span class="tag">${esc(h)}</span>`).join('')}</div></div>` : ''}
     ${peers.length ? `<section class="section"><h2>同机构其他学者</h2><ul class="linklist">${peerLinks}</ul></section>` : ''}

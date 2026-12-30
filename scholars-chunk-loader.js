@@ -6,7 +6,7 @@
  */
 (function(){
   var INDEX_SRC = 'scholars-index.js';
-  var MANIFEST_SRC = 'scholars-manifest.json?v=20261230';
+  var MANIFEST_SRC = 'scholars-manifest.json?v=20261230b';
   var loadedChunks = {};
   var loading = {};
   var indexLoaded = false;
