@@ -3292,7 +3292,8 @@ window.getInstRank=window.getInstRank||function(){return 99999;};
   var hash=(location.hash||'').replace('#','');
   if(hash&&document.getElementById('vw-'+hash))initial=hash;
   try{history.replaceState({view:initial},'',location.href);}catch(e){}
-  if(initial==='journals'&&document.readyState==='loading'){
+  if(initial==='journals'||initial==='founders'){
+    /* journals / founders 数据定义在本脚本后段，延迟到 DOMContentLoaded 再路由，避免首屏直达时数据尚未赋值导致空列表 */
     document.addEventListener('DOMContentLoaded',function(){go(initial,{replace:true});},{once:true});
   }else{
     go(initial,{replace:true});
@@ -4756,6 +4757,7 @@ var fdrInitialized = false;
 
 /* ── 主渲染函数 ── */
 function renderFounders() {
+  if (typeof FOUNDERS === 'undefined' || !FOUNDERS) return;
   if (fdrInitialized) { fdrRender(); return; }
   fdrInitialized = true;
   fdrRender();
@@ -4780,6 +4782,7 @@ function fdrChipClick(el) {
 }
 
 function fdrGetFiltered() {
+  if (typeof FOUNDERS === 'undefined' || !FOUNDERS || !FOUNDERS.length) return [];
   var q = ((document.getElementById('fdrSearch') || {}).value || '').toLowerCase();
   return FOUNDERS.filter(function(f) {
     var matchEra = fdrActiveEra === 'all' ||
