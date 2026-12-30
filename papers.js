@@ -16,6 +16,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  var OLD_REHAB = '运动医学与康复'; // 分类旧称：旧链接、旧词搜索仍可用
   function param(k) { return new URLSearchParams(location.search).get(k) || ''; }
 
   function syncUrl() {
@@ -35,7 +36,7 @@
       var r = DATA[i];
       if (c && r[2] !== c) continue;
       if (t && r[3] !== t) continue;
-      if (kw && (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().indexOf(kw) < 0) continue;
+      if (kw && (r[0] + ' ' + r[1] + ' ' + r[2] + (r[2] === '运动康复学' ? ' ' + OLD_REHAB : '')).toLowerCase().indexOf(kw) < 0) continue;
       view.push(i);
     }
     var pages = Math.max(1, Math.ceil(view.length / PER));
@@ -179,7 +180,7 @@
     copy(document.getElementById('pwDId').textContent, this);
   });
 
-  fetch('assets/papers/papers.json', { cache: 'force-cache' })
+  fetch('assets/papers/papers.json?v=20261231', { cache: 'force-cache' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -188,7 +189,7 @@
       var pref = d.idPrefix || '';
       DATA = (d.rows || d).map(function (r) {
         var id = String(r[4] || '');
-        return [r[0], r[1], r[2], r[3], id.charAt(0) === '!' ? id.slice(1) : pref + id];
+        return [r[0], r[1], r[2] === OLD_REHAB ? '运动康复学' : r[2], r[3], id.charAt(0) === '!' ? id.slice(1) : pref + id];
       });
       var cats = {}, types = {};
       DATA.forEach(function (r) {
@@ -206,7 +207,7 @@
         o.value = k; o.textContent = k + '（' + types[k] + '）';
         type.appendChild(o);
       });
-      q.value = param('q'); cat.value = param('cat'); type.value = param('type');
+      q.value = param('q'); cat.value = param('cat') === OLD_REHAB ? '运动康复学' : param('cat'); type.value = param('type');
       page = Number(param('p')) || 1;
       apply();
       document.body.dataset.papersReady = '1';
