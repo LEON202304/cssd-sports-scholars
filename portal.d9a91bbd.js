@@ -598,7 +598,7 @@ function start(){
   window.cssdToggleTheme=function(){document.documentElement.classList.add('cssd-light');document.documentElement.classList.remove('cssd-dark');try{localStorage.setItem('cssd-theme','light');}catch(e){}};
   window.cssdSetTheme=function(){document.documentElement.classList.add('cssd-light');document.documentElement.classList.remove('cssd-dark');try{localStorage.setItem('cssd-theme','light');}catch(e){}};
 }catch(e){}
-  document.title='体育学人 · 中国体育学术资源数据库';
+  if(!document.title)document.title='体育学人 · 中国体育学术资源数据库';
 
   /* Skip link */
   if(!document.querySelector('.sp-skip')){
