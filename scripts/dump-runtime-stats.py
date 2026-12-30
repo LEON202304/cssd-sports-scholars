@@ -46,6 +46,9 @@ def main():
               journals_cn: jc,
               journals_intl: ji,
               nopss_projects: nopss,
+              moe_projects: (window.MOE_SPORTS_PROJECTS || []).length,
+              nopss_new_scholar: (typeof NOPSS_SPORTS_PROJECTS !== 'undefined' ? NOPSS_SPORTS_PROJECTS.filter(r => r.scholarMatched === 'auto_added').length : 0),
+              nopss_matched_scholar: (typeof NOPSS_SPORTS_PROJECTS !== 'undefined' ? NOPSS_SPORTS_PROJECTS.filter(r => r.scholarMatched && r.scholarMatched !== 'auto_added').length : 0),
               by_disc: S.reduce((m, s) => { const k = s.disc || ''; m[k] = (m[k] || 0) + 1; return m; }, {}),
               kpi_text: (document.querySelector('#sp-metrics') || {}).innerText || ''
             };
@@ -64,6 +67,9 @@ def main():
             "journals_cn": data["journals_cn"],
             "journals_intl": data["journals_intl"],
             "nopss_projects": data["nopss_projects"],
+            "moe_projects": data["moe_projects"],
+            "nopss_new_scholar": data["nopss_new_scholar"],
+            "nopss_matched_scholar": data["nopss_matched_scholar"],
             "disc_groups": 4,
             "undergrad_majors": 18,
         },
