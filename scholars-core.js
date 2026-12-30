@@ -600,7 +600,7 @@ function go(name,opts){
   try{
   if(name==='scholars')renderSc();
   if(name==='disciplines')renderDisc();
-  if(name==='hats')renderHats();
+  if(name==='hats'){ if(typeof ensureScholarsData==='function'){try{ensureScholarsData().then(function(){refreshHatsIfActive();});}catch(e){}} renderHats(); }
   if(name==='institutions')renderInst();
   if(name==='classify')renderClassify();
   if(name==='home')initHome();
@@ -1042,6 +1042,17 @@ function renderHats(){
   }
   hatFilter2("all",L1,HDEFS);
 }
+/* 分片详情后到：hats 视图仍激活时补渲一次（直达时索引 hats 字段不全，避免空列表） */
+function refreshHatsIfActive(){
+  var v=document.getElementById('vw-hats');
+  if(!v||!v.classList||!v.classList.contains('on'))return;
+  var K=document.getElementById('hatKpiRow'), L=document.getElementById('hatL1Tabs');
+  if(K){K.innerHTML='';delete K.dataset.init;}
+  if(L){L.innerHTML='';delete L.dataset.init;}
+  renderHats();
+}
+window.addEventListener('cssd:chunks-settled',refreshHatsIfActive);
+window.addEventListener('cssd:data-updated',refreshHatsIfActive);
 var _PROV_KEYS_FOR_HATVIEW=['楚天学者','泰山学者','天府学者','芙蓉学者','三秦学者','燕赵学者','钱江学者','赣鄱学者','闽江学者','中原学者','龙江学者','长白山学者','草原英才','巴渝学者','云岭学者','天山学者','南海学者','黄河学者','海峡学者','桂派学者'];
 function hatFilter2(key,L1,HDEFS){
   if(L1) L1.querySelectorAll(".l1-tab").forEach(function(b){b.classList.toggle("on",b.dataset.hat===key);});
