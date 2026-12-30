@@ -1444,3 +1444,11 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-profile-hero:has(.ed-sub-search) h1::after,.ed-profile-hero:has(.ed-sub-search)::after{left:calc(50% - 23px)!important;right:auto!important;margin:0!important;transform:none!important}
 .ed-profile-hero:has(.ed-sub-search) .ed-sub-search{text-align:left}
 html body.ed-profile:has(form.ed-sub-search)>header.site nav.crumb{flex:1 1 auto!important;width:100%!important;margin-left:0!important;margin-right:0!important;text-align:center!important}
+
+/* 当前筛选摘要条：浅色主题下沿用了深色主题的浅字色，对比度不足，这里改为深色字（WCAG AA ≥ 4.5:1） */
+html.cssd-light .active-filters .aflabel{color:#14476E!important;}
+html.cssd-light .active-filters .afchip{color:#334155!important;background:#FFFFFF!important;border-color:rgba(10,42,67,.22)!important;}
+html.cssd-light .active-filters .afchip b{color:#0A2A43!important;}
+html.cssd-light .active-filters .afchip .afx{color:#475569!important;background:rgba(10,42,67,.08)!important;}
+html.cssd-light .active-filters .afchip .afx:hover{color:#fff!important;background:#A23B4E!important;}
+html.cssd-light .active-filters .afclear{color:#A23B4E!important;border-color:rgba(162,59,78,.45)!important;}
