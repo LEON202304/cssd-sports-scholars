@@ -933,7 +933,7 @@ window._ucTp='all';
   };
 
   gsrItem=function(s,i,qv){
-    var DISC_COLOR={sci:'#3E82B0',psych:'#2C6E9E',hu:'#f43f5e',train:'#f59e0b',trad:'#2C6E9E',mgmt:'#10b981',rehab:'#f97316',pe:'#3b82f6',eng:'#ec4899',outdoor:'#3FB39C'};
+    var DISC_COLOR={sci:'#3E82B0',psych:'#2C6E9E',hu:'#f43f5e',train:'#f59e0b',trad:'#2C6E9E',mgmt:'#10b981',rehab:'#f97316',pe:'#3b82f6',eng:'#ec4899',outdoor:'#3FB39C',pet:'#2563eb',law:'#7c3aed'};
     var dc=DISC_COLOR[s.disc]||'#64748b';
     var name=s.n;
     if(qv){

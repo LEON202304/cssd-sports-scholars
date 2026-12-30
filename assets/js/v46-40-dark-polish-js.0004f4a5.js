@@ -88,8 +88,8 @@
       var el=document.getElementById('discg');
       if(!el)return;
       var groups=(typeof GRAD_DISC_GROUPS!=='undefined')?GRAD_DISC_GROUPS:{
-        edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['pe','train']},
-        human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['hu','mgmt','outdoor']},
+        edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['pe','pet','train']},
+        human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['hu','law','mgmt','outdoor']},
         science:{label:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['sci','rehab','psych','eng']},
         trad:{label:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',icon:'\u25cf',color:'#2C6E9E',disc:['trad']}
       };
@@ -103,7 +103,7 @@
         rehab:{name:'\u8fd0\u52a8\u533b\u5b66\u4e0e\u5eb7\u590d',color:'#2C6E9E',lab:'rehablab'},
         pe:{name:'\u4f53\u80b2\u6559\u80b2\u5b66',color:'#2C6E9E',lab:'pelab'},
         eng:{name:'\u4f53\u80b2\u5de5\u7a0b\u5b66',color:'#2C6E9E',lab:'englab'},
-        outdoor:{name:'\u6237\u5916\u8fd0\u52a8',color:'#2C6E9E',lab:'scholars'}
+        pet:{name:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',color:'#2C6E9E',lab:'scholars'},law:{name:'\u4f53\u80b2\u6cd5',color:'#2C6E9E',lab:'scholars'},outdoor:{name:'\u6237\u5916\u8fd0\u52a8',color:'#2C6E9E',lab:'scholars'}
       };
       var source=(typeof S!=='undefined')?S:[];
       var html='';

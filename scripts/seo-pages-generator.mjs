@@ -68,7 +68,7 @@ function loadMoeInjected() {
   const rb = t.indexOf('];', lb);
   const raw = JSON.parse(t.slice(lb, rb + 1));
   const DISC_NAMES = ['体育人文社会学', '运动人体科学', '体育教育训练学', '民族传统体育学'];
-  const DISC_CODES = ['soc', 'hum-sci', 'pe', 'trad'];
+  const DISC_CODES = ['soc', 'hum-sci', 'pet', 'trad'];
   const out = [];
   let maxId = Math.max(0, ...[...byId.values()].map((r) => Number(r.id) || 0));
   const existing = new Set([...byId.values()].map((r) => `${(r.n || '').trim()}_${(r.institution || r.s || '').trim()}`));

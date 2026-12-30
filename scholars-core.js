@@ -5,7 +5,7 @@
 /* === 数据规范化（v4.6-41）：把"官网导入"等采集来源标记从 hats 中剥离，
    避免被当作长江/万人/杰青等人才称号参与统计与展示；来源信息仍保留在 hon 中 === */
 (function(){try{var IRE=/官网导入|官网采集/;S.forEach(function(s){if(Array.isArray(s.hats)){var imp=false;s.hats=s.hats.filter(function(h){if(IRE.test(String(h))){imp=true;return false;}return true;});if(imp)s.imp=true;}});}catch(e){}})();
-const DC={psych:'td-psych',sci:'td-sci',hu:'td-hu',train:'td-train',trad:'td-trad',mgmt:'td-mgmt',rehab:'td-rehab',pe:'td-pe',eng:'td-eng',outdoor:'td-outdoor'};
+const DC={psych:'td-psych',sci:'td-sci',hu:'td-hu',train:'td-train',trad:'td-trad',mgmt:'td-mgmt',rehab:'td-rehab',pe:'td-pe',eng:'td-eng',outdoor:'td-outdoor',pet:'td-pe',law:'td-hu'};
 const RL={dean:'院长/系主任',vdean:'副院长/副系主任',lead:'学科带头人',former:'前任院长/校长',vp:'副校长以上',govt:'政府研究机构',teacher:'教师/项目负责人',scholar:'学者'};
 const RC={dean:'rb-dean',vdean:'rb-vdean',lead:'rb-lead',former:'rb-former',vp:'rb-vp',govt:'rb-govt',teacher:'rb-lead'};
 const HATS_P=[
@@ -45,7 +45,7 @@ const CATS={sports:{label:'体育类专门院校',icon:'🏅',color:'#83662A'},n
 
 /* ═══ STATE ═══ */
 let disc='',discGroup='',hat='',inst='',gender='',q='',role='',cat='';
-const GRAD_DISC_GROUPS={edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#1E3550',disc:['pe','train']},human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#1E3550',disc:['hu','mgmt']},science:{label:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',icon:'\u25cf',color:'#1E3550',disc:['sci','rehab','psych','eng']},trad:{label:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',icon:'\u25cf',color:'#1E3550',disc:['trad']}};
+const GRAD_DISC_GROUPS={edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#1E3550',disc:['pe','pet','train']},human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#1E3550',disc:['hu','law','mgmt']},science:{label:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',icon:'\u25cf',color:'#1E3550',disc:['sci','rehab','psych','eng']},trad:{label:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',icon:'\u25cf',color:'#1E3550',disc:['trad']}};
 
 /* ═══ HELPERS ═══ */
 function hS(h){
@@ -921,7 +921,7 @@ document.getElementById('fgen').addEventListener('change',e=>{gender=e.target.va
 
 /* ═══ DISCIPLINES ═══ */
 function renderDisc(){
-  var detail={psych:{name:'\u8fd0\u52a8\u5fc3\u7406\u5b66',color:'#1E3550',lab:'psychlab'},sci:{name:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',color:'#1E3550',lab:'scilab'},hu:{name:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',color:'#1E3550',lab:'hulab'},train:{name:'\u8fd0\u52a8\u8bad\u7ec3\u5b66',color:'#1E3550',lab:'trainlab'},trad:{name:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',color:'#1E3550',lab:'tradlab'},mgmt:{name:'\u4f53\u80b2\u7ba1\u7406\u5b66',color:'#1E3550',lab:'mgmtlab'},rehab:{name:'\u8fd0\u52a8\u533b\u5b66\u4e0e\u5eb7\u590d',color:'#1E3550',lab:'rehablab'},pe:{name:'\u4f53\u80b2\u6559\u80b2\u5b66',color:'#1E3550',lab:'pelab'},eng:{name:'\u4f53\u80b2\u5de5\u7a0b\u5b66',color:'#1E3550',lab:'englab'},outdoor:{name:'\u6237\u5916\u8fd0\u52a8',color:'#1E3550',lab:'scholars'}};
+  var detail={psych:{name:'\u8fd0\u52a8\u5fc3\u7406\u5b66',color:'#1E3550',lab:'psychlab'},sci:{name:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',color:'#1E3550',lab:'scilab'},hu:{name:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',color:'#1E3550',lab:'hulab'},train:{name:'\u8fd0\u52a8\u8bad\u7ec3\u5b66',color:'#1E3550',lab:'trainlab'},trad:{name:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',color:'#1E3550',lab:'tradlab'},mgmt:{name:'\u4f53\u80b2\u7ba1\u7406\u5b66',color:'#1E3550',lab:'mgmtlab'},rehab:{name:'\u8fd0\u52a8\u533b\u5b66\u4e0e\u5eb7\u590d',color:'#1E3550',lab:'rehablab'},pe:{name:'\u4f53\u80b2\u6559\u80b2\u5b66',color:'#1E3550',lab:'pelab'},eng:{name:'\u4f53\u80b2\u5de5\u7a0b\u5b66',color:'#1E3550',lab:'englab'},pet:{name:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',color:'#1E3550',lab:'scholars'},law:{name:'\u4f53\u80b2\u6cd5',color:'#1E3550',lab:'scholars'},outdoor:{name:'\u6237\u5916\u8fd0\u52a8',color:'#1E3550',lab:'scholars'}};
   var el=document.getElementById('discg');if(!el)return;var H='';
   Object.entries(GRAD_DISC_GROUPS).forEach(function(e){
     var key=e[0],g=e[1];
@@ -930,7 +930,7 @@ function renderDisc(){
     var chips=g.disc.map(function(k){
       var d=detail[k];if(!d){return '';}
       var cnt=S.filter(function(s){return s.disc===k;}).length;
-      return '<button type="button" class="l3-disc-chip" data-lab="'+d.lab+'" data-disc="'+k+'" onclick="event.stopPropagation();go(this.dataset.lab)" style="--c:'+d.color+'">'+d.name+' <span class="l3-disc-chip-cnt">'+cnt.toLocaleString('zh-CN')+'</span></button>';
+      return '<button type="button" class="l3-disc-chip" data-lab="'+d.lab+'" data-disc="'+k+'" onclick="event.stopPropagation();if(this.dataset.lab===\'scholars\'&&typeof goDsc===\'function\')goDsc(this.dataset.disc);else go(this.dataset.lab)" style="--c:'+d.color+'">'+d.name+' <span class="l3-disc-chip-cnt">'+cnt.toLocaleString('zh-CN')+'</span></button>';
     }).join('');
     var instCount=new Set(list.map(function(s){return s.institution;})).size;
     H+='<div class="l3-disc-card cssd40-disc-card" data-g="'+key+'" tabindex="0" role="button" aria-label="按学科组筛选：'+esc(g.label)+'" onclick="navGoGradDisc(this.dataset.g)" style="--dc:'+(g.color||'#83662A')+';">'
@@ -1589,7 +1589,8 @@ function renderClassify(){
     hu:{icon:'🌐',label:'体育人文社会学',color:'#1E3550'},train:{icon:'🏋️',label:'运动训练学',color:'#1E3550'},
     trad:{icon:'🥋',label:'民族传统体育学',color:'#1E3550'},mgmt:{icon:'📊',label:'体育管理学',color:'#1E3550'},
     rehab:{icon:'🏥',label:'运动医学与康复',color:'#1E3550'},pe:{icon:'🏫',label:'体育教育学',color:'#1E3550'},
-    eng:{icon:'🔧',label:'体育工程学',color:'#1E3550'}
+    eng:{icon:'🔧',label:'体育工程学',color:'#1E3550'},
+    pet:{icon:'🎯',label:'体育教育训练学',color:'#1E3550'},law:{icon:'⚖️',label:'体育法',color:'#1E3550'}
   };
   const CAT_META = {
     sports:{icon:'🏅',label:'体育类专门院校',color:'#B8975A'},normal:{icon:'🏛',label:'师范类院校',color:'#3D5A80'},
@@ -3014,7 +3015,7 @@ function renderYouthScholar(){
   var l2=document.getElementById('youthDiscTabs');
   if(l2&&!l2.dataset.init){
     l2.dataset.init='1';
-    var DISC_LABELS={'sci':'运动人体科学','pe':'体育教育学','hu':'体育人文社会学','mgmt':'体育管理学','train':'运动训练学','trad':'民族传统体育学','rehab':'运动医学与康复','psych':'运动心理学','eng':'体育工程学'};
+    var DISC_LABELS={'sci':'运动人体科学','pe':'体育教育学','hu':'体育人文社会学','mgmt':'体育管理学','train':'运动训练学','trad':'民族传统体育学','rehab':'运动医学与康复','psych':'运动心理学','eng':'体育工程学','pet':'体育教育训练学','law':'体育法'};
     var discDef=[['all','全部学科']].concat(Object.entries(DISC_LABELS).map(function(e){return [e[0],e[1]];}));
     discDef.forEach(function(item){
       var cnt=item[0]==='all'?allYouth.length:allYouth.filter(function(s){return s.disc===item[0];}).length;
@@ -3087,7 +3088,7 @@ function youthRender(list){
 }
 
 function youthRenderGrid(grid,list){
-  var DISC_LABELS={'sci':'运动人体科学','pe':'体育教育学','hu':'人文社会学','mgmt':'管理学','train':'运动训练','trad':'民族传统体育','rehab':'运动康复','psych':'运动心理','eng':'体育工程'};
+  var DISC_LABELS={'sci':'运动人体科学','pe':'体育教育学','hu':'人文社会学','mgmt':'管理学','train':'运动训练','trad':'民族传统体育','rehab':'运动康复','psych':'运动心理','eng':'体育工程','pet':'教育训练学','law':'体育法'};
   var LEVEL_LABELS={'A':'国家级','B':'省部级','C':'校级'};
   var LEVEL_TIPS={'A':'国家级青年人才计划','B':'省部级青年人才计划','C':'校级青年人才/骨干'};
   var H='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;">';
@@ -3126,7 +3127,7 @@ function youthRenderGrid(grid,list){
 }
 
 function youthRenderList(grid,list){
-  var DISC_LABELS={'sci':'人体科学','pe':'教育学','hu':'人文社会','mgmt':'管理学','train':'训练学','trad':'民族传统','rehab':'运动康复','psych':'运动心理','eng':'体育工程'};
+  var DISC_LABELS={'sci':'人体科学','pe':'教育学','hu':'人文社会','mgmt':'管理学','train':'训练学','trad':'民族传统','rehab':'运动康复','psych':'运动心理','eng':'体育工程','pet':'教育训练学','law':'体育法'};
   var LEVEL_LABELS={'A':'国家级','B':'省部级','C':'校级'};
   var H='<div>';
   H+='<div style="display:grid;grid-template-columns:32px 1fr 140px 90px 80px;gap:10px;padding:6px 12px;font-size:.65rem;font-weight:700;color:#64748b;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px;">'+
@@ -3463,7 +3464,7 @@ function renderGSR(q){
 }
 
 function gsrItem(s, i, q){
-  var DISC_COLOR = {sci:'#1E3550',psych:'#1E3550',hu:'#1E3550',train:'#1E3550',trad:'#1E3550',mgmt:'#1E3550',rehab:'#1E3550',pe:'#1E3550',eng:'#1E3550'};
+  var DISC_COLOR = {sci:'#1E3550',psych:'#1E3550',hu:'#1E3550',train:'#1E3550',trad:'#1E3550',mgmt:'#1E3550',rehab:'#1E3550',pe:'#1E3550',eng:'#1E3550',pet:'#1E3550',law:'#1E3550'};
   var dc = DISC_COLOR[s.disc] || '#64748b';
   var name = q ? s.n.replace(new RegExp(q,'g'),'<mark>'+q+'</mark>') : s.n;
   var hat = s.hats && s.hats.length ? s.hats[0] : '';

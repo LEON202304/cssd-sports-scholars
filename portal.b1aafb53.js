@@ -217,7 +217,7 @@ window.spPeople=function(type){
 };
 /* 副标题口径：学科名称优先。索引级数据（CSSD_SCHOLAR_INDEX）只有 disc 代码、没有 dL，
  * 这里用代码映射到中文，绝不回落到职称（职称≠学科，回落会让推荐卡显示"教授"）。 */
-const DISC_CN={sci:'运动人体科学',psych:'运动心理学',pe:'体育教育训练学',train:'运动训练学',hu:'体育人文社会学',mgmt:'体育管理',trad:'民族传统体育学',rehab:'运动康复学',eng:'体育工程',outdoor:'户外运动'};
+const DISC_CN={sci:'运动人体科学',psych:'运动心理学',pe:'体育教育学',pet:'体育教育训练学',law:'体育法',train:'运动训练学',hu:'体育人文社会学',mgmt:'体育管理',trad:'民族传统体育学',rehab:'运动康复学',eng:'体育工程',outdoor:'户外运动'};
 function personSub(s){
   var dL=String(s.dL||'').trim();
   if(dL)return dL;
@@ -265,7 +265,7 @@ function spRefresh(){
   spSet('sp-metrics',metrics.map(m=>'<button onclick="spNavigate(\''+m[3]+'\')">'+strokeIcon(m[2])+'<span class="sp-metric-wrap"><span class="sp-metric">'+window.cssdFormatNumber(m[0])+'</span><span class="sp-metric-label">'+m[1]+'</span></span></button>').join(''));
   spPeople('all');
   const ds=[
-    ['sci','运动人体科学','flask'],['psych','运动心理学','user'],['pe','体育教育学','cap'],['hu','体育人文社会学','book'],
+    ['sci','运动人体科学','flask'],['psych','运动心理学','user'],['pe','体育教育学','cap'],['pet','体育教育训练学','cap'],['law','体育法','book'],['hu','体育人文社会学','book'],
     ['mgmt','体育管理学','school'],['train','运动训练学','star'],['trad','民族传统体育学','layers'],['rehab','运动康复学','user']
   ];
   spSet('sp-disc',ds.map(d=>'<button onclick="'+(typeof goDsc==='function'?'goDsc(\''+d[0]+'\')':'spNavigate(\'disciplines\')')+'">'+strokeIcon(d[2])+'<span><b>'+d[1]+'</b><small>'+base.filter(s=>s.disc===d[0]).length+' 位学者</small></span></button>').join(''));

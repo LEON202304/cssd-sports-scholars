@@ -97,13 +97,14 @@ origins = load("data/home-lineage.json")
 
 # ── 学科版图 ──
 DISC = [("pe", "体育教育学"), ("mgmt", "体育管理学"), ("hu", "体育人文社会学"), ("train", "运动训练学"),
-        ("sci", "运动人体科学"), ("trad", "民族传统体育学"), ("rehab", "运动康复学"), ("psych", "运动心理学")]
+        ("sci", "运动人体科学"), ("trad", "民族传统体育学"), ("rehab", "运动康复学"), ("psych", "运动心理学"),
+        ("pet", "体育教育训练学"), ("law", "体育法")]
 disc = sorted([(k, n, BY.get(k, 0)) for k, n in DISC], key=lambda x: -x[2])
 dmax = max(v for *_, v in disc) or 1
 dsum = sum(v for *_, v in disc) or 1
 # 环形图配色：只用首页的古金与藏青蓝两个色系，按人数从多到少排列
-ATLAS = ["#17335a", "#3d5a80", "#5f7a9f", "#94a8c3", "#bccadb", "#b8975a", "#d0b988", "#8c93a0"]
-ATLAS_LIGHT = {3, 4, 5, 6, 7}  # 浅色扇区，占比数字用藏青
+ATLAS = ["#17335a", "#3d5a80", "#5f7a9f", "#94a8c3", "#bccadb", "#b8975a", "#d0b988", "#8c93a0", "#b4bac4", "#d5d9df"]
+ATLAS_LIGHT = {3, 4, 5, 6, 7, 8, 9}  # 浅色扇区，占比数字用藏青
 
 
 def atlas_svg():

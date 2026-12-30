@@ -313,7 +313,7 @@ window.addEventListener('load',function(){if(document.getElementById('vw-academi
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cssdActiveFiltersInit,{once:true});
     return;
   }
-  var DLAB={psych:'运动心理学',sci:'运动人体科学',hu:'体育人文社会学',train:'运动训练学',trad:'民族传统体育学',mgmt:'体育管理学',rehab:'运动医学与康复',pe:'体育教育学',eng:'体育工程学',outdoor:'户外运动学'};
+  var DLAB={psych:'运动心理学',sci:'运动人体科学',hu:'体育人文社会学',train:'运动训练学',trad:'民族传统体育学',mgmt:'体育管理学',rehab:'运动医学与康复',pe:'体育教育学',eng:'体育工程学',pet:'体育教育训练学',law:'体育法',outdoor:'户外运动学'};
   var CLAB={sports:'体育专业院校',normal:'师范类院校',comprehensive:'综合类院校',medical:'医疗机构',gov:'科研机构','985':'985高校','211':'211高校',cnki:'CNKI导入'};
   var GENL={male:'男',female:'女'};
   var GLAB={};

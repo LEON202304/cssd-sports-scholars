@@ -19,7 +19,7 @@ for (const s of all) {
   if (r && s.disc !== r.code) { changes.push({ id: s.id, n: s.n, from: s.disc || '', to: r.code, both: r.others.length > 0, r: s.r || '' }); s.disc = r.code; }
 }
 const csv = v => `"${String(v).replace(/"/g, '""')}"`;
-fs.writeFileSync(path.join(ROOT, 'docs/discipline-relabel.csv'), '\uFEFFid,姓名,原学科,新学科,两类都命中,研究方向\n' +
+if (changes.length) fs.writeFileSync(path.join(ROOT, 'docs/discipline-relabel.csv'), '\uFEFFid,姓名,原学科,新学科,两类都命中,研究方向\n' +
   changes.map(c => [c.id, c.n, c.from, c.to, c.both ? '是' : '', c.r].map(csv).join(',')).join('\n') + '\n');
 const labeled = all.filter(s => s.disc), unlabeled = all.filter(s => !s.disc);
 const per = {}, confusion = {};
