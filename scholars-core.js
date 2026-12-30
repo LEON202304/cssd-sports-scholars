@@ -686,7 +686,7 @@ function renderSc(){
         +'<td style="color:#2E9A89;" data-id="'+s.id+'">'+s.n+'</td>'
         +'<td class="cssd-org-trunc" style="color:#8A94A8;max-width:12em" title="'+esc(orgFull(s))+'">'+esc(orgFull(s))+'</td>'
         +'<td><span class="sp-disc-pill">'+s.dL+'</span></td>'
-        +'<td>'+((s.hats.slice(0,1).map(function(h){return '<span class="sp-hat-pill"><span class="sp-star" aria-hidden="true">★</span>'+hS(h)+'</span>';}).join('')+sourceRoleTags(s))||'\u2014')+'</td>'
+        +'<td>'+((s.hats.filter(function(h){return !/导入|采集/.test(h);}).slice(0,1).map(function(h){return '<span class="sp-hat-pill"><span class="sp-star" aria-hidden="true">★</span>'+hS(h)+'</span>';}).join('')+sourceRoleTags(s))||'\u2014')+'</td>'
         +'<td style="color:#8A94A8;font-size:.78rem;">'+s.title.split('\u3001')[0]+'</td>'
         +'<td class="col-res"'+(s.r?' title="'+esc(s.r)+'"':'')+'><div class="sdt-res">'+(s.r?hl(s.r):'\u2014')+'</div></td>'
         +'<td class="col-cmp" onclick="event.stopPropagation()"><button class="cmp-btn" data-sid="'+s.id+'" onclick="toggleCompare('+s.id+',event)">\u2295</button></td>'
