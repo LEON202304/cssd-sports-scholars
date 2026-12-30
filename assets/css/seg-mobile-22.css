@@ -112,3 +112,25 @@
     padding-bottom: 5px !important;
   }
 }
+
+/* 手机端学者搜索/筛选状态：压缩页头与重复信息，让首张结果卡片进入第一屏 */
+@media (max-width:600px){
+  html body #vw-scholars:has(#activeFilters .afchip) .ph:not(#_):not(#__){min-height:0!important;padding-top:68px!important;padding-bottom:4px!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .phi{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+  html body #vw-scholars:has(#activeFilters .afchip) :is(.sch-hero-kpis,.sch-hero-copy>.sey,.sch-hero-copy>p,.sch-branch-note){display:none!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .sch-hero-row{margin:0!important;padding:0!important;min-height:0!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .sch-hero-copy h2{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important}
+  html body #vw-scholars:has(#activeFilters .afchip) :is(.sch-hero-tabs,.sch-branch-tabs){display:flex!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:6px!important;margin:0!important;padding:0!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .sch-hero-copy{width:100%!important;min-width:0!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .sch-branch-tab{flex:1 1 0!important;width:0!important;min-width:0!important;min-height:44px;white-space:nowrap;margin:0!important;padding:4px!important;flex-direction:column;justify-content:center;align-items:center;gap:0!important;font-size:.72rem!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .ctlb{margin-top:0!important;margin-bottom:0!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) :is(#activeFilters,.search-suggest-row){display:none!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar:has(.pv-chip+.pv-chip){flex-wrap:wrap!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar:has(.pv-chip+.pv-chip) .pv-clear{display:inline-flex!important;align-items:center;margin-left:auto;min-height:40px;white-space:nowrap}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar:has(.pv-chip+.pv-chip) .pv-active{order:3;flex:1 0 100%!important;min-width:0}
+  html body #vw-scholars:has(#activeFilters .afchip) .inn{display:flex;flex-direction:column;padding-top:4px!important}
+  html body #vw-scholars:has(#activeFilters .afchip) #rinfo{margin:0 0 8px!important;min-height:0!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .inn>.cssd-legend{order:2;margin-top:12px!important}
+  html body #vw-scholars:has(#activeFilters .afchip) .inn>:is(.cssd-legend~*:not(#scgrid)){order:1}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar .pv-chip{white-space:nowrap!important;flex:0 0 auto}
+}
