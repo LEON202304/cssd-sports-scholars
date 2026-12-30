@@ -3684,13 +3684,13 @@ const JNL_CN = [
     host:'中国体育科学学会', freq:'月刊', founded:1981,
     issn:'1000-677X', cn:'11-1295/G8',
     tags:['cssci','pku'], field:'综合',
-    desc:'体育学领域最权威的综合性学术期刊，刊载运动科学、体育教育、体育社会学等领域高水平研究成果，被誉为体育学"第一刊"。',
+    desc:'中国体育科学学会主办的综合性体育学术期刊，刊载运动科学、体育教育、体育社会学等领域研究成果。',
     color:'linear-gradient(90deg,#B8975A,#8A6D2F)',
     url:'https://tykx.xml-journal.net'
   },
   {
     id:'c02', name:'北京体育大学学报', en:'Journal of Beijing Sport University',
-    host:'北京体育大学', freq:'月刊', founded:1978,
+    host:'北京体育大学', freq:'月刊', founded:1959,
     issn:'1007-3612', cn:'11-3785/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'北体大主办的综合性体育学术期刊，覆盖运动训练、体育教育、运动人体科学等方向，CSSCI核心期刊，在体育学领域影响广泛。',
@@ -3699,16 +3699,16 @@ const JNL_CN = [
   },
   {
     id:'c03', name:'上海体育大学学报', en:'Journal of Shanghai University of Sport',
-    host:'上海体育大学', freq:'双月刊', founded:1977,
-    issn:'1000-5498', cn:'31-1017/G8',
+    host:'上海体育大学', freq:'月刊', founded:1959,
+    issn:'2097-3799', cn:'31-2198/G8',
     tags:['cssci','pku'], field:'综合',
-    desc:'上海体育大学主办（刊名亦见《上海体育学院学报》旧称），聚焦运动人体科学、体育教育、运动心理学等方向，已被国际多个数据库收录，国际显示度持续提升。',
+    desc:'上海体育大学主办，原名《上海体育学院学报》，刊载运动人体科学、体育教育、运动心理学等方向研究。',
     color:'linear-gradient(90deg,#3F6B54,#2F5D4A)',
     url:'https://shtyxyxb.xml-journal.net'
   },
   {
     id:'c04', name:'体育与科学', en:'Sport and Science',
-    host:'江苏省体育局', freq:'双月刊', founded:1980,
+    host:'江苏省体育科学研究所', freq:'双月刊', founded:1980,
     issn:'1004-4590', cn:'32-1208/G8',
     tags:['cssci','pku'], field:'综合·人文',
     desc:'创刊于1980年，人文社科类体育期刊，刊载体育哲学、体育社会学、体育史学等方向研究，是CSSCI体育学重要期刊之一。',
@@ -3717,16 +3717,16 @@ const JNL_CN = [
   },
   {
     id:'c05', name:'体育学刊', en:'Journal of Physical Education',
-    host:'华南师范大学/中国体育科学学会', freq:'双月刊', founded:1994,
+    host:'华南理工大学、华南师范大学', freq:'双月刊', founded:1994,
     issn:'1006-7116', cn:'44-1404/G8',
     tags:['cssci','pku'], field:'综合',
-    desc:'华南师范大学和中国体育科学学会联合主办，覆盖体育社会学、体育管理、体育教育等方向，是体育学CSSCI重要来源刊。',
+    desc:'华南理工大学和华南师范大学联合主办，覆盖体育社会学、体育管理、体育教育等方向。',
     color:'linear-gradient(90deg,#A23B4E,#A23B4E)',
     url:'https://tyxk.scnu.edu.cn'
   },
   {
     id:'c06', name:'中国体育科技', en:'China Sport Science and Technology',
-    host:'国家体育总局体育科学研究所', freq:'双月刊', founded:1959,
+    host:'国家体育总局体育科学研究所', freq:'月刊', founded:1959,
     issn:'1002-9826', cn:'11-2284/G8',
     tags:['cssci','pku'], field:'运动训练·科技',
     desc:'国家体育总局体育科学研究所主办，专注竞技体育科学、运动训练理论与实践，承担大量奥运攻关课题研究成果发表。',
@@ -3744,7 +3744,7 @@ const JNL_CN = [
   },
   {
     id:'c10', name:'成都体育学院学报', en:'Journal of Chengdu Sport University',
-    host:'成都体育学院', freq:'月刊', founded:1960,
+    host:'成都体育学院', freq:'双月刊', founded:1960,
     issn:'1001-9154', cn:'51-1097/G8',
     tags:['cssci','pku'], field:'综合·武术',
     desc:'成都体育学院主办，在民族传统体育、武术、体育史学等方向具有较强优势，北大核心期刊，西南地区体育学重要刊物。',
@@ -3754,7 +3754,7 @@ const JNL_CN = [
   {
     id:'c11', name:'西安体育学院学报', en:'Journal of Xi\'an Physical Education University',
     host:'西安体育学院', freq:'双月刊', founded:1984,
-    issn:'1001-747X', cn:'61-1028/G8',
+    issn:'1001-747X', cn:'61-1198/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'西安体育学院主办，覆盖体育社会学、运动训练、体育教育等领域，是西北地区重要的体育学北大核心期刊。',
     color:'linear-gradient(90deg,#3F6B54,#24473C)',
@@ -3762,7 +3762,7 @@ const JNL_CN = [
   },
   {
     id:'c13', name:'天津体育学院学报', en:'Journal of Tianjin University of Sport',
-    host:'天津体育学院', freq:'双月刊', founded:1986,
+    host:'天津体育学院', freq:'双月刊', founded:1981,
     issn:'1005-0000', cn:'12-1140/G8',
     tags:['cssci','pku'], field:'综合',
     desc:'天津体育学院主办，北方地区重要体育学核心期刊，2025-2026年CSSCI来源期刊，刊载运动训练、体育教育、运动科学等多方向研究。',
@@ -3791,7 +3791,7 @@ const JNL_CN = [
   {
     id:'c15', name:'首都体育学院学报', en:'Journal of Capital University of Physical Education and Sports',
     host:'首都体育学院', freq:'双月刊', founded:1989,
-    issn:'1009-783X', cn:'11-4513/G8',
+    issn:'1009-783X', cn:'11-4513/G',
     tags:['cssci_e','pku'], field:'综合·体育管理',
     desc:'首都体育学院主办，聚焦体育管理、体育政策、竞技体育管理等方向，是北京地区重要体育学核心期刊。',
     color:'linear-gradient(90deg,#A66030,#7E4A30)',
@@ -3799,7 +3799,7 @@ const JNL_CN = [
   },
   {
     id:'c08', name:'体育文化导刊', en:'Sports Culture Guide',
-    host:'国家体育总局体育文化发展中心', freq:'月刊', founded:2001,
+    host:'国家体育总局体育文化发展中心', freq:'月刊', founded:2000,
     issn:'1671-1572', cn:'11-4612/G8',
     tags:['cssci_e','pku'], field:'体育人文·管理',
     desc:'国家体育总局体育文化发展中心主办，刊载体育文化、体育产业、体育政策等人文社科方向研究，CSSCI扩展版来源期刊。',
@@ -3811,7 +3811,7 @@ const JNL_CN = [
     host:'山东体育学院', freq:'双月刊', founded:1985,
     issn:'1006-2076', cn:'37-1013/G8',
     tags:['cssci_e','pku'], field:'综合',
-    desc:'山东体育学院主办（部分数据源亦见《体育学报》称谓），CSSCI扩展版来源期刊，刊载体育学各领域学术研究成果。',
+    desc:'山东体育学院主办，CSSCI 扩展版来源期刊，刊载体育学各领域学术研究成果。',
     color:'linear-gradient(90deg,#A23B4E,#8C3A52)',
     url:'https://tire.cbpt.cnki.net/portal/'
   },
@@ -3819,9 +3819,9 @@ const JNL_CN = [
   {
     id:'c07', name:'中国运动医学杂志', en:'Chinese Journal of Sports Medicine',
     host:'中国体育科学学会', freq:'月刊', founded:1982,
-    issn:'1000-6710', cn:'11-1199/R',
-    tags:['cscd'], field:'运动医学·康复',
-    desc:'中国体育科学学会主办，专注运动医学、运动创伤、运动生理、运动营养等方向，是运动医学领域最权威的中文期刊，CSCD来源期刊。',
+    issn:'1000-6710', cn:'11-1298/R',
+    tags:['pku', 'cscd'], field:'运动医学·康复',
+    desc:'中国体育科学学会主办，刊载运动医学、运动创伤、运动生理、运动营养等方向研究，北大核心与 CSCD 来源期刊。',
     color:'linear-gradient(90deg,#3D5A80,#1E3550)',
     url:'https://ydyx.cbpt.cnki.net/WKD/WebPublication/index.aspx?mid=ydyx'
   },
@@ -3829,17 +3829,17 @@ const JNL_CN = [
     id:'c12', name:'广州体育学院学报', en:'Journal of Guangzhou Sport University',
     host:'广州体育学院', freq:'双月刊', founded:1981,
     issn:'1007-323X', cn:'44-1129/G8',
-    tags:[], field:'综合',
-    desc:'广州体育学院主办，华南地区重要体育学核心刊，在岭南体育文化、竞技体育、群众体育研究方向有较强影响力。',
+    tags:['pku'], field:'综合',
+    desc:'广州体育学院主办的综合性体育学术期刊，北大核心期刊，关注岭南体育文化、竞技体育、群众体育等方向。',
     color:'linear-gradient(90deg,#3D5A80,#1E3550)',
     url:'https://gtxb.gzsport.edu.cn/CN/1007-323X/home.shtml'
   },
   {
-    id:'c20', name:'体育教学', en:'Physical Education in Schools',
-    host:'北京教育学院', freq:'月刊', founded:1981,
+    id:'c20', name:'体育教学', en:'Teaching of Physical Education',
+    host:'首都体育学院', freq:'月刊', founded:1981,
     issn:'1005-2410', cn:'11-3145/G8',
     tags:[], field:'学校体育·体育教育',
-    desc:'北京教育学院主办，专注中小学体育教育、学校体育政策、体育课程改革等领域，是学校体育方向最具影响力的核心刊物。',
+    desc:'首都体育学院主办，刊载中小学体育教育、学校体育政策、体育课程改革等内容。',
     color:'linear-gradient(90deg,#3F6B54,#26443F)',
     url:'https://tyjx.cbpt.cnki.net/'
   },
@@ -3847,30 +3847,109 @@ const JNL_CN = [
   {
     id:'c17', name:'哈尔滨体育学院学报', en:'Journal of Harbin Sport University',
     host:'哈尔滨体育学院', freq:'双月刊', founded:1983,
-    issn:'1008-2808', cn:'23-1069/G8',
+    issn:'1008-2808', cn:'23-1243/G8',
     tags:[], field:'综合·冰雪',
-    desc:'哈尔滨体育学院主办，在冰雪运动、滑雪、滑冰等冬季项目研究领域具有突出优势，黑龙江省重要体育学刊物。',
+    desc:'哈尔滨体育学院主办的综合性体育学术期刊，以冰雪运动等冬季项目研究为特色。',
     color:'linear-gradient(90deg,#3D5A80,#1E3550)',
     url:'https://hrty.cbpt.cnki.net/portal/'
   },
   {
     id:'c19', name:'冰雪运动', en:'China Winter Sports',
-    host:'国家体育总局冬季运动管理中心', freq:'双月刊', founded:1979,
-    issn:'1002-3488', cn:'23-1011/G8',
+    host:'中国滑冰协会、中国冰球协会、中国滑雪协会', freq:'双月刊', founded:1979,
+    issn:'1002-3488', cn:'23-1223/G8',
     tags:[], field:'冬季运动·冰雪',
-    desc:'国家体育总局冬季运动管理中心主办，专注冰雪运动科学、冬季项目技战术等研究，2022北京冬奥后影响力显著提升。',
+    desc:'国家体育总局冬季运动管理中心主管，刊载冰雪运动科学、冬季项目技战术等研究。',
     color:'linear-gradient(90deg,#1E3550,#10213F)',
-    url:'https://www.ncpssd.cn/journal/details?gch=82673X'
+    url:'http://bxyd.org.cn'
   },
   {
-    id:'c18', name:'武术研究', en:'Wushu Research',
+    id:'c18', name:'武术研究', en:'Wushu Studies',
     host:'山西体育文化传媒有限公司', freq:'月刊', founded:2004,
     issn:'2096-1839', cn:'14-1387/G8',
     tags:[], field:'武术·民族传统体育',
-    desc:'山西省体育局主管、山西体育文化传媒有限公司主办，曾用刊名《搏击》，专注武术、太极拳、散打、传统武艺及民族传统体育研究，是国内武术领域专业性最强的学术期刊。',
+    desc:'山西省体育局主管、山西体育文化传媒有限公司主办，曾用刊名《搏击》，刊载武术、太极拳、散打及民族传统体育研究。',
     color:'linear-gradient(90deg,#A23B4E,#5E2028)',
     url:'https://www.ncpssd.cn/journal/details?gch=81526A'
-  }
+  },
+  // ── 一般学术期刊（登记信息据国家新闻出版署期刊查询）35 种 ──
+  {id:'c22', name:'体育教育学刊', en:'Journal of Physical Education', host:'武汉体育学院', freq:'双月刊', founded:1985, issn:'2097-1028', cn:'42-1922/G8', tags:[], kind:'gen', field:'体育教育', desc:'湖北省教育厅主管，武汉体育学院主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://tyhs.cbpt.cnki.net/portal'},
+  {id:'c23', name:'体育科研', en:'Sport Science Research', host:'上海体育科学研究所（上海市反兴奋剂中心）', freq:'双月刊', founded:1962, issn:'1006-1207', cn:'31-1194/G8', tags:[], kind:'gen', field:'综合', desc:'上海体育局主管，上海体育科学研究所（上海市反兴奋剂中心）主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://tyka.cbpt.cnki.net/portal'},
+  {id:'c24', name:'南京体育学院学报', en:'', host:'南京体育学院', freq:'月刊', founded:2002, issn:'2096-5648', cn:'32-1882/G8', tags:[], kind:'gen', field:'综合', desc:'江苏省教育厅主管，南京体育学院主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'http://ntxb.nsi.edu.cn/xb/njtyxyxbzk/home'},
+  {id:'c25', name:'体育科技文献通报', en:'', host:'国家体育总局体育信息中心', freq:'月刊', founded:1993, issn:'1005-0256', cn:'11-3262/G8', tags:[], kind:'gen', field:'综合', desc:'国家体育总局主管，国家体育总局体育信息中心主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://spor.cbpt.cnki.net/portal'},
+  {id:'c26', name:'河北体育学院学报', en:'Journal of Hebei Sport University', host:'河北体育学院', freq:'双月刊', founded:1987, issn:'1008-3596', cn:'13-1237/G8', tags:[], kind:'gen', field:'综合', desc:'河北省教育厅主管，河北体育学院主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://xb.hepec.edu.cn'},
+  {id:'c27', name:'体育研究与教育', en:'Sports Research and Education', host:'山西师范大学', freq:'双月刊', founded:1986, issn:'2095-235X', cn:'14-1366/G8', tags:[], kind:'gen', field:'综合·体育教育', desc:'山西省教育厅主管，山西师范大学主办。曾用刊名《山西师大体育学院学报》。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://sxst.cbpt.cnki.net/portal'},
+  {id:'c28', name:'吉林体育学院学报', en:'Journal of Jilin Sport University', host:'吉林体育学院', freq:'双月刊', founded:1985, issn:'1672-1365', cn:'22-1286/G8', tags:[], kind:'gen', field:'综合', desc:'吉林省体育局主管，吉林体育学院主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://jlty.cbpt.cnki.net/portal'},
+  {id:'c29', name:'浙江体育科学', en:'Zhejiang Sport Science', host:'浙江体育科学研究所（浙江省反兴奋剂中心）', freq:'双月刊', founded:1979, issn:'1004-3624', cn:'33-1128/G8', tags:[], kind:'gen', field:'综合', desc:'浙江省体育局主管，浙江体育科学研究所（浙江省反兴奋剂中心）主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://zjtk.cbpt.cnki.net/portal'},
+  {id:'c30', name:'湖北体育科技', en:'Hubei Sports Science', host:'湖北省体育科学研究所', freq:'双月刊', founded:1981, issn:'1003-983X', cn:'42-1177/G8', tags:[], kind:'gen', field:'综合', desc:'湖北省体育局主管，湖北省体育科学研究所主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.ncpssd.cn/journal/details?gch=83088X'},
+  {id:'c31', name:'四川体育科学', en:'Sichuan Sports Science', host:'四川省体育科学研究所（四川省反兴奋剂中心）', freq:'双月刊', founded:1982, issn:'1007-6891', cn:'51-1136/G8', tags:[], kind:'gen', field:'综合', desc:'四川省体育局主管，四川省体育科学研究所（四川省反兴奋剂中心）主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://sctk.cbpt.cnki.net/portal'},
+  {id:'c32', name:'辽宁体育科技', en:'Liaoning Sport Science and Technology', host:'辽宁省体育事业发展中心', freq:'双月刊', founded:1979, issn:'1007-6204', cn:'21-1364/G8', tags:[], kind:'gen', field:'综合', desc:'辽宁省体育局主管，辽宁省体育事业发展中心主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://lntk.cbpt.cnki.net/portal'},
+  {id:'c33', name:'体育科技', en:'Sport Science and Technology', host:'广西体育科学研究所', freq:'双月刊', founded:1979, issn:'1003-1359', cn:'45-1171/G8', tags:[], kind:'gen', field:'综合', desc:'广西壮族自治区体育局主管，广西体育科学研究所主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://tykj.cbpt.cnki.net/portal'},
+  {id:'c34', name:'山东体育科技', en:'Shandong Sports Science & Technology', host:'山东体育科学学会、山东省体育科研中心', freq:'双月刊', founded:1979, issn:'1009-9840', cn:'37-1011/G8', tags:[], kind:'gen', field:'综合', desc:'山东省体育局主管，山东体育科学学会、山东省体育科研中心主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://stkj.cbpt.cnki.net/portal'},
+  {id:'c35', name:'福建体育科技', en:'Fujian Sports Science and Technology', host:'福建省体育科学学会、福建省体育科学研究所', freq:'双月刊', founded:1982, issn:'1004-8790', cn:'35-1093/G8', tags:[], kind:'gen', field:'综合', desc:'福建省体育局主管，福建省体育科学学会、福建省体育科学研究所主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://fuji.chinajournal.net.cn'},
+  {id:'c36', name:'安徽体育科技', en:'Journal of Anhui Sports Science', host:'安徽体育运动技术职业学院、安徽省体育科学学会', freq:'双月刊', founded:1980, issn:'1008-7761', cn:'34-1153/N', tags:[], kind:'gen', field:'综合', desc:'安徽省体育局主管，安徽体育运动技术职业学院、安徽省体育科学学会主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://atkj.cbpt.cnki.net/portal'},
+  {id:'c37', name:'体育科学研究', en:'Sports Science Research', host:'集美大学', freq:'双月刊', founded:1984, issn:'1007-7413', cn:'35-1189/G8', tags:[], kind:'gen', field:'综合', desc:'集美大学主管主办。曾用刊名《福建体育学院学报》。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://xuebaobangong.jmu.edu.cn/tyb/'},
+  {id:'c38', name:'当代体育科技', en:'Contemporary Sports Technology', host:'黑龙江文化产业投资控股集团有限公司', freq:'旬刊', founded:2011, issn:'2095-2813', cn:'23-1579/G8', tags:[], kind:'gen', field:'综合', desc:'黑龙江文化产业投资控股集团有限公司主管主办。曾用刊名《精武》。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'http://www.ddtykj.com/'},
+  {id:'c39', name:'冰雪体育创新研究', en:'', host:'黑龙江文化产业投资控股集团有限公司', freq:'半月刊', founded:2020, issn:'2096-8485', cn:'23-1611/G8', tags:[], kind:'gen', field:'冬季运动·冰雪', desc:'黑龙江文化产业投资控股集团有限公司主管主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_807760.html'},
+  {id:'c40', name:'运动精品', en:'Physical Education Review', host:'广西壮族自治区体育科学研究所', freq:'双月刊', founded:1982, issn:'1004-2644', cn:'45-1296/G8', tags:[], kind:'gen', field:'综合', desc:'广西壮族自治区体育局主管，广西壮族自治区体育科学研究所主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://ydxs.cbpt.cnki.net/portal'},
+  {id:'c41', name:'体育师友', en:'', host:'广州体育学院', freq:'双月刊', founded:1978, issn:'1006-1487', cn:'44-1384/G8', tags:[], kind:'gen', field:'学校体育·体育教育', desc:'广州体育学院主管主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://tysy.gzsport.edu.cn/CN/home'},
+  {id:'c42', name:'中国体育教练员', en:'Chinese Sports Coaches', host:'上海体育学院、中华全国体育总会科教部', freq:'季刊', founded:1993, issn:'1006-8732', cn:'31-1644/G8', tags:[], kind:'gen', field:'运动训练', desc:'上海教育委员会主管，上海体育学院、中华全国体育总会科教部主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://tyjl.cbpt.cnki.net/portal'},
+  {id:'c43', name:'青少年体育', en:'Youth Sport', host:'北京体育大学', freq:'月刊', founded:2012, issn:'2095-4581', cn:'10-1081/G8', tags:[], kind:'gen', field:'青少年体育', desc:'国家体育总局主管，北京体育大学主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://qsty.cbpt.cnki.net/portal'},
+  {id:'c44', name:'中国学校体育', en:'', host:'中国大学生体育协会、中国中学生体育协会', freq:'月刊', founded:1981, issn:'1004-7662', cn:'11-2999/G8', tags:[], kind:'gen', field:'学校体育·体育教育', desc:'教育部主管，中国大学生体育协会、中国中学生体育协会主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://zgxt.cbpt.cnki.net/portal'},
+  {id:'c45', name:'校园足球', en:'', host:'中国中学生体育协会', freq:'月刊', founded:1995, issn:'2096-0352', cn:'10-1333/G8', tags:[], kind:'gen', field:'学校体育·足球', desc:'教育部主管，中国中学生体育协会主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_813152.html'},
+  {id:'c46', name:'体育世界', en:'', host:'陕西体育世界杂志社', freq:'月刊', founded:1972, issn:'1002-2430', cn:'61-1019/G8', tags:[], kind:'gen', field:'综合', desc:'陕西省体育局主管，陕西体育世界杂志社主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.sxsportsworld.com'},
+  {id:'c47', name:'体育风尚', en:'Sport & Style', host:'深圳市体育局', freq:'月刊', founded:1985, issn:'1674-1552', cn:'44-1641/G8', tags:[], kind:'gen', field:'综合', desc:'深圳市体育局主管主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_806798.html'},
+  {id:'c48', name:'体育视野', en:'', host:'江西省报刊传媒有限责任公司', freq:'半月刊', founded:2020, issn:'2096-8817', cn:'36-1353/G8', tags:[], kind:'gen', field:'综合', desc:'中文天地出版传媒集团股份有限公司主管，江西省报刊传媒有限责任公司主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://tydw.cbpt.cnki.net/portal'},
+  {id:'c49', name:'复印报刊资料（体育）', en:'', host:'中国人民大学', freq:'月刊', founded:'', issn:'1001-3253', cn:'11-4315/G8', tags:[], kind:'gen', field:'综合·文献转载', desc:'教育部主管，中国人民大学主办。二次文献刊，选印已发表的体育学论文。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_813332.html'},
+  {id:'c50', name:'运动科学与健康研究', en:'', host:'北京金盾出版社', freq:'双月刊', founded:2025, issn:'2097-5457', cn:'10-2026/R', tags:[], kind:'gen', field:'运动科学·健康', desc:'中国融通文化教育集团有限公司主管，北京金盾出版社主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.rtcmjournal.com/CN/home'},
+  {id:'c51', name:'文体用品与科技', en:'Science & Technology of Stationery & Sporting Goods', host:'中国文教体育用品协会、全国文教体育用品信息中心、北京市文教体育用品研究所', freq:'半月刊', founded:'', issn:'1006-8902', cn:'11-3762/TS', tags:[], kind:'gen', field:'体育用品·产业', desc:'中国轻工业联合会主管，中国文教体育用品协会、全国文教体育用品信息中心、北京市文教体育用品研究所主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'http://www.chinassinfo.com/'},
+  {id:'c52', name:'体育时空', en:'', host:'新疆体育科研所', freq:'', founded:'', issn:'1009-9328', cn:'65-1212/G8', tags:[], kind:'gen', field:'综合', desc:'ISSN 据第三方信息，待核实。新疆维吾尔自治区体育局主管，新疆体育科研所主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812020.html'},
+  {id:'c53', name:'西藏体育', en:'', host:'西藏自治区体育局', freq:'季刊', founded:'', issn:'', cn:'54-1023/G8', tags:[], kind:'gen', field:'地方体育', desc:'登记状态正常，近期出刊情况待核实。西藏自治区体育局主管主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_811813.html'},
+  {id:'c54', name:'新疆体育', en:'', host:'新疆体育科学研究所', freq:'', founded:'', issn:'', cn:'65-1066/G8', tags:[], kind:'gen', field:'地方体育', desc:'新疆维吾尔自治区体育局主管，新疆体育科学研究所主办。维吾尔文期刊。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812019.html'},
+  {id:'c55', name:'中小学体育', en:'', host:'伊犁哈萨克自治州体育总会', freq:'季刊', founded:'', issn:'1004-5244', cn:'65-1060/G8', tags:[], kind:'gen', field:'学校体育·体育教育', desc:'伊犁哈萨克自治州体育总会主管主办。哈萨克文期刊。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_811962.html'},
+  {id:'c56', name:'中国体育年鉴', en:'', host:'国家体育总局体育文化发展中心', freq:'年刊', founded:1964, issn:'1006-9615', cn:'11-3789/G8', tags:[], kind:'gen', field:'体育年鉴·资料', desc:'国家体育总局主管，国家体育总局体育文化发展中心主办。年鉴类连续出版物。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.olympic.cn/museum/zgtynj/'},
+  // ── 科普与大众体育期刊（登记信息据国家新闻出版署期刊查询）42 种 ──
+  {id:'c57', name:'新体育', en:'New Sports', host:'中国体育报业总社有限公司', freq:'月刊', founded:1950, issn:'0441-3679', cn:'11-1457/G8', tags:[], kind:'pop', field:'综合', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812722.html'},
+  {id:'c58', name:'中国体育', en:'China Sports', host:'中国体育报业总社有限公司', freq:'', founded:'', issn:'0577-8948', cn:'11-1538/G8', tags:[], kind:'pop', field:'综合', desc:'国家体育总局主管，中国体育报业总社有限公司主办。英文期刊。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812725.html'},
+  {id:'c59', name:'体育博览', en:'', host:'北京体育博览文化出版有限公司、北京市体育科学研究所', freq:'月刊', founded:1978, issn:'1002-3259', cn:'11-1383/G8', tags:[], kind:'pop', field:'综合', desc:'北京市体育局主管，北京体育博览文化出版有限公司、北京市体育科学研究所主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_806207.html'},
+  {id:'c60', name:'娱乐体育', en:'', host:'北京体育博览文化出版有限公司、北京市体育科学研究所', freq:'', founded:'', issn:'1674-2613', cn:'11-5675/G8', tags:[], kind:'pop', field:'综合', desc:'ISSN 据第三方信息，待核实。北京市体育局主管，北京体育博览文化出版有限公司、北京市体育科学研究所主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_806210.html'},
+  {id:'c61', name:'全运动', en:'Full Sport', host:'北京体育博览文化出版有限公司、北京市体育科学研究所', freq:'', founded:'', issn:'1673-8276', cn:'11-5536/G8', tags:[], kind:'pop', field:'综合', desc:'ISSN 据第三方信息，待核实。北京市体育局主管，北京体育博览文化出版有限公司、北京市体育科学研究所主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_806209.html'},
+  {id:'c62', name:'武魂', en:'The Spirit of Kungfu', host:'北京体育博览文化出版有限公司、北京市体育科学研究所', freq:'', founded:'', issn:'1002-3267', cn:'11-1382/G8', tags:[], kind:'pop', field:'武术', desc:'登记状态正常，近期出刊情况待核实。ISSN 据第三方信息，待核实。北京市体育局主管，北京体育博览文化出版有限公司、北京市体育科学研究所主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_806206.html'},
+  {id:'c63', name:'全体育', en:'', host:'体坛传媒集团股份有限公司', freq:'', founded:'', issn:'1672-4240', cn:'43-1414/G8', tags:[], kind:'pop', field:'综合', desc:'湖南文体旅产业集团有限公司主管，体坛传媒集团股份有限公司主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808373.html'},
+  {id:'c64', name:'当代体育', en:'', host:'黑龙江文化产业投资控股集团有限公司', freq:'月刊', founded:'', issn:'1002-6169', cn:'23-1015/G8', tags:[], kind:'pop', field:'综合', desc:'黑龙江文化产业投资控股集团有限公司主管主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_807759.html'},
+  {id:'c65', name:'体育画报', en:'', host:'中国体育报业总社有限公司', freq:'', founded:'', issn:'1002-879X', cn:'11-1419/G8', tags:[], kind:'pop', field:'综合', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812721.html'},
+  {id:'c66', name:'运动-休闲', en:'', host:'中国体育报业总社有限公司', freq:'', founded:'', issn:'1006-0855', cn:'11-3289/G8', tags:[], kind:'pop', field:'休闲体育', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812729.html'},
+  {id:'c67', name:'朝气', en:'', host:'中国体育报业总社有限公司', freq:'', founded:'', issn:'', cn:'10-1647/G8', tags:[], kind:'pop', field:'综合', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812730.html'},
+  {id:'c68', name:'健身科学', en:'', host:'中共黑龙江省委奋斗杂志社', freq:'', founded:'', issn:'1008-0295', cn:'23-1415/G8', tags:[], kind:'pop', field:'健身·健康', desc:'登记状态正常，近期出刊情况待核实。ISSN 据第三方信息，待核实。中共黑龙江省委奋斗杂志社主管主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_807562.html'},
+  {id:'c69', name:'运动与健康', en:'Sports and Health', host:'武汉新闻传媒有限公司', freq:'月刊', founded:'', issn:'2097-2288', cn:'42-1933/G8', tags:[], kind:'pop', field:'健身·健康', desc:'武汉出版社主管，武汉新闻传媒有限公司主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808013.html'},
+  {id:'c70', name:'健身气功', en:'', host:'国家体育总局健身气功管理中心、中国健身气功协会、中国体育报业总社有限公司', freq:'双月刊', founded:'', issn:'1672-917X', cn:'11-5242/G8', tags:[], kind:'pop', field:'健身气功', desc:'国家体育总局主管，国家体育总局健身气功管理中心、中国健身气功协会、中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812738.html'},
+  {id:'c71', name:'健与美', en:'Fitness & Beauty', host:'中国体育报业总社有限公司', freq:'月刊', founded:1980, issn:'1002-8803', cn:'11-1418/G8', tags:[], kind:'pop', field:'健身健美', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812720.html'},
+  {id:'c72', name:'篮球', en:'Basketball', host:'中国体育报业总社有限公司、中国篮球协会', freq:'月刊', founded:'', issn:'1000-3460', cn:'11-1286/G8', tags:[], kind:'pop', field:'篮球', desc:'国家体育总局主管，中国体育报业总社有限公司、中国篮球协会主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812711.html'},
+  {id:'c73', name:'扣篮', en:'', host:'体坛传媒集团股份有限公司', freq:'', founded:'', issn:'1673-856X', cn:'43-1473/G8', tags:[], kind:'pop', field:'篮球', desc:'湖南文体旅产业集团有限公司主管，体坛传媒集团股份有限公司主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808376.html'},
+  {id:'c74', name:'NBA特刊', en:'', host:'山西教育教辅传媒集团有限责任公司', freq:'半月刊', founded:2003, issn:'1671-9093', cn:'14-1309/G8', tags:[], kind:'pop', field:'篮球', desc:'山西省教育厅主管，山西教育教辅传媒集团有限责任公司主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_810188.html'},
+  {id:'c75', name:'足球世界', en:'', host:'中国体育报业总社有限公司', freq:'月刊', founded:1980, issn:'2095-1965', cn:'10-1006/G8', tags:[], kind:'pop', field:'足球', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812707.html'},
+  {id:'c76', name:'足球周刊', en:'', host:'体坛传媒集团股份有限公司', freq:'半月刊', founded:2001, issn:'1671-0738', cn:'43-1353/G8', tags:[], kind:'pop', field:'足球', desc:'湖南文体旅产业集团有限公司主管，体坛传媒集团股份有限公司主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808372.html'},
+  {id:'c77', name:'乒乓世界', en:'Table Tennis World', host:'中国体育报业总社有限公司、中国乒乓球协会', freq:'月刊', founded:1981, issn:'1000-3452', cn:'11-1292/G8', tags:[], kind:'pop', field:'乒乓球', desc:'国家体育总局主管，中国体育报业总社有限公司、中国乒乓球协会主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812715.html'},
+  {id:'c78', name:'羽毛球', en:'Badminton', host:'中国体育报业总社有限公司', freq:'月刊', founded:2006, issn:'2095-3100', cn:'10-1036/G8', tags:[], kind:'pop', field:'羽毛球', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812708.html'},
+  {id:'c79', name:'网球天地', en:'', host:'中国体育报业总社有限公司、中国网球协会', freq:'月刊', founded:1995, issn:'1006-2300', cn:'11-3584/G8', tags:[], kind:'pop', field:'网球', desc:'国家体育总局主管，中国体育报业总社有限公司、中国网球协会主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812731.html'},
+  {id:'c80', name:'网羽世界', en:'', host:'辽宁音像出版社有限责任公司', freq:'', founded:'', issn:'1672-8920', cn:'21-1511/G8', tags:[], kind:'pop', field:'网球·羽毛球', desc:'ISSN 据第三方信息，待核实。北方联合出版传媒（集团）股份有限公司主管，辽宁音像出版社有限责任公司主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_809314.html'},
+  {id:'c81', name:'高尔夫', en:'', host:'中国体育报业总社有限公司', freq:'月刊', founded:'', issn:'1009-6698', cn:'11-4510/G8', tags:[], kind:'pop', field:'高尔夫', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812735.html'},
+  {id:'c82', name:'高尔夫大师', en:'Golf Digest', host:'体坛传媒集团股份有限公司', freq:'月刊', founded:'', issn:'1673-3223', cn:'43-1438/G8', tags:[], kind:'pop', field:'高尔夫', desc:'湖南文体旅产业集团有限公司主管，体坛传媒集团股份有限公司主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808374.html'},
+  {id:'c83', name:'田径', en:'Track and Field', host:'中国体育报业总社有限公司、中国田径协会', freq:'月刊', founded:1980, issn:'1000-3509', cn:'11-1287/G8', tags:[], kind:'pop', field:'田径', desc:'国家体育总局主管，中国体育报业总社有限公司、中国田径协会主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812712.html'},
+  {id:'c84', name:'游泳', en:'Swimming', host:'中国游泳协会、中国体育报业总社有限公司', freq:'双月刊', founded:'', issn:'1000-3495', cn:'11-1289/G8', tags:[], kind:'pop', field:'游泳', desc:'国家体育总局主管，中国游泳协会、中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812713.html'},
+  {id:'c85', name:'水上运动', en:'', host:'辽宁北方期刊出版集团有限公司', freq:'月刊', founded:2025, issn:'2097-5325', cn:'21-1622/G8', tags:[], kind:'pop', field:'水上运动', desc:'辽宁北方期刊出版集团有限公司主管主办。2024 年由《垂钓》更名并启用新刊号。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202408/t20240814_858521.html'},
+  {id:'c86', name:'冰雪界', en:'', host:'中国体育报业总社有限公司', freq:'', founded:'', issn:'2096-6741', cn:'10-1615/G8', tags:[], kind:'pop', field:'冬季运动·冰雪', desc:'ISSN 据第三方信息，待核实。国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812732.html'},
+  {id:'c87', name:'围棋天地', en:'', host:'中国体育报业总社有限公司、中国围棋协会', freq:'月刊', founded:'', issn:'1002-8706', cn:'11-1461/G8', tags:[], kind:'pop', field:'围棋', desc:'国家体育总局主管，中国体育报业总社有限公司、中国围棋协会主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812724.html'},
+  {id:'c88', name:'桥牌', en:'', host:'中国体育报业总社有限公司', freq:'月刊', founded:'', issn:'1000-3479', cn:'11-1290/G8', tags:[], kind:'pop', field:'桥牌', desc:'国家体育总局、中国桥牌协会主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812714.html'},
+  {id:'c89', name:'中国钓鱼', en:'', host:'中国体育报业总社有限公司', freq:'月刊', founded:1984, issn:'1000-3487', cn:'11-1294/G8', tags:[], kind:'pop', field:'钓鱼', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812717.html'},
+  {id:'c90', name:'山野', en:'', host:'国家体育总局登山运动管理中心', freq:'', founded:'', issn:'1001-974X', cn:'11-2756/G8', tags:[], kind:'pop', field:'登山·户外', desc:'国家体育总局主管，国家体育总局登山运动管理中心主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812727.html'},
+  {id:'c91', name:'户外', en:'', host:'体坛传媒集团股份有限公司', freq:'双月刊', founded:1978, issn:'1673-7881', cn:'43-1466/G8', tags:[], kind:'pop', field:'登山·户外', desc:'湖南文体旅产业集团有限公司主管，体坛传媒集团股份有限公司主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808375.html'},
+  {id:'c92', name:'户外装备', en:'', host:'中国科学院大学', freq:'月刊', founded:2007, issn:'1673-9434', cn:'11-5596/N', tags:[], kind:'pop', field:'户外装备', desc:'中国科学院主管，中国科学院大学主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_814671.html'},
+  {id:'c93', name:'越野世界', en:'', host:'中国体育报业总社有限公司', freq:'', founded:'', issn:'1674-0378', cn:'11-5616/G8', tags:[], kind:'pop', field:'汽车越野', desc:'ISSN 据第三方信息，待核实。国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812740.html'},
+  {id:'c94', name:'中华武术', en:'', host:'中国体育报业总社有限公司', freq:'月刊', founded:1982, issn:'1000-3525', cn:'11-1293/G8', tags:[], kind:'pop', field:'武术', desc:'国家体育总局主管，中国体育报业总社有限公司主办。', color:'linear-gradient(90deg,#A23B4E,#7E2C3A)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_812716.html'},
+  {id:'c95', name:'武当', en:'WuDang', host:'武当山武当拳法研究会', freq:'月刊', founded:1982, issn:'1004-5821', cn:'42-1044/G8', tags:[], kind:'pop', field:'武术', desc:'中共丹江口市委宣传部主管，武当山武当拳法研究会主办。', color:'linear-gradient(90deg,#B8975A,#8A6D2F)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_807821.html'},
+  {id:'c96', name:'少林与太极', en:'Shaolin and Tai Chi', host:'郑州大学体育学院', freq:'月刊', founded:1984, issn:'1003-5176', cn:'41-1156/G8', tags:[], kind:'pop', field:'武术·太极拳', desc:'河南省体育局主管，郑州大学体育学院主办。', color:'linear-gradient(90deg,#A66030,#7E4A30)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_807442.html'},
+  {id:'c97', name:'拳击与格斗', en:'Boxing & Fight', host:'吉林省幽默与笑话杂志社有限责任公司', freq:'月刊', founded:1987, issn:'1002-7475', cn:'22-1011/G8', tags:[], kind:'pop', field:'拳击·格斗', desc:'吉林出版集团股份有限公司主管，吉林省幽默与笑话杂志社有限责任公司主办。', color:'linear-gradient(90deg,#3D5A80,#1E3550)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_808483.html'},
+  {id:'c98', name:'电子竞技', en:'', host:'中国科技新闻学会、《科学家》杂志社', freq:'月刊', founded:2005, issn:'1673-0771', cn:'11-5293/TP', tags:[], kind:'pop', field:'电子竞技', desc:'中国科学技术协会主管，中国科技新闻学会、《科学家》杂志社主办。', color:'linear-gradient(90deg,#3F6B54,#24473C)', url:'https://www.nppa.gov.cn/data/bzqk/202311/t20231120_814487.html'}
 ];
 
 /* ── 国际SSCI/SCI体育期刊数据 ── */
@@ -4064,14 +4143,22 @@ function jnlSwitchView(v) {
 }
 
 /* ── 国内期刊筛选 ── */
+/* 未入选 CSSCI / 北大核心 / CSCD 的期刊：pop 为科普大众刊，其余归一般学术 */
+function jnlCnTags(j) { return j.tags.length ? j.tags : [j.kind === 'pop' ? 'pop' : 'gen']; }
+function jnlCnLinkLabel(j, short) {
+  if (j.url.indexOf('nppa.gov.cn') > -1) return '登记信息 ↗';
+  if (j.url.indexOf('ncpssd.cn') > -1) return '期刊详情 ↗';
+  return short ? '访问 ↗' : '访问官网 ↗';
+}
 function jnlGetCnFiltered() {
   var q = (document.getElementById('jnlCnSearch') || {}).value || '';
   q = q.toLowerCase();
   var f = jnlCnActiveFilter;
   return JNL_CN.filter(function(j) {
     var matchQ = !q || j.name.toLowerCase().includes(q) || j.en.toLowerCase().includes(q) ||
-                 j.host.toLowerCase().includes(q) || j.field.toLowerCase().includes(q);
-    var matchF = f === 'all' || j.tags.includes(f);
+                 j.host.toLowerCase().includes(q) || j.field.toLowerCase().includes(q) ||
+                 j.issn.toLowerCase().includes(q) || j.cn.toLowerCase().includes(q);
+    var matchF = f === 'all' || jnlCnTags(j).includes(f);
     return matchQ && matchF;
   });
 }
@@ -4162,6 +4249,24 @@ const JNL_COVERS = {
   i136:['i136.66ec55d3.webp',240,360], i137:['i137.845b0188.webp',240,320], i138:['i138.5a3ee6bc.webp',240,313],
   i139:['i139.c2f151cf.webp',240,343], i140:['i140.302a00ae.webp',200,300], i141:['i141.0be68047.webp',240,342],
   i143:['i143.74e7b7aa.webp',240,310],
+  c22:['c22.a0fab387.webp',240,332], c23:['c23.ba562b21.webp',240,327], c24:['c24.64486bf7.webp',240,341],
+  c25:['c25.9648e2a9.webp',240,338], c26:['c26.19e8afb6.webp',240,339], c27:['c27.01ceaa2e.webp',240,339],
+  c28:['c28.d03dca34.webp',240,332], c29:['c29.02146c41.webp',240,343], c30:['c30.b232c5a3.webp',240,339],
+  c31:['c31.de15745a.webp',240,340], c32:['c32.bea7ed86.webp',240,333], c33:['c33.b88e1771.webp',240,339],
+  c34:['c34.fb6be98d.webp',240,336], c35:['c35.0618f16b.webp',240,327], c36:['c36.61ae2a38.webp',240,308],
+  c37:['c37.eab92296.webp',240,340], c38:['c38.95109d4c.webp',240,332], c40:['c40.48f6c179.webp',240,332],
+  c41:['c41.a58067a7.webp',240,340], c42:['c42.ad645ecf.webp',120,165], c43:['c43.b561483f.webp',240,332],
+  c44:['c44.fce2b207.webp',240,325], c45:['c45.b35a4470.webp',240,327], c46:['c46.a9a80a6f.webp',240,325],
+  c47:['c47.f9d38e5b.webp',240,327], c48:['c48.a409533b.webp',240,327], c50:['c50.8be0aab8.webp',240,332],
+  c51:['c51.2a8997ac.webp',240,327], c52:['c52.a003a2ab.webp',120,165], c57:['c57.7c25efce.webp',240,301],
+  c59:['c59.ec4a3bb3.webp',120,172], c61:['c61.f4314ea7.webp',120,165], c62:['c62.f76c1d78.webp',120,165],
+  c63:['c63.964f4176.webp',120,165], c65:['c65.0601e821.webp',120,165], c66:['c66.dbf3f2cd.webp',120,165],
+  c68:['c68.a1a4669e.webp',120,165], c69:['c69.c77bd65b.webp',120,165], c71:['c71.1dfce6c2.webp',240,333],
+  c72:['c72.aa0f6a8f.webp',240,333], c74:['c74.f9f29906.webp',240,324], c77:['c77.cf7ee549.webp',240,333],
+  c78:['c78.2239c6d2.webp',240,327], c79:['c79.2cc653a0.webp',240,307], c82:['c82.26f422ee.webp',240,333],
+  c83:['c83.2f725124.webp',240,333], c84:['c84.10ecc9e3.webp',176,240], c89:['c89.059fcaf1.webp',240,337],
+  c93:['c93.5c23f171.webp',120,165], c94:['c94.a5c309b2.webp',240,327], c95:['c95.3d756b42.webp',240,327],
+  c96:['c96.82954681.webp',240,326], c97:['c97.f62ee2ee.webp',120,165], c98:['c98.c3989a4b.webp',120,165],
 };
 function jnlCoverHtml(j, small) {
   var c = JNL_COVERS[j.id];
@@ -4195,18 +4300,19 @@ function renderJnlCn(list) {
   if (jnlCurrentView === 'table') {
     wrap.innerHTML = '<div class="jnl-table-wrap">' +
       '<table class="jnl-table"><thead><tr>' +
-      '<th>序号</th><th>期刊名称</th><th>英文名</th><th>主办单位</th><th>频次</th><th>收录</th><th>研究领域</th><th>官网</th>' +
+      '<th>序号</th><th>期刊名称</th><th>英文名</th><th>主办单位</th><th>频次</th><th>收录</th><th>研究领域</th><th>刊号</th><th>链接</th>' +
       '</tr></thead><tbody>' +
       list.map(function(j, i) {
         return '<tr onclick="window.open(\'' + j.url + '\',\'_blank\')">' +
           '<td><span class="jnl-rank-num' + (i < 3 ? ' jnl-rank-top' : '') + '">' + (i + 1) + '</span></td>' +
           '<td class="jnl-td-name">' + jnlCoverHtml(j, true) + '<b style="font-family:\'Noto Serif SC\',serif;font-size:.88rem;">' + j.name + '</b></td>' +
-          '<td style="font-size:.75rem;color:#8A94A8;font-family:\'DM Mono\',monospace;max-width:180px;">' + j.en + '</td>' +
+          '<td style="font-size:.75rem;color:#8A94A8;font-family:\'DM Mono\',monospace;max-width:180px;">' + (j.en || '—') + '</td>' +
           '<td style="font-size:.78rem;">' + j.host + '</td>' +
-          '<td style="font-family:\'DM Mono\',monospace;font-size:.75rem;white-space:nowrap;">' + j.freq + '</td>' +
-          '<td>' + j.tags.map(function(t) { return '<span class="jnl-badge ' + jnlCnBadgeClass(t) + '">' + jnlCnBadgeLabel(t) + '</span> '; }).join('') + '</td>' +
+          '<td style="font-family:\'DM Mono\',monospace;font-size:.75rem;white-space:nowrap;">' + (j.freq || '—') + '</td>' +
+          '<td>' + jnlCnTags(j).map(function(t) { return '<span class="jnl-badge ' + jnlCnBadgeClass(t) + '">' + jnlCnBadgeLabel(t) + '</span> '; }).join('') + '</td>' +
           '<td style="font-size:.78rem;color:#8A94A8;">' + j.field + '</td>' +
-          '<td><a href="' + j.url + '" target="_blank" rel="noopener" class="jnl-visit-btn" onclick="event.stopPropagation()">访问 ↗</a></td>' +
+          '<td style="font-size:.75rem;white-space:nowrap;">ISSN ' + (j.issn || '—') + '<br>CN ' + j.cn + '</td>' +
+          '<td><a href="' + j.url + '" target="_blank" rel="noopener" class="jnl-visit-btn" onclick="event.stopPropagation()">' + jnlCnLinkLabel(j, true) + '</a></td>' +
           '</tr>';
       }).join('') +
       '</tbody></table></div>';
@@ -4214,7 +4320,7 @@ function renderJnlCn(list) {
   }
 
   // 卡片视图
-  // 分组：CSSCI+北大核心 / 仅北大核心 / 其他C刊
+  // 分组：CSSCI+北大核心 / CSSCI 扩展版 / 北大核心 / 一般学术 / 科普大众
   var group1 = list.filter(function(j) { return j.tags.includes('cssci') && j.tags.includes('pku'); });
   var group2 = list.filter(function(j) { return j.tags.includes('cssci') && !j.tags.includes('pku'); });
   var groupE = list.filter(function(j) { return j.tags.includes('cssci_e'); });
@@ -4224,8 +4330,11 @@ function renderJnlCn(list) {
   if (group1.length) groups.push({ label:'CSSCI 来源期刊（2025-2026）· 北大核心双收录', badge:'jnl-badge-cssci', items: group1 });
   if (group2.length) groups.push({ label:'CSSCI 来源期刊（2025-2026）', badge:'jnl-badge-ssci', items: group2 });
   if (groupE.length) groups.push({ label:'CSSCI 扩展版来源期刊（2025-2026）', badge:'jnl-badge-cssciE', items: groupE });
-  if (group3.length) groups.push({ label:'北大核心期刊', badge:'jnl-badge-pku', items: group3 });
-  if (group4.length) groups.push({ label:'其他', badge:'jnl-badge-pku', items: group4 });
+  if (group3.length) groups.push({ label:'北大核心期刊（2023 版，未入选 CSSCI）', badge:'jnl-badge-pku', items: group3 });
+  [['CSCD 来源期刊','cscd'],['一般学术期刊','gen'],['科普与大众体育期刊','pop']].forEach(function(g) {
+    var items = group4.filter(function(j) { return jnlCnTags(j).includes(g[1]); });
+    if (items.length) groups.push({ label:g[0], badge:'jnl-badge-pku', items: items });
+  });
 
   wrap.innerHTML = groups.map(function(g) {
     return '<div class="jnl-sec-hd">' +
@@ -4244,7 +4353,7 @@ function jnlCnBadgeClass(t) {
 }
 function jnlCnBadgeLabel(t) {
   return t === 'cssci' ? 'CSSCI' : t === 'cssci_e' ? 'CSSCI扩展' : t === 'pku' ? '北大核心' :
-         t === 'cscd' ? 'CSCD' : t === 'sci' ? 'SCI' : t.toUpperCase();
+         t === 'cscd' ? 'CSCD' : t === 'gen' ? '一般期刊' : t === 'pop' ? '科普期刊' : t === 'sci' ? 'SCI' : t.toUpperCase();
 }
 
 function renderJnlCnCard(j) {
@@ -4253,21 +4362,21 @@ function renderJnlCnCard(j) {
     '<div class="jnl-cn-body' + (JNL_COVERS[j.id] ? ' has-cover' : '') + '">' +
       jnlCoverHtml(j) +
       '<div class="jnl-cn-badges">' +
-        j.tags.map(function(t) { return '<span class="jnl-badge ' + jnlCnBadgeClass(t) + '">' + jnlCnBadgeLabel(t) + '</span>'; }).join('') +
+        jnlCnTags(j).map(function(t) { return '<span class="jnl-badge ' + jnlCnBadgeClass(t) + '">' + jnlCnBadgeLabel(t) + '</span>'; }).join('') +
       '</div>' +
       '<div class="jnl-cn-title">' + j.name + '</div>' +
-      '<div class="jnl-cn-en">' + j.en + '</div>' +
+      (j.en ? '<div class="jnl-cn-en">' + j.en + '</div>' : '') +
       '<div class="jnl-cn-meta">' +
         '<div class="jnl-cn-meta-item"><span class="jnl-cn-meta-lbl">主办单位</span><span class="jnl-cn-meta-val">' + j.host + '</span></div>' +
-        '<div class="jnl-cn-meta-item"><span class="jnl-cn-meta-lbl">出版频次</span><span class="jnl-cn-meta-val">' + j.freq + '</span></div>' +
-        '<div class="jnl-cn-meta-item"><span class="jnl-cn-meta-lbl">创刊年份</span><span class="jnl-cn-meta-val">' + j.founded + ' 年</span></div>' +
+        '<div class="jnl-cn-meta-item"><span class="jnl-cn-meta-lbl">出版频次</span><span class="jnl-cn-meta-val">' + (j.freq || '—') + '</span></div>' +
+        '<div class="jnl-cn-meta-item"><span class="jnl-cn-meta-lbl">创刊年份</span><span class="jnl-cn-meta-val">' + (j.founded ? j.founded + ' 年' : '—') + '</span></div>' +
         '<div class="jnl-cn-meta-item"><span class="jnl-cn-meta-lbl">研究领域</span><span class="jnl-cn-meta-val">' + j.field + '</span></div>' +
       '</div>' +
       '<div class="jnl-cn-desc">' + j.desc + '</div>' +
     '</div>' +
     '<div class="jnl-cn-foot">' +
-      '<span class="jnl-cn-issn">ISSN ' + j.issn + ' &nbsp;|&nbsp; CN ' + j.cn + '</span>' +
-      '<a href="' + j.url + '" target="_blank" rel="noopener" class="jnl-visit-btn" onclick="event.stopPropagation()">访问官网 ↗</a>' +
+      '<span class="jnl-cn-issn">ISSN ' + (j.issn || '—') + ' &nbsp;|&nbsp; CN ' + j.cn + '</span>' +
+      '<a href="' + j.url + '" target="_blank" rel="noopener" class="jnl-visit-btn" onclick="event.stopPropagation()">' + jnlCnLinkLabel(j) + '</a>' +
     '</div>' +
   '</div>';
 }

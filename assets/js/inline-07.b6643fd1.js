@@ -154,7 +154,7 @@ function anBuildItems(){
   }
   if(typeof JNL_CN!=='undefined'){
     journals=journals.concat(anRotate(JNL_CN,4,seed+7).map(function(j){
-      return {type:'journal',date:'国内期刊',title:j.name,desc:(j.host||'')+' · '+(j.field||j.desc||'国内体育学期刊'),url:j.url,action:'访问官网'};
+      return {type:'journal',date:'国内期刊',title:j.name,desc:(j.host||'')+' · '+(j.field||j.desc||'国内体育学期刊'),url:j.url,action:/nppa\.gov\.cn/.test(j.url)?'登记信息':'访问官网'};
     }));
   }
   var projectBase=(typeof NOPSS_SPORTS_PROJECTS!=='undefined'?NOPSS_SPORTS_PROJECTS:[]).slice()

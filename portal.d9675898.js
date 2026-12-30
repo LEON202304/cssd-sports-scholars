@@ -251,7 +251,7 @@ function spRefresh(){
   /* 项目/期刊数组由其它数据包注入；本构建未注入时，沿用随仓 monolith 的核实计数兜底，
      避免 KPI 显示 0。一旦对应全局存在，以实际长度为准。 */
   const FALLBACK_PROJECTS=3056;
-  const FALLBACK_JOURNALS=164;
+  const FALLBACK_JOURNALS=241;
   const projectCount=projects.length||FALLBACK_PROJECTS;
   const journalCount=(journals.length+international.length)||FALLBACK_JOURNALS;
   const metrics=[
