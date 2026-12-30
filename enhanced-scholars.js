@@ -528,19 +528,13 @@
         });
 
         listBox.innerHTML = rows.map(function(ev, idx) {
-          var phase = confPhase(ev);
-          var diff = calcDiffDays(confStartKey(ev) || ev.start, refToday);
-          /* 与首页看板同一判定：结束日期已过一律“已结束”，不给过去的会挂未来式文案 */
-          var badge = phase === 'upcoming'
-            ? '<span class="c-bdg b-key">⏳ 距举办 ' + Math.max(diff, 0) + ' 天</span>'
-            : (phase === 'live'
-              ? '<span class="c-bdg b-yth">进行中</span>'
-              : (phase === 'ended'
-                ? '<span class="c-bdg b-gen">已结束</span>'
-                : '<span class="c-bdg b-gen">待公布</span>'));
+          /* 单枚徽章「类别 · 状态」：与看板 #cal-hero-badge 口径一致；
+             状态由日期实时推导（已结束 / 进行中 / 即将召开 / 待公布），
+             结束日期已过一律“已结束”，不给过去的会挂未来式文案 */
           var lvlBadge = ev.level === 'national'
-            ? '<span class="c-bdg" style="background:#fef2f2!important;color:#dc2626!important;border:1px solid #fecaca;">' + ev.type + '</span>'
-            : (ev.level === 'intl' ? '<span class="c-bdg" style="background:#f0f9ff!important;color:#0284c7!important;border:1px solid #bae6fd;">' + ev.type + '</span>' : '<span class="c-bdg b-my">' + ev.type + '</span>');
+            ? '<span class="c-bdg" style="background:#fef2f2!important;color:#dc2626!important;border:1px solid #fecaca;">'
+            : (ev.level === 'intl' ? '<span class="c-bdg" style="background:#f0f9ff!important;color:#0284c7!important;border:1px solid #bae6fd;">' : '<span class="c-bdg b-my">');
+          lvlBadge += (ev.type || '学术会议') + ' · ' + (confPhaseLabel(ev) || '待公布') + '</span>';
           var linkBtn = ev.url ? '<a href="' + ev.url + '" target="_blank" rel="noopener" class="cssd-cite-btn" style="text-decoration:none;padding:6px 10px;">官方通知/详情 ↗</a>' : '';
           return '<div class="c-card c-fxb" style="background:#ffffff!important;border:1px solid #e4e4e7!important;border-radius:16px;padding:16px;">' +
             '<div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">' +
@@ -549,7 +543,7 @@
                 '<div style="font-size:20px;line-height:28px;font-weight:700;color:#ea580c!important;font-variant-numeric:tabular-nums;">' + (ev.start.slice(8) ? ev.start.slice(8) + '日' : '待公布') + '</div>' +
               '</div>' +
               '<div style="flex:1;min-width:200px;">' +
-                '<div class="c-fx" style="margin-bottom:4px;">' + lvlBadge + badge + '<span style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">时间：' + confTimeText(ev) + '</span></div>' +
+                '<div class="c-fx" style="margin-bottom:4px;">' + lvlBadge + '<span style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">时间：' + confTimeText(ev) + '</span></div>' +
                 '<div style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;margin-bottom:4px;">' + ev.title + '</div>' +
                 '<div style="font-size:14px;line-height:20px;color:#334155!important;">地点：<b style="color:#0a1b31!important;font-weight:600;">' + confPending(ev.loc) + '</b> · 主办·承办：' + confHostText(ev) + '</div>' +
               '</div>' +

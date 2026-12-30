@@ -262,7 +262,7 @@
       }
       return '<article class="ov-card '+(linkable?'has-profile':'')+'"><div>'+(ph?'<figure class="ov-face"><img src="'+esc(ph)+'" alt="'+esc(d.cn)+' 官网人像" loading="lazy"><figcaption>官网人像 · 4:5</figcaption></figure>':'')+'<div class="ov-name">'+name+'<small>'+esc(d.en)+' · '+esc(d.id)+'</small></div><div class="ov-role">'+esc(d.title)+'</div></div>'+
         '<div class="ov-main"><div class="ov-univ">'+esc(d.univ)+'</div><div class="ov-text">'+esc(d.role)+'</div><div class="ov-bio"><b>简介：</b>'+esc(d.bio||'暂未补充简介，后续需结合官方主页继续核验。')+'</div><div class="ov-tags"><span class="ov-tag">'+esc(bucket)+'</span><span class="ov-tag">'+esc(d.field)+'</span></div></div>'+
-        '<div class="ov-source"><div class="ov-cred-row"><span class="ov-cred '+cc+'">'+esc(String(d.cred).charAt(0))+'</span><span class="ov-cred-label">'+esc(d.cred)+'</span></div><div class="ov-src-line">信源：'+esc(d.source)+'</div><div class="ov-actions">'+btn+'</div>'+note+'</div></article>';
+        '<div class="ov-source"><div class="ov-cred-row"><span class="ov-cred '+cc+'">'+esc(String(d.cred).charAt(0))+'</span><span class="ov-cred-label">'+esc(d.cred)+'</span></div><div class="ov-src-line">信源：'+esc(d.source)+'</div><div class="ov-actions">'+btn+'</div>'+note+(d.nameSrc?'<div class="ov-link-note">中文姓名依据：'+d.nameSrc.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">'+esc(s[0])+'</a>';}).join('、')+'</div>':'')+'</div></article>';
     }).join('');
   }
   var ovRendered=false;
