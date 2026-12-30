@@ -8,7 +8,8 @@ const root = process.env.CSSD_CHECK_ROOT || path.resolve(__dirname, '..');
 const homepage = fs.readFileSync(path.join(root, 'db.html'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'thinktanks.html'), 'utf8');
 assert(!/src="home-thinktanks\./.test(homepage), 'Full directory is loaded on its dedicated page');
-assert(homepage.includes("'journals','thinktanks','academicnews'"), 'Mobile common navigation contains thinktanks');
+const dbScripts = [...homepage.matchAll(/src="([^":?]+\.js)(?:\?[^"]*)?"/g)].map(m => fs.readFileSync(path.join(root, m[1]), 'utf8')).join('\n');
+assert(/COMMON=\[[^\]]*'thinktanks'/.test(homepage + dbScripts), 'Mobile common navigation contains thinktanks');
 assert(html.includes('id="thinkTankMount"') && html.includes('<main'), 'Dedicated page has a main mount point');
 assert(html.includes('aria-current="page">体育智库</a>'), 'Dedicated page marks its navigation item');
 const asset = html.match(/src="(home-thinktanks\.([a-f0-9]{8})\.js)"/);
@@ -49,7 +50,7 @@ assert.equal(rowCount(), 12);
 controls.ttShowAll.events.click();
 assert.equal(rowCount(), 83);
 assert.equal((controls.ttRows.innerHTML.match(/class="tt-star"/g) || []).length, 17);
-assert.equal((controls.ttRows.innerHTML.match(/target="_blank" rel="noopener noreferrer"/g) || []).length, 166);
+assert.equal((controls.ttRows.innerHTML.match(/target="_blank" rel="noopener noreferrer"/g) || []).length, 166 + data.units.filter(u => u.profile).length);
 assert.equal(controls.ttShowAll.hidden, true);
 modes[1].events.click();
 assert(controls.ttResults.textContent.includes('匹配 17 条'));
@@ -99,7 +100,18 @@ assert.equal(assigned[0], 'https://example.com/cssd-sports-scholars/thinktanks.h
 navContext.window.location.href = 'https://tiyuxueren.com/#confcal';
 navContext.window.spNavigate('thinktanks');
 assert.equal(assigned[1], 'https://tiyuxueren.com/thinktanks.html');
-assert(source.includes('公示') && source.includes('非全国全量清单'));
-console.log('PASS: 83 records, 17 stars, desktop/mobile entries, standalone URL navigation, asset hashes, source parity, search, filters, show-all, empty state, reset, external links, idempotent mount.');
+assert(source.includes('体政字〔2026〕261号') && source.includes('非全国全量清单'));
+assert(data.units.every(u => !u.profile || /^https?:/.test(u.profileSource)), 'Every profile needs a source');
+const advice = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/thinktank-advice.json'), 'utf8')).items;
+const scholars = new Map(JSON.parse(fs.readFileSync(path.join(root, 'assets/data/search-index.json'), 'utf8')).items.filter(x => x.t === 's').map(x => [x.id, x.n]));
+assert(advice.length > 0 && new Set(advice.map(r => r.id)).size === advice.length);
+for (const r of advice) {
+  for (const field of ['name', 'role', 'topic', 'category', 'kind', 'advice', 'title', 'media', 'date', 'url']) assert(r[field], `advice ${r.id}: ${field}`);
+  assert(/^https?:$/.test(new URL(r.url).protocol), `advice ${r.id}: url`);
+  assert(/^20\d\d(-\d\d(-\d\d)?)?$/.test(r.date), `advice ${r.id}: date`);
+  if (r.scholar) assert.equal(scholars.get(r.scholar), r.name, `advice ${r.id}: scholar link`);
+}
+assert(/data-src="assets\/data\/thinktank-advice\.json\?v=/.test(html) && html.includes('assets/js/thinktank-advice.js?v='), 'Advice assets are versioned');
+console.log('PASS: ' + advice.length + ' advice items, 83 records, 17 stars, desktop/mobile entries, standalone URL navigation, asset hashes, source parity, search, filters, show-all, empty state, reset, external links, idempotent mount.');
 
 

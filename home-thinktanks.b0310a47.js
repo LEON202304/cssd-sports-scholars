@@ -1,5 +1,5 @@
 /* 体育智库名录：数据及逐项收录依据来自 docs/sports-thinktanks.json。
-   星标严格对应总局2026—2030周期17家入选公示单位，不代表本名录排名。 */
+   星标严格对应总局2026—2030周期17家正式入选单位，不代表本名录排名。 */
 (function(){
   'use strict';
   var units = [
@@ -11,10 +11,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "北京",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "2019年成立，首批（2023—2025年）与本轮均入选体育高端智库。",
+    "profileSource": "https://www.thsports.tsinghua.edu.cn/yxgk/lsyg.htm"
   },
   {
     "school": "北京师范大学",
@@ -24,10 +26,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "北京",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "首席专家殷恒婵。聚焦全民健身与全民健康融合，首批9家体育高端智库之一。",
+    "profileSource": "https://news.bnu.edu.cn/zx/zhxw/131365.htm"
   },
   {
     "school": "首都体育学院",
@@ -37,10 +41,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "北京",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": "研究中心"
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "研究中心",
+    "profile": "承担战略研究、政策咨询、决策评估与改革方案制定，设竞技体育改革与重点项目治理、青少年健康与体育公共服务、体育产业与新质生产力三个方向。",
+    "profileSource": "https://www.cupes.edu.cn/xwgg/zhxw/bdc99f83565b4bda80b90dbdf8d41101.htm"
   },
   {
     "school": "北京体育大学",
@@ -50,10 +56,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "北京",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "2022年12月15日成立。研究方向包括体育改革与法治、三大球振兴、体育科技与反兴奋剂、奥林匹克运动、冰雪运动与冰雪产业、体育社会组织、体教融合、体育对外交流和体育产业政策。学术委员会成员包括鲍明晓、任定猛、王荣辉、孙葆丽、邱招义、黄亚玲、王华倬、陈世阳、肖淑红。",
+    "profileSource": "https://kjc.bsu.edu.cn/kypt/3afe09fad6504f6ea86f39e59f89c417.htm"
   },
   {
     "school": "中国政法大学",
@@ -63,10 +71,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "北京",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": "研究基地"
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "研究基地",
+    "profile": "依托中国政法大学体育法研究所建立，2022年入选体育高端智库。研究所按年度编写《中国体育法治蓝皮书》，参与多部体育法律法规的制定、修订。",
+    "profileSource": "http://fxy.cupl.edu.cn/info/1438/13979.htm"
   },
   {
     "school": "天津体育学院",
@@ -76,9 +86,9 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "天津",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
     "platformType": ""
   },
   {
@@ -89,10 +99,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "辽宁",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "围绕体育强国建设、冰雪产业、青少年冰雪运动推广和冰雪竞技人才培养开展研究。",
+    "profileSource": "http://www.syty.edu.cn/info/1061/18583.htm"
   },
   {
     "school": "哈尔滨体育学院",
@@ -102,10 +114,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "黑龙江",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "聚焦冰雪政策研究、人才培养与国际交流。",
+    "profileSource": "https://www.hrbipe.edu.cn/info/1045/8714.htm"
   },
   {
     "school": "上海体育大学",
@@ -115,10 +129,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "上海",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "学校牵头《“十四五”体育发展规划》《全民健身计划（2021—2025年）》研制工作。",
+    "profileSource": "http://www.sh-popss.gov.cn/newsInfo.asp?idval=8231"
   },
   {
     "school": "上海政法学院",
@@ -128,10 +144,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "上海",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "研究体育风险治理与涉外体育法治。",
+    "profileSource": "https://www.shupl.edu.cn/2026/1109/c1168a154588/page.htm"
   },
   {
     "school": "苏州大学",
@@ -141,10 +159,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "江苏",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "主任陶玉流，首席专家王家宏。",
+    "profileSource": "https://sutt.suda.edu.cn/0d/dc/c23313a593372/page.htm"
   },
   {
     "school": "南京体育学院",
@@ -154,10 +174,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "江苏",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "首席专家杨国庆，负责人彭国强。两项成果要报获江苏省领导批示，其中“苏超”成果上报国家体育总局《体育高端智库内刊》。",
+    "profileSource": "https://www.nsi.edu.cn/45/20/c2348a83232/page.htm"
   },
   {
     "school": "浙江大学",
@@ -167,10 +189,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "浙江",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "2026年11月入选。学校另有2003年设立的国家体育总局重点研究基地“体育现代化研究中心”，两者关系未见官方说明。",
+    "profileSource": "http://www.ced.zju.edu.cn/2018/0816/c26961a1026297/page.htm"
   },
   {
     "school": "福建师范大学",
@@ -180,9 +204,9 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "福建",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
     "platformType": ""
   },
   {
@@ -193,9 +217,9 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "湖北",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
     "platformType": "研究中心"
   },
   {
@@ -206,10 +230,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "四川",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": "研究中心"
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "研究中心",
+    "profile": "首批9家体育高端智库之一，设体育历史文化、体育新闻传播、跨语言国际体育大数据与舆情智能监测3个研究室。2023—2025年承担重点项目6项，其中5项结项优秀。",
+    "profileSource": "https://sichuan.eol.cn/scgd/202612/t20261209_2805235.shtml"
   },
   {
     "school": "西安体育学院",
@@ -219,10 +245,12 @@
     "highEnd": true,
     "category": "高端智库",
     "region": "陕西",
-    "source": "https://www.sport.gov.cn/n315/n20001395/c30128047/content.html",
-    "evidence": "2026—2030年入选单位公示",
-    "note": "星标依据2026年10月23日公示，最终认定以正式公布为准。",
-    "platformType": ""
+    "source": "https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html",
+    "evidence": "2026—2030年入选单位名单（体政字〔2026〕261号）",
+    "note": "星标依据体育总局办公厅2026年11月2日印发的正式通知。",
+    "platformType": "",
+    "profile": "负责人谢英，首席专家杨涛、张恩利、王翔。方向为西部体育产业与赛事经济、体育法治与治理现代化、全民健身及民族传统体育。",
+    "profileSource": "https://www.xaipe.edu.cn/info/1081/135844.htm"
   },
   {
     "name": "北京大学国家体育产业研究基地",
@@ -1203,14 +1231,19 @@
   function matches(u,query,mode,category){
     if(mode === 'high' && !u.highEnd || mode === 'other' && u.highEnd) return false;
     if(category && u.category !== category && u.platformType !== category) return false;
-    var text = [u.name,u.school,u.region,u.category,u.platformType,u.topics,u.evidence].join(' ').toLowerCase();
+    var text = [u.name,u.school,u.region,u.category,u.platformType,u.topics,u.evidence,u.profile].join(' ').toLowerCase();
     return query.toLowerCase().trim().split(/\s+/).every(function(word){return text.indexOf(word) !== -1;});
+  }
+  function profile(u){
+    var n=(window.ttAdviceOrgs||{})[u.school]||0;
+    return (u.profile?'<p class="tt-profile">'+esc(u.profile)+' '+external(u.profileSource,'简介出处')+'</p>':'')+
+      (u.highEnd&&n?'<button type="button" class="tt-org-advice" data-advice-org="'+esc(u.school)+'">查看本单位学者建言 '+n+' 条</button>':'');
   }
   function row(u,i){
     var form=u.platformType && u.platformType !== u.category?'<span>'+esc(u.platformType)+'</span>':'';
-    var star=u.highEnd?'<span class="tt-star" title="2026—2030年入选公示名单">★ 高端智库</span>':'<span class="tt-category">'+esc(u.category)+'</span>';
+    var star=u.highEnd?'<span class="tt-star" title="2026—2030年体育高端智库入选单位">★ 高端智库</span>':'<span class="tt-category">'+esc(u.category)+'</span>';
     return '<tr><td>'+(i+1)+'</td><th scope="row">'+external(u.url,u.name,'tt-name-link')+'<div class="tt-meta">'+star+form+'<span>'+esc(u.region)+'</span></div><small class="tt-destination">'+esc(u.kind+' · '+new URL(u.url).hostname)+'</small></th>'+
-      '<td><span class="tt-owner">'+esc(u.school)+'</span><small class="tt-topics">'+esc(u.topics||'')+'</small><small class="tt-evidence">'+external(u.source,'收录依据')+'：'+esc(u.evidence)+'</small></td></tr>';
+      '<td><span class="tt-owner">'+esc(u.school)+'</span><small class="tt-topics">'+esc(u.topics||'')+'</small><small class="tt-evidence">'+external(u.source,'收录依据')+'：'+esc(u.evidence)+'</small>'+profile(u)+'</td></tr>';
   }
   function mount(){
     if(document.getElementById('homeThinkTanks')) return true;
@@ -1223,17 +1256,17 @@
     var highCount=units.filter(function(u){return u.highEnd;}).length;
     var categories=Array.from(new Set(units.map(function(u){return u.category;}).concat(units.map(function(u){return u.platformType;}).filter(Boolean))));
     section.innerHTML=
-      '<header class="tt-header"><div><h1 id="thinkTankTitle">体育智库与研究机构</h1><p class="tt-subtitle">高端智库 · 研究基地 · 研究中心</p></div><span class="tt-status">'+units.length+'条记录</span></header>'+
+      '<header class="tt-header"><div><h2 id="thinkTankTitle">智库名录</h2><p class="tt-subtitle">高端智库 · 研究基地 · 研究中心</p></div><span class="tt-status">'+units.length+'条记录</span></header>'+
       '<p class="tt-intro">查找体育领域的智库、研究基地与研究中心，覆盖政策、产业、体育文化、运动训练与健康等方向。点击名称访问相关网站，每条记录均附所属单位和收录依据。</p>'+
       '<div class="tt-controls"><label class="tt-search"><span>搜索智库</span><input id="ttQuery" type="search" aria-label="搜索智库" placeholder="名称、单位、地区或研究方向" autocomplete="off"></label>'+
       '<label class="tt-select"><span>机构类型</span><select id="ttCategory" aria-label="机构类型"><option value="">全部类型</option>'+categories.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'</select></label></div>'+
       '<div class="tt-filter-row"><div class="tt-filters" role="group" aria-label="按星标筛选">'+
       '<button type="button" data-mode="all" aria-pressed="true">全部 '+units.length+'</button><button type="button" data-mode="high" aria-pressed="false">★ 高端智库 '+highCount+'</button><button type="button" data-mode="other" aria-pressed="false">其他机构与平台 '+(units.length-highCount)+'</button></div><button type="button" id="ttReset">重置筛选</button></div>'+
       '<p class="tt-results" id="ttResults" role="status" aria-live="polite" aria-atomic="true"></p>'+
-      '<div class="tt-table-wrap"><table class="tt-table"><caption>体育智库与决策咨询平台名录，星标17家公示单位优先展示</caption><thead><tr><th scope="col">序号</th><th scope="col">智库 / 平台名称</th><th scope="col">所属或相关单位 · 收录依据</th></tr></thead><tbody id="ttRows"></tbody></table></div>'+
+      '<div class="tt-table-wrap"><table class="tt-table"><caption>体育智库与决策咨询平台名录，星标17家高端智库优先展示</caption><thead><tr><th scope="col">序号</th><th scope="col">智库 / 平台名称</th><th scope="col">所属或相关单位 · 收录依据</th></tr></thead><tbody id="ttRows"></tbody></table></div>'+
       '<div class="tt-list-actions"><button type="button" id="ttShowAll" aria-controls="ttRows"></button></div>'+
-      '<p class="tt-source">★ 高端智库：标记依据'+external('https://www.sport.gov.cn/n315/n20001395/c30128047/content.html','国家体育总局2026—2030年入选单位公示')+'中的17家名单，最终认定以主管部门正式公布为准。机构类型按公开资料归类，研究基地和研究中心的收录不等同于智库资质认定。</p>'+
-      '<p class="tt-source tt-coverage">资料整理：2026-10-26。名录持续补充，非全国全量清单；历史成立报道仅作为收录依据，不据此推定当前运行状态。体育文化研究基地按2024—2027年公布名单分批核对收录；研究基地、研究中心、专家网络和联盟均已标注类型。</p>';
+      '<p class="tt-source">★ 高端智库：标记依据'+external('https://www.sport.gov.cn/zfs/n29890202/c30150321/content.html','体育总局办公厅关于公布体育高端智库（2026—2030年）入选单位的通知')+'（体政字〔2026〕261号）中的17家名单。智库简介据各单位公开网页整理，未查到公开介绍的不作说明。机构类型按公开资料归类，研究基地和研究中心的收录不等同于智库资质认定。</p>'+
+      '<p class="tt-source tt-coverage">资料整理：2026-12-31。名录持续补充，非全国全量清单；历史成立报道仅作为收录依据，不据此推定当前运行状态。体育文化研究基地按2024—2027年公布名单分批核对收录；研究基地、研究中心、专家网络和联盟均已标注类型。</p>';
     host.appendChild(section);
     var input=section.querySelector('#ttQuery'),category=section.querySelector('#ttCategory'),body=section.querySelector('#ttRows'),count=section.querySelector('#ttResults'),showAll=section.querySelector('#ttShowAll');
     var buttons=section.querySelectorAll('.tt-filters button'),mode='all',limit=PAGE_SIZE;
@@ -1251,6 +1284,7 @@
     buttons.forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.mode;limit=PAGE_SIZE;render();});});
     showAll.addEventListener('click',function(){limit=units.length;render();});
     section.querySelector('#ttReset').addEventListener('click',function(){input.value='';category.value='';mode='all';limit=PAGE_SIZE;render();input.focus();});
+    window.addEventListener&&window.addEventListener('ttadviceready',render);
     render();
     var loading=document.getElementById('ttLoading');
     if(loading) loading.remove();
@@ -1265,6 +1299,3 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
 })();
-
-
-

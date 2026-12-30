@@ -1,7 +1,7 @@
 /* 子页面与首页统一的主题层（顶部栏见 assets/js/site-header.js） */
-@font-face{font-family:"HeaderSerif";src:url(../fonts/header-serif.e8644592.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.47f99f7e.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.47f99f7e.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"HeaderSerif";src:url(../fonts/header-serif.ecb0930f.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.554493a4.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SiteSerif";src:url(../fonts/site-serif.554493a4.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{--ed-navy:#0a1b31;--ed-ink:#10213f;--ed-mute:#646d7e;--ed-line:#dde1e8;--ed-link:#3d5a80;--ed-gold:#b8975a;--ed-bg2:#f5f7fa;--ed-head:"SiteSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif}
 #site-header{display:block;position:-webkit-sticky;position:sticky;top:0;z-index:1200;box-shadow:0 4px 16px rgba(4,12,26,.22);min-height:76px;background:var(--ed-navy)}
 @media (max-width:700px){#site-header{min-height:109px}}
@@ -622,54 +622,77 @@ html.theme-editorial body .vw{scroll-margin-top:76px}
   html.theme-editorial.cssd-light body #vw-scholars>.ph>.phi .sch-branch-tabs .sch-branch-tab.on,html.theme-editorial.cssd-light body #vw-scholars>.ph>.phi .sch-branch-tabs .sch-branch-tab.active,html.theme-editorial.cssd-light body #vw-scholars>.ph>.phi .sch-branch-tabs .sch-branch-tab[aria-selected="true"]{background:#0a1b31!important;background-image:none!important;border-color:#0a1b31!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 }
 
-/* ===== 2026-12-28 体育智库页：藏青主视觉，与首页/论文库统一 ===== */
-body.ed-tt .tt-page{padding:0 0 0!important}
-body.ed-tt .tt-page>.sp-wrap{max-width:none!important;width:100%!important;padding:0!important}
-body.ed-tt #homeThinkTanks{font-family:var(--ed-head)}
-body.ed-tt #homeThinkTanks .tt-ed-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--ed-navy);color:#fff;padding:44px max(20px,calc((100vw - 1280px)/2)) 34px;box-sizing:border-box}
-body.ed-tt #homeThinkTanks .tt-ed-hero::before{content:"";position:absolute;z-index:-1;top:50%;right:-120px;width:560px;height:560px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 38px,rgba(184,151,90,.13) 38px 39px);pointer-events:none}
-body.ed-tt #homeThinkTanks .tt-ed-hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(184,151,90,.55),transparent);pointer-events:none}
-body.ed-tt #homeThinkTanks .tt-ed-hero>*{position:relative;z-index:1}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-header{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center;gap:8px!important;margin:0 0 14px!important;padding:0!important;border:0!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-header::before{content:"THINK TANK · 体育智库";display:block;color:var(--ed-gold-l);font-size:12px;font-weight:700;letter-spacing:.28em;line-height:1.6}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-header::after{content:"";display:block;position:static!important;width:46px;height:2px;margin-top:4px;background:var(--ed-gold-l)!important;bottom:auto!important;left:auto!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero h1{margin:0!important;padding:0!important;color:#fff!important;font-family:var(--ed-head)!important;font-size:38px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:.12em!important;text-shadow:none!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-subtitle{margin:0!important;color:var(--ed-gold-l)!important;font-size:13px!important;letter-spacing:.22em!important;line-height:1.7!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-status{margin-top:6px;padding:3px 12px!important;border:1px solid rgba(184,151,90,.55)!important;border-radius:0!important;background:rgba(255,255,255,.06)!important;color:var(--ed-gold-l)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;line-height:1.6!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-intro{max-width:860px!important;margin:0 auto 24px!important;color:rgba(236,241,248,.78)!important;font-size:14.5px!important;line-height:1.9!important;text-align:center}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls{display:grid!important;grid-template-columns:minmax(0,1fr) 220px!important;gap:12px!important;margin:0 0 14px!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls label{gap:7px!important;color:rgba(236,241,248,.7)!important;font-size:12px!important;letter-spacing:.08em}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls input,body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls select{min-height:48px!important;height:48px!important;padding:0 14px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:0!important;background:#fff!important;color:var(--ed-ink)!important;font-family:var(--ed-head)!important;font-size:14.5px!important;box-shadow:none!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls input::placeholder{color:#8b95a6!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls input:focus-visible,body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls select:focus-visible{outline:2px solid var(--ed-gold-l)!important;outline-offset:2px}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filter-row{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:0!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filters{gap:8px!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filters button{min-height:38px!important;padding:7px 14px!important;border:1px solid rgba(184,151,90,.42)!important;border-radius:0!important;background:rgba(255,255,255,.04)!important;color:#fff!important;font-family:var(--ed-head)!important;font-size:13px!important;box-shadow:none!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filters button:hover{border-color:var(--ed-gold-l)!important;color:var(--ed-gold-l)!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filters button[aria-pressed="true"]{background:var(--ed-gold)!important;border-color:var(--ed-gold)!important;color:var(--ed-navy)!important;font-weight:700!important;-webkit-text-fill-color:var(--ed-navy)!important}
-body.ed-tt #homeThinkTanks .tt-ed-hero #ttReset{min-height:0!important;padding:4px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--ed-gold-l)!important;font-family:var(--ed-head)!important;font-size:13px!important;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-body.ed-tt #homeThinkTanks .tt-ed-body{max-width:1280px;margin:0 auto;padding:22px 20px 40px;box-sizing:border-box}
-body.ed-tt #homeThinkTanks .tt-ed-body .tt-results{margin:0 0 12px!important;color:var(--ed-mute)!important;font-size:12.5px!important;letter-spacing:.02em}
-body.ed-tt #homeThinkTanks .tt-ed-body .tt-table-wrap{border:1px solid var(--ed-line);background:#fff}
-body.ed-tt #homeThinkTanks .tt-ed-body .tt-list-actions{margin-top:18px!important;text-align:center}
-body.ed-tt #homeThinkTanks .tt-ed-body #ttShowAll{min-height:42px!important;padding:9px 22px!important;border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;color:var(--ed-body)!important;font-family:var(--ed-head)!important;font-size:13px!important;box-shadow:none!important}
-body.ed-tt #homeThinkTanks .tt-ed-body #ttShowAll:hover{border-color:var(--ed-gold)!important;color:var(--ed-gold-ink)!important}
-body.ed-tt #homeThinkTanks .tt-ed-body .tt-source{margin:22px 0 0!important;padding-top:16px!important;border-top:1px solid var(--ed-line)!important;color:var(--ed-mute)!important;font-size:12.5px!important;line-height:1.85!important}
-body.ed-tt #homeThinkTanks .tt-ed-body .tt-source.tt-coverage{margin-top:8px!important;padding-top:0!important;border-top:0!important}
+/* ===== 体育智库页：藏青头部 + 建言献策 + 智库名录 ===== */
+body.ed-tt .tt-page{padding:0!important}
+body.ed-tt .tp-hero{padding:44px 20px 36px;background:var(--ed-navy);color:#fff;text-align:center}
+body.ed-tt .tp-hero .tp-eyebrow{margin:0 0 6px;color:#d8c08e;font-size:13px;font-weight:700;letter-spacing:.24em}
+body.ed-tt .tp-hero h1{margin:0;color:#fff!important;font-size:38px;line-height:1.35;letter-spacing:.12em}
+body.ed-tt .tp-hero p:not(.tp-eyebrow){max-width:760px;margin:14px auto 22px;color:#d5dce7;font-size:15px;line-height:1.9}
+body.ed-tt .tp-hero nav{display:flex;justify-content:center;gap:12px}
+body.ed-tt .tp-hero nav a{padding:10px 24px;border:1px solid var(--ed-gold);color:#fff;font-size:15px;text-decoration:none}
+body.ed-tt .tp-hero nav a:hover{background:var(--ed-gold);color:var(--ed-navy)}
+body.ed-tt .ad,body.ed-tt .tp-dir{max-width:1280px;margin:0 auto;padding:40px 20px 0;box-sizing:border-box;scroll-margin-top:76px}
+body.ed-tt .tp-dir{padding-top:56px;padding-bottom:56px}
+body.ed-tt .ad h2,body.ed-tt #homeThinkTanks#homeThinkTanks h2{margin:0;padding:0;color:var(--ed-ink)!important;font-family:var(--ed-head);font-size:28px;font-weight:700;line-height:1.4;letter-spacing:.08em}
+body.ed-tt .ad h2::before,body.ed-tt .ad h2::after,body.ed-tt #homeThinkTanks h2::before,body.ed-tt #homeThinkTanks h2::after{content:none!important}
+body.ed-tt :is(#advice#advice#advice :not(h2),#homeThinkTanks#homeThinkTanks#homeThinkTanks :is(.tt-profile,.tt-profile *,.tt-org-advice,.tt-intro)),body.ed-tt .tp-hero p:not(.tp-eyebrow){font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif!important}
+body.ed-tt :is(#advice .ad-text,#advice blockquote,#advice .ad-src,#advice .ad-who span,#homeThinkTanks .tt-profile,#homeThinkTanks .tt-intro,.tp-hero p:not(.tp-eyebrow)){font-weight:400!important}
+body.ed-tt .ad :is(button,a,input,select,summary):focus-visible,body.ed-tt .tp-hero a:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
+body.ed-tt .ad-count{margin:6px 0 20px;color:var(--ed-mute);font-size:14px;outline:0}
+body.ed-tt .ad-controls{display:grid;grid-template-columns:minmax(0,1fr) 180px 160px;gap:14px;margin-bottom:16px}
+body.ed-tt .ad-controls label{display:grid;gap:6px;min-width:0;color:var(--ed-mute);font-size:13px}
+body.ed-tt .ad-controls :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #b9c1ce;border-radius:0;background:#fff;color:var(--ed-ink);font-size:16px}
+body.ed-tt .ad-chips{display:flex;flex-wrap:wrap;gap:8px}
+body.ed-tt .ad-chips button,body.ed-tt .ad-more button,body.ed-tt #homeThinkTanks .tt-org-advice{min-height:38px;padding:6px 13px;border:1px solid var(--ed-line);border-radius:0;background:#fff;color:var(--ed-ink);font-size:14px;cursor:pointer}
+body.ed-tt :is(.ad-chips,.ad-more) button:hover,body.ed-tt #homeThinkTanks .tt-org-advice:hover{border-color:var(--ed-gold)}
+body.ed-tt .ad-chips button[aria-pressed="true"]{border-color:var(--ed-navy);background:var(--ed-navy);color:#fff}
+body.ed-tt .ad-people{margin-top:14px}
+body.ed-tt .ad-people summary{width:max-content;padding:8px 0;color:var(--ed-link);font-size:14px;cursor:pointer}
+body.ed-tt .ad-people .ad-chips{max-height:260px;margin-top:6px;padding:12px;overflow-y:auto;background:var(--ed-bg2)}
+body.ed-tt .ad-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:8px 0 14px;font-size:14px}
+body.ed-tt .ad-opts label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer}
+body.ed-tt .ad-opts input{width:18px;height:18px;margin:0;accent-color:var(--ed-navy)}
+body.ed-tt .ad-opts button{min-height:38px;padding:0;border:0;background:none;color:var(--ed-link);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.ed-tt .ad-list{margin:0;padding:0;border-top:1px solid #8b96aa;list-style:none}
+body.ed-tt .ad-item{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--ed-line);outline:0}
+body.ed-tt .ad-who strong{display:block;color:var(--ed-ink);font-size:19px;line-height:1.5}
+body.ed-tt .ad-who strong a{color:inherit;text-decoration:underline;text-decoration-color:var(--ed-gold);text-underline-offset:5px}
+body.ed-tt .ad-who span{display:block;margin-top:6px;color:var(--ed-mute);font-size:14px;line-height:1.7}
+body.ed-tt .ad-tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 4px;color:var(--ed-mute);font-size:13px;line-height:1.8}
+body.ed-tt .ad-tags b{padding:0 8px;background:#f4eddd;color:#6d5320;font-weight:600}
+body.ed-tt .ad-main{max-width:900px}
+body.ed-tt .ad-main h3{margin:0;color:var(--ed-ink);font-family:inherit;font-size:19px;font-weight:700;line-height:1.55;letter-spacing:0}
+body.ed-tt .ad-text{margin:8px 0 0;color:#27344b;font-size:15.5px;line-height:1.85}
+body.ed-tt .ad-main blockquote{margin:12px 0 0;padding:10px 14px;border:0;background:var(--ed-bg2);color:#46536a;font-size:14.5px;line-height:1.8}
+body.ed-tt .ad-main blockquote span{margin-right:10px;color:#83662a;font-size:13px;font-weight:600}
+body.ed-tt .ad-src{margin:10px 0 0;color:var(--ed-mute);font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
+body.ed-tt .ad-src a{color:var(--ed-link);text-decoration:underline;text-underline-offset:3px}
+body.ed-tt .ad-empty{padding:40px 0;color:var(--ed-mute);text-align:center}
+body.ed-tt .ad-more{margin:24px 0 0;text-align:center}
+body.ed-tt .ad-more button{min-height:44px;padding:0 28px}
+body.ed-tt .ad-note{margin:24px 0 0;color:var(--ed-mute);font-size:13.5px;line-height:1.85}
+body.ed-tt #homeThinkTanks .tt-profile{margin:10px 0 0;color:#27344b;font-size:14px;line-height:1.8}
+body.ed-tt #homeThinkTanks .tt-profile a{text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}
+body.ed-tt #homeThinkTanks .tt-org-advice{margin-top:10px;font-family:inherit}
+body.ed-tt .ad [hidden]{display:none!important}
 @media (max-width:700px){
-  body.ed-tt #homeThinkTanks .tt-ed-hero{padding:30px 20px 24px}
-  body.ed-tt #homeThinkTanks .tt-ed-hero::before{right:-240px;width:440px;height:440px}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-header{gap:6px!important;margin-bottom:12px!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-header::before{font-size:10.5px;letter-spacing:.2em}
-  body.ed-tt #homeThinkTanks .tt-ed-hero h1{font-size:26px!important;letter-spacing:.08em!important;line-height:1.4!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-subtitle{font-size:11px!important;letter-spacing:.16em!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-status{padding:2px 10px!important;font-size:11px!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-intro{margin-bottom:18px!important;font-size:13px!important;line-height:1.8!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls input,body.ed-tt #homeThinkTanks .tt-ed-hero .tt-controls select{height:44px!important;min-height:44px!important;font-size:14px!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filter-row{flex-wrap:wrap;justify-content:flex-start;gap:10px!important}
-  body.ed-tt #homeThinkTanks .tt-ed-hero .tt-filters button{min-height:36px!important;padding:6px 10px!important;font-size:12px!important}
-  body.ed-tt #homeThinkTanks .tt-ed-body{padding:16px 14px 32px}
+  body.ed-tt .tp-hero{padding:30px 16px 26px}
+  body.ed-tt .tp-hero h1{font-size:28px}
+  body.ed-tt .tp-hero p:not(.tp-eyebrow){margin:10px auto 18px;font-size:14px}
+  body.ed-tt .ad,body.ed-tt .tp-dir{padding-left:16px;padding-right:16px;scroll-margin-top:109px}
+  body.ed-tt .ad{padding-top:28px}
+  body.ed-tt .ad h2,body.ed-tt #homeThinkTanks#homeThinkTanks h2{font-size:24px}
+  body.ed-tt .ad-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  body.ed-tt .ad-controls label:first-child{grid-column:1/-1}
+  body.ed-tt .ad-chips button{padding:6px 10px;font-size:13px}
+  body.ed-tt .ad-item{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}
+  body.ed-tt .ad-who span{margin-top:2px}
+  body.ed-tt #homeThinkTanks .tt-table :is(tbody,tr,tbody th,tbody td:last-child){display:block;width:auto!important}
+  body.ed-tt #homeThinkTanks .tt-table{display:block}
+  body.ed-tt #homeThinkTanks .tt-table thead{display:none}
+  body.ed-tt #homeThinkTanks .tt-table tbody tr{border-bottom:1px solid var(--ed-line)}
+  body.ed-tt #homeThinkTanks .tt-table tbody th{padding:16px 0 4px!important;border:0!important}
+  body.ed-tt #homeThinkTanks .tt-table tbody td:last-child{padding:4px 0 16px!important;border:0!important}
 }
 
 /* ===== 2026-12-28 全站子栏目顶部统一：藏青主视觉（与首页/论文库/智库一致） =====

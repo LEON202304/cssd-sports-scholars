@@ -231,7 +231,7 @@ def clip(text, limit=52):
 def menu():
     """“全部栏目”面板（data/home-menu.json）。分组项链接 db.html?menu=<组>&item=<名称>，由 db-deeplinks.js 代为点击。"""
     m = load("data/home-menu.json")
-    col = lambda title, links: f'<div><h3>{E(title)}</h3>' + "".join(f'<a href="{E(h + "?v=20261228" if h == "thinktanks.html" else h)}">{E(n)}</a>' for n, h in links) + "</div>"
+    col = lambda title, links: f'<div><h3>{E(title)}</h3>' + "".join(f'<a href="{E(h + "?v=20261231" if h == "thinktanks.html" else h)}">{E(n)}</a>' for n, h in links) + "</div>"
     cols = [col("常用", m["links"])]
     for g in m["groups"]:
         cols.append(col(g["title"], [(n, f'db.html?menu={g["id"]}&item={urllib.parse.quote(n)}') for n in g["items"]]))
@@ -323,7 +323,7 @@ def tpl():
         <li><a href="db.html#journals">期刊</a></li>
         <li><a href="db.html#projects">立项</a></li>
         <li><a href="db.html#academicnews">动态</a></li>
-        <li><a href="thinktanks.html?v=20261228">智库</a></li>
+        <li><a href="thinktanks.html?v=20261231">智库</a></li>
         <li class="all-li">
           <details class="all" id="all">
             <summary><i aria-hidden="true"></i>全部栏目</summary>
@@ -411,7 +411,7 @@ def tpl():
   <section class="tt" aria-labelledby="h-tt"><div class="wrap">
     <div class="tt-head">
       <div><p class="tt-eyebrow">THINK TANK · 智库观点</p><h2 id="h-tt">体育学人智库</h2></div>
-      <a class="tt-more" href="thinktanks.html?v=20261228">进入智库 →</a>
+      <a class="tt-more" href="thinktanks.html?v=20261231#advice">查看全部建言 →</a>
     </div>
     <ul class="tt-grid">{tt_html}</ul>
   </div></section>
