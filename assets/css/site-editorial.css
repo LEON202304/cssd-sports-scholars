@@ -1436,7 +1436,7 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-sub-search.on-hero:focus-within{outline:2px solid #b8975a;outline-offset:1px}
 .ed-sub-search.on-hero input{height:auto;min-height:46px;padding:12px 20px;border:0;background:transparent;color:#10213f;font:17px "HomeSerif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif}
 .ed-sub-search.on-hero input:focus{outline:0}
-.ed-sub-search.on-hero input::placeholder{color:#737c8c}
+.ed-sub-search.on-hero input::placeholder{color:#5B6474}
 .ed-sub-search.on-hero button{height:auto}
 @media (max-width:700px){.ed-sub-search.on-hero input{padding:10px 12px;font-size:15px}}
 .ed-profile-hero .ed-sub-search.on-hero{margin:4px auto 26px}
@@ -1508,10 +1508,12 @@ html.theme-editorial body #vw-scholars .scholar-table tbody tr>:first-child{whit
   html.theme-editorial body #vw-scholars .scholar-table tr>:nth-child(4){width:17%!important}
   html.theme-editorial body #vw-scholars .scholar-table tr>:nth-child(5){width:10%!important}
   html.theme-editorial body #vw-scholars .scholar-table tr>.col-res{width:30%!important}
+}
 
 /* ── 统一三栏深色页脚（学者/学科/立项等子页）：品牌说明 + 公众号 + 站内索引 ── */
 body.ed-page footer.ft3,
 body.ed-list footer.ft3{
+  display:block !important; /* 压过 portal.css 的 footer:not(.sp-footer){display:none!important}（papers.html 加载 portal.css） */
   background:#0A1B31 !important;
   border-top:1px solid rgba(184,151,90,.55) !important;
   color:#F5F1E6 !important;
@@ -1587,3 +1589,7 @@ footer.ft3 .ft-base .bs2:hover{background:rgba(217,189,132,.12) !important}
   html:is(.theme-editorial,.theme-editorial.cssd-light) body:has(.sp-scholars-tools.on) footer.ft .ft-base,
   html:is(.theme-editorial,.theme-editorial.cssd-light) body:has(.sp-scholars-tools.on) #footer.ft .ft-base{padding-right:160px !important}
 }
+
+/* 对比度收口（WCAG AA ≥4.5:1）：对比条提示字、学者卡“右键可加入对比”提示；对比条青绿边框换古金 */
+html.cssd-light body #vw-scholars#vw-scholars #compareHint{color:#5B6E83 !important}
+html.theme-editorial body .compare-bar{border-top-color:rgba(184,151,90,.35) !important}

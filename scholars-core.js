@@ -556,7 +556,8 @@ function cssdRouteRecord(name,opts){
     if(opts.replace) history.replaceState({view:name},'',location.href);
     else if(name!==CSSD_ROUTE_CURRENT){
       /* 地址同步当前栏目：刷新、后退、分享都回到同一栏目 */
-      var u=location.hash.slice(1)===name?location.href:location.pathname+'#'+name;
+      /* 保留 ?q=/其他查询参数：?q= 深链落地后刷新/分享仍带搜索词 */
+      var u=location.hash.slice(1)===name?location.href:location.pathname+location.search+'#'+name;
       history[location.hash.slice(1)===name?'replaceState':'pushState']({view:name},'',u);
     }
   }catch(e){}
@@ -2668,8 +2669,8 @@ function toggleInstMap(){
     }
   }
   if(b){
-    b.style.background=_mapOpen?'rgba(46,154,137,.18)':'rgba(46,154,137,.08)';
-    b.innerHTML=_mapOpen?'✕ 关闭地图':'🗺 地图模式';
+    b.style.background=_mapOpen?'rgba(184,151,90,.16)':'rgba(184,151,90,.08)';
+    b.innerHTML=_mapOpen?'✕ 关闭地图':'地图模式';
     b.setAttribute('aria-expanded',_mapOpen?'true':'false');
   }
 }
