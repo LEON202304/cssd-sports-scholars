@@ -1,5 +1,14 @@
 [
   {
+    "journal": "Journal of Sports Sciences",
+    "title": "Testing the feasibility, fidelity and preliminary broad construct validity of a VR-based decision-making assessment in para sport: A pilot study in Boccia",
+    "authors": "Iris Willaert, Ulysse Merrheim, Julien Clément, Thomas Romeas",
+    "link": "https://doi.org/10.1080/02640414.2026.2782408",
+    "date": "2026-12-29",
+    "journalZh": "《体育科学杂志》",
+    "titleZh": "测试基于VR的残疾人运动决策评估的可行性、忠实度和初步的广义结构效度：一项有关地掷球的试点研究"
+  },
+  {
     "journal": "British Journal of Sports Medicine",
     "title": "Infographic. Beyond morphology: a whole-person approach to physiotherapist-led care for femoroacetabular impingement syndrome",
     "authors": "Marcella F Pazzinatto, Joanne L Kemp",
@@ -43,15 +52,6 @@
     "date": "2026-12-28",
     "journalZh": "《体育科学杂志》",
     "titleZh": "基于力量-速度曲线的个性化力量训练，以提高青少年篮球运动员的弹跳能力"
-  },
-  {
-    "journal": "Journal of Sports Sciences",
-    "title": "Machine learning-based sports talent identification models: A scoping review",
-    "authors": "Hongxiang Zhang, Yaping Zhong",
-    "link": "https://doi.org/10.1080/02640414.2026.2785124",
-    "date": "2026-12-28",
-    "journalZh": "《体育科学杂志》",
-    "titleZh": "基于机器学习的体育人才识别模型：范围综述"
   },
   {
     "journal": "Medicine & Science in Sports & Exercise",
@@ -174,21 +174,21 @@
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Contraction mode determines local metabolic and neuroendocrine responses to perfusion-restricted exercise",
-    "authors": "Sanghyeon Ji, Alexander Franz, Inga Schifferdecker, Alberto Rotger, Julian Alexander von Hasselbach, Silvia Achtzehn, Michael Boschmann, Michael Behringer, Patrick Wahl",
-    "link": "https://doi.org/10.1016/j.jshs.2026.101197",
+    "title": "Dose‒response associations of self-reported and device-measured physical activity with major adverse cardiovascular events in people with prevalent diseases",
+    "authors": "Miguel Adriano Sanchez-Lastra, Borja del Pozo Cruz, Jakob Tarp, Knut Eirik Dalene, Tormod S. Nilsen, Ding Ding, Ulf Ekelund",
+    "link": "https://doi.org/10.1016/j.jshs.2025.101116",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
-    "titleZh": "收缩模式决定了局部代谢和神经内分泌对灌注受限运动的反应"
+    "titleZh": "自我报告和设备测量身体活动与患有常见疾病的人群发生重大心血管不良事件之间的剂量-反应关系"
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Deficits in quadriceps voluntary activation following anterior cruciate ligament reconstruction do not improve over time despite increases in quadriceps strength: A systematic review with meta-regression analyses of temporal trends",
-    "authors": "Shane C. Scott, Daniel Kadlec, Dana Hince, Kieren G. Hill, Ebonie Rio, Ann-Maree Vallence, George H. White, Myles C. Murphy",
-    "link": "https://doi.org/10.1016/j.jshs.2026.101160",
+    "title": "Physical activity influences immunity with an assist from the gut microbiome",
+    "authors": "David C. Nieman",
+    "link": "https://doi.org/10.1016/j.jshs.2025.101086",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
-    "titleZh": "前交叉韧带重建术后股四头肌自主激活功能缺陷不会随着时间的推移而改善，尽管股四头肌力量有所增加：一项结合时间趋势元回归分析的系统综述"
+    "titleZh": "体育锻炼在肠道微生物组的协助下影响免疫力"
   },
   {
     "journal": "Scandinavian Journal of Medicine & Science in Sports",
