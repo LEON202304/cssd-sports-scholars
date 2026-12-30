@@ -678,7 +678,7 @@ function renderSc(){
   if(scholarsViewMode==='table'){
     var th='<table class="scholar-table"><thead><tr>'
       +'<th>\u59d3\u540d</th><th>\u673a\u6784</th><th>\u5b66\u79d1</th>'
-      +'<th>\u4eba\u624d\u79f0\u53f7</th><th>\u804c\u79f0</th><th>\u5bf9\u6bd4</th>'
+      +'<th>\u4eba\u624d\u79f0\u53f7</th><th>\u804c\u79f0</th><th class="col-res">研究方向</th><th class="col-cmp">\u5bf9\u6bd4</th>'
       +'</tr></thead><tbody>';
     displayList.forEach(function(s){
       th+='<tr data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(orgFull(s)):'')+'，查看学者详情" style="cursor:pointer">'
@@ -687,7 +687,8 @@ function renderSc(){
         +'<td><span class="sp-disc-pill">'+s.dL+'</span></td>'
         +'<td>'+((s.hats.slice(0,1).map(function(h){return '<span class="sp-hat-pill"><span class="sp-star" aria-hidden="true">★</span>'+hS(h)+'</span>';}).join('')+sourceRoleTags(s))||'\u2014')+'</td>'
         +'<td style="color:#8A94A8;font-size:.78rem;">'+s.title.split('\u3001')[0]+'</td>'
-        +'<td onclick="event.stopPropagation()"><button class="cmp-btn" data-sid="'+s.id+'" onclick="toggleCompare('+s.id+',event)">\u2295</button></td>'
+        +'<td class="col-res"'+(s.r?' title="'+esc(s.r)+'"':'')+'><div class="sdt-res">'+(s.r?hl(s.r):'\u2014')+'</div></td>'
+        +'<td class="col-cmp" onclick="event.stopPropagation()"><button class="cmp-btn" data-sid="'+s.id+'" onclick="toggleCompare('+s.id+',event)">\u2295</button></td>'
         +'</tr>';
     });
     th+='</tbody></table>';
