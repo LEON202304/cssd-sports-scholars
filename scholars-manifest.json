@@ -12,15 +12,15 @@
     "hu-1": {
       "file": "scholars-chunk-hu-1.js",
       "count": 373,
-      "size": 427929,
-      "hash": "eaf6a46f",
+      "size": 427895,
+      "hash": "22802658",
       "parent": "hu"
     },
     "hu-2": {
       "file": "scholars-chunk-hu-2.js",
       "count": 384,
-      "size": 424963,
-      "hash": "684d72c2",
+      "size": 425072,
+      "hash": "56a9a0a4",
       "parent": "hu"
     },
     "hu-3": {
@@ -33,22 +33,22 @@
     "mgmt-1": {
       "file": "scholars-chunk-mgmt-1.js",
       "count": 349,
-      "size": 425135,
-      "hash": "5c81cb82",
+      "size": 424965,
+      "hash": "1adf860a",
       "parent": "mgmt"
     },
     "mgmt-2": {
       "file": "scholars-chunk-mgmt-2.js",
       "count": 346,
-      "size": 424028,
-      "hash": "8ac617c9",
+      "size": 424067,
+      "hash": "03bf7d46",
       "parent": "mgmt"
     },
     "mgmt-3": {
       "file": "scholars-chunk-mgmt-3.js",
       "count": 264,
-      "size": 311846,
-      "hash": "b3c49af9",
+      "size": 311854,
+      "hash": "f4ad4ab2",
       "parent": "mgmt"
     },
     "other": {
@@ -68,22 +68,22 @@
     "pe-1": {
       "file": "scholars-chunk-pe-1.js",
       "count": 543,
-      "size": 414239,
-      "hash": "499132c9",
+      "size": 414302,
+      "hash": "8f816197",
       "parent": "pe"
     },
     "pe-2": {
       "file": "scholars-chunk-pe-2.js",
       "count": 532,
-      "size": 414423,
-      "hash": "bfb50098",
+      "size": 414400,
+      "hash": "3835f89a",
       "parent": "pe"
     },
     "pe-3": {
       "file": "scholars-chunk-pe-3.js",
       "count": 517,
-      "size": 418674,
-      "hash": "c5ddb166",
+      "size": 418609,
+      "hash": "06142a0f",
       "parent": "pe"
     },
     "pe-4": {
@@ -96,36 +96,36 @@
     "psych": {
       "file": "scholars-chunk-psych.js",
       "count": 111,
-      "size": 95627,
-      "hash": "74054c2a",
+      "size": 95598,
+      "hash": "d868153f",
       "parent": "psych"
     },
     "rehab": {
       "file": "scholars-chunk-rehab.js",
       "count": 422,
-      "size": 245241,
-      "hash": "3860cf75",
+      "size": 245243,
+      "hash": "ca6316e8",
       "parent": "rehab"
     },
     "sci-1": {
       "file": "scholars-chunk-sci-1.js",
       "count": 564,
-      "size": 433013,
-      "hash": "560f34c7",
+      "size": 433030,
+      "hash": "bfdb337d",
       "parent": "sci"
     },
     "sci-2": {
       "file": "scholars-chunk-sci-2.js",
       "count": 81,
-      "size": 58433,
-      "hash": "3e2f7c4d",
+      "size": 58449,
+      "hash": "5c3d551a",
       "parent": "sci"
     },
     "trad-1": {
       "file": "scholars-chunk-trad-1.js",
       "count": 367,
-      "size": 426735,
-      "hash": "bb28f710",
+      "size": 426517,
+      "hash": "5d5eb07d",
       "parent": "trad"
     },
     "trad-2": {
@@ -138,15 +138,15 @@
     "train-1": {
       "file": "scholars-chunk-train-1.js",
       "count": 503,
-      "size": 422172,
-      "hash": "40b9ff1d",
+      "size": 422133,
+      "hash": "a9c743f4",
       "parent": "train"
     },
     "train-2": {
       "file": "scholars-chunk-train-2.js",
       "count": 265,
-      "size": 231715,
-      "hash": "2efc3803",
+      "size": 231753,
+      "hash": "cd9c5554",
       "parent": "train"
     }
   }
