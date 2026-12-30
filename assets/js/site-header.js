@@ -164,7 +164,7 @@
     if (hero) { f.classList.add('on-hero'); hero.insertBefore(f, hero.firstChild); }
     else main.insertBefore(f, main.firstChild);
     var s = document.createElement('script');
-    s.src = ROOT + 'assets/js/site-search.js?v=b93e46cd'; s.setAttribute('data-index', 'assets/data/search-index.json?v=ff2a1f2f'); s.defer = true;
+    s.src = ROOT + 'assets/js/site-search.js?v=b93e46cd'; s.setAttribute('data-index', 'assets/data/search-index.json?v=6bec158b'); s.defer = true;
     document.head.appendChild(s);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

@@ -54,7 +54,8 @@ def build():
             org = s.get("institution") or ""
             kw = " ".join(x for x in [s.get("dL"), s.get("r"), s.get("dept")] if x)
             scholars[s["id"]] = {"t": "s", "id": s["id"], "n": s["n"], "o": org,
-                                 "ti": s.get("title") or "", "k": kw[:80], "p": py_syl(s["n"], s.get("e")),
+                                 "ti": s.get("title") or "", "k": kw[:80] + (" 运动医学与康复" if s.get("disc") == "rehab" else ""),  # 旧称仍可检索
+                                 "p": py_syl(s["n"], s.get("e")),
                                  "h": len(s.get("hats") or [])}
             if org:
                 i = inst.setdefault(org, {"t": "i", "n": org, "a": set(), "c": 0})
