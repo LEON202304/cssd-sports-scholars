@@ -754,7 +754,7 @@ function start(){
     window.go=function(name,opts){
       /* Prefer table mode before first scholars paint to avoid grid→table double renderSc */
       if(name==='scholars' && typeof window!=='undefined' && window.innerWidth>=860){
-        try{window.scholarsViewMode='table';}catch(e){}
+        /* 学者目录默认卡片视图 */
         try{if(typeof _scholarsLimit==='number' && _scholarsLimit>60)_scholarsLimit=60;}catch(e){}
       }
       const r=origGo.apply(this,arguments);

@@ -771,30 +771,20 @@ function bCard(s){
   const place=cardPlaceLine(s);
   const cins=place?'<div class="cins cins-place">'+esc(place)+'</div>':((s.institution||s.dept)?'<div class="cins">\uD83C\uDFDB '+orgTruncHl(s)+(s.dept?(' \u00b7 '+esc(s.dept)):'')+'</div>':(s.sourceName?'<div class="cins">'+esc(s.sourceName)+'</div>':''));
   const _lab=esc(s.n)+(s.institution?'，'+esc(orgFull(s)):'')+'，查看学者详情';
-  return`<div class="sc2" id="scholar-${s.id}" data-sid="${s.id}" tabindex="0" role="button" aria-label="${_lab}" onclick="openCardById(this.dataset.sid)"
+  const _ttl=cardTitleS(s);
+  const _org=s.institution?orgTruncHl(s)+(s.dept?' · '+esc(s.dept):''):esc(s.dept||s.sourceName||'');
+  const _hat=(s.hats||[]).filter(function(h){return !/导入|采集/.test(h);}).map(function(h){return String(hS(h)||'').trim();}).filter(Boolean)[0];
+  return`<div class="sc2 sdc" id="scholar-${s.id}" data-sid="${s.id}" tabindex="0" role="button" aria-label="${_lab}" onclick="openCardById(this.dataset.sid)"
     oncontextmenu="showCtxMenu(event,${s.id})" title="${s.n} | 右键查看更多">
-    <div class="ct${s.ph?' ct-ph':''}">
-      ${s.ph?'':'<div class="av sch-av" style="background:#F5F7FA;color:#0A2A43;border:1px solid #E3E8EF">'+s.i+'</div>'}
-      <div style="flex:1;min-width:0">
-        ${rb}
-        <div class="cn sn-link">${hl(s.n)}</div>
-        ${s.rankTag?`<div class="sp-rank-row">${rankTagH(s)}</div>`:''}
-        ${s.e?`<div class="cen">${esc(s.e)}</div>`:''}
-        ${cins}
-      </div>
-      ${s.ph?'<div class="av sch-av ph-av"><img class="cn-ph" src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy"></div>':''}
+    <div class="sdc-av">${s.ph?'<img src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':'<span aria-hidden="true">'+esc(s.i||String(s.n).charAt(0))+'</span>'}</div>
+    <div class="sdc-body">
+      <div class="sdc-name">${hl(s.n)}${s.e?'<small>'+esc(s.e)+'</small>':''}</div>
+      ${_ttl?'<div class="sdc-line">'+esc(_ttl)+'</div>':''}
+      ${_org?'<div class="sdc-line sdc-org">'+_org+'</div>':''}
+      ${s.r?'<div class="sdc-line sdc-res" title="'+esc(s.r)+'"><b>研究方向</b>'+hl(s.r)+'</div>':''}
+      <div class="sdc-tags">${s.dL?'<span class="sdc-tag">'+esc(s.dL)+'</span>':''}${_hat?'<span class="sdc-tag sdc-hat">'+esc(_hat)+'</span>':''}</div>
     </div>
-    <div class="cb">
-      <div class="tr2">${s.dL?`<span class="sp-card-disc">${esc(s.dL)}</span>`:''}${hH}${oH}${roleH}${srcH}${catBadge}</div>
-      ${s.r?`<div class="crt">\uD83D\uDCCC ${hl(s.r)}</div>`:''}
-    </div>
-    <div class="cf">
-      ${cardTitleS(s)?`<span class="ctb">\uD83C\uDF93 ${esc(cardTitleS(s))}</span>`:'<span></span>'}
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button class="cmp-btn" data-sid="${s.id}" onclick="toggleCompare(${s.id},event)" style="flex-shrink:0;">\u2295 \u5bf9\u6bd4</button>
-        ${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="plnk" onclick="event.stopPropagation()">\u5b98\u65b9\u4e3b\u9875 \u2197</a>`:`<span style="font-size:.72rem;color:#475569;letter-spacing:0;">暂无主页</span>`}
-      </div>
-    </div>
+    <button class="cmp-btn sdc-cmp" data-sid="${s.id}" onclick="toggleCompare(${s.id},event)" title="加入对比" aria-label="加入对比">⊕</button>
   </div>`;
 }
 function sD(el,v){disc=v;discGroup='';_scholarsLimit=60;renderSc()}

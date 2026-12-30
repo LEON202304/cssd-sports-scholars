@@ -64,14 +64,14 @@
       window.go=function(name,opts){
         /* Set preferred desktop view BEFORE paint — avoids grid→table double renderSc */
         if(name==='scholars'&&window.innerWidth>=860){
-          try{window.scholarsViewMode='table';}catch(e){}
+          /* 学者目录默认卡片视图；列表视图由用户手动切换 */
         }
         originalGo.call(this,name,opts);
         if(name==='scholars'&&window.innerWidth>=860){
           /* Sync toggle UI only; do not call setScholarView (would re-render) */
           try{
             document.querySelectorAll('.view-btn').forEach(function(b){
-              b.classList.toggle('on',b.dataset.v==='table');
+              b.classList.toggle('on',b.dataset.v===(window.scholarsViewMode||'grid'));
             });
           }catch(e){}
         }

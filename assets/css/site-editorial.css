@@ -1445,6 +1445,37 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{
 .ed-profile-hero:has(.ed-sub-search) .ed-sub-search{text-align:left}
 html body.ed-profile:has(form.ed-sub-search)>header.site nav.crumb{flex:1 1 auto!important;width:100%!important;margin-left:0!important;margin-right:0!important;text-align:center!important}
 
+/* ---------- 学者目录：横向卡片与紧凑标题区 ---------- */
+html body #vw-scholars#vw-scholars .ph{min-height:0!important;padding-top:24px!important;padding-bottom:20px!important}
+html body #vw-scholars#vw-scholars .phi{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+@media (min-width:900px){html body #vw-scholars#vw-scholars .sch-hero-row{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:flex-end!important;gap:32px}html body #vw-scholars#vw-scholars .sch-hero-kpis{margin:0!important;flex:0 0 auto}}
+html body #scgrid:not(:has(table)){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;gap:16px!important}
+html body .sc2.sdc{position:relative;display:flex!important;gap:14px;align-items:flex-start;padding:18px!important;background:#fff!important;border:1px solid #e6e9ef!important;border-radius:4px!important;box-shadow:0 2px 10px rgba(10,27,49,.05);cursor:pointer;text-align:left}
+html body .sc2.sdc:hover{transform:translateY(-2px);border-color:#b8975a!important;box-shadow:0 8px 22px rgba(10,27,49,.1)}
+html body .sc2.sdc::before{display:none!important}
+.sdc-av{flex:0 0 72px;height:72px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a1b31;color:#d9bd84;font-size:28px;font-weight:700;border-radius:4px}
+.sdc-av img{width:100%;height:100%;object-fit:cover}
+.sdc-body{flex:1;min-width:0}
+.sdc-name{font-size:17px;font-weight:700;color:#10213f;line-height:1.4;padding-right:26px}
+.sdc-name small{display:block;font-size:12px;font-weight:400;color:#8a93a5}
+.sdc-line{margin-top:4px;font-size:13px;line-height:1.55;color:#646d7e}
+.sdc-org{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sdc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sdc-tag{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.7;padding:0 8px;background:#f2f4f8;color:#3d5a80}
+.sdc-hat{background:#f8f2e6;color:#7a5c24}
+html body .sc2.sdc .sdc-cmp{position:absolute;top:10px;right:10px;width:28px;height:28px;padding:0!important;margin:0}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-scholars#vw-scholars .ph{padding-top:28px!important;padding-bottom:22px!important}
+html body #vw-scholars #scgrid .sc2.sdc{flex-direction:row!important}
+html body #vw-scholars #scgrid .sc2.sdc>.sdc-av{margin:0;flex:0 0 72px}
+@media (max-width:600px){html body #vw-scholars #scgrid:not(:has(table)){grid-template-columns:minmax(0,1fr)!important}}
+@media (min-width:900px){
+html body #vw-scholars#vw-scholars .phi .sch-hero-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;gap:32px}
+html body #vw-scholars#vw-scholars .phi .sch-hero-kpis{margin:0!important;justify-self:end}
+html body #vw-scholars#vw-scholars>.ctlb{padding-top:6px!important;padding-bottom:4px!important;margin-top:12px!important;margin-bottom:0!important}
+html body #vw-scholars#vw-scholars>.inn{padding-top:10px!important}
+}
+.sdc-res{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sdc-res b{margin-right:6px;font-weight:700;color:#10213f}
 /* 当前筛选摘要条：浅色主题下沿用了深色主题的浅字色，对比度不足，这里改为深色字（WCAG AA ≥ 4.5:1） */
 html.cssd-light .active-filters .aflabel{color:#14476E!important;}
 html.cssd-light .active-filters .afchip{color:#334155!important;background:#FFFFFF!important;border-color:rgba(10,42,67,.22)!important;}
