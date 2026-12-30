@@ -4802,9 +4802,9 @@ function fdrCard(f) {
 }
 
 /* ── getInstUrl: 返回院校官网链接 ── */
-/* 学者官方链接的真实类型（字段 ut）：p 本人主页 / l 师资名单页 / d 院系官网 / u 单位官网；未标注的按本人主页显示 */
+/* 学者官方链接的真实类型（字段 ut）：p 本人主页 / l 师资名单页 / d 院系官网 / u 单位官网 / r 含本人姓名的公开资料（论文、公示、新闻）；未标注的按本人主页显示 */
 function scholarLinkLabel(s){
-  return {l:'师资名单页',d:'院系官网',u:'单位官网'}[s&&s.ut]||'个人主页';
+  return {l:'师资名单页',d:'院系官网',u:'单位官网',r:'公开资料'}[s&&s.ut]||'个人主页';
 }
 window.scholarLinkLabel=scholarLinkLabel;
 /* 学者风采卡片：只有指向具体条目的地址才称“个人主页” */
