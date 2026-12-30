@@ -39,7 +39,7 @@ ul,ol{list-style:none}
 .hero .wrap{position:relative;z-index:1}
 .nav{display:flex;align-items:center;gap:24px;height:76px;border-bottom:1px solid rgba(184,151,90,.25)}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:58px;height:58px;flex:none;border-radius:4px;background:#fff;padding:6px;box-sizing:border-box;object-fit:contain}
+.brand img{width:58px;height:58px;flex:none;border-radius:0;background:#fff;padding:6px;box-sizing:border-box;object-fit:contain}
 .brand b{display:block;font-weight:700;font-size:24px;line-height:1.15;letter-spacing:.16em}
 .brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold)}
 .nav > ul{display:flex;align-items:center;gap:46px;margin:0 auto;font-size:16px;letter-spacing:.16em}
@@ -331,3 +331,8 @@ html{scroll-padding-top:110px}
 /* 搜索框聚焦描边，与学者页、机构页一致 */
 .hero .search:focus-within{outline:2px solid var(--gold);outline-offset:1px}
 .hero .search input:focus{outline:0}
+
+/* ≤480：长标题放开两行，避免首页/动态列表标题被单行截断为半句 */
+@media (max-width:480px){
+  .list a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;line-height:1.5}
+}

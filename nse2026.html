@@ -41,11 +41,11 @@
   .srcnote a{color:var(--sig)}
   .empty{padding:30px;text-align:center;color:var(--gray)}
 </style>
-<link rel="preload" as="style" href="assets/css/home-editorial.css?v=7fdb1ab1">
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=ca847712">
+<link rel="preload" as="style" href="assets/css/home-editorial.css?v=7095cec3">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=1cd1a3da">
 </head>
 <body class="ed-page ed-list">
-<script src="assets/js/site-header.js?v=5d2f2ceb"></script>
+<script src="assets/js/site-header.js?v=7c45b7e7"></script>
 <header>
   <h1>2026年全国教育科学规划项目「体育相关」立项一览</h1>
   <div class="sub">数据来源：2026年全国教育科学规划项目拟立项名单（公示）&nbsp;·&nbsp; 从全部 483 项中筛出课题含体育、运动、体质、动作发展等方向的立项 13 项</div>
@@ -58,6 +58,8 @@
     <button class="btn" id="exp">导出 CSV</button>
     <span class="cnt" id="cnt"></span>
   </div>
+  <div class="tbl-x-hint" aria-hidden="true">← 左右滑动查看全部列 →</div>
+  <div class="tbl-x" tabindex="0" role="region" aria-label="2026年全国教育科学规划体育相关立项一览表，可左右滑动查看全部列">
   <table>
     <thead><tr>
       <th data-k="no">公示序号 <span class="ar">↕</span></th>
@@ -68,6 +70,7 @@
     </tr></thead>
     <tbody id="body"></tbody>
   </table>
+  </div>
   <div class="empty" id="empty" style="display:none">无匹配记录</div>
 </div>
 <div class="srcnote">

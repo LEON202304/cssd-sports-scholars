@@ -9,7 +9,7 @@ const DC={psych:'td-psych',sci:'td-sci',hu:'td-hu',train:'td-train',trad:'td-tra
 const RL={dean:'院长/系主任',vdean:'副院长/副系主任',lead:'学科带头人',former:'前任院长/校长',vp:'副校长以上',govt:'政府研究机构',teacher:'教师/项目负责人',scholar:'学者'};
 const RC={dean:'rb-dean',vdean:'rb-vdean',lead:'rb-lead',former:'rb-former',vp:'rb-vp',govt:'rb-govt',teacher:'rb-lead'};
 const HATS_P=[
-  {key:'长江学者',icon:'🏅',color:'#2E9A89',title:'长江学者奖励计划',sub:'教育部',desc:'1998年设立，含特聘教授、讲座教授和青年学者，体育学科目前有10余位入选。'},
+  {key:'长江学者',icon:'🏅',color:'#83662A',title:'长江学者奖励计划',sub:'教育部',desc:'1998年设立，含特聘教授、讲座教授和青年学者，体育学科目前有10余位入选。'},
   {key:'万人计划',icon:'🌟',color:'#C8A24B',title:'国家高层次人才特殊支持计划',sub:'中组部（万人计划）',desc:'2012年启动，含领军人才、科技创新领军人才及青年拔尖人才等类别。'},
   {key:'国家杰出',icon:'🔬',color:'#A23B4E',title:'国家杰出青年科学基金（杰青）',sub:'国家自然科学基金委员会',desc:'1994年设立，2025年起更名为青年科学基金A类，每年约200人入选，素有"小院士"之称。'},
   {key:'国家优秀青年',icon:'⭐',color:'#2C6E9E',title:'国家优秀青年科学基金（优青）',sub:'国家自然科学基金委员会',desc:'2012年设立，2025年起更名为青年科学基金B类，每年约600人。体育学科入选人数持续增长。'},
@@ -41,7 +41,7 @@ const HATS_P=[
   {key:'海峡学者',icon:'🌊',color:'#2DD4BF',title:'福建省"海峡学者"特聘教授',sub:'福建省人才工作办公室',desc:'福建省加强两岸学术交流与高层次人才引进的重要项目，以增进闽台学术合作与区域科研能力为目标。'},
   {key:'桂派学者',icon:'🌿',color:'#34D399',title:'广西高校高水平创新团队及卓越学者计划',sub:'广西壮族自治区教育厅',desc:'广西壮族自治区高层次学术人才培育旗舰项目，简称"桂派学者"，致力于提升广西高校整体科研实力。'},
 ];
-const CATS={sports:{label:'体育类专门院校',icon:'🏅',color:'#2E9A89'},normal:{label:'师范类院校',icon:'📐',color:'#A23B4E'},comprehensive:{label:'综合类院校',icon:'🎓',color:'#10B981'},medical:{label:'医学院/附属医院',icon:'🏥',color:'#F97316'},gov:{label:'国家研究机构',icon:'🔭',color:'#2C6E9E'}};
+const CATS={sports:{label:'体育类专门院校',icon:'🏅',color:'#83662A'},normal:{label:'师范类院校',icon:'📐',color:'#A23B4E'},comprehensive:{label:'综合类院校',icon:'🎓',color:'#10B981'},medical:{label:'医学院/附属医院',icon:'🏥',color:'#F97316'},gov:{label:'国家研究机构',icon:'🔭',color:'#2C6E9E'}};
 
 /* ═══ STATE ═══ */
 let disc='',discGroup='',hat='',inst='',gender='',q='',role='',cat='';
@@ -530,7 +530,7 @@ function renderProjectRows(){
   rows.innerHTML=pageList.map(function(r){
     var scholarCell=r.scholarId?'<button class="proj-scholar-link" data-scholar-id="'+r.scholarId+'" title="查看学者档案">'+projEsc(r.applicant||'-')+'</button><span class="proj-match-dot '+(r.scholarMatched==='auto_added'?'auto':'')+'"></span>':(r.applicant?'<button class="proj-guest-link" data-name="'+projEsc(r.applicant)+'" data-unit="'+projEsc(r.unit||'')+'">'+(projEsc(r.applicant))+'<span style="font-size:.58rem;color:#D4AE5A;margin-left:2px;vertical-align:middle;">&#8853;</span></button>':'-');
     return '<tr class="proj-row" data-scholar-id="'+projEsc(r.scholarId||'')+'" data-applicant="'+projEsc(r.applicant||'')+'"><td>'+projEsc(r.year)+'</td><td>'+projEsc(r.code||'-')+'</td><td><div class="proj-title-cell">'+projHL(r.projectTitle,q)+'</div></td><td><span class="proj-tag">'+projEsc(r.category)+'</span></td><td>'+scholarCell+'</td><td>'+(function(){var u=r.unit||'-';if(!r.unit)return '-';var c=typeof UNIV_CATALOG!='undefined'?UNIV_CATALOG.find(function(x){return x.n===u;}):null;var h=c?c.url||c.iu:null;if(!h&&typeof S!='undefined'){var sv=S.find(function(x){return x.institution===u&&x.iu;});if(sv)h=sv.iu;}return h?'<a class="proj-unit-lnk" href="'+h+'" target="_blank" rel="noopener">'+projEsc(u)+'<span style="font-size:.62rem;margin-left:2px;opacity:.55">&#8599;</span></a>':projEsc(u);}())+'</td><td><a class="proj-link" target="_blank" rel="noopener" href="'+projEsc(r.articleUrl||r.sourceUrl)+'">'+projEsc(r.sourceType&&r.sourceType.indexOf('用户导入')>-1?'导入':'项目库')+'</a></td></tr>';
-  }).join('') || '<tr><td colspan="7" style="text-align:center;color:#64748b;border-radius:10px;">未找到匹配项目</td></tr>';
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:#64748b;">未找到匹配项目</td></tr>';
   var pager=document.getElementById('projPager');
   if(pager){
     var from=nopssProjectFiltered.length?start+1:0;
@@ -683,7 +683,7 @@ function renderSc(){
       +'</tr></thead><tbody>';
     displayList.forEach(function(s){
       th+='<tr data-id="'+s.id+'" tabindex="0" role="button" aria-label="'+esc(s.n)+(s.institution?'，'+esc(orgFull(s)):'')+'，查看学者详情" style="cursor:pointer">'
-        +'<td style="color:#2E9A89;" data-id="'+s.id+'">'+s.n+'</td>'
+        +'<td style="color:#83662A;" data-id="'+s.id+'">'+s.n+'</td>'
         +'<td class="cssd-org-trunc" style="color:#8A94A8;max-width:12em" title="'+esc(orgFull(s))+'">'+esc(orgFull(s))+'</td>'
         +'<td><span class="sp-disc-pill">'+s.dL+'</span></td>'
         +'<td>'+((s.hats.filter(function(h){return !/导入|采集/.test(h);}).slice(0,1).map(function(h){return '<span class="sp-hat-pill"><span class="sp-star" aria-hidden="true">★</span>'+hS(h)+'</span>';}).join('')+sourceRoleTags(s))||'\u2014')+'</td>'
@@ -721,7 +721,7 @@ function renderSc(){
     var lmBtn=document.createElement('div');
     lmBtn.id='sc-load-more';
     lmBtn.style='text-align:center;padding:18px 0 8px;';
-    lmBtn.innerHTML='<button onclick="_scholarsLimit+=60;renderSc()" style="padding:9px 28px;border-radius:20px;border:1px solid rgba(46,154,137,.35);background:rgba(46,154,137,.07);color:#2E9A89;cursor:pointer;font-size:.82rem;font-family:inherit;transition:all .15s">加载更多 +'+(Math.min(60,list.length-_scholarsLimit))+'位 <span style=\"color:#64748b;font-size:.74rem\">(已显示'+_scholarsLimit+'/'+list.length+')</span></button>';
+    lmBtn.innerHTML='<button onclick="_scholarsLimit+=60;renderSc()" style="padding:9px 28px;border-radius:20px;border:1px solid rgba(184,151,90,.35);background:rgba(184,151,90,.07);color:#83662A;cursor:pointer;font-size:.82rem;font-family:inherit;transition:all .15s">加载更多 +'+(Math.min(60,list.length-_scholarsLimit))+'位 <span style=\"color:#64748b;font-size:.74rem\">(已显示'+_scholarsLimit+'/'+list.length+')</span></button>';
     g.parentNode.insertBefore(lmBtn,g.nextSibling);
   }
 }
@@ -933,7 +933,7 @@ function renderDisc(){
       return '<button type="button" class="l3-disc-chip" data-lab="'+d.lab+'" data-disc="'+k+'" onclick="event.stopPropagation();go(this.dataset.lab)" style="--c:'+d.color+'">'+d.name+' <span class="l3-disc-chip-cnt">'+cnt.toLocaleString('zh-CN')+'</span></button>';
     }).join('');
     var instCount=new Set(list.map(function(s){return s.institution;})).size;
-    H+='<div class="l3-disc-card cssd40-disc-card" data-g="'+key+'" tabindex="0" role="button" aria-label="按学科组筛选：'+esc(g.label)+'" onclick="navGoGradDisc(this.dataset.g)" style="--dc:'+(g.color||'#2E9A89')+';">'
+    H+='<div class="l3-disc-card cssd40-disc-card" data-g="'+key+'" tabindex="0" role="button" aria-label="按学科组筛选：'+esc(g.label)+'" onclick="navGoGradDisc(this.dataset.g)" style="--dc:'+(g.color||'#83662A')+';">'
       +'<div class="l3-disc-icon-wrap">'+(g.icon||'\u25cf')+'</div>'
       +'<div class="l3-disc-info">'
       +'<div class="l3-disc-name">'+g.label+'</div>'
@@ -954,7 +954,7 @@ function renderDisc(){
 /* ═══ HATS ═══ */
 function renderHats(){
   var HDEFS=[
-    {"k":"长江学者","icon":"🌊","color":"#2E9A89","sub":"教育部·特聘/青年长江学者"},
+    {"k":"长江学者","icon":"🌊","color":"#83662A","sub":"教育部·特聘/青年长江学者"},
     {"k":"万人计划","icon":"🌟","color":"#C8A24B","sub":"中组部·领军/青年拔尖人才"},
     {"k":"国家杰出","icon":"🔬","color":"#A23B4E","sub":"国自然·杰出青年科学基金"},
     {"k":"国家优秀青年","icon":"⭐","color":"#2C6E9E","sub":"国自然·优秀青年科学基金"},
@@ -991,7 +991,7 @@ function renderHats(){
     KPI.dataset.init="1";
     var allU=S.filter(function(s){return s.hats.length>0||s.hon.length>0;}).length;
     var p1=document.createElement("span"),p2=document.createElement("span");
-    p1.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(46,154,137,.08);border:1px solid rgba(46,154,137,.2);color:#3E82B0;white-space:nowrap";
+    p1.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(184,151,90,.08);border:1px solid rgba(184,151,90,.2);color:#3E82B0;white-space:nowrap";
     p1.textContent="🏆 "+allU+"位刚性学者";
     p2.style.cssText="font-size:.78rem;padding:4px 12px;border-radius:20px;background:rgba(200,162,75,.08);border:1px solid rgba(200,162,75,.2);color:#D4AE5A;white-space:nowrap";
     p2.textContent="🌟 "+HDEFS.length+"个人才计划";
@@ -1091,7 +1091,7 @@ function renderInst(){
     {k:'华南',label:'华南',icon:'',color:'#fb923c',provs:['广东','广西','海南']},
     {k:'西南',label:'西南',icon:'',color:'#2C6E9E',provs:['重庆','四川','贵州','云南','西藏']},
     {k:'西北',label:'西北',icon:'',color:'#D4AE5A',provs:['陕西','甘肃','青海','宁夏','新疆']},
-    {k:'香港',label:'香港',icon:'',color:'#2E9A89',provs:['香港']},
+    {k:'香港',label:'香港',icon:'',color:'#83662A',provs:['香港']},
     {k:'澳门',label:'澳门',icon:'',color:'#E0A533',provs:['澳门']},
     {k:'台湾',label:'台湾',icon:'',color:'#2C6E9E',provs:['台湾']},
   ];
@@ -1117,7 +1117,7 @@ function renderInst(){
     inst.region=inst.prov?PROV_REGION[inst.prov]||'其他':'其他';
   });
   var CATS=[
-    {k:'sports',icon:'',label:'体育专业院校',color:'#2E9A89'},
+    {k:'sports',icon:'',label:'体育专业院校',color:'#83662A'},
     {k:'normal',icon:'',label:'师范类院校',color:'#3E82B0'},
     {k:'comprehensive',icon:'',label:'综合类院校',color:'#10B981'},
     {k:'medical',icon:'',label:'医疗机构',color:'#A23B4E'},
@@ -1182,7 +1182,7 @@ function renderInst(){
 
 function instRenderCards(instList,cat,CATS){
   var CATS2=CATS||[
-    {k:"sports",icon:"",label:"体育专业院校",color:"#2E9A89"},
+    {k:"sports",icon:"",label:"体育专业院校",color:"#83662A"},
     {k:"normal",icon:"",label:"师范类院校",color:"#3E82B0"},
     {k:"comprehensive",icon:"",label:"综合类院校",color:"#10B981"},
     {k:"medical",icon:"",label:"医疗机构",color:"#A23B4E"},
@@ -1247,7 +1247,7 @@ function instRenderCards(instList,cat,CATS){
   document.getElementById("instg").innerHTML=H;
 }
 function instRenderCardsEx(instList,cat,CATS,regionInfo){
-  var CATS2=CATS||[{k:'sports',icon:'',label:'体育专业院校',color:'#2E9A89'},{k:'normal',icon:'',label:'师范类院校',color:'#3E82B0'},{k:'comprehensive',icon:'',label:'综合类院校',color:'#10B981'},{k:'medical',icon:'',label:'医疗机构',color:'#A23B4E'},{k:'gov',icon:'',label:'科研机构',color:'#C8A24B'}];
+  var CATS2=CATS||[{k:'sports',icon:'',label:'体育专业院校',color:'#83662A'},{k:'normal',icon:'',label:'师范类院校',color:'#3E82B0'},{k:'comprehensive',icon:'',label:'综合类院校',color:'#10B981'},{k:'medical',icon:'',label:'医疗机构',color:'#A23B4E'},{k:'gov',icon:'',label:'科研机构',color:'#C8A24B'}];
   var filtered=cat==='all'?instList:instList.filter(function(i){return i.cat===cat;});
   var kt=document.getElementById('instKpiTotal');
   var kp=document.getElementById('instKpiPhd');
@@ -1301,7 +1301,7 @@ function instRenderCardsEx(instList,cat,CATS,regionInfo){
       H+='<div class="l3-inst-footer">';
       H+='<span class="l3-inst-cnt" style="color:'+cd.color+'">'+inst.scholars.length+'位学者</span>';
       H+='<span class="l3-inst-links">';
-      if(getInstUrl(inst.name)!=='#')H+='<a href="'+getInstUrl(inst.name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.72rem;color:var(--accent);text-decoration:none;border:1px solid rgba(46,154,137,.25);border-radius:6px;padding:3px 8px;">官网 ↗</a>';
+      if(getInstUrl(inst.name)!=='#')H+='<a href="'+getInstUrl(inst.name)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:.72rem;color:var(--accent);text-decoration:none;border:1px solid rgba(184,151,90,.25);border-radius:6px;padding:3px 8px;">官网 ↗</a>';
       var _dept=getInstDept(inst.name);
       if(_dept){H+='<a href="'+_dept.url+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="'+_dept.dept+'官方网站" style="font-size:.72rem;color:#10b981;text-decoration:none;border:1px solid rgba(16,185,129,.3);border-radius:6px;padding:3px 8px;">🔗 '+_dept.dept+' ↗</a>';}
       H+='<span class="l3-inst-more" data-inst="'+inst.name+'" tabindex="0" role="button" aria-label="查看 '+esc(inst.name)+' 全部学者" onclick="filterToInst(this.dataset.inst)">查看全部 →</span>';
@@ -1678,14 +1678,14 @@ function renderClassify(){
     const hatGroups = [
       {key:'长江',label:'🌊 长江学者（含青年长江）',color:'#3E82B0'},
       {key:'万人计划',label:'💎 万人计划教学名师',color:'#2C6E9E'},
-      {key:'杰出青年',label:'🔬 国家杰出青年科学基金',color:'#2E9A89'},
+      {key:'杰出青年',label:'🔬 国家杰出青年科学基金',color:'#83662A'},
       {key:'国务院特殊津贴',label:'📜 国务院政府特殊津贴',color:'#C8A24B'},
       {key:'百千万人才',label:'🌟 百千万人才工程国家级',color:'#10B981'},
       {key:'百人计划',label:'🏅 国家体育总局百人计划',color:'#F97316'},
       {key:'国家社科基金重大',label:'🏆 国家社科重大首席（标签）',color:'#A23B4E'},
       {key:'爱思唯尔',label:'⭐ 爱思唯尔高被引学者',color:'#A23B4E'},
       {key:'泰山学者',label:'⛰️ 泰山学者特聘',color:'#10B981'},
-      {key:'珠江学者',label:'🌊 珠江学者特聘',color:'#2E9A89'},
+      {key:'珠江学者',label:'🌊 珠江学者特聘',color:'#83662A'},
       {key:'东方学者',label:'🌅 东方学者特聘',color:'#A23B4E'},
       {key:'全球前2%',label:'🌏 全球前2%顶尖科学家',color:'#2C6E9E'},
     ];
@@ -1817,7 +1817,7 @@ function openMod(s){
       <div style="display:flex;flex-wrap:wrap;gap:5px">${s.dL?`<span class="sp-card-disc">${esc(s.dL)}</span>`:''}${hH}${oH}${roleH}${srcH}</div>
     
       <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-        ${s.institution?`<button onclick="inst='${s.institution}';q='';closeMod();go('scholars');setTimeout(renderSc,100);" style="flex:1;min-width:140px;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:rgba(46,154,137,.06);cursor:pointer;font-size:.78rem;font-family:inherit;transition:all .15s;">🏛 ${s.s||s.institution} 全部学者 (${S.filter(function(x){return x.institution===s.institution;}).length}人)</button>`:''}
+        ${s.institution?`<button onclick="inst='${s.institution}';q='';closeMod();go('scholars');setTimeout(renderSc,100);" style="flex:1;min-width:140px;padding:8px 12px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:rgba(184,151,90,.06);cursor:pointer;font-size:.78rem;font-family:inherit;transition:all .15s;">🏛 ${s.s||s.institution} 全部学者 (${S.filter(function(x){return x.institution===s.institution;}).length}人)</button>`:''}
         ${s.url?'<a href="'+s.url+'" target="_blank" rel="noopener" style="flex:1;min-width:140px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);color:var(--text-secondary);background:transparent;cursor:pointer;font-size:.78rem;font-family:inherit;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;">🔗 '+scholarLinkLabel(s)+'</a>':''}
       </div></div>`;
   document.getElementById('mb').innerHTML=`
@@ -2398,7 +2398,7 @@ function updateCompareBar(){
   var bar=document.getElementById('compareBar');if(!bar)return;
   bar.style.display=compareList.length>0?'flex':'none';
   var cnt=document.getElementById('compareCnt');
-  if(cnt)cnt.innerHTML='<b style="color:#2E9A89">'+compareList.length+'</b>/5 \u4f4d\u5b66\u8005\u5df2\u9009';
+  if(cnt)cnt.innerHTML='<b style="color:#83662A">'+compareList.length+'</b>/5 \u4f4d\u5b66\u8005\u5df2\u9009';
 }
 function clearCompare(){
   compareList=[];updateCompareBar();
@@ -2467,7 +2467,7 @@ function showCtxMenu(e,sid){
 }
 function showToast(msg,type){
   var cc={success:['rgba(16,185,129,.3)','#10b981'],error:['rgba(244,63,94,.3)','#f43f5e']};
-  var c=cc[type]||['rgba(46,154,137,.3)','#2E9A89'];
+  var c=cc[type]||['rgba(184,151,90,.3)','#83662A'];
   var t=document.createElement('div');
   t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(10,20,48,.96);border:1px solid '+c[0]+';color:'+c[1]+';padding:8px 18px;border-radius:20px;font-size:.8rem;z-index:9999;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3);';
   t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},2200);
@@ -2565,7 +2565,7 @@ function dpBuildMaster(){
     {n:'B类',v:'44所',c:'#8A94A8',i:'📍'},
     {n:'985',v:'24所',c:'#ef4444',i:'🔴'},
     {n:'211',v:'38所',c:'#f97316',i:'🟠'},
-    {n:'体育类',v:'14所',c:'#2E9A89',i:'🏆'},
+    {n:'体育类',v:'14所',c:'#83662A',i:'🏆'},
     {n:'师范类',v:'54所',c:'#10b981',i:'🎓'},
     {n:'综合类',v:'137所',c:'#2C6E9E',i:'🏛'},
     {n:'2024新增',v:'+35所',c:'#f59e0b',i:'✨'}
@@ -2579,8 +2579,8 @@ function dpBuildMaster(){
     H+='<div style="font-size:.63rem;color:#64748b;margin-top:2px;">'+item.n+'</div></a>';
   });
   H+='</div>';
-  H+='<div style="background:rgba(46,154,137,.05);border:1px solid rgba(46,154,137,.15);border-radius:10px;padding:12px;margin-bottom:18px;">';
-  H+='<div style="font-size:.7rem;font-weight:700;color:#2E9A89;margin-bottom:6px;">📡 官方查询渠道</div>';
+  H+='<div style="background:rgba(184,151,90,.05);border:1px solid rgba(184,151,90,.15);border-radius:10px;padding:12px;margin-bottom:18px;">';
+  H+='<div style="font-size:.7rem;font-weight:700;color:#83662A;margin-bottom:6px;">📡 官方查询渠道</div>';
   H+='<div style="display:flex;gap:8px;flex-wrap:wrap;">';
   H+='<a href="https://yz.chsi.com.cn/" target="_blank" style="font-size:.72rem;color:#3E82B0;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);">🔗 研招信息网</a>';
   H+='<a href="http://www.cdgdc.edu.cn/" target="_blank" style="font-size:.72rem;color:#2C6E9E;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.2);">🔗 教育部学位中心</a>';
@@ -2616,7 +2616,7 @@ function dpBuildPhd(){
     H+='<div style="background:#ffffff05;border:1px solid #ffffff0e;border-radius:10px;padding:13px;border-left:3px solid '+lc+';">';
     H+='<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;">';
     H+='<div style="font-weight:600;font-size:.88rem;flex:1;">';
-    H+='<a href="'+(p.szdwUrl||p.url||'#')+'" target="_blank" rel="noopener" style="color:#e2e8f0;text-decoration:none;transition:color .15s;" onmouseover="this.style.color=\'#2E9A89\'" onmouseout="this.style.color=\'#e2e8f0\'">'+p.n+'</a>';
+    H+='<a href="'+(p.szdwUrl||p.url||'#')+'" target="_blank" rel="noopener" style="color:#e2e8f0;text-decoration:none;transition:color .15s;" onmouseover="this.style.color=\'#D9BD84\'" onmouseout="this.style.color=\'#e2e8f0\'">'+p.n+'</a>';
     H+='</div>';
     if(p.rank4)H+='<span style="padding:2px 6px;border-radius:4px;font-size:.63rem;font-weight:700;background:rgba(234,179,8,.1);color:#eab308;border:1px solid rgba(234,179,8,.25);">'+p.rank4+'</span>';
     H+='</div><div style="font-size:.67rem;color:#8A94A8;margin-bottom:6px;">'+p.note+'</div>';
@@ -2628,7 +2628,7 @@ function dpBuildPhd(){
     H+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center;">';
     if(p.szdwUrl)H+='<a href="'+p.szdwUrl+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#10b981;text-decoration:none;border:1px solid rgba(16,185,129,.28);border-radius:5px;padding:2px 7px;">体育学院 ↗</a>';
     if(p.url)H+='<a href="'+p.url+'" target="_blank" rel="noopener" style="font-size:.68rem;color:#3E82B0;text-decoration:none;border:1px solid rgba(56,189,248,.2);border-radius:5px;padding:2px 7px;">学校官网</a>';
-    if(sc_cnt>0)H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="font-size:.68rem;color:#2E9A89;cursor:pointer;border:1px solid rgba(46,154,137,.18);border-radius:5px;padding:2px 7px;">\uD83D\uDCCB '+sc_cnt+'\u4f4d \u2192</span>';
+    if(sc_cnt>0)H+='<span data-n="'+p.n+'" tabindex="0" role="button" aria-label="查看 '+esc(p.n)+' 全部学者" onclick="filterToInst(this.dataset.n)" style="font-size:.68rem;color:#83662A;cursor:pointer;border:1px solid rgba(184,151,90,.18);border-radius:5px;padding:2px 7px;">\uD83D\uDCCB '+sc_cnt+'\u4f4d \u2192</span>';
     H+='</div>';
     H+='</div>';
   });
@@ -2852,7 +2852,7 @@ function mcBuildDetail(major,scholars,instMap){
     H+='<span class="mc-inst-chip" data-inst="'+e[0]+'" tabindex="0" role="button" aria-label="查看 '+esc(e[0])+' 全部学者" onclick="filterToInst(this.dataset.inst)">'+e[0]+'<span style="font-family:DM Mono,monospace;font-size:.58rem;opacity:.6;margin-left:3px;">'+e[1].length+'人</span></span>';
   });
   H+='</div>';
-  H+='<div style="margin-top:8px;"><span data-disc="'+major.disc+'" tabindex="0" role="button" aria-label="筛选此学科全部学者" onclick="mcJumpDisc(this.dataset.disc)" style="font-size:.71rem;color:#2E9A89;cursor:pointer;">&#x2192; 筛选此学科全部学者</span></div></div>';
+  H+='<div style="margin-top:8px;"><span data-disc="'+major.disc+'" tabindex="0" role="button" aria-label="筛选此学科全部学者" onclick="mcJumpDisc(this.dataset.disc)" style="font-size:.71rem;color:#83662A;cursor:pointer;">&#x2192; 筛选此学科全部学者</span></div></div>';
   H+='<div><div style="font-size:.72rem;font-weight:700;color:#8A94A8;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;">&#x1F464; 关联学者（'+scholars.length+'位）</div>';
   H+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:230px;overflow-y:auto;padding-right:4px;">';
   sorted.slice(0,24).forEach(function(s){
@@ -2865,7 +2865,7 @@ function mcBuildDetail(major,scholars,instMap){
     H+='</div>';
   });
   H+='</div>';
-  if(scholars.length>24)H+='<div style="margin-top:6px;font-size:.7rem;color:#64748b;">还有'+(scholars.length-24)+'位 <span data-disc="'+major.disc+'" tabindex="0" role="button" aria-label="查看全部该学科学者" onclick="mcJumpDisc(this.dataset.disc)" style="color:#2E9A89;cursor:pointer;">查看全部 &#x2192;</span></div>';
+  if(scholars.length>24)H+='<div style="margin-top:6px;font-size:.7rem;color:#64748b;">还有'+(scholars.length-24)+'位 <span data-disc="'+major.disc+'" tabindex="0" role="button" aria-label="查看全部该学科学者" onclick="mcJumpDisc(this.dataset.disc)" style="color:#83662A;cursor:pointer;">查看全部 &#x2192;</span></div>';
   H+='</div></div>';
   detail.innerHTML=H;
   detail.style.display='block';
@@ -3186,7 +3186,7 @@ function scInstCard(name,d){
   if(d.rank4)H+='<span class="sc-rank-badge" style="background:'+rc+'18;color:'+rc+';border:1px solid '+rc+'30;">第四轮评估 '+d.rank4+'</span>';
   if(d.level_badge)H+='<span style="padding:1px 5px;border-radius:3px;font-size:.6rem;background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.2);">'+d.level_badge+'</span>';
   H+='</div></div>';
-  if(iCnt>0)H+='<div data-inst="'+name+'" tabindex="0" role="button" aria-label="查看 '+esc(name)+' 全部学者" onclick="filterToInst(this.dataset.inst)" style="cursor:pointer;text-align:center;padding:4px 10px;border-radius:8px;background:rgba(46,154,137,.06);border:1px solid rgba(46,154,137,.15);flex-shrink:0;"><div style="font-family:DM Mono,monospace;font-size:1rem;font-weight:700;color:#2E9A89;">'+iCnt+'</div><div style="font-size:.6rem;color:#64748b;">本库学者</div></div>';
+  if(iCnt>0)H+='<div data-inst="'+name+'" tabindex="0" role="button" aria-label="查看 '+esc(name)+' 全部学者" onclick="filterToInst(this.dataset.inst)" style="cursor:pointer;text-align:center;padding:4px 10px;border-radius:8px;background:rgba(184,151,90,.06);border:1px solid rgba(184,151,90,.15);flex-shrink:0;"><div style="font-family:DM Mono,monospace;font-size:1rem;font-weight:700;color:#83662A;">'+iCnt+'</div><div style="font-size:.6rem;color:#64748b;">本库学者</div></div>';
   H+='</div>';
   H+='<div class="sc-stat-row">';
   var stats=[
@@ -3202,8 +3202,8 @@ function scInstCard(name,d){
   });
   H+='</div>';
   if(d.intro){
-    H+='<div style="font-size:.7rem;color:#B8C2D0;line-height:1.7;padding:9px 11px;background:rgba(46,154,137,.04);border-radius:6px;border-left:2px solid rgba(46,154,137,.35);margin-top:8px;">';
-    H+='<div style="font-size:.62rem;font-weight:700;color:#2E9A89;margin-bottom:4px;">&#x1F3DB; 师资队伍简介</div>'+d.intro+'</div>';
+    H+='<div style="font-size:.7rem;color:#B8C2D0;line-height:1.7;padding:9px 11px;background:rgba(184,151,90,.04);border-radius:6px;border-left:2px solid rgba(184,151,90,.35);margin-top:8px;">';
+    H+='<div style="font-size:.62rem;font-weight:700;color:#83662A;margin-bottom:4px;">&#x1F3DB; 师资队伍简介</div>'+d.intro+'</div>';
   }
   if(d.top_talent){
     H+='<div style="font-size:.7rem;color:#8A94A8;line-height:1.6;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:6px;border-left:2px solid rgba(200,162,75,.3);margin-top:8px;">';
@@ -3248,7 +3248,7 @@ function scBuildVocational(){
 
 function scBuildCompare(){
   var METRICS=[
-    {label:'专任教师总数',key:'teachers',max:900,color:'#2E9A89',unit:'人'},
+    {label:'专任教师总数',key:'teachers',max:900,color:'#83662A',unit:'人'},
     {label:'硕士生导师数',key:'masters',max:450,color:'#2C6E9E',unit:'人'},
     {label:'博士生导师数',key:'phd_sup',max:180,color:'#f59e0b',unit:'人'},
     {label:'博士学位教师数',key:'phd',max:320,color:'#10b981',unit:'人'},
@@ -4162,7 +4162,7 @@ function renderJnlCn(list) {
   var wrap = document.getElementById('jnlCnCards');
   if (!wrap) return;
   if (!list.length) {
-    wrap.innerHTML = '<div class="jnl-empty"><div class="jnl-empty-ico">📭</div>未找到匹配的期刊，请调整筛选条件</div>';
+    wrap.innerHTML = '<div class="jnl-empty">未找到匹配的期刊，请调整筛选条件</div>';
     return;
   }
 
@@ -4253,7 +4253,7 @@ function renderJnlInt(list) {
   var wrap = document.getElementById('jnlIntCards');
   if (!wrap) return;
   if (!list.length) {
-    wrap.innerHTML = '<div class="jnl-empty"><div class="jnl-empty-ico">📭</div>未找到匹配的期刊，请调整筛选条件</div>';
+    wrap.innerHTML = '<div class="jnl-empty">未找到匹配的期刊，请调整筛选条件</div>';
     return;
   }
 
@@ -4317,7 +4317,7 @@ function renderJnlIntCard(j) {
         j.type.map(function(t) { return '<span class="jnl-badge ' + (t==='ssci'?'jnl-badge-ssci':t==='sci'?'jnl-badge-sci':'jnl-badge-ei') + '">' + t.toUpperCase() + '</span>'; }).join('') +
       '</div>' +
       '<div class="jnl-int-scope">' + j.scope + '</div>' +
-      (j.note ? '<div style="font-size:.72rem;color:rgba(46,154,137,.65);line-height:1.55;margin-bottom:6px;font-style:italic;">💡 ' + j.note + '</div>' : '') +
+      (j.note ? '<div style="font-size:.72rem;color:rgba(184,151,90,.65);line-height:1.55;margin-bottom:6px;font-style:italic;">💡 ' + j.note + '</div>' : '') +
       '<div class="jnl-int-tags">' + j.tags.map(function(t) { return '<span class="jnl-int-tag">' + t + '</span>'; }).join('') + '</div>' +
     '</div>' +
     '<div class="jnl-int-foot">' +

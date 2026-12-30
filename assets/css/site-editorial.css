@@ -1458,10 +1458,10 @@ html body #vw-scholars#vw-scholars .ph{min-height:0!important;padding-top:24px!i
 html body #vw-scholars#vw-scholars .phi{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
 @media (min-width:900px){html body #vw-scholars#vw-scholars .sch-hero-row{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:flex-end!important;gap:32px}html body #vw-scholars#vw-scholars .sch-hero-kpis{margin:0!important;flex:0 0 auto}}
 html body #scgrid:not(:has(table)){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;gap:16px!important}
-html body .sc2.sdc{position:relative;display:flex!important;gap:14px;align-items:flex-start;padding:18px!important;background:#fff!important;border:1px solid #e6e9ef!important;border-radius:4px!important;box-shadow:0 2px 10px rgba(10,27,49,.05);cursor:pointer;text-align:left}
-html body .sc2.sdc:hover{transform:translateY(-2px);border-color:#b8975a!important;box-shadow:0 8px 22px rgba(10,27,49,.1)}
+html body .sc2.sdc{position:relative;display:flex!important;gap:14px;align-items:flex-start;padding:18px!important;background:#fff!important;border:1px solid #e6e9ef!important;border-radius:0!important;box-shadow:none!important;cursor:pointer;text-align:left}
+html body .sc2.sdc:hover{border-color:#b8975a!important;background:#faf7f1!important;box-shadow:none!important}
 html body .sc2.sdc::before{display:none!important}
-.sdc-av{flex:0 0 72px;height:72px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a1b31;color:#d9bd84;font-size:28px;font-weight:700;border-radius:4px}
+.sdc-av{flex:0 0 72px;height:72px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a1b31;color:#d9bd84;font-size:28px;font-weight:700;border-radius:0}
 .sdc-av img{width:100%;height:100%;object-fit:cover}
 .sdc-body{flex:1;min-width:0}
 .sdc-name{font-size:17px;font-weight:700;color:#10213f;line-height:1.4;padding-right:26px}
@@ -1601,3 +1601,30 @@ footer.ft3 .ft-base .bs2:hover{background:rgba(217,189,132,.12) !important}
 /* 对比度收口（WCAG AA ≥4.5:1）：对比条提示字、学者卡“右键可加入对比”提示；对比条青绿边框换古金 */
 html.cssd-light body #vw-scholars#vw-scholars #compareHint{color:#5B6E83 !important}
 html.theme-editorial body .compare-bar{border-top-color:rgba(184,151,90,.35) !important}
+
+/* 全站 disabled 一致态：降透明度 + 禁用光标，保持直角细线 */
+html:is(.theme-editorial,.theme-editorial.cssd-light) body :is(button,input,select,textarea):disabled,
+body.ed-page :is(button,input,select,textarea):disabled{opacity:.5!important;cursor:not-allowed!important}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body :is(button,input,select,textarea):disabled{background-image:none!important}
+
+/* nssf2026 / nse2026 窄屏表格：横向滚动容器 + 「左右滑动」提示条（不引入新色） */
+body.ed-list .tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+body.ed-list .tbl-x:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
+body.ed-list .tbl-x-hint{display:none}
+@media(max-width:700px){
+  body.ed-list .tbl-x-hint{display:block;margin:0 0 8px;font-size:12px;line-height:1.6;letter-spacing:.04em;color:var(--ed-mute);text-align:center;border:1px solid var(--ed-line);background:#faf7f1;padding:5px 8px}
+  body.ed-list .tbl-x{margin:0 -14px;padding:0 14px 2px}
+  body.ed-list .tbl-x table{min-width:560px}
+  body.ed-list .tbl-x::-webkit-scrollbar{height:5px}
+  body.ed-list .tbl-x::-webkit-scrollbar-thumb{background:rgba(184,151,90,.55)}
+  body.ed-list .tbl-x::-webkit-scrollbar-track{background:var(--ed-line)}
+}
+/* papers 移动端：5 个 KPI chip 全部显示（换行），不再隐藏第 3 项起 */
+@media(max-width:700px){
+  body.ed-papers .pw-kpis{display:flex!important;flex-wrap:wrap!important;gap:6px 8px!important}
+  body.ed-papers .pw-kpis li,
+  body.ed-papers .pw-kpis li:nth-child(n+3){display:inline-flex!important;align-items:center;white-space:nowrap}
+}
+/* 学者卡直角去投影：压过 portal.c53466f2.css 的 #vw-scholars .sc2{box-shadow:var(--sp-shadow)!important}（ID 级优先级） */
+html body #vw-scholars .sc2.sdc{box-shadow:none!important;border-radius:0!important}
+html body #vw-scholars .sc2.sdc:hover{border-color:#b8975a!important;background:#faf7f1!important;box-shadow:none!important;transform:none!important}

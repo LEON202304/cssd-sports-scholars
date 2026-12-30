@@ -12,7 +12,7 @@
     '.tool{background:none;border:1px solid rgba(217,189,132,.5);color:var(--gold-l);font:13px var(--serif);padding:4px 12px;cursor:pointer;white-space:nowrap;margin:0}'+
     ':host(.on-db) .nav{height:68px}'+
     '@media (max-width:1200px){:host(.on-db) .nav{flex-wrap:nowrap;height:68px;padding:0}:host(.on-db) .nav > ul{order:0;width:auto;margin-left:auto;margin-right:0;justify-content:flex-end}:host(.on-db) .nav > ul > li:not(.all-li){display:none}:host(.on-db) .claim{margin-left:0}}'+
-    '@media (max-width:960px) and (min-width:701px){:host(.on-db) .brand img{width:58px;height:58px;padding:6px;border-radius:4px}:host(.on-db) .brand b{font-size:24px}}'+
+    '@media (max-width:960px) and (min-width:701px){:host(.on-db) .brand img{width:58px;height:58px;padding:6px;border-radius:0}:host(.on-db) .brand b{font-size:24px}}'+
     '@media (max-width:700px){:host(.on-db) .top{margin:0}:host(.on-db) .nav{height:60px;flex-wrap:nowrap;padding:0}:host(.on-db) .nav > ul{order:0;width:auto;margin-left:auto;margin-right:0;justify-content:flex-end}:host(.on-db) .claim,:host(.on-db) .tool.en{display:none}.top{margin:0}}'+
     '@media (max-width:420px){:host(.on-db) .brand b{font-size:17px}}</style>'+__HEADER__).replace(/__ROOT__/g,SITE_ROOT);
   var hcss=root.getElementById('hcss');hcss.onload=hcss.onerror=function(){host.classList.remove('wait');};
