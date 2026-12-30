@@ -48,6 +48,10 @@ let disc='',discGroup='',hat='',inst='',gender='',q='',role='',cat='';
 const GRAD_DISC_GROUPS={edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u5b66',icon:'\u25cf',color:'#1E3550',disc:['pe','pet','train']},human:{label:'\u4f53\u80b2\u4eba\u6587\u793e\u4f1a\u5b66',icon:'\u25cf',color:'#1E3550',disc:['hu','law','mgmt']},science:{label:'\u8fd0\u52a8\u4eba\u4f53\u79d1\u5b66',icon:'\u25cf',color:'#1E3550',disc:['sci','rehab','psych','eng']},trad:{label:'\u6c11\u65cf\u4f20\u7edf\u4f53\u80b2\u5b66',icon:'\u25cf',color:'#1E3550',disc:['trad']}};
 
 /* ═══ HELPERS ═══ */
+/* 学者目录只展示称号：过滤采集来源、身份/单位说明与立项记录 */
+function isTalentHat(h){
+  return !/导入|采集|^(武汉体育学院官网导师库|深圳大学体育学院专任教师|985高校体育学院|2026教育部社科)$/.test(String(h||'').trim());
+}
 function hS(h){
   if(h.includes('院士'))return'院士';
   if(h.includes('长江学者特聘'))return'长江学者';
@@ -686,7 +690,7 @@ function renderSc(){
         +'<td style="color:#83662A;" data-id="'+s.id+'">'+s.n+'</td>'
         +'<td class="cssd-org-trunc" style="color:#8A94A8;max-width:12em" title="'+esc(orgFull(s))+'">'+esc(orgFull(s))+'</td>'
         +'<td><span class="sp-disc-pill">'+s.dL+'</span></td>'
-        +'<td>'+((s.hats.filter(function(h){return !/导入|采集/.test(h);}).slice(0,1).map(function(h){return '<span class="sp-hat-pill"><span class="sp-star" aria-hidden="true">★</span>'+hS(h)+'</span>';}).join('')+sourceRoleTags(s))||'\u2014')+'</td>'
+        +'<td>'+((s.hats.filter(isTalentHat).slice(0,1).map(function(h){return '<span class="sp-hat-pill"><span class="sp-star" aria-hidden="true">★</span>'+hS(h)+'</span>';}).join('')+sourceRoleTags(s))||'\u2014')+'</td>'
         +'<td style="color:#8A94A8;font-size:.78rem;">'+s.title.split('\u3001')[0]+'</td>'
         +'<td class="col-res"'+(s.r?' title="'+esc(s.r)+'"':'')+'><div class="sdt-res">'+(s.r?hl(s.r):'\u2014')+'</div></td>'
         +'<td class="col-cmp" onclick="event.stopPropagation()"><button class="cmp-btn" data-sid="'+s.id+'" onclick="toggleCompare('+s.id+',event)">\u2295</button></td>'
@@ -782,7 +786,7 @@ function bCard(s){
   const _lab=esc(s.n)+(s.institution?'，'+esc(orgFull(s)):'')+'，查看学者详情';
   const _ttl=cardTitleS(s);
   const _org=s.institution?orgTruncHl(s)+(s.dept?' · '+esc(s.dept):''):esc(s.dept||s.sourceName||'');
-  const _hat=(s.hats||[]).filter(function(h){return !/导入|采集/.test(h);}).map(function(h){return String(hS(h)||'').trim();}).filter(Boolean)[0];
+  const _hat=(s.hats||[]).filter(isTalentHat).map(function(h){return String(hS(h)||'').trim();}).filter(Boolean)[0];
   return`<div class="sc2 sdc" id="scholar-${s.id}" data-sid="${s.id}" onclick="openCardById(this.dataset.sid)"
     oncontextmenu="showCtxMenu(event,${s.id})" title="${s.n} | 右键查看更多">
     <a class="sdc-go" href="#" aria-label="${_lab}" onclick="event.preventDefault();event.stopPropagation();openCardById(this.parentNode.dataset.sid)"></a>
