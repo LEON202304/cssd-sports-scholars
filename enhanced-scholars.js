@@ -507,7 +507,7 @@
       '</div></div>' +
       '<div id="cal-modal-list" style="display:grid;grid-template-columns:1fr;gap:12px;max-height:62vh;overflow-y:auto;padding-right:4px;"></div>';
 
-    openModal('体育学术会议日历（' + CALENDAR_EVENTS.length + ' 场）', html, function(body) {
+    openModal('会议日历（' + CALENDAR_EVENTS.length + ' 场）', html, function(body) {
       var listBox = body.querySelector('#cal-modal-list'), qInp = body.querySelector('#cal-q');
       var curFilter = 'upcoming';
 
