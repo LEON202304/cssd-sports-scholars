@@ -8,9 +8,10 @@
     "journals": 164,
     "journals_cn": 21,
     "journals_intl": 143,
-    "nopss_projects": 3164,
+    "nopss_projects": 3056,
     "disc_groups": 4,
-    "undergrad_majors": 18
+    "undergrad_majors": 18,
+    "moe_projects": 108
   },
   "kpi_text": "6,273 收录学者 595 覆盖机构 164 收录期刊 3,164 项目记录",
   "legacy_monolith": {

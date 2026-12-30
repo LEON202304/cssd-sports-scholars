@@ -892,6 +892,7 @@
     if (!scholars || !scholars.length) return false;
     _merged = true; window.S = scholars;
     var projects = getP(); if (projects) window.NOPSS_SPORTS_PROJECTS = projects;
+    var moeList = window.MOE_SPORTS_PROJECTS = [];
     var scholarMap = new Map();
     for (var i = 0; i < scholars.length; i++) {
       var s = scholars[i];
@@ -920,8 +921,9 @@
         var ns = { id: maxId, n: name, e: name, institution: unit, s: unit, dept: '体育学院', title: pType.indexOf('青年') >= 0 ? '青年学者' : '教授/副教授', disc: dC, dL: dL, hats: ['2026教育部社科'], hon: ['2026教育部人文社科立项'], r: title, i: name ? name[0] : '学', c: '#2563eb', projectCount: 1, fundedProjects: [sProj] };
         scholars.push(ns); scholarMap.set(name + '_' + unit, ns);
       }
-      if (projects) {
-        projects.push({ year: 2026, y: 2026, code: pCode, category: pType.indexOf('青年') >= 0 ? '青年项目' : '规划基金项目', type: catFull, subject: '体育学', title: title, leader: name, pi: name, name: name, unit: unit, institution: unit, approvedDate: '2026', province: prov, outcome: subCat, unitSystem: '教育部人文社科项目', source: '教育部社科司', sourceUrl: '' });
+      /* 教育部人文社科立项单独存放，不并入国家社科基金列表（NOPSS_SPORTS_PROJECTS），避免年份筛选与类别统计混入 */
+      if (moeList) {
+        moeList.push({ year: '2026', y: 2026, code: pCode, category: pType.indexOf('青年') >= 0 ? '青年项目' : '规划基金项目', type: catFull, subject: '体育学', title: title, leader: name, pi: name, name: name, unit: unit, institution: unit, approvedDate: '2026', province: prov, outcome: subCat, unitSystem: '教育部人文社科项目', source: '教育部社科司', sourceUrl: '' });
       }
     }
     refreshNssfcPanel();
