@@ -61,15 +61,19 @@ html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp a.pr
 }
 
 @media (max-width: 640px) {
-  /* 卡片布局：文案整段换行，右侧对齐，与左侧「名单附件」标签分行不打架 */
+  /* 卡片布局：这一格多数是长文案，标签单独起行、正文左对齐占满整行，读起来像脚注而不缩在右半边 */
   html body #vw-projects #projSourceRows td.proj-annex-cell {
-    align-items: flex-start !important;
-    text-align: right;
+    display: block !important;
+    text-align: left;
+  }
+  html body #vw-projects #projSourceRows td.proj-annex-cell::before {
+    display: block;
+    margin-bottom: 3px;
+    color: #6b7c91;
   }
   html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
-    flex: 1 1 auto;
-    min-width: 0;
-    text-align: right;
+    display: block;
+    text-align: left;
     white-space: normal !important;
     line-height: 1.45;
     text-overflow: clip;
