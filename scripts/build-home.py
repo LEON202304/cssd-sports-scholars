@@ -402,6 +402,7 @@ def tpl():
           <li>学者、机构、期刊与立项数为 {stats["generated_at"][:10]} 的站内收录快照，不代表全国总量。</li>
           <li>学科版图按每位学者的主要研究方向计数，每人只计一次；占比以所列方向合计 {fmt(dsum)} 人为分母，相对规模以人数最多的方向为基准；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
           <li>立项记录含国家社科基金体育学项目 {fmt(C["nopss_projects"])} 条，以及 2026 年教育部人文社科体育学项目 {fmt(C["moe_projects"])} 条。</li>
+          <li>国家社科项目按负责人与学者库的对应关系分为两类：“负责人新建学者档案” {fmt(C["nopss_new_scholar"])} 项（负责人原不在库，按项目新建档案）；“负责人匹配已有学者” {fmt(C["nopss_matched_scholar"])} 项（与库内已有学者对上），两者合计 {fmt(C["nopss_projects"])} 项。</li>
         </ul>
       </details>
     </div>

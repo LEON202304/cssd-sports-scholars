@@ -11,7 +11,9 @@
     "nopss_projects": 3056,
     "disc_groups": 4,
     "undergrad_majors": 18,
-    "moe_projects": 108
+    "moe_projects": 108,
+    "nopss_new_scholar": 2420,
+    "nopss_matched_scholar": 636
   },
   "kpi_text": "6,273 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
   "legacy_monolith": {
