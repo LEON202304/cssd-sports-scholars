@@ -315,7 +315,7 @@ def tpl():
 <header class="top" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="主导航">
-      <a class="brand" href="./"><img src="assets/logo/emblem-192.png" alt="" width="52" height="52"><span><b>体育学人</b><small>SPORTS SCHOLARS</small></span></a>
+      <a class="brand" href="./"><img src="assets/logo/emblem-192.png" alt="" width="52" height="52" decoding="async"><span><b>体育学人</b><small>SPORTS SCHOLARS</small></span></a>
       <ul>
         <li><a href="./">首页</a></li>
         <li><a href="db.html#scholars">学者</a></li>
@@ -352,7 +352,7 @@ def tpl():
       <div><dt>机构</dt><dd>{fmt(C["institutions"])}</dd></div>
       <div><dt>种期刊</dt><dd>{fmt(C["journals"])}</dd></div>
       <div><dt>条立项</dt><dd>{fmt(C["nopss_projects"] + C["moe_projects"])}</dd></div>
-      <p class="upd">动态更新至 <time datetime="{updated}">{updated}</time></p>
+      <div class="upd"><dt>动态更新至</dt><dd><time datetime="{updated}">{updated}</time></dd></div>
     </dl>
   </div>
 </div>
