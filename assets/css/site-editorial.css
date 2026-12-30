@@ -279,6 +279,7 @@ html.theme-editorial body .pv-group .sp-quick-card:hover{background:var(--ed-bg2
 html.theme-editorial body .vw a{color:var(--ed-link)}
 html.theme-editorial body .vw :is(button,input,select,textarea){font-family:var(--ed-head)}
 html.theme-editorial body .vw :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--ed-gold)!important;outline-offset:2px}
+html.theme-editorial body :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
 html.theme-editorial body .vw :is(button,.chip,.tag,.badge,.pill,span.tag,select,input[type="text"],input[type="search"]){border-radius:0!important}
 
 /* 通用分区标题：白底 + 下划细线 + 左短金线 */
@@ -464,7 +465,7 @@ html.theme-editorial body .af button{color:var(--ed-link)!important;-webkit-text
 html.theme-editorial body .af .af-more{min-height:40px;padding:0 18px!important;border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;color:var(--ed-ink)!important;-webkit-text-fill-color:var(--ed-ink)!important;font-size:13px!important;font-weight:700!important;letter-spacing:.06em}
 html.theme-editorial body .af .af-more:hover{border-color:var(--ed-gold)!important;color:var(--ed-gold-ink)!important;-webkit-text-fill-color:var(--ed-gold-ink)!important}
 html.theme-editorial body .af .af-note,html.theme-editorial body .af .af-empty,html.theme-editorial body .af .af-info{color:var(--ed-mute)!important;font-family:var(--ed-head);font-size:12.5px!important;line-height:1.85}
-html.theme-editorial body .af :is(a,button,input):focus-visible{outline:2px solid var(--ed-gold)!important;outline-offset:2px!important}
+html.theme-editorial body .af :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--ed-gold)!important;outline-offset:2px!important}
 @media (max-width:700px){
   html.theme-editorial .sp-wrap,html.theme-editorial .sp-banner .sp-wrap{padding-left:14px!important;padding-right:14px!important}
   html.theme-editorial body #vw-scholars .sch-hero-row{align-items:stretch!important;flex-direction:column;gap:14px!important}
