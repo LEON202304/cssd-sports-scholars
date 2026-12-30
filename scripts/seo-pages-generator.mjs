@@ -219,6 +219,28 @@ ul.linklist{grid-template-columns:minmax(0,1fr)}
 .back{margin-top:22px}
 footer{margin-top:26px}
 }
+/* 统一三栏深色页脚 */
+footer.ft3{background:#0A1B31 !important;border-top:1px solid rgba(184,151,90,.55) !important;color:#F5F1E6 !important;text-align:left !important;margin-top:40px !important;padding:0 !important;font-size:13px;line-height:1.7}
+footer.ft3 .fti{max-width:1280px;margin:0 auto;padding:44px 24px 26px;display:grid;grid-template-columns:minmax(240px,1.35fr) auto minmax(220px,1fr);gap:34px 48px;align-items:start}
+footer.ft3 .ft-brand{min-width:0}
+footer.ft3 .ftn{font-family:"Songti SC",STSong,SimSun,serif;font-size:19px;font-weight:700;letter-spacing:.08em;color:#F5F1E6 !important;margin:0 0 12px}
+footer.ft3 .ft-say{margin:0;max-width:46ch;color:#C7D0DC !important;font-size:13px;line-height:1.9}
+footer.ft3 .ft-wx{display:flex;align-items:flex-start;gap:14px;min-width:0}
+footer.ft3 .ft-wx img{width:92px;height:92px;flex:none;object-fit:cover;background:#fff;border:1px solid rgba(217,189,132,.5);padding:4px}
+footer.ft3 .ft-wx-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
+footer.ft3 .ft-wx-txt span{font-size:12px;letter-spacing:.12em;color:#9FB0BE !important}
+footer.ft3 .ft-wx-txt b{font-family:"Songti SC",STSong,SimSun,serif;font-size:15px;font-weight:700;color:#F5F1E6 !important}
+footer.ft3 .ft-wx-txt small{font-size:12px;line-height:1.7;color:#C7D0DC !important}
+footer.ft3 .ft-nav{display:flex;flex-wrap:wrap;gap:10px 22px;min-width:0}
+footer.ft3 .ft-nav a{color:#C7D0DC !important;font-size:13.5px;line-height:1.6;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+footer.ft3 .ft-nav a:hover{color:#D9BD84 !important;border-bottom-color:rgba(217,189,132,.6)}
+footer.ft3 .ft-nav a:focus-visible,footer.ft3 .ft-base .bs2:focus-visible{outline:2px solid #D9BD84;outline-offset:3px}
+footer.ft3 .ft-base{max-width:1280px;margin:0 auto;padding:18px 24px 26px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer.ft3 .ft-base span{font-size:12.5px;color:#9FB0BE !important}
+footer.ft3 .ft-base .bs2{background:transparent !important;color:#F5F1E6 !important;border:1px solid rgba(217,189,132,.55) !important;border-radius:0 !important;padding:8px 18px;font-size:13px;cursor:pointer;letter-spacing:.06em;text-decoration:none}
+footer.ft3 .ft-base .bs2:hover{background:rgba(217,189,132,.12) !important}
+@media(max-width:980px){footer.ft3 .fti{grid-template-columns:1fr 1fr;gap:28px 32px}footer.ft3 .ft-brand{grid-column:1/-1}}
+@media(max-width:640px){footer.ft3 .fti{grid-template-columns:1fr;padding:34px 18px 22px;gap:24px}footer.ft3 .ft-wx img{width:84px;height:84px}footer.ft3 .ft-nav{gap:9px 18px}footer.ft3 .ft-base{padding:16px 18px 24px;flex-direction:column;align-items:flex-start}}
 `;
 
 function head({ title, description, canonical, ogType, ogTitle, breadcrumb }) {
@@ -264,8 +286,41 @@ function breadcrumb(items) {
 }
 
 function foot() {
+  const nav = [
+    ['../db.html#scholars', '学者目录'],
+    ['../db.html#institutions', '院校机构'],
+    ['../db.html#journals', '期刊数据库'],
+    ['../db.html#projects', '科研项目'],
+    ['../db.html#academicnews', '学术动态'],
+    ['../db.html#confcal', '会议日历'],
+    ['../thinktanks.html', '体育智库'],
+    ['../db.html#founders', '学科溯源'],
+    ['../db.html#classify', '分类统计'],
+  ].map(([h, t]) => `<a href="${h}">${t}</a>`).join('\n      ');
   return `
-<footer>体育学人 · 中国体育学术资源数据库｜本页信息来自学者库公开收录记录</footer>
+<footer class="ft3" data-ft3="1">
+  <div class="fti">
+    <div class="ft-brand">
+      <div class="ftn">中国体育学人数据库</div>
+      <p class="ft-say">体育学人 · 中国体育学术资源数据库：收录学者档案、院校机构、期刊、科研项目与学术动态，数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考。</p>
+    </div>
+    <div class="ft-wx">
+      <img src="../assets/wechat/wx-follow-qr.png" alt="公众号「体育学人前沿」二维码" width="92" height="92" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+      <div class="ft-wx-txt">
+        <span>微信公众号</span>
+        <b>体育学人前沿</b>
+        <small>微信扫码关注，接收最新论文、学界动态与院校资讯</small>
+      </div>
+    </div>
+    <nav class="ft-nav" aria-label="站内索引">
+      ${nav}
+    </nav>
+  </div>
+  <div class="ft-base">
+    <span>数据沿用所提供资料，统计反映当前收录记录。© 2026 体育学人</span>
+    <a class="bs2" href="../index.html">← 返回首页</a>
+  </div>
+</footer>
 </body>
 </html>`;
 }

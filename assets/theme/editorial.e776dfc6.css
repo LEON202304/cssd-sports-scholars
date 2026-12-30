@@ -1644,3 +1644,261 @@ html.theme-editorial body #sportsPortal footer.sp-footer .ft-wx-txt b{font-famil
   html.theme-editorial body #sportsPortal footer.sp-footer .sp-wrap{grid-template-columns:1fr !important;}
   html.theme-editorial body #sportsPortal footer.sp-footer .sp-wrap > :last-child{grid-column:auto;}
 }
+
+/* ============================================================
+   第 40 节 · r4 全站收口（2026-12-29）
+   学者卡不截断 / 搜索与同意条 / 页脚深底亮字兜底 / 长标题换行 /
+   交互态统一 / 旧青绿径向光晕清除。仅在 theme-editorial 下生效。
+   ============================================================ */
+
+/* 40.1 学者目录：≤480 单列，机构/方向/拼音完整换行，荣誉不遮罩 */
+@media (max-width:480px){
+  html.theme-editorial body #vw-scholars .sg{grid-template-columns:minmax(0,1fr) !important;gap:12px !important;}
+  html.theme-editorial body #vw-scholars .sc2 .cins,
+  html.theme-editorial body #vw-scholars .sc2 .cen{
+    white-space:normal !important;overflow:visible !important;text-overflow:clip !important;
+    max-height:none !important;
+  }
+  html.theme-editorial body #vw-scholars .sc2 .crt{
+    display:block !important;white-space:normal !important;overflow:visible !important;
+    text-overflow:clip !important;-webkit-line-clamp:unset !important;-webkit-box-orient:initial !important;
+    max-height:none !important;
+  }
+  html.theme-editorial body #vw-scholars .sc2 .tr2{
+    max-height:none !important;overflow:visible !important;
+    -webkit-mask-image:none !important;mask-image:none !important;
+  }
+}
+/* 481–768 两列：机构自然换行，方向最多 3 行，荣誉标签完整展示 */
+@media (min-width:481px) and (max-width:768px){
+  html.theme-editorial body #vw-scholars .sc2 .cins{
+    white-space:normal !important;overflow:visible !important;text-overflow:clip !important;
+  }
+  html.theme-editorial body #vw-scholars .sc2 .crt{
+    white-space:normal !important;display:-webkit-box !important;
+    -webkit-line-clamp:3 !important;-webkit-box-orient:vertical !important;overflow:hidden !important;
+  }
+  html.theme-editorial body #vw-scholars .sc2 .tr2{
+    max-height:none !important;overflow:visible !important;
+    -webkit-mask-image:none !important;mask-image:none !important;
+  }
+}
+
+/* 40.2 学者搜索：窄屏改为输入框+按钮同一行（按钮不再绝对定位压占位文字）。
+   配色沿用 site-editorial 332 行的古金底/藏青字，此处只修布局与定位。 */
+@media (max-width:640px){
+  html.theme-editorial body #vw-scholars .sw{
+    display:flex !important;align-items:stretch !important;gap:8px !important;
+  }
+  html.theme-editorial body #vw-scholars #qinp{
+    flex:1 1 auto !important;width:100% !important;min-width:0 !important;padding-right:14px !important;
+  }
+  html.theme-editorial body #vw-scholars #qsrch-btn{
+    position:static !important;top:auto !important;right:auto !important;transform:none !important;
+    flex:0 0 auto !important;align-self:stretch !important;white-space:nowrap !important;
+  }
+}
+html.theme-editorial body .qsugg-box{border-color:rgba(184,151,90,.42) !important;}
+html.theme-editorial body .qsugg-item:hover,
+html.theme-editorial body .qsugg-item.qsugg-on{background:rgba(184,151,90,.16) !important;}
+
+/* 40.3 隐私同意条：窄屏取消一行/两行截断。
+   home-fix-a 与 db-projects-a 用 (1,1,3)/(1,1,2)+!important 锁
+   display:-webkit-box、-webkit-line-clamp、overflow:hidden，且在本层之后加载；
+   这里用 [role] 与 .consent-inline 双类把特异性提到 (1,2,3) 才能稳定覆盖。 */
+@media (max-width:760px){
+  html.theme-editorial body #consent-banner[role="dialog"] p,
+  html.theme-editorial body #consent-banner.consent-inline p{
+    display:block !important;
+    max-height:none !important;overflow:visible !important;
+    -webkit-line-clamp:none !important;-webkit-box-orient:initial !important;
+    white-space:normal !important;padding-right:34px !important;
+  }
+  html.theme-editorial body #consent-banner.consent-inline{position:relative !important;}
+  html.theme-editorial body #consent-banner.consent-inline .consent-close{
+    position:absolute !important;top:10px !important;right:12px !important;
+    z-index:2 !important;
+  }
+}
+
+/* 40.4 页脚三栏：不依赖 JS 注入的深底亮字兜底（单类 footer.ft / #footer.ft） */
+html.theme-editorial body footer.ft,
+html.theme-editorial body #footer.ft{
+  background:#0A1B31 !important;color:#F5F1E6 !important;
+  border-top:1px solid rgba(184,151,90,.55) !important;
+  position:relative;overflow:hidden;
+}
+html.theme-editorial body footer.ft::before,
+html.theme-editorial body #footer.ft::before{
+  display:none !important;background:none !important;
+}
+html.theme-editorial body footer.ft .fti,
+html.theme-editorial body #footer.ft .fti{
+  display:grid !important;
+  grid-template-columns:minmax(220px,1.5fr) minmax(200px,1fr) minmax(180px,1fr);
+  gap:32px 40px;max-width:1280px;margin:0 auto;padding:44px 32px 28px;
+  align-items:start;
+}
+html.theme-editorial body footer.ft .ft-brand,
+html.theme-editorial body #footer.ft .ft-brand{min-width:0;}
+html.theme-editorial body footer.ft .ftn,
+html.theme-editorial body #footer.ft .ftn{
+  font-family:var(--sp-serif,'Noto Serif SC',serif);font-size:1.18rem;font-weight:700;
+  color:#F5F1E6 !important;margin:0 0 10px;letter-spacing:.04em;
+}
+html.theme-editorial body footer.ft .ft-say,
+html.theme-editorial body #footer.ft .ft-say{
+  color:#C7D0DC !important;font-size:.82rem;line-height:1.85;margin:0;
+}
+html.theme-editorial body footer.ft .ft-wx,
+html.theme-editorial body #footer.ft .ft-wx{
+  display:flex;gap:14px;align-items:flex-start;min-width:0;
+}
+html.theme-editorial body footer.ft .ft-wx img,
+html.theme-editorial body #footer.ft .ft-wx img{
+  width:92px;height:92px;flex:0 0 92px;object-fit:contain;
+  background:#fff;padding:6px;border:1px solid rgba(217,189,132,.4);border-radius:2px;
+}
+html.theme-editorial body footer.ft .ft-wx-txt,
+html.theme-editorial body #footer.ft .ft-wx-txt{display:flex;flex-direction:column;gap:5px;min-width:0;}
+html.theme-editorial body footer.ft .ft-wx-txt b,
+html.theme-editorial body #footer.ft .ft-wx-txt b{color:#F5F1E6 !important;font-size:.95rem;}
+html.theme-editorial body footer.ft .ft-wx-txt span,
+html.theme-editorial body #footer.ft .ft-wx-txt span{color:#C7D0DC !important;font-size:.76rem;line-height:1.6;}
+html.theme-editorial body footer.ft .ft-nav,
+html.theme-editorial body #footer.ft .ft-nav{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px;
+  background:transparent !important;padding:0 !important;
+}
+html.theme-editorial body footer.ft .ft-nav a,
+html.theme-editorial body #footer.ft .ft-nav a{
+  color:#C7D0DC !important;background:transparent !important;padding:0 0 1px !important;
+  font-size:.82rem;line-height:1.5;display:inline-block;width:auto !important;
+  border-bottom:1px solid transparent;
+}
+html.theme-editorial body footer.ft .ft-nav a:hover,
+html.theme-editorial body #footer.ft .ft-nav a:focus-visible{
+  color:#D9BD84 !important;border-bottom-color:rgba(217,189,132,.6);
+}
+html.theme-editorial body footer.ft .ft-base,
+html.theme-editorial body #footer.ft .ft-base{
+  max-width:1280px;margin:0 auto;padding:16px 32px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:1px solid rgba(184,151,90,.22);color:#9FB0BE;font-size:.74rem;
+}
+html.theme-editorial body footer.ft .ft-base .bs2,
+html.theme-editorial body #footer.ft .ft-base .bs2{
+  background:transparent !important;color:#F5F1E6 !important;
+  border:1px solid rgba(217,189,132,.55) !important;border-radius:2px !important;
+  padding:6px 14px !important;
+}
+html.theme-editorial body footer.ft .ft-base .bs2:hover{background:rgba(217,189,132,.14) !important;}
+@media (max-width:1023px){
+  html.theme-editorial body footer.ft .fti,
+  html.theme-editorial body #footer.ft .fti{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 32px;}
+  html.theme-editorial body footer.ft .ft-brand,
+  html.theme-editorial body #footer.ft .ft-brand{grid-column:1 / -1;}
+}
+@media (max-width:640px){
+  html.theme-editorial body footer.ft .fti,
+  html.theme-editorial body #footer.ft .fti{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 20px 22px;}
+  html.theme-editorial body footer.ft .ft-nav,
+  html.theme-editorial body #footer.ft .ft-nav{grid-template-columns:repeat(2,minmax(0,1fr));}
+  html.theme-editorial body footer.ft .ft-base,
+  html.theme-editorial body #footer.ft .ft-base{padding:14px 20px 24px;}
+}
+
+/* 40.5 长标题：项目表与首页项目卡允许自然换行，不再单行省略。
+   选择器叠加 tr 与重复类，确保压过 seg-mobile-22 的同特异性 nowrap 规则。 */
+@media (max-width:768px){
+  html.theme-editorial body #vw-projects #projRows tr .proj-title-cell.proj-title-cell{
+    white-space:normal !important;overflow:visible !important;text-overflow:clip !important;
+    -webkit-line-clamp:unset !important;-webkit-box-orient:initial !important;max-width:none !important;
+  }
+}
+html.theme-editorial body #cssd-home-projects-showcase .c-tit.c-tit{
+  white-space:normal !important;overflow:visible !important;text-overflow:clip !important;
+  -webkit-line-clamp:unset !important;-webkit-box-orient:initial !important;
+}
+
+/* 40.6 交互态统一：古金 2px 焦点环、禁用态、可点元素光标 */
+html.theme-editorial body :where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid #D9BD84 !important;outline-offset:2px !important;
+}
+html.theme-editorial body button:disabled,
+html.theme-editorial body [disabled]{opacity:.55;cursor:not-allowed;}
+html.theme-editorial body button:not(:disabled),
+html.theme-editorial body a[href],
+html.theme-editorial body [role="button"]{cursor:pointer;}
+
+/* 40.7 减弱动效偏好 */
+@media (prefers-reduced-motion:reduce){
+  html.theme-editorial body *,
+  html.theme-editorial body *::before,
+  html.theme-editorial body *::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+}
+
+/* ==========================================================================
+   41. 2026-12-29 全站体检收口（第三轮）
+   隐私条全宽不截断 / KPI 数字不折行 / 去彩色 emoji 图标 / 直角统一
+   ========================================================================== */
+
+/* 41.1 隐私同意条：db-projects-a 用 (1,1,3)+!important 锁 -webkit-line-clamp:1，
+   编辑风此前仅在 ≤760px 解除，导致 768/1440 桌面端仍被裁一行。
+   这里以 (1,2,3) 提权并置于文件末尾，全宽度完整换行。 */
+html.theme-editorial body #consent-banner.consent-inline p,
+html.theme-editorial body #consent-banner.consent-inline .consent-more{
+  display:block !important;
+  -webkit-line-clamp:none !important;
+  -webkit-box-orient:initial !important;
+  overflow:visible !important;
+  max-height:none !important;
+  height:auto !important;
+  white-space:normal !important;
+}
+html.theme-editorial body #consent-banner.consent-inline a.consent-more{
+  display:inline !important;white-space:nowrap !important;
+}
+@media (max-width:760px){
+  html.theme-editorial body #consent-banner.consent-inline p{padding-right:34px !important;}
+  html.theme-editorial body #consent-banner.consent-inline .consent-close{
+    position:absolute !important;top:10px !important;right:12px !important;z-index:2 !important;
+  }
+}
+
+/* 41.2 各视图 KPI 数字：逗号是可断行点，中窄屏可能把 6,273 折成两行。
+   对所有数值类统一不换行；极窄屏略降字号保证不溢出。 */
+html.theme-editorial body #sportsPortal .sp-metrics .sp-metric,
+html.theme-editorial body .sch-hero-kpi b,
+html.theme-editorial body .sci-kpi-n,
+html.theme-editorial body .dlab-kpi-n,
+html.theme-editorial body #ykInst{
+  white-space:nowrap !important;
+}
+@media (max-width:560px){
+  html.theme-editorial body #sportsPortal .sp-metrics .sp-metric{font-size:23px !important;}
+  html.theme-editorial body .sch-hero-kpi b{font-size:19px !important;}
+  html.theme-editorial body .sci-kpi-n,
+  html.theme-editorial body .dlab-kpi-n{font-size:20px !important;}
+}
+
+/* 41.3 导航/目录卡片的彩色 emoji 方块：主题层兜底隐藏（site-editorial 已处理，
+   此处保证即使该样式表未加载也不出现彩色图标），回到纯文字编辑风。 */
+html.theme-editorial body .ndd-ico{display:none !important;}
+
+/* 41.4 直角统一：卡片、按钮、输入控件去掉残留圆角；
+   头像/圆点等圆形元素由各自 border-radius:50% 保留，不在此选择器内。 */
+html.theme-editorial body .cssd-card,
+html.theme-editorial body .vw button,
+html.theme-editorial body .vw input,
+html.theme-editorial body .vw select,
+html.theme-editorial body .vw textarea,
+html.theme-editorial body #sportsPortal .sp-search input,
+html.theme-editorial body #sportsPortal .sp-search button,
+html.theme-editorial body #sportsPortal .sp-metrics button,
+html.theme-editorial body #sportsPortal .sp-hot button{
+  border-radius:0 !important;
+}
