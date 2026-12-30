@@ -781,6 +781,7 @@ function bCard(s){
       <div class="sdc-name">${hl(s.n)}${s.e?'<small>'+esc(s.e)+'</small>':''}</div>
       ${_ttl?'<div class="sdc-line">'+esc(_ttl)+'</div>':''}
       ${_org?'<div class="sdc-line sdc-org">'+_org+'</div>':''}
+      ${s.r?'<div class="sdc-line sdc-res" title="'+esc(s.r)+'"><b>研究方向</b>'+hl(s.r)+'</div>':''}
       <div class="sdc-tags">${s.dL?'<span class="sdc-tag">'+esc(s.dL)+'</span>':''}${_hat?'<span class="sdc-tag sdc-hat">'+esc(_hat)+'</span>':''}</div>
     </div>
     <button class="cmp-btn sdc-cmp" data-sid="${s.id}" onclick="toggleCompare(${s.id},event)" title="加入对比" aria-label="加入对比">⊕</button>
