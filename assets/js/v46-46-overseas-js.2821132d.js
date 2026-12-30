@@ -25,7 +25,7 @@
     {"id":"A027","cn":"孙海春","en":"Haichun Sun","title":"Professor","univ":"University of South Florida","role":"微信讲座主讲嘉宾","field":"体育教学、身体活动","source":"2023 ICSPAH Newsletter","cred":"B-讲座记录确认"},
     {"id":"A033","cn":"陈昂","en":"Ang Chen","title":"Professor","univ":"University of North Carolina at Greensboro","role":"社群核心成员；AAHPERD Research Fellow","field":"K-12 体育学习、动机、体育素养、课程干预","source":"UNCG 主页; RQES 会议","cred":"B-社群/会议确认"},
     {"id":"A034","cn":"向萍","en":"Ping Xiang","title":"Professor","univ":"Texas A&M University","role":"体育教学法资深学者(常与李卫东/张涛合作发表)","field":"成就动机、跨文化比较、PETE","source":"TAMU 主页; RQES 会议","cred":"B-社群/会议确认"},
-    {"id":"A035","cn":"邓晓芬","en":"Xiaofen Deng Hamilton (Keating)","title":"Professor","univ":"University of Texas at Austin","role":"President-Elect(候任会长 2026-2027)；社群核心成员","field":"健身教育、K-16 身体活动促进、PETE 技术","source":"UT Austin 主页","cred":"B-社群确认(★原名单大学信息有误)"},
+    {"id":"A035","cn":"邓晓芬","en":"Xiaofen Deng Hamilton (Keating)","title":"Professor","univ":"University of Texas at Austin","role":"President-Elect(候任会长 2026-2027)；社群核心成员","field":"健身教育、K-16 身体活动促进、PETE 技术","source":"UT Austin 主页","cred":"B-社群确认"},
     {"id":"A036","cn":"黄超群","en":"Chaoqun Huang","title":"Associate Professor","univ":"Wayland Baptist University","role":"会议合作发表(曾在 University of Utah)","field":"体育教学","source":"RQES 会议记录","cred":"C-需进一步核实"},
     {"id":"A037","cn":"陈森林","en":"Senlin Chen","title":"Professor","univ":"Louisiana State University","role":"社群核心成员(王宝福博导)","field":"体育教学、体育素养","source":"2023 Newsletter; LSU","cred":"B-社群确认"}
   ];
