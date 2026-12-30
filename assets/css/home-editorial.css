@@ -336,3 +336,7 @@ html{scroll-padding-top:110px}
 @media (max-width:480px){
   .list a{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;line-height:1.5}
 }
+
+/* 人物志区块：30px 标题与 14px「全部篇目 →」共基线（.sh 原为 flex-end，实测基线差约 1px）；
+   仅限该区块，其余首页 .sh 保持不变。 */
+#main section[aria-labelledby="h-rwz"]>.sh{align-items:baseline}

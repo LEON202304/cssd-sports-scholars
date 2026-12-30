@@ -1,0 +1,694 @@
+/* ─────────────────────────────────────────────────────────────
+   D 批 · 会议日历 #vw-confcal 编辑风重构（db.html）
+   目标：把「窄深带 + 深底大卡 + 仪表盘倒计时 + 卡框」改成本站既有的
+   编辑风：眉题 → 标题 → 导语 → 贯底金线；白底细线 + 2px 古金竖线；
+   倒计时排成一行小字；关键节点走左侧细竖线时间轴。
+   仅样式层，不改任何数据字段 / 数值 / 会议事实。
+   版心：1280（内容 1240）。令牌：藏青 #0a1b31、古金 #b8975a、亮金 #d9bd84。
+   权重：site-editorial.css 用 html:is(.theme-editorial,.theme-editorial.cssd-light) 前缀，
+   其 :is() 权重等于两个类，与本表前缀同权而排在后面；故前缀重复写一次 .theme-editorial
+   （html.cssd-light.theme-editorial.theme-editorial）稳定压过，不依赖样式表加载顺序。
+   ───────────────────────────────────────────────────────────── */
+
+/* 0) 局部令牌与栏目间距 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal{
+  --cc-navy:#0a1b31;
+  --cc-gold:#b8975a;
+  --cc-gold-l:#d9bd84;
+  --cc-gold-ink:#83662a;
+  --cc-ink:#10213f;
+  --cc-body:#243b4e;
+  --cc-mute:#5b6673;
+  --cc-faint:#6b7480;
+  --cc-line:#dde1e8;
+  --cc-hair:#eef1f5;
+  --cc-band:#f5f7fa;
+  margin:34px 0 0 !important;
+}
+
+/* 1) 顶部深色带：眉题 + 标题 + 导语 + 贯底金线（与「科研项目查询」同节奏） */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero{
+  position:relative;
+  padding:96px max(20px,calc((100vw - 1240px)/2)) 30px !important;
+  background:#0a1b31 !important;
+}
+/* 装饰同心圆：仪表盘语汇，与本栏目编辑风冲突，去掉 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero::before{content:none !important;display:none !important}
+/* 左下 46×3 短线 → 贯穿版心的 1px 古金细线 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero::after{
+  left:max(20px,calc((100vw - 1240px)/2)) !important;
+  right:max(20px,calc((100vw - 1240px)/2)) !important;
+  bottom:0 !important;
+  width:auto !important;
+  height:1px !important;
+  z-index:2 !important;
+  background:linear-gradient(90deg,rgba(184,151,90,.95) 0,rgba(184,151,90,.55) 35%,rgba(184,151,90,.16) 100%) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-eyebrow{
+  margin:0 0 10px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.7;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:#b8975a !important;
+  -webkit-text-fill-color:#b8975a !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero h2{
+  margin:0 0 8px !important;
+  font-family:var(--ed-head,"SiteSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif) !important;
+  font-size:36px !important;
+  font-weight:700 !important;
+  line-height:1.35 !important;
+  letter-spacing:.14em !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero p{
+  margin:0 !important;
+  max-width:78ch;
+  font-family:var(--ed-head,"SiteSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif);
+  font-size:14px !important;
+  line-height:1.9 !important;
+  color:rgba(236,241,248,.72) !important;
+  -webkit-text-fill-color:rgba(236,241,248,.72) !important;
+}
+
+/* 2) 去掉外框：不再「白底 + 1px 边框 + 40px 内距」的浮卡，改为无框栅格 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-academic-calendar-bar{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto !important;
+  column-gap:28px;
+  row-gap:0;
+  padding:0 !important;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+/* 3) 「查看全部 78 场」：与 chips 同一水平逻辑，右对齐落在 chips 行末 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tools{
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+  justify-self:end;
+  display:flex;
+  margin:0 0 21px !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-all{
+  padding:0 0 3px !important;
+  min-height:0 !important;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(184,151,90,.42) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  line-height:18px !important;
+  letter-spacing:.02em;
+  color:#83662a !important;
+  -webkit-text-fill-color:#83662a !important;
+  white-space:nowrap;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-all:hover{
+  color:#0a1b31 !important;
+  -webkit-text-fill-color:#0a1b31 !important;
+  border-bottom-color:#b8975a !important;
+}
+
+/* 4) chips：直角细线，选中藏青底白字（去圆角胶囊） */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-cal-tabs{
+  grid-column:1;
+  grid-row:1;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:stretch;
+  gap:6px !important;
+  margin:0 0 22px !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tab{
+  padding:7px 11px !important;
+  min-height:34px;
+  background:#fff !important;
+  background-image:none !important;
+  border:1px solid var(--cc-line) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  font-size:12px !important;
+  font-weight:400 !important;
+  line-height:18px !important;
+  letter-spacing:.01em;
+  text-align:left;
+  white-space:normal !important;
+  color:var(--cc-body) !important;
+  -webkit-text-fill-color:var(--cc-body) !important;
+  transition:border-color .18s ease,color .18s ease,background-color .18s ease;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tab:hover{
+  background:#fffdf8 !important;
+  border-color:rgba(184,151,90,.62) !important;
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tab.active{
+  background:#0a1b31 !important;
+  border-color:#0a1b31 !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  font-weight:600 !important;
+}
+
+/* 5) 当前会议：白底细线 + 左侧 2px 古金竖线；「上一场/下一场」挪到卡右上角 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-detail{
+  grid-column:1/-1;
+  grid-row:2;
+  background:#fff;
+  border:1px solid var(--cc-line);
+  border-left:2px solid var(--cc-gold);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-hero{
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:flex-start !important;
+  justify-content:space-between;
+  gap:16px 28px !important;
+  padding:20px 24px 15px !important;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-hero-main{flex:1 1 auto;min-width:0}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-badge{
+  margin:0 0 8px !important;
+  font-size:11.5px !important;
+  font-weight:600 !important;
+  line-height:1.6 !important;
+  letter-spacing:.1em;
+  color:#83662a !important;
+  -webkit-text-fill-color:#83662a !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-hero-title{
+  margin:0 0 8px !important;
+  font-size:22px !important;
+  line-height:1.5 !important;
+  font-weight:600 !important;
+  letter-spacing:.01em;
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+  overflow-wrap:anywhere;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-host{
+  font-size:12.5px !important;
+  font-weight:400 !important;
+  line-height:1.8 !important;
+  color:var(--cc-mute) !important;
+  -webkit-text-fill-color:var(--cc-mute) !important;
+  overflow-wrap:anywhere;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-switch{
+  flex:0 0 auto;
+  display:flex !important;
+  align-items:center;
+  gap:0 !important;
+  margin:0 !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn{
+  padding:4px 0 !important;
+  min-height:30px;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  font-size:12px !important;
+  font-weight:400 !important;
+  line-height:18px !important;
+  letter-spacing:.02em;
+  color:var(--cc-body) !important;
+  -webkit-text-fill-color:var(--cc-body) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn + .cssd-cal-navbtn{
+  margin-left:12px;
+  padding-left:12px !important;
+  border-left:1px solid var(--cc-line) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn:hover{
+  color:#83662a !important;
+  -webkit-text-fill-color:#83662a !important;
+  background:none !important;
+  border-color:var(--cc-line) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 6) 时间 / 地点：并入同一张白卡，上方细线分隔（不再孤行落在白底上） */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-meta{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:baseline;
+  gap:8px 30px !important;
+  margin:0 !important;
+  padding:12px 24px 13px !important;
+  background:none !important;
+  border:0 !important;
+  border-top:1px solid var(--cc-hair) !important;
+  box-shadow:none !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-meta-item{
+  display:inline-flex;
+  align-items:baseline;
+  gap:9px;
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.7 !important;
+  color:var(--cc-body) !important;
+  -webkit-text-fill-color:var(--cc-body) !important;
+  overflow-wrap:anywhere;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-meta-item + .cssd-cal-meta-item{
+  padding-left:30px;
+  border-left:1px solid var(--cc-hair);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-k{
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.18em;
+  color:var(--cc-faint);
+  -webkit-text-fill-color:var(--cc-faint);
+  white-space:nowrap;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-v{
+  color:var(--cc-ink);
+  -webkit-text-fill-color:var(--cc-ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 7) 四个动作：四等宽细线卡片，标题 14 + 一行说明 12，高度对齐 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-acts{
+  grid-column:1/-1;
+  grid-row:3;
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:12px !important;
+  margin:20px 0 0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-act{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  gap:5px !important;
+  min-height:78px;
+  padding:14px 16px !important;
+  background:#fff !important;
+  background-image:none !important;
+  border:1px solid var(--cc-line) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  text-align:left !important;
+  color:var(--cc-ink);
+  transition:border-color .18s ease,background-color .18s ease;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-act b{
+  font-size:14px !important;
+  font-weight:600 !important;
+  line-height:1.5 !important;
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-act small{
+  display:block !important;
+  font-size:12px !important;
+  font-weight:400 !important;
+  line-height:1.6 !important;
+  letter-spacing:.01em;
+  color:var(--cc-mute) !important;
+  -webkit-text-fill-color:var(--cc-mute) !important;
+}
+/* 首个动作原为深底（仪表盘式强调），四张卡统一细线，不再单点着色 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cal-act-cfp{
+  background:#fff !important;
+  border-color:var(--cc-line) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cal-act-cfp b{
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-act:hover{
+  background:#fffdf8 !important;
+  border-color:var(--cc-gold) !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cal-act-cfp:hover{background:#fffdf8 !important}
+
+/* 8) 倒计时：去掉浅灰数字格与同心圆，排成一行小字（数字轻放大、与单位同基线） */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-grid{
+  grid-column:1/-1;
+  grid-row:4;
+  display:block !important;
+  margin:26px 0 0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-count{
+  display:flex !important;
+  align-items:baseline !important;
+  flex-wrap:wrap;
+  gap:6px 18px !important;
+  min-height:0 !important;
+  padding:0 0 14px !important;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  border-bottom:1px solid var(--cc-hair) !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  container-type:normal;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-count-kicker{
+  display:inline-block !important;
+  padding:0 !important;
+  background:none !important;
+  border:0 !important;
+  font-size:10.5px !important;
+  font-weight:600 !important;
+  line-height:1.7 !important;
+  letter-spacing:.18em;
+  color:var(--cc-faint) !important;
+  -webkit-text-fill-color:var(--cc-faint) !important;
+  isolation:auto;
+  overflow:visible;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-count-kicker::before{content:none !important;display:none !important}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-count-kicker span{display:none !important}
+/* 已结束 / 进行中：状态行自带「会议已结束 / 会议进行中」，不再重复 kicker */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-count.is-ended .cssd-cal-count-kicker,
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-count.is-live .cssd-cal-count-kicker{
+  display:none !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-digits{
+  display:flex !important;
+  align-items:baseline !important;
+  gap:16px !important;
+  padding:0 !important;
+  text-align:left !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-digits > div{
+  display:inline-flex !important;
+  align-items:baseline;
+  gap:4px;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-digit{
+  display:inline-block !important;
+  height:auto !important;
+  min-width:0 !important;
+  padding:0 !important;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  font-size:24px !important;
+  line-height:1.25 !important;
+  font-weight:600 !important;
+  font-variant-numeric:tabular-nums;
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cd-s{
+  background:none !important;
+  border:0 !important;
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-unit{
+  display:inline-block !important;
+  margin:0 !important;
+  font-size:12px !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+  color:var(--cc-mute) !important;
+  -webkit-text-fill-color:var(--cc-mute) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cd-s + .cal-unit{
+  color:var(--cc-mute) !important;
+  -webkit-text-fill-color:var(--cc-mute) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-state{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:12px;
+  padding:0 !important;
+  font-size:12.5px;
+  line-height:1.7;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-state-label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--cc-ink);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-state-sub{
+  font-size:12.5px;
+  color:var(--cc-mute);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 9) 关键节点：左侧细竖线时间轴；「已截止」弱化为注记 + 纯文字「已完成」 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-tl-head{
+  margin:22px 0 8px;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.7;
+  letter-spacing:.18em;
+  color:#83662a;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-tl-head span{
+  margin-left:10px;
+  font-weight:400;
+  letter-spacing:.14em;
+  color:var(--cc-faint);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-nodes{
+  position:relative;
+  display:block !important;
+  grid-template-columns:none !important;
+  margin:0 !important;
+  padding:0 0 0 22px !important;
+  border:0 !important;
+  border-left:1px solid rgba(184,151,90,.45) !important;
+  border-radius:0 !important;
+  background:none !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  gap:0 !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node{
+  position:relative;
+  display:grid !important;
+  grid-template-columns:minmax(7em,11em) minmax(0,1fr) auto !important;
+  column-gap:24px !important;
+  align-items:baseline !important;
+  margin:0 !important;
+  padding:9px 0 !important;
+  background:none !important;
+  background-image:none !important;
+  border:0 !important;
+  border-bottom:1px solid var(--cc-hair) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node:last-child{border-bottom:0 !important}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node::before{
+  content:"";
+  position:absolute;
+  left:-25px;
+  top:15px;
+  width:5px;
+  height:5px;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:var(--cc-gold) !important;
+  box-shadow:none !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node .t{
+  font-size:12.5px !important;
+  font-weight:400 !important;
+  line-height:1.6 !important;
+  color:var(--cc-mute) !important;
+  -webkit-text-fill-color:var(--cc-mute) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-node-date{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 8px;
+  margin:0 !important;
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.6 !important;
+  color:var(--cc-ink) !important;
+  -webkit-text-fill-color:var(--cc-ink) !important;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-node-date .cal-v{
+  font-size:13px !important;
+  font-weight:400 !important;
+  letter-spacing:.01em;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-anno{
+  padding:1px 5px;
+  border:1px solid rgba(10,27,49,.13);
+  font-size:10.5px;
+  font-weight:400;
+  line-height:1.6;
+  letter-spacing:.04em;
+  color:var(--cc-faint);
+  -webkit-text-fill-color:var(--cc-faint);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node.is-done .cal-v{
+  color:var(--cc-faint) !important;
+  -webkit-text-fill-color:var(--cc-faint) !important;
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node.is-done::before{
+  background:none !important;
+  border:1px solid rgba(184,151,90,.5);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-state{
+  align-self:center;
+  font-size:10.5px;
+  font-weight:400;
+  line-height:1.7;
+  letter-spacing:.14em;
+  color:#6b7480;
+  -webkit-text-fill-color:#6b7480;
+  white-space:nowrap;
+}
+
+
+/* 12) 窄屏 chips 横滚：右缘渐隐提示，滑动到底自动撤掉（JS 写状态类） */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-cal-tabs.is-hscroll{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
+}
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-cal-tabs.is-hscroll.at-end{
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+
+/* 10) 焦点可见性：沿用古金描边 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tab:focus-visible,
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-act:focus-visible,
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn:focus-visible,
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-all:focus-visible{
+  outline:2px solid #b8975a !important;
+  outline-offset:2px;
+}
+
+/* 11) 窄屏：工具条另起一行（仍右对齐、紧贴 chips），动作卡 2×2，时间轴换行 */
+@media (max-width:1023px){
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-academic-calendar-bar{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tools{
+    grid-column:1;
+    grid-row:1;
+    justify-self:end;
+    margin:0 0 10px !important;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-cal-tabs{grid-row:2}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-detail{grid-row:3}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-acts{grid-row:4}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-grid{grid-row:5}
+}
+@media (max-width:760px){
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero{padding:88px 20px 26px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-eyebrow{font-size:11px;letter-spacing:.2em;margin-bottom:8px}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero h2{font-size:28px !important;letter-spacing:.1em !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal .cc-hero p{font-size:13.5px !important;line-height:1.85 !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal #cssd-cal-tabs{
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    max-width:100%;
+    padding:2px 2px 8px !important;
+    scrollbar-width:thin;
+    scroll-padding-inline:12px;
+    overscroll-behavior-inline:contain;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-tab{
+    flex:0 0 auto;
+    min-height:40px;
+    padding:8px 11px !important;
+    white-space:nowrap !important;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-hero{
+    flex-wrap:wrap !important;
+    gap:10px 14px !important;
+    padding:18px 18px 14px !important;
+  }
+  /* 窄屏标题要占满一行，时间导航独占到卡内右下一行：不再压标题宽度，也不再画分隔线 */
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-switch{
+    width:100%;
+    justify-content:flex-end;
+    margin:8px 0 0 !important;
+    padding-top:0;
+    border-top:0;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn{
+    padding:6px 0 !important;
+    min-height:34px;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-navbtn + .cssd-cal-navbtn{
+    margin-left:10px;
+    padding-left:10px !important;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-hero-title{font-size:19px !important;line-height:1.55 !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-meta{padding:11px 18px 12px !important;gap:6px 18px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-meta-item + .cssd-cal-meta-item{
+    padding-left:0;
+    border-left:0;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-acts{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+    margin-top:16px !important;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-act{min-height:74px;padding:12px 14px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-digits{gap:12px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-digit{font-size:22px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-grid{margin-top:20px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node{
+    grid-template-columns:minmax(0,1fr) auto !important;
+    column-gap:14px !important;
+    padding:10px 0 !important;
+  }
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node .t{grid-column:1/-1}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-node::before{top:16px}
+}
+@media (max-width:400px){
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cal-digit{font-size:20px !important}
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-cal-digits{gap:10px !important}
+}
+@media (prefers-reduced-motion:reduce){
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal *,
+  html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal *::before{transition:none !important;animation:none !important}
+}
+
+/* 13) 收尾：hidden 语义优先。本层多处 display:*!important（digits / 节点 / 状态行），
+   必须放在文件末尾，用同权重 + 位置压过它们，否则 [hidden] 会被强行显示。 */
+html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal [hidden]{
+  display:none !important;
+}
