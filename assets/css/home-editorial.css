@@ -118,12 +118,18 @@ main > .sec:first-child{padding-top:32px}
 .at-ring .rg{fill:none;stroke:var(--line)}
 .at-ring .sg{cursor:pointer;transform-origin:250px 250px;transition:opacity .2s,transform .2s}
 .at-ring text{font:700 14px var(--serif);fill:#fff;text-anchor:middle;dominant-baseline:central;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+.at-ring text.nm{font:600 10.5px var(--serif);letter-spacing:.03em;fill:#fff;dominant-baseline:auto}
+.at-ring text.nm.out{font-size:10.5px;fill:var(--ink);dominant-baseline:central}
 .at-ring .lt text{fill:var(--navy)}
+.at-ring .lt text.pc{fill:var(--navy)}
+.at-ring text.pc{font:700 13px var(--serif)}
+.at-ring .ld{fill:none;stroke:#b9c0cd;stroke-width:.9}
+.at-ring .ld-dot{fill:#b9c0cd;stroke:none}
 .atlas.on .sg:not(.cur){opacity:.28}
-.atlas.on .sg:not(.cur) text{opacity:0}
+.atlas.on .sg:not(.cur) text.pc{opacity:0}
 .at-ring .sg.cur{transform:scale(1.025)}
-.at-mid{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-size:14px;line-height:1.5;color:var(--mute)}
-.at-mid b{font-size:clamp(46px,5vw,64px);font-weight:400;line-height:1.2;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.at-mid{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-size:14px;line-height:1.5;color:var(--mute)}
+.at-mid b{font-size:clamp(42px,4.4vw,56px);font-weight:400;line-height:1.2;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .at-mid i{width:40px;height:1px;background:var(--gold);margin:10px 0 9px}
 .at-mid em{font-style:normal;color:#83662a}
 .at-tip{display:flex;align-items:center;justify-content:center;gap:16px;min-height:32px;margin-top:8px;font-size:13px;color:var(--mute)}
@@ -374,3 +380,86 @@ html{scroll-padding-top:110px}
 .cta a.p:hover{background:var(--gold-l);color:var(--navy)}
 .sec .intro{margin:-10px 0 18px;font-size:15px;color:#5a6577}
 @media (max-width:700px){.hero .eye{margin-top:16px;font-size:12px;letter-spacing:.06em}.hero h1{margin:4px 0 6px}.hero .lede{font-size:14px;margin-bottom:14px}.cta a{padding:8px 20px;font-size:14px}}
+
+/* ═══ E 批（2026-12-30）：首屏呼吸、移动端阅读体验与区块节奏 ═══ */
+
+/* 1. 首屏上留白：原 26px（≤700 为 16px）是站内深底 hero 里最紧的一档
+   （db 专栏 20/12、thinktanks 44/30、papers 54/38），抬到 40/28 与编辑风页面级 hero 同节奏 */
+.hero .eye{margin-top:40px}
+@media (max-width:700px){.hero .eye{margin-top:28px}}
+
+/* 2. KPI：两行数字左缘对齐。原 justify-content:center 让每个单元各自居中，
+   数字随「学者 / 条立项」标签宽度浮动，两行左缘差 4.2px（左列）与 13.4px（右列）。
+   改成按列起点对齐：row-reverse 下 flex-end 即靠左，列内左边距固定 */
+@media (max-width:700px){
+  .kpi{gap:10px 0}
+  .kpi div{justify-content:flex-end;padding:0 6px}
+  .kpi div:nth-child(2n){padding-left:14px}
+}
+@media (min-width:701px) and (max-width:900px){
+  .kpi{justify-items:start;gap:12px 0}
+  .kpi div{justify-content:flex-end;padding:0 10px}
+  .kpi div:nth-child(2n){padding-left:24px}
+}
+
+/* 3. 热门：≤700 改单行横向滚动 + 右缘渐隐，与 db 会议日历 chips 同一做法
+   （居中换行时第二行只剩 2 枚、被拉到右边，读作断行不齐） */
+@media (max-width:700px){
+  .hot{flex-wrap:nowrap;justify-content:flex-start;gap:0 18px;overflow-x:auto;overscroll-behavior-x:contain;
+    padding-bottom:2px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .hot::-webkit-scrollbar{display:none}
+  .hot span,.hot a{flex:none;white-space:nowrap}
+}
+
+/* 4. 学科版图 ≤860（版图区在此宽度已是单列）：环形图与排行表上下分离后，扇区与方向名对应不上；
+   改为「合计行 + 横向条形排行」（方向名 + 条形 + 人数 + 占比同排读），图例与图合一 */
+@media (max-width:860px){
+  .at-fig .at-ring{position:static;max-width:none;margin:0}
+  .at-ring svg{display:none}
+  .at-tip{display:none}
+  .at-mid{position:static;inset:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;
+    justify-content:flex-start;gap:0 8px;padding:2px 6px 6px;text-align:left;font-size:12px;line-height:1.5}
+  .at-mid b{font-size:24px}
+  .at-mid i{display:none}
+  .at-mid em{display:none}
+  .at-cols{border-top:1px solid var(--hair)}
+  .at-bar{height:4px}
+  .at-row{gap:8px}
+}
+
+/* 5. 区块节奏：统计口径说明已并进学科版图卡内（生成器），此处收口到卡的脚注位；
+   卡与智库之间的空白由 142px（76 段落下边距 + 66 智库上边距）收到 104px，与站内其他区块同级 */
+.atlas .scope{max-width:none;margin:0;padding:10px 40px 16px;border-top:1px solid var(--line);
+  font-size:12.5px;line-height:1.85;color:#646d7e}
+.atlas .scope summary{margin:0;padding:2px 0;font-size:12.5px;line-height:1.85;color:#5b6673;letter-spacing:.02em}
+.atlas .scope summary:hover{color:#83662a}
+.atlas .scope ul{margin:8px 0 0;padding:0 0 0 1.1em;background:transparent;line-height:1.85;list-style:disc}
+@media (min-width:701px){
+  .atlas .scope ul{max-width:880px}  /* 卡宽 1238px，整幅铺满的行长 130+ 字，收窄到读得动的行长 */
+}
+@media (max-width:700px){
+  .atlas .scope{padding-left:16px;padding-right:16px}
+}
+@media (min-width:701px){
+  section[aria-labelledby="h-xk"]{padding-bottom:48px}
+  .tt{padding-top:56px}
+}
+
+/* 6. 人物志小卡：缩略图改 3:2 人像区（生成器裁切，见 scripts/build-home.py 的 THUMB_BOX），
+   两栏排布时 168×112，窄屏 132×88，其余宽度沿用原规则 */
+.side img{aspect-ratio:3/2;object-fit:cover;object-position:50% 50%}
+@media (min-width:1280px){.side img{width:168px}}
+
+/* 7. 页脚站内索引：3 列 × 3 行等宽栅格，行距列距统一（原 flex 换行成 4+4+1，间距不匀） */
+.fc-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;
+  align-content:start;justify-items:start;max-width:340px}
+@media (min-width:1024px){.fc-nav{max-width:330px}}
+
+/* 环形图在 861—1100 只有 330—430px，中孔随之变小：中孔文字同步收一号，避免顶到内环 */
+@media (min-width:861px) and (max-width:1100px){
+  .at-mid{font-size:12px}
+  .at-mid b{font-size:34px}
+  .at-mid em{font-size:11px}
+}

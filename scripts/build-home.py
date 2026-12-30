@@ -108,42 +108,113 @@ ATLAS_LIGHT = {3, 4, 5, 6, 7, 8, 9}  # 浅色扇区，占比数字用藏青
 
 
 def atlas_svg():
-    """学科版图环形图（构建期生成的静态 SVG，不依赖脚本即可显示；交互见 assets/js/home-atlas.js）。"""
+    """学科版图环形图（构建期生成的静态 SVG，不依赖脚本即可显示；交互见 assets/js/home-atlas.js）。
+    扇区内直接标方向名与占比（两层横排，不随弧线旋转，任意方位都正读）；弧长不足以承载名字的
+    极小扇区改为环外引线标注，省得桌面端来回对照右侧表格才知道每块是什么方向。
+    画布顶部多留 16 个单位（viewBox 0 -16 500 516）作引线标注的独立横带，内容整体上移 8 个单位，
+    使环形中心正好落在画布垂直中线（.at-mid 用 inset 百分比居中才不会偏）。"""
     at = lambda r, t: f"{250 + r * math.sin(t):.2f} {250 - r * math.cos(t):.2f}"
     ticks = {True: "", False: ""}
     for i in range(100):
         t = i * math.tau / 100
+        if i >= 94:  # 340°—360° 让给极小扇区的引线
+            continue
         ticks[i % 5 == 0] += f"M{at(228 if i % 5 == 0 else 232, t)}L{at(236, t)}"
-    out = [f'<path class="tk" d="{ticks[False]}"/><path class="tk mj" d="{ticks[True]}"/>',
-           '<circle class="rg" cx="250" cy="250" r="223"/><circle class="rg" cx="250" cy="250" r="136"/>']
+    body = [f'<path class="tk" d="{ticks[False]}"/><path class="tk mj" d="{ticks[True]}"/>',
+            '<circle class="rg" cx="250" cy="250" r="223"/><circle class="rg" cx="250" cy="250" r="110"/>']
+    LBL_R = 175  # 环带厚 92px（120—212），标签两行横排居中于扇区，任意方位都正读
+    callouts = []  # (mid, 方向名, 占比)：弧长不足的极小扇区，循环结束后统一在顶部横带错层排布
     a = 0.0
-    for i, (_, _, v) in enumerate(disc):
+    for i, (_, n, v) in enumerate(disc):
         z = a + v / dsum * math.tau
         big = int(z - a > math.pi)
         s, e = a + .008, max(z - .008, a + .009)
-        label = ""
-        if v / dsum >= .06:
-            x, y = at(179, (a + z) / 2).split()
-            label = f'<text x="{x}" y="{y}">{v / dsum * 100:.1f}%</text>'
+        share = v / dsum
+        mid = (a + z) / 2
+        pct = f"{share * 100:.1f}%"
+        if share >= .04:  # 弧长够：名字在上、占比在下，两行横排居中于扇区，任意方位都正读
+            nx, ny = at(LBL_R, mid).split()
+            ny = float(ny)
+            label = (f'<text class="nm" x="{nx}" y="{ny - 8 - 7:.2f}">{E(n)}</text>'
+                     f'<text class="pc" x="{nx}" y="{ny - 8 + 7:.2f}">{pct}</text>')
+        else:  # 弧长不足（<4%）：留给环外引线标注
+            label = ""
+            callouts.append((mid, n, pct))
         cls = "sg lt" if i in ATLAS_LIGHT else "sg"
-        out.append(f'<g class="{cls}" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(146, e)}A146 146 0 {big} 0 {at(146, s)}Z"/>{label}</g>')
+        body.append(f'<g class="{cls}" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(120, e)}A120 120 0 {big} 0 {at(120, s)}Z"/>{label}</g>')
         a = z
-    return '<svg viewBox="0 0 500 500" aria-hidden="true" focusable="false">' + "".join(out) + "</svg>"
+    lead = []
+    for k, (t, n, pct) in enumerate(callouts):  # 逐行下移，避免多个极小扇区的标签叠在一起
+        mx, my = at(212, t).split()
+        ex, ey = at(234, t).split()
+        ex, ey = float(ex), float(ey) - 8
+        y = -7 + 15 * k
+        side = -1 if ex < 250 else 1
+        lx = ex - 8 if side < 0 else ex + 8
+        anchor = "end" if side < 0 else "start"
+        lead.append(f'<path class="ld" d="M{mx} {float(my) - 8:.2f}L{ex:.2f} {ey:.2f}L{ex:.2f} {y}L{lx:.2f} {y}"/>'
+                    f'<circle class="ld-dot" cx="{mx}" cy="{float(my) - 8:.2f}" r="1.8"/>'
+                    f'<text class="nm out" x="{lx:.2f}" y="{y}" text-anchor="{anchor}">{E(n)} {pct}</text>')
+    return ('<svg viewBox="0 -16 500 516" aria-hidden="true" focusable="false">'
+            f'<g transform="translate(0,-8)">{"".join(body)}</g>{"".join(lead)}</svg>')
 
 
 fmt = lambda n: f"{n:,}"
+CN_NUM = "零一二三四五六七八九十"
+
+
+def cn_num(n):
+    """方向数用汉字，≤10 直取；超过 10 用阿拉伯数字，避免再出现「八个」对不上十个方向。"""
+    return CN_NUM[n] if 0 <= n <= 10 else str(n)
+
 updated = max(stats["generated_at"][:10], lead["date"], *[n["date"] for n in news])
 
 
+# 人物志小卡缩略图：从公众号封面裁出人像区，不用整张海报缩图——小卡只有 168×112，
+# 海报上的长文案在这个尺寸下糊成一团。规则：3:2、头顶约 5% 边距、人像占画面 4—5 成、
+# 框内不出现海报标题字。框按封面人工核定（像素，基于 1280×544 原图）。
+# 个别封面（马约翰：人物像正好压在海报文字左侧，右侧再宽就切到标题）按 3:2 框不下完整人像，
+# 退为「人物区 340×330 等比放大到高 224 + 左右用自身边缘像素拉伸补满」——不裁脸、不带字、不换图。
+# 未登记的封面退回居中 3:2 裁切。
+THUMB_BOX = {
+    "wx-20261215-lvwangang-story": (760, 0, 520, 347),
+    "wx-20261211-yanghua-story": (800, 0, 460, 307),
+    "wx-20261206-majohn-story": (0, 0, 340, 330),
+}
+THUMB_PAD = {"wx-20261206-majohn-story"}  # 上述「裁不下完整人像」的封面：左右补边而不是裁脸
+THUMB_W, THUMB_H = 336, 224  # 3:2，对应 168×112 CSS 像素（DPR 2）
+
+
 def thumb(a):
-    """文章封面的 360px 宽缩略图（保持原比例，不裁切）。"""
-    out = f'assets/wechat/thumb/{a["id"]}.webp'
+    """人物志小卡缩略图：裁人像区后按封面内容指纹命名——换内容即换 URL，绕开一年长缓存。"""
+    src = ROOT / cover(a["cover"])
+    box = THUMB_BOX.get(a["id"])
+    pad = a["id"] in THUMB_PAD
+    h8 = hashlib.sha1(src.read_bytes() + f'{box or "center"}{"pad" if pad else ""}:{THUMB_W}x{THUMB_H}'.encode()).hexdigest()[:8]
+    out = f'assets/wechat/thumb/{a["id"]}.{h8}.webp'
     if not (ROOT / out).exists() and "--check" not in sys.argv:
         from PIL import Image
         (ROOT / out).parent.mkdir(exist_ok=True)
-        im = Image.open(ROOT / a["cover"]).convert("RGB")
-        im.thumbnail((360, 360), Image.LANCZOS)
-        im.save(ROOT / out, quality=84)
+        im = Image.open(src).convert("RGB")
+        if box:
+            x, y, w, h = box
+        else:  # 居中 3:2
+            h = min(im.height, round(im.width * THUMB_H / THUMB_W))
+            w = round(h * THUMB_W / THUMB_H)
+            x, y = (im.width - w) // 2, (im.height - h) // 2
+        im = im.crop((x, y, x + w, y + h))
+        if pad:  # 等比放大到高 224，左右用自身边缘像素拉伸补满，避免裁掉下巴或带入标题字
+            pw = round(im.width * THUMB_H / im.height)
+            im = im.resize((pw, THUMB_H), Image.LANCZOS)
+            canvas = Image.new("RGB", (THUMB_W, THUMB_H))
+            side = max(0, (THUMB_W - pw) // 2)
+            canvas.paste(im.crop((0, 0, 8, THUMB_H)).resize((side, THUMB_H), Image.LANCZOS), (0, 0))
+            canvas.paste(im, (side, 0))
+            canvas.paste(im.crop((pw - 8, 0, pw, THUMB_H)).resize((THUMB_W - side - pw, THUMB_H), Image.LANCZOS), (side + pw, 0))
+            im = canvas
+        else:
+            im = im.resize((THUMB_W, THUMB_H), Image.LANCZOS)
+        im.save(ROOT / out, quality=86, method=6)
     return out
 
 
@@ -180,7 +251,7 @@ def ver(path):
 def tpl():
     side_html = "".join(f'''
         <li><a href="{E(a["url"])}" target="_blank" rel="noopener">
-          <img src="{E(thumb(a))}" alt="" width="168" height="71" loading="lazy" decoding="async">
+          <img src="{E(thumb(a))}" alt="" width="{THUMB_W // 2}" height="{THUMB_H // 2}" loading="lazy" decoding="async">
           <span><b>{E(a["title"])}</b><time datetime="{a["date"]}">{md(a["date"])}</time></span></a></li>''' for a in side)
     proj_html = "".join(f'''
         <li><p class="meta"><em>{E(p["tag"])}</em>{E(p["who"])}<span>{E(p["org"])}</span></p>
@@ -325,15 +396,15 @@ def tpl():
           </ol>
         </div>
       </div>
-      <p class="at-foot"><span>八个主要研究方向合计 <b>{fmt(dsum)}</b> 人，其他方向未列 · 不构成学术排名</span><span>点击方向名称，进入学者列表</span></p>
+      <p class="at-foot"><span>{cn_num(len(disc))}个主要研究方向合计 <b>{fmt(dsum)}</b> 人，其他方向未列 · 不构成学术排名</span><span>点击方向名称，进入学者列表</span></p>
+      <details class="scope" id="scope"><summary>统计口径说明</summary>
+        <ul>
+          <li>学者、机构、期刊与立项数为 {stats["generated_at"][:10]} 的站内收录快照，不代表全国总量。</li>
+          <li>学科版图按每位学者的主要研究方向计数，每人只计一次；占比以所列方向合计 {fmt(dsum)} 人为分母，相对规模以人数最多的方向为基准；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
+          <li>立项记录含国家社科基金体育学项目 {fmt(C["nopss_projects"])} 条，以及 2026 年教育部人文社科体育学项目 {fmt(C["moe_projects"])} 条。</li>
+        </ul>
+      </details>
     </div>
-    <details class="scope" id="scope"><summary>统计口径说明</summary>
-      <ul>
-        <li>学者、机构、期刊与立项数为 {stats["generated_at"][:10]} 的站内收录快照，不代表全国总量。</li>
-        <li>学科版图按每位学者的主要研究方向计数，每人只计一次；占比以所列方向合计 {fmt(dsum)} 人为分母，相对规模以人数最多的方向为基准；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
-        <li>立项记录含国家社科基金体育学项目 {fmt(C["nopss_projects"])} 条，以及 2026 年教育部人文社科体育学项目 {fmt(C["moe_projects"])} 条。</li>
-      </ul>
-    </details>
   </section>
 
   <section class="tt" aria-labelledby="h-tt"><div class="wrap">
