@@ -29,7 +29,7 @@
   .btn{background:var(--gold);color:#3a2a00;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
   .btn:hover{background:var(--gold2)}
   .cnt{margin-left:auto;font-size:13px;color:var(--gray)}
-  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(30,138,109,.10)}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:visible;box-shadow:0 2px 10px rgba(30,138,109,.10)}
   th,td{padding:10px 12px;text-align:left;font-size:13.5px;border-bottom:1px solid #eef5f2}
   th{background:var(--green);color:#fff;position:sticky;top:0;cursor:pointer;white-space:nowrap;user-select:none}
   th .ar{opacity:.5;font-size:11px}
@@ -41,15 +41,15 @@
   .srcnote a{color:var(--sig)}
   .empty{padding:30px;text-align:center;color:var(--gray)}
 </style>
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=77d7f84f">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=01ba0fe8">
 </head>
 <body class="ed-page ed-list">
-<script src="assets/js/site-header.js?v=cef63916"></script>
-<header>
+<script src="assets/js/site-header.js?v=f861ac07"></script>
+<header role="none">
   <h1>2026年全国教育科学规划项目「体育相关」立项一览</h1>
   <div class="sub">数据来源：2026年全国教育科学规划项目拟立项名单（公示）&nbsp;·&nbsp; 从全部 483 项中筛出课题含体育、运动、体质、动作发展等方向的立项 13 项</div>
 </header>
-<div class="wrap">
+<main class="wrap">
   <div class="cards" id="cards"></div>
   <div class="bar">
     <select id="cat" aria-label="项目类别"><option value="">全部项目类别</option></select>
@@ -71,7 +71,7 @@
   </table>
   </div>
   <div class="empty" id="empty" style="display:none">无匹配记录</div>
-</div>
+</main>
 <div class="srcnote">
   说明：本页数据从《2026年全国教育科学规划项目拟立项名单》（共 483 项）中提取，仅收录课题名称直接涉及学校体育、运动干预、体质健康、动作发展、体育教学、大课间活动等体育方向的立项；
   不含仅单位为体育院校但课题与体育无关的条目。公示序号为原名单编号，便于回溯核对。

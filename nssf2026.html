@@ -32,7 +32,7 @@
   .btn{background:var(--gold);color:#3a2a00;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
   .btn:hover{background:var(--gold2)}
   .cnt{margin-left:auto;font-size:13px;color:var(--gray)}
-  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(2,63,143,.08)}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:visible;box-shadow:0 2px 10px rgba(2,63,143,.08)}
   th,td{padding:10px 12px;text-align:left;font-size:13.5px;border-bottom:1px solid #eef2f8}
   th{background:var(--blue);color:#fff;position:sticky;top:0;cursor:pointer;white-space:nowrap;user-select:none}
   th .ar{opacity:.5;font-size:11px}
@@ -46,15 +46,15 @@
   .srcnote a{color:var(--sig)}
   .empty{padding:30px;text-align:center;color:var(--gray)}
 </style>
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=77d7f84f">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=01ba0fe8">
 </head>
 <body class="ed-page ed-list">
-<script src="assets/js/site-header.js?v=cef63916"></script>
-<header>
+<script src="assets/js/site-header.js?v=f861ac07"></script>
+<header role="none">
   <h1>2026年国家社会科学基金「体育学与健康管理」立项一览</h1>
   <div class="sub">数据来源：全国哲学社会科学工作办公室官网（2026-10-08 公示）&nbsp;·&nbsp; 含体育学与健康管理主集及挂其他学科口子的体育相关立项</div>
 </header>
-<div class="wrap">
+<main class="wrap">
   <div class="cards" id="cards"></div>
   <div class="bar">
     <div class="seg" id="dset">
@@ -82,7 +82,7 @@
   </table>
   </div>
   <div class="empty" id="empty" style="display:none">无匹配记录</div>
-</div>
+</main>
 <div class="srcnote">
   说明：本页数据由官网公示的 4 个附件 PDF（重点项目 / 一般项目 / 青年项目 / 西部项目）提取，「体育学与健康管理」为主集；
   「其他口子」指课题含「体育」或申报单位为体育院校、但学科口子非体育学与健康管理的立项。

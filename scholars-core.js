@@ -783,8 +783,9 @@ function bCard(s){
   const _ttl=cardTitleS(s);
   const _org=s.institution?orgTruncHl(s)+(s.dept?' · '+esc(s.dept):''):esc(s.dept||s.sourceName||'');
   const _hat=(s.hats||[]).filter(function(h){return !/导入|采集/.test(h);}).map(function(h){return String(hS(h)||'').trim();}).filter(Boolean)[0];
-  return`<div class="sc2 sdc" id="scholar-${s.id}" data-sid="${s.id}" tabindex="0" role="button" aria-label="${_lab}" onclick="openCardById(this.dataset.sid)"
+  return`<div class="sc2 sdc" id="scholar-${s.id}" data-sid="${s.id}" onclick="openCardById(this.dataset.sid)"
     oncontextmenu="showCtxMenu(event,${s.id})" title="${s.n} | 右键查看更多">
+    <a class="sdc-go" href="#" aria-label="${_lab}" onclick="event.preventDefault();event.stopPropagation();openCardById(this.parentNode.dataset.sid)"></a>
     <div class="sdc-av">${s.ph?'<img src="'+s.ph+'" alt="'+esc(s.n)+'" loading="lazy">':'<span aria-hidden="true">'+esc(s.i||String(s.n).charAt(0))+'</span>'}</div>
     <div class="sdc-body">
       <div class="sdc-name">${hl(s.n)}${s.e?'<small>'+esc(s.e)+'</small>':''}</div>

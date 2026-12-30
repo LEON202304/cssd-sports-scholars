@@ -1670,3 +1670,17 @@ html.theme-editorial body #consent-banner.consent-inline{
 html body.ed-papers .pw-hero::before{content:"";display:block;position:absolute;left:50%;bottom:0;width:46px;height:3px;transform:translateX(-50%);background:var(--ed-gold);z-index:2;pointer-events:none}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-scholars#vw-scholars .ph::after{content:""!important;display:block!important;position:absolute!important;left:max(20px,calc((100vw - 1240px)/2))!important;bottom:0!important;width:46px!important;height:3px!important;background:var(--ed-gold)!important;z-index:2;pointer-events:none}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-journals#vw-journals .jnl-hero::after{content:""!important;display:block!important;position:absolute!important;left:max(20px,calc((100vw - 1240px)/2))!important;bottom:0!important;width:46px!important;height:3px!important;background:var(--ed-gold)!important;z-index:2;pointer-events:none}
+
+/* 无障碍收口（2026-12-30）：对比度 / 链接可辨 / 滚动区键盘可达 / 学者卡焦点结构 */
+html.theme-editorial body .cssd-legend__t,html.theme-editorial body .cssd-legend__caret{color:#3F4A5A!important}
+html.theme-editorial body .cssd-legend > *{opacity:1!important}
+html.theme-editorial body .cssd-legend__i{color:#515C6E!important}
+html.theme-editorial body .cssd-legend:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
+html.theme-editorial body #vw-journals .jnl-tab:not(.on):not([aria-selected="true"]) .jnl-tab-cnt{color:#83662a!important;opacity:1}
+body.ed-tt #homeThinkTanks :is(.tt-evidence,.tt-source,.tt-topic,td) a,body.ed-tt .tt-evidence a{text-decoration:underline!important;text-underline-offset:2px}
+body.ed-page .crumb a,body.ed-profile .crumb a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:1px}
+body.ed-list .tbl-x table{overflow:visible!important}
+html body #vw-scholars .sc2.sdc{position:relative}
+html body #vw-scholars .sc2.sdc .sdc-go{position:absolute;inset:0;z-index:1;border:0;text-decoration:none;color:transparent;font-size:0}
+html body #vw-scholars .sc2.sdc .sdc-go:focus-visible{outline:2px solid var(--ed-gold,#b8975a);outline-offset:2px}
+html body #vw-scholars .sc2.sdc .sdc-cmp{position:relative;z-index:2}
