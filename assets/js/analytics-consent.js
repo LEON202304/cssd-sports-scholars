@@ -40,7 +40,7 @@
     window.addEventListener('DOMContentLoaded', boot);
   }
 
-  // 首次访问：点击“我已了解，继续”后补加载（事件委托，不修改 consent.f7abfd54.js）
+  // 首次访问：点击“我已了解，继续”后补加载（事件委托，不修改 consent.a63a01f9.js）
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('.consent-accept') : null;
     if (btn) { boot(); }

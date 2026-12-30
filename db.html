@@ -59,29 +59,8 @@
   </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<style id="db-boot-css">html.db-boot body>*:not(#site-header){opacity:0!important;transition:none!important;animation:none!important;pointer-events:none!important}
-html.db-boot body::after{content:"";position:fixed;z-index:9;top:68px;left:0;width:30%;height:2px;background:#b8975a;animation:dbBoot 1.1s ease-in-out infinite}
-@keyframes dbBoot{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
-@media (max-width:700px){html.db-boot body::after{top:60px}}
-@media (prefers-reduced-motion:reduce){html.db-boot body::after{animation:none;width:100%}}</style>
-<script id="db-boot-gate">/* 目标栏目渲染完成前不显示正文，避免旧首页与半成品样式闪现 */
-(function(){
-  var e=document.documentElement,h=location.hash.slice(1),t0=0,since=0,last=0;
-  if(!h&&!location.search){h='scholars';history.replaceState(null,'',location.pathname+'#scholars');}
-  var want=/^(privacy|claim)$/.test(h)||/^scholar-/.test(h)?'':h,deep=/[?&]menu=/.test(location.search);
-  if(deep)want='';
-  e.classList.add('db-boot');
-  new MutationObserver(function(l){for(var i=0;i<l.length;i++){var t=l[i].target;if(t.closest&&t.closest('.vw.on')){last=performance.now();return;}}}).observe(e,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-  var timer=setInterval(function(){
-    var now=performance.now(),loading=document.readyState==='loading';if(!loading)t0=t0||now;
-    var v=document.querySelector('.vw.on'),id=v?v.id.slice(3):'';
-    var there=want?(id===want||t0&&!document.getElementById('vw-'+want)&&now-t0>1500):(id&&id!=='home');
-    if(deep&&!window.__dbDeepDone)there=false;
-    since=there?(since||now):0;
-    if(loading)return;
-    if((there&&(now-last>150||now-since>1500))||now-t0>7000){clearInterval(timer);e.classList.remove('db-boot');}
-  },50);
-})();</script>
+<link rel="stylesheet" href="assets/css/seg-dbbootcss-01.69c50124.css">
+<script id="db-boot-gate" src="assets/js/db-boot-gate.f00c8f91.js"></script>
 <link rel="stylesheet" href="assets/css/seg-foucguard-01.d13bcef2.css">
 <style id="cssd-critical">
 /* 首屏关键 CSS（构建期从原内联样式抽取：命中 4 视口首屏的规则 + 全局基线）
@@ -1552,9 +1531,9 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="preload" as="script" href="assets/js/inline-03.25bbddce.js">
 <link rel="preload" as="script" href="assets/js/home-projects-showcase.51ee31a7.js">
 <link rel="preload" as="script" href="assets/js/inline-05.b0c2fcd5.js">
-<link rel="preload" as="script" href="assets/js/consent.f7abfd54.js">
+<link rel="preload" as="script" href="assets/js/consent.a63a01f9.js">
 <link rel="preload" as="script" href="assets/js/inline-07.b6643fd1.js">
-<link rel="preload" as="script" href="assets/js/inline-08.2ac13507.js">
+<link rel="preload" as="script" href="assets/js/inline-08.083b4737.js">
 <link rel="preload" as="script" href="assets/js/v46-40-dark-polish-js.0004f4a5.js">
 <link rel="preload" as="script" href="assets/js/v46-41-focused-fixes-js.f602ca15.js">
 <link rel="preload" as="script" href="assets/js/v46-42-home-dedupe-js.2c3c10f5.js">
@@ -1564,7 +1543,7 @@ body.tt-standalone{margin:0;background:var(--sp-bg,#F5F7FA);font-family:var(--sp
 <link rel="preload" as="script" href="assets/js/v46-45-nav-polish-js.ab139c03.js">
 <link rel="preload" as="script" href="assets/js/v46-45-final-version-js.2f26a7ce.js">
 <link rel="preload" as="script" href="assets/js/v46-46-overseas-js.90d8fff3.js">
-<link rel="preload" as="script" href="assets/js/v46-47-scholar-overseas-js.26895419.js">
+<link rel="preload" as="script" href="assets/js/v46-47-scholar-overseas-js.8192ca3e.js">
 <link rel="preload" as="script" href="assets/js/v46-48-overseas-profile-js.578b991d.js">
 <link rel="preload" as="script" href="assets/js/v46-49-overseas-screenshot-candidates-js.7a38cc79.js">
 <link rel="preload" as="script" href="assets/js/v46-50-groupmap-js.a3a5cb79.js">
@@ -2487,7 +2466,7 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 </div>
 <div class="proj-pager" id="cnkiPager"></div>
 </div> </div>
-</div> <link rel="stylesheet" href="assets/css/seg-nopssprojectstyle-04.47322b6c.css"> <div class="vw" id="vw-projects">
+</div> <link rel="stylesheet" href="assets/css/seg-nopssprojectstyle-04.bef422db.css"> <div class="vw" id="vw-projects">
 <section class="proj-hero">
 <div class="sp-panel-titles">
 <div class="proj-eyebrow">NOPSS PROJECT DATABASE · 国家社科基金</div>
@@ -2983,8 +2962,8 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 <p style="font-size:.66rem;color:#10213f;margin-top:14px;line-height:1.6;">提交即视为您同意我们通过机构邮箱核实身份。处理周期：15个工作日内响应。依据《个人信息保护法》第44—47条，本人认领后享有查阅、更正及删除权。</p>
 </div>
 </div>
-</div> <script src="assets/js/consent.f7abfd54.js"></script>
-<link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"> <script src="assets/js/inline-07.b6643fd1.js"></script> <script src="assets/js/inline-08.2ac13507.js"></script> <script id="cssd-v46-40-dark-polish-js" src="assets/js/v46-40-dark-polish-js.0004f4a5.js"></script> <link rel="stylesheet" href="assets/css/seg-focusedfixes-06.6838e046.css"> <script id="cssd-v46-41-focused-fixes-js" src="assets/js/v46-41-focused-fixes-js.f602ca15.js"></script> <script id="cssd-v46-42-home-dedupe-js" src="assets/js/v46-42-home-dedupe-js.2c3c10f5.js"></script> <script id="cssd-v46-43-hero-metrics-js" src="assets/js/v46-43-hero-metrics-js.e8b51121.js"></script> <script id="cssd-v46-44-reduced-motion-js" src="assets/js/v46-44-reduced-motion-js.c0fe9a6b.js"></script> <script id="cssd-v46-44-final-override-js" src="assets/js/v46-44-final-override-js.f5069e12.js"></script> <link rel="stylesheet" href="assets/css/seg-navpolish-07.435a8588.css"> <script id="cssd-v46-45-nav-polish-js" src="assets/js/v46-45-nav-polish-js.ab139c03.js"></script> <script id="cssd-v46-45-final-version-js" src="assets/js/v46-45-final-version-js.2f26a7ce.js"></script> <script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.90d8fff3.js"></script> <script id="cssd-v46-47-scholar-overseas-js" src="assets/js/v46-47-scholar-overseas-js.26895419.js"></script> <script id="cssd-v46-48-overseas-profile-js" src="assets/js/v46-48-overseas-profile-js.578b991d.js"></script> <script id="cssd-v46-49-overseas-screenshot-candidates-js" src="assets/js/v46-49-overseas-screenshot-candidates-js.7a38cc79.js"></script> <link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css"> <script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.a3a5cb79.js"></script> <script id="cssd-v46-51-aitools-js" src="assets/js/v46-51-aitools-js.529ac12f.js"></script> <script id="cssd-v46-52-datafill" src="assets/js/v46-52-datafill.6cd2ba4f.js"></script> <script id="cssd-v46-53-optimization-js" src="assets/js/v46-53-optimization-js.69989d58.js"></script> <link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/light-auto.40bcf0cb.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/light-auto.40bcf0cb.css"></noscript>
+</div> <script src="assets/js/consent.a63a01f9.js"></script>
+<link rel="stylesheet" href="assets/css/seg-core-05.15806eee.css"> <script src="assets/js/inline-07.b6643fd1.js"></script> <script src="assets/js/inline-08.083b4737.js"></script> <script id="cssd-v46-40-dark-polish-js" src="assets/js/v46-40-dark-polish-js.0004f4a5.js"></script> <link rel="stylesheet" href="assets/css/seg-focusedfixes-06.6838e046.css"> <script id="cssd-v46-41-focused-fixes-js" src="assets/js/v46-41-focused-fixes-js.f602ca15.js"></script> <script id="cssd-v46-42-home-dedupe-js" src="assets/js/v46-42-home-dedupe-js.2c3c10f5.js"></script> <script id="cssd-v46-43-hero-metrics-js" src="assets/js/v46-43-hero-metrics-js.e8b51121.js"></script> <script id="cssd-v46-44-reduced-motion-js" src="assets/js/v46-44-reduced-motion-js.c0fe9a6b.js"></script> <script id="cssd-v46-44-final-override-js" src="assets/js/v46-44-final-override-js.f5069e12.js"></script> <link rel="stylesheet" href="assets/css/seg-navpolish-07.435a8588.css"> <script id="cssd-v46-45-nav-polish-js" src="assets/js/v46-45-nav-polish-js.ab139c03.js"></script> <script id="cssd-v46-45-final-version-js" src="assets/js/v46-45-final-version-js.2f26a7ce.js"></script> <script id="cssd-v46-46-overseas-js" src="assets/js/v46-46-overseas-js.90d8fff3.js"></script> <script id="cssd-v46-47-scholar-overseas-js" src="assets/js/v46-47-scholar-overseas-js.8192ca3e.js"></script> <script id="cssd-v46-48-overseas-profile-js" src="assets/js/v46-48-overseas-profile-js.578b991d.js"></script> <script id="cssd-v46-49-overseas-screenshot-candidates-js" src="assets/js/v46-49-overseas-screenshot-candidates-js.7a38cc79.js"></script> <link rel="stylesheet" href="assets/css/seg-groupmap-08.f49a8436.css"> <script id="cssd-v46-50-groupmap-js" src="assets/js/v46-50-groupmap-js.a3a5cb79.js"></script> <script id="cssd-v46-51-aitools-js" src="assets/js/v46-51-aitools-js.529ac12f.js"></script> <script id="cssd-v46-52-datafill" src="assets/js/v46-52-datafill.6cd2ba4f.js"></script> <script id="cssd-v46-53-optimization-js" src="assets/js/v46-53-optimization-js.69989d58.js"></script> <link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/light-auto.40bcf0cb.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="assets/css/light-auto.40bcf0cb.css"></noscript>
 <link rel="stylesheet" href="assets/css/seg-themeswitch-09.928d1565.css"> <script id="cssd-v46-55-theme-switch-js" src="assets/js/v46-55-theme-switch-js.13c9704c.js"></script>
 <link rel="stylesheet" href="assets/css/seg-fontcontrastfixes-10.e297bdcf.css"> <link rel="stylesheet" href="assets/css/seg-designsystem-11.0ca6aab5.css"> <script id="cssd-v46-80-final-js" src="assets/js/v46-80-final-js.85055de3.js"></script> <link rel="stylesheet" href="assets/css/seg-final-12.c9801425.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix-13.d1868e12.css"> <link rel="stylesheet" href="assets/css/seg-viewslightfix3-14.4b91a24b.css"> <link rel="stylesheet" href="assets/css/seg-ds83-15.d61edc22.css"> <link rel="stylesheet" href="assets/css/seg-scholarsdirectorypolish-16.e048315d.css"> <script id="cssd-polish-opt-js" src="assets/js/polish-opt-js.b3cce65f.js"></script> <script defer src="portal.d9675898.js"></script>
 <script defer src="academic-feed.a2fb3986.js"></script> <script id="cssd-boot-reveal" src="assets/js/boot-reveal.2e09dd58.js"></script> <link rel="stylesheet" href="assets/css/seg-h1hierarchy-17.234c08b8.css">
@@ -2993,21 +2972,21 @@ fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.15)" stroke-width="1" st
 等价于 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'></script>-->
 <script id="cssd-cf-web-analytics" src="assets/js/cf-web-analytics.777f1a8b.js"></script>
 <!-- 访问统计（百度统计）。站点 ID 已内置；仅在用户同意后由 analytics-consent.js 加载，未同意不注入。 -->
-<script id="cssd-analytics-consent" src="assets/js/analytics-consent.js?v=6bfc3b72"></script> <script id="cssd-v46-106-nav-mobile-js" src="assets/js/v46-106-nav-mobile-js.e2966781.js"></script> <link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css"> <script id="cssd-hmt-directory-js" src="assets/js/hmt-directory-js.98254bb5.js"></script> <script id="cssd-quick-dock-js" src="assets/js/quick-dock-js.8c28cf65.js"></script> <script src="scholars-chunk-loader.js?v=8101c21b"></script><script src="home-rec-cards.js?v=8b53f3ec"></script>
+<script id="cssd-analytics-consent" src="assets/js/analytics-consent.js?v=105bda6b"></script> <script id="cssd-v46-106-nav-mobile-js" src="assets/js/v46-106-nav-mobile-js.e2966781.js"></script> <link rel="stylesheet" href="assets/css/seg-hmtdirectory-18.023ab5c7.css"> <script id="cssd-hmt-directory-js" src="assets/js/hmt-directory-js.98254bb5.js"></script> <script id="cssd-quick-dock-js" src="assets/js/quick-dock-js.8c28cf65.js"></script> <script src="scholars-chunk-loader.js?v=8101c21b"></script><script src="home-rec-cards.js?v=8b53f3ec"></script>
 <script src="scholar-key-diff.js?v=a5656e01"></script>
 <script src="scholar-card.js?v=875ce1b7"></script> <div id="scholar-card-demo" style="max-width:1100px;margin:20px auto;padding:0 20px;display:none;">
 <h3 style="font-size:1rem;margin-bottom:10px;">Shadow DOM 卡片示例</h3>
 <div id="scholar-card-demo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;"></div>
 </div> <script src="assets/js/inline-39.beb3b73f.js"></script> <script src="assets/polish/design-polish.js?v=dbd6a797"></script>
 <script src="assets/js/display-guard.js?v=2d28ffed" defer></script>
-<script>new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});</script>
+<script src="assets/js/inline-02.1101f401.js"></script>
 <script src="assets/js/home-fix-a.812b9da4.js"></script>
-<script src="assets/js/home-fix-b.0e0ee353.js"></script>
+<script src="assets/js/home-fix-b.b4f5f47a.js"></script>
 <script src="assets/theme/editorial.49796170.js" defer></script>
 <script src="assets/js/db-deeplinks.js?v=eaf3424b"></script>
 <script src="assets/js/db-projects-a.239bd63c.js"></script>
 <script src="assets/js/db-projects-b.001b63dc.js"></script>
 <script src="assets/js/db-projects-c.5f4673e4.js"></script>
-<script src="assets/js/db-confcal.57793740.js"></script> <script id="cssd-a11y-main-role">(function(){function m(){try{var vs=document.querySelectorAll('.vw');for(var i=0;i<vs.length;i++){var v=vs[i];if(v.id==='vw-home'){continue;}if(v.classList.contains('on')){v.setAttribute('role','main');}else{v.removeAttribute('role');}var f=v.querySelector('footer');if(f){if(v.classList.contains('on')){f.setAttribute('role','none');}else{f.removeAttribute('role');}}}}catch(e){}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',m);}else{m();}try{new MutationObserver(m).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});}catch(e){}window.addEventListener('hashchange',function(){setTimeout(m,60);});})();</script>
+<script src="assets/js/db-confcal.57793740.js"></script> <script id="cssd-a11y-main-role" src="assets/js/a11y-main-role.8c1eeb01.js"></script>
 </body>
 </html>
