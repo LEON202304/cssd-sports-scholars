@@ -543,6 +543,12 @@ html.theme-editorial body #vw-journals .jnl-if-val{font-family:var(--ed-head)!im
 html.theme-editorial body #vw-journals :is(.jnl-if-lbl,.jnl-if-sub){color:var(--ed-mute)!important;font-size:13px!important}
 html.theme-editorial body #vw-journals :is(.jnl-int-rank-badge,.jnl-q-badge,.jnl-int-tag){border:1px solid var(--ed-line)!important;border-radius:0!important;background:var(--ed-bg2)!important;color:var(--ed-body)!important;font-family:var(--ed-head)!important;font-size:13px!important}
 html.theme-editorial body #vw-journals .jnl-int-scope{color:var(--ed-body)!important;font-family:var(--ed-head)!important;font-size:13px!important;line-height:1.8!important}
+/* 期刊封面 */
+html.theme-editorial body #vw-journals .has-cover{position:relative;padding-left:128px!important;min-height:152px;box-sizing:border-box}
+html.theme-editorial body #vw-journals .jnl-cover{position:absolute;left:16px;top:16px;width:96px;height:auto;max-height:144px;object-fit:contain;object-position:top;border:1px solid var(--ed-line);border-radius:0;background:#fff}
+html.theme-editorial body #vw-journals .jnl-cover-sm{float:left;width:34px;height:46px;object-fit:contain;margin:0 10px 0 0;background:#fff}
+html.theme-editorial body #vw-journals .jnl-panel table .jnl-td-name{min-width:170px}
+@media(max-width:480px){html.theme-editorial body #vw-journals .has-cover{padding-left:104px!important}html.theme-editorial body #vw-journals .jnl-cover{left:14px;width:78px;max-height:117px}}
 html.theme-editorial body #vw-journals .jnl-panel table{border:1px solid var(--ed-line);border-radius:0!important;box-shadow:none!important;background:#fff}
 html.theme-editorial body #vw-journals .jnl-panel table th{background:var(--ed-navy)!important;color:#fff!important;border-bottom:0!important;font-family:var(--ed-head)!important;font-size:12.5px!important;padding:11px 12px!important}
 html.theme-editorial body #vw-journals .jnl-panel table td{border-bottom:1px solid var(--ed-line)!important;color:var(--ed-body)!important;font-family:var(--ed-head)!important;font-size:13.5px!important;padding:11px 12px!important;background:#fff}
