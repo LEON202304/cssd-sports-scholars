@@ -88,7 +88,7 @@
   function attach(form) {
     var input = form.querySelector('input[name="q"]'); if (!input || form._ss) return; form._ss = 1;
     var box = document.createElement('div'), id = 'ss-list-' + Math.random().toString(36).slice(2, 7), active = -1, timer;
-    box.className = 'ss-pop'; box.id = id; box.setAttribute('role', 'listbox'); box.hidden = true;
+    box.className = 'ss-pop'; box.id = id; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', '搜索建议'); box.hidden = true;
     form.classList.add('ss-host'); document.body.appendChild(box); // 挂在 body 下，不受首屏层叠与裁剪影响
     input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
     input.setAttribute('aria-controls', id); input.setAttribute('aria-expanded', 'false');
