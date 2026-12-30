@@ -227,6 +227,25 @@
     }
   }
 
+  /* 学者卡片：主网格 .sdc 职称行 + PE 目录 .ptitle-badge，占位职称兜底，避免裸显示非明确职称 */
+  function guardScholarCards() {
+    if (!cfg.placeholderTitle) return;
+    var lines = document.querySelectorAll('.sc2.sdc .sdc-line:not(.sdc-org):not(.sdc-res), .pcard .ptitle-badge');
+    for (var i = 0; i < lines.length; i++) {
+      var el = lines[i];
+      if (el.getAttribute('data-cssd-guarded') || el.querySelector('.cssd-st')) continue;
+      var raw = (el.textContent || '').trim();
+      var clean = raw.replace(/^[\u{1F000}-\u{1FAFF}\u2600-\u27BF]\s*/u, '').trim();
+      if (!isPlaceholderTitle(clean)) continue;
+      var c = chip('职称待核实', 'schTitleCell', 'cssd-guard-title-cell');
+      tip(c, raw, '原始值：' + raw + '（非明确职称，未作推定）', '职称待核实，原始值 ' + raw);
+      el.textContent = '';
+      el.appendChild(c);
+      el.setAttribute('data-cssd-guarded', 'schTitleCell');
+      bump('schTitleCell');
+    }
+  }
+
   /* 学者弹层：占位职称 → “职称待核实”；姓名重复（A / A）→ 只显示一次 */
   function guardScholarModal() {
     var boxes = document.querySelectorAll('#ov .mo');
@@ -329,6 +348,7 @@
       guardRefs(rows[i]);
     }
     guardScholarTable();
+    guardScholarCards();
     guardScholarModal();
     guardAvatars();
     var boxes = document.querySelectorAll('.proj-detail, .proj-modal, #projDetail, .modal, .drawer');

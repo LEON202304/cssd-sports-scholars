@@ -41,7 +41,7 @@ const UNIV_CATALOG=[
 {rk:37,n:"东北大学",tp:"985",iu:"https://www.neu.edu.cn",dept:"体育部",url:"http://www.pe.neu.edu.cn/",prov:"辽宁",grp:"main"},
 {rk:38,n:"南京理工大学",tp:"211",iu:"https://www.njust.edu.cn",dept:"体育部",url:"https://tyb.njust.edu.cn/",prov:"江苏",grp:"main"},
 {rk:39,n:"兰州大学",tp:"985",iu:"https://www.lzu.edu.cn",dept:"体育教研部",url:"https://tyb.lzu.edu.cn/",prov:"甘肃",grp:"main"},
-{rk:40,n:"西安电子科技大学",tp:"211",iu:"https://www.xidian.edu.cn",dept:"体育部",url:"https://ty.sust.edu.cn/",prov:"陕西",grp:"main"},
+{rk:40,n:"西安电子科技大学",tp:"211",iu:"https://www.xidian.edu.cn",dept:"体育部",url:"https://tyb.xidian.edu.cn/",prov:"陕西",grp:"main"},
 {rk:41,n:"上海科技大学",tp:"双一流",iu:"https://www.shanghaitech.edu.cn",dept:"校园体育",url:"https://life.shanghaitech.edu.cn/xyty/list.htm",prov:"上海",grp:"main"},
 {rk:42,n:"北京交通大学",tp:"211",iu:"https://www.bjtu.edu.cn",dept:"体育部",url:"https://sports.bjtu.edu.cn/",prov:"北京",grp:"main"},
 {rk:43,n:"哈尔滨工程大学",tp:"211",iu:"https://www.hrbeu.edu.cn",dept:"体育部",url:"http://pt.hrbeu.edu.cn/",prov:"黑龙江",grp:"main"},
@@ -78,7 +78,7 @@ const UNIV_CATALOG=[
 {rk:73,n:"南昌大学",tp:"211",iu:"https://www.ncu.edu.cn",dept:"体育学院",url:"https://tyyjyxy.ncu.edu.cn/",prov:"江西",grp:"main"},
 {rk:74,n:"东华大学",tp:"211",iu:"https://www.dhu.edu.cn",dept:"体育部",url:"https://pe.dhu.edu.cn/",prov:"上海",grp:"main"},
 {rk:75,n:"中国地质大学（北京）",tp:"211",iu:"https://www.cugb.edu.cn",dept:"体育学院",url:"https://dpe.cugb.edu.cn/",prov:"北京",grp:"main"},
-{rk:76,n:"中国矿业大学（北京）",tp:"211",iu:"https://cumtb.edu.cn",dept:"体育教研部",url:"https://tiyu.cumtb.edu.cn/",prov:"北京",grp:"main"},
+{rk:76,n:"中国矿业大学（北京）",tp:"211",iu:"https://www.cumtb.edu.cn",dept:"体育教研部",url:"https://tiyu.cumtb.edu.cn/",prov:"北京",grp:"main"},
 {rk:77,n:"福州大学",tp:"211",iu:"https://www.fzu.edu.cn",dept:"体育教学研究部",url:"https://sports.fzu.edu.cn/",prov:"福建",grp:"main"},
 {rk:78,n:"宁波大学",tp:"211",iu:"https://www.nbu.edu.cn",dept:"体育学院",url:"https://tyxy.nbu.edu.cn/",prov:"浙江",grp:"main"},
 {rk:79,n:"合肥工业大学",tp:"211",iu:"https://www.hfut.edu.cn",dept:"体育部",url:"https://tiyu.hfut.edu.cn/",prov:"安徽",grp:"main"},
@@ -112,7 +112,7 @@ const UNIV_CATALOG=[
 {rk:106,n:"湘潭大学",tp:"双一流",iu:"https://www.xtu.edu.cn",dept:"体育教学部",url:"http://tyb.xtu.edu.cn/",prov:"湖南",grp:"main"},
 {rk:107,n:"上海理工大学",tp:"",iu:"https://www.usst.edu.cn",dept:"体育教学部",url:"https://tyb.usst.edu.cn/",prov:"上海",grp:"main"},
 {rk:108,n:"河北工业大学",tp:"211",iu:"https://www.hebut.edu.cn",dept:"体育部",url:"https://ty.hebut.edu.cn/",prov:"天津",grp:"main"},
-{rk:109,n:"大连海事大学",tp:"211",iu:"https://www.dlmu.edu.cn",dept:"体育部",url:"https://ty.dlou.edu.cn/",prov:"辽宁",grp:"main"},
+{rk:109,n:"大连海事大学",tp:"211",iu:"https://www.dlmu.edu.cn",dept:"体育部",url:"https://www.dlmu.edu.cn/",prov:"辽宁",grp:"main"},
 {rk:110,n:"青岛大学",tp:"",iu:"https://www.qdu.edu.cn",dept:"体育学院",url:"http://ty.qdu.edu.cn/",prov:"山东",grp:"main"},
 {rk:111,n:"燕山大学",tp:"",iu:"https://www.ysu.edu.cn",dept:"体育学院",url:"http://sports.ysu.edu.cn/",prov:"河北",grp:"main"},
 {rk:112,n:"东北林业大学",tp:"211",iu:"https://www.nefu.edu.cn",dept:"体育部",url:"https://tyb.nefu.edu.cn/",prov:"黑龙江",grp:"main"},
@@ -135,7 +135,7 @@ const UNIV_CATALOG=[
 {rk:129,n:"河北大学",tp:"",iu:"https://www.hbu.edu.cn",dept:"体育教学部",url:"https://tyjxb.hbu.cn/",prov:"河北",grp:"main"},
 {rk:130,n:"山东科技大学",tp:"",iu:"https://www.sdust.edu.cn",dept:"体育学院",url:"http://tiyu.sdust.edu.cn/",prov:"山东",grp:"main"},
 {rk:131,n:"辽宁大学",tp:"211",iu:"https://www.lnu.edu.cn",dept:"体育教研部",url:"https://tiyu.lnu.edu.cn/",prov:"辽宁",grp:"main"},
-{rk:132,n:"成都理工大学",tp:"211",iu:"https://www.cdut.edu.cn",dept:"体育学院",url:"https://tyxy.cdu.edu.cn/",prov:"四川",grp:"main"},
+{rk:132,n:"成都理工大学",tp:"211",iu:"https://www.cdut.edu.cn",dept:"体育学院",url:"https://tyxy.cdut.edu.cn/",prov:"四川",grp:"main"},
 {rk:133,n:"山东农业大学",tp:"",iu:"https://www.sdau.edu.cn",dept:"体育学院",url:"https://tyxy.sdau.edu.cn/",prov:"山东",grp:"main"},
 {rk:134,n:"宁夏大学",tp:"211",iu:"https://www.nxu.edu.cn",dept:"体育学院",url:"https://tyxy.nxu.edu.cn/",prov:"宁夏",grp:"main"},
 {rk:135,n:"华侨大学",tp:"",iu:"https://www.hqu.edu.cn",dept:"体育学院",url:"https://tyxy.hqu.edu.cn/",prov:"福建",grp:"main"},
@@ -176,12 +176,12 @@ const UNIV_CATALOG=[
 {rk:170,n:"天津理工大学",tp:"",iu:"https://www.tjut.edu.cn",dept:"体育部",url:"https://tyb.tjut.edu.cn/",prov:"天津",grp:"main"},
 {rk:171,n:"湖南科技大学",tp:"",iu:"https://www.hnust.edu.cn",dept:"体育学院",url:"https://sports.hnust.edu.cn/",prov:"湖南",grp:"main"},
 {rk:172,n:"曲阜师范大学",tp:"",iu:"https://www.qfnu.edu.cn",dept:"体育科学学院",url:"https://sport.qfnu.edu.cn/",prov:"山东",grp:"main"},
-{rk:173,n:"吉林农业大学",tp:"",iu:"https://www.jlau.edu.cn",dept:"体育教研部",url:"http://tyjyb.jladi.edu.cn/",prov:"吉林",grp:"main"},
+{rk:173,n:"吉林农业大学",tp:"",iu:"https://www.jlau.edu.cn",dept:"体育教研部",url:"https://www.jlau.edu.cn/",prov:"吉林",grp:"main"},
 {rk:174,n:"武汉纺织大学",tp:"",iu:"https://www.wtu.edu.cn",dept:"体育课部",url:"https://ty.wtu.edu.cn/",prov:"湖北",grp:"main"},
 {rk:175,n:"武汉工程大学",tp:"",iu:"https://www.wit.edu.cn",dept:"体育部",url:"https://pe.wit.edu.cn/",prov:"湖北",grp:"main"},
 {rk:176,n:"河南师范大学",tp:"",iu:"https://www.htu.edu.cn",dept:"体育学院",url:"https://www.htu.edu.cn/pe/",prov:"河南",grp:"main"},
 {rk:177,n:"天津科技大学",tp:"",iu:"https://www.tust.edu.cn",dept:"体育部",url:"http://tiyu.tust.edu.cn/",prov:"天津",grp:"main"},
-{rk:178,n:"江苏师范大学",tp:"",iu:"https://www.jsnu.edu.cn",dept:"体育学院",url:"https://tyx.jssnu.edu.cn/",prov:"江苏",grp:"main"},
+{rk:178,n:"江苏师范大学",tp:"",iu:"https://www.jsnu.edu.cn",dept:"体育学院",url:"http://tyxy.jsnu.edu.cn/",prov:"江苏",grp:"main"},
 {rk:179,n:"北京建筑大学",tp:"",iu:"https://www.bucea.edu.cn",dept:"体育部",url:"https://tyb.bucea.edu.cn/",prov:"北京",grp:"main"},
 {rk:180,n:"沈阳航空航天大学",tp:"",iu:"https://www.sau.edu.cn",dept:"体育部",url:"https://tyb.sau.edu.cn/",prov:"辽宁",grp:"main"},
 {rk:181,n:"河南理工大学",tp:"",iu:"https://www.hpu.edu.cn",dept:"体育学院",url:"https://tyxy.hpu.edu.cn/",prov:"河南",grp:"main"},
@@ -201,7 +201,7 @@ const UNIV_CATALOG=[
 {rk:195,n:"青海大学",tp:"211",iu:"https://www.qhu.edu.cn",dept:"体育部",url:"https://tyb.qhu.edu.cn/",prov:"青海",grp:"main"},
 {rk:196,n:"兰州理工大学",tp:"",iu:"https://www.lut.edu.cn",dept:"体育教学研究部",url:"https://tyb.lut.edu.cn/",prov:"甘肃",grp:"main"},
 {rk:197,n:"西安邮电大学",tp:"",iu:"https://www.xiyou.edu.cn",dept:"体育部",url:"https://www.xiyou.edu.cn/jgsz/jxdw/ty3532.htm",prov:"陕西",grp:"main"},
-{rk:198,n:"桂林电子科技大学",tp:"211",iu:"https://www.guet.edu.cn",dept:"体育与健康学院",url:"https://www.guit.edu.cn/ty/",prov:"广西",grp:"main"},
+{rk:198,n:"桂林电子科技大学",tp:"211",iu:"https://www.guet.edu.cn",dept:"体育部",url:"https://www.guet.edu.cn/tyb/",prov:"广西",grp:"main"},
 {rk:199,n:"内蒙古师范大学",tp:"",iu:"https://www.imnu.edu.cn",dept:"体育学院",url:"https://ty.imnu.edu.cn/",prov:"内蒙古",grp:"main"},
 {rk:200,n:"浙江理工大学",tp:"",iu:"https://www.zstu.edu.cn",dept:"体育教研部",url:"https://www.zstu.edu.cn",prov:"浙江",grp:"main"},
 /* 主榜 201-300 */
@@ -214,7 +214,7 @@ const UNIV_CATALOG=[
 {rk:208,n:"西南科技大学",tp:"",iu:"https://www.swust.edu.cn",dept:"体育与健康学院",url:"https://tiyu.swust.edu.cn/",prov:"四川",grp:"main"},
 {rk:209,n:"兰州交通大学",tp:"",iu:"https://www.lzjtu.edu.cn",dept:"体育部",url:"https://tyb.lzjtu.edu.cn/",prov:"甘肃",grp:"main"},
 {rk:210,n:"青岛理工大学",tp:"",iu:"https://www.qut.edu.cn",dept:"体育教学部",url:"https://tyb.qut.edu.cn/",prov:"山东",grp:"main"},
-{rk:211,n:"湖州师范学院",tp:"",iu:"https://www.zjhu.edu.cn",dept:"体育学院",url:"https://tyxy.zjhu.edu.cn/",prov:"浙江",grp:"main"},
+{rk:211,n:"湖州师范学院",tp:"",iu:"https://www.huznu.edu.cn",dept:"体育学院",url:"https://tyxy.huznu.edu.cn/main.htm",prov:"浙江",grp:"main"},
 {rk:212,n:"西安工业大学",tp:"",iu:"https://www.xatu.edu.cn",dept:"体育学院",url:"https://tyxy.xatu.edu.cn/",prov:"陕西",grp:"main"},
 {rk:213,n:"哈尔滨师范大学",tp:"",iu:"https://www.hrbnu.edu.cn",dept:"体育科学学院",url:"http://tykx.hrbnu.edu.cn/",prov:"黑龙江",grp:"main"},
 {rk:214,n:"东华理工大学",tp:"",iu:"https://www.ecut.edu.cn",dept:"体育与艺术学院",url:"https://tyxy.ecut.edu.cn/",prov:"江西",grp:"main"},
@@ -250,7 +250,7 @@ const UNIV_CATALOG=[
 {rk:251,n:"浙大城市学院",tp:"",iu:"https://www.zucc.edu.cn",dept:"体育教育教学部",url:"https://ufe2011.zucc.edu.cn/",prov:"浙江",grp:"main"},
 {rk:252,n:"聊城大学",tp:"211",iu:"https://www.lcu.edu.cn",dept:"体育学院",url:"https://tyxy.lcu.edu.cn/",prov:"山东",grp:"main"},
 {rk:253,n:"沈阳化工大学",tp:"",iu:"https://www.syuct.edu.cn",dept:"体育部",url:"https://tiyubu.syuct.edu.cn/",prov:"辽宁",grp:"main"},
-{rk:254,n:"桂林理工大学",tp:"",iu:"https://www.glitu.edu.cn",dept:"公共体育部",url:"https://ggtyb.gltu.edu.cn/",prov:"广西",grp:"main"},
+{rk:254,n:"桂林理工大学",tp:"",iu:"https://www.glut.edu.cn",dept:"体育教学部",url:"https://tyjxb.glut.edu.cn/",prov:"广西",grp:"main"},
 {rk:255,n:"成都信息工程大学",tp:"",iu:"https://www.cuit.edu.cn",dept:"体育部",url:"http://tyb.cuit.edu.cn/",prov:"四川",grp:"main"},
 {rk:256,n:"西安工程大学",tp:"",iu:"https://www.xpu.edu.cn",dept:"体育部",url:"https://tiyubu.xpu.edu.cn/",prov:"陕西",grp:"main"},
 {rk:256,n:"郑州轻工业大学",tp:"",iu:"https://www.zzuli.edu.cn",dept:"体育学院",url:"https://tyb.zzuli.edu.cn/",prov:"河南",grp:"main"},
@@ -274,7 +274,7 @@ const UNIV_CATALOG=[
 {rk:279,n:"辽宁工程技术大学",tp:"",iu:"https://www.lntu.edu.cn",dept:"体育学院",url:"https://tyxy.lntu.edu.cn/",prov:"辽宁",grp:"main"},
 {rk:280,n:"北京农学院",tp:"",iu:"https://www.bua.edu.cn",dept:"体育教学部",url:"https://tyb.bua.edu.cn/",prov:"北京",grp:"main"},
 {rk:282,n:"福建理工大学",tp:"",iu:"https://www.fjut.edu.cn",dept:"体育教研部",url:"https://tyb.fjut.edu.cn/",prov:"福建",grp:"main"},
-{rk:283,n:"常熟理工学院",tp:"",iu:"https://www.cslg.edu.cn",dept:"体育部",url:"https://tyb.cslg.edu.cn/",prov:"江苏",grp:"main"},
+{rk:283,n:"常熟理工学院",tp:"",iu:"https://www.cslg.edu.cn",dept:"体育部",url:"https://www.cslg.edu.cn/",prov:"江苏",grp:"main"},
 {rk:284,n:"中原工学院",tp:"",iu:"https://www.zut.edu.cn",dept:"体育部",url:"https://pe.zut.edu.cn",prov:"河南",grp:"main"},
 {rk:285,n:"合肥大学",tp:"",iu:"https://www.hfuu.edu.cn",dept:"公共体育与美育教学部",url:"https://www.hfuu.edu.cn/gt/",prov:"安徽",grp:"main"},
 {rk:286,n:"重庆科技大学",tp:"",iu:"https://www.cqust.edu.cn",dept:"体育部",url:"https://tyb.cqust.edu.cn",prov:"重庆",grp:"main"},
@@ -283,11 +283,11 @@ const UNIV_CATALOG=[
 {rk:289,n:"台州学院",tp:"",iu:"https://www.tzc.edu.cn",dept:"体育学院",url:"https://jyxy.tzc.edu.cn/",prov:"浙江",grp:"main"},
 {rk:290,n:"大理大学",tp:"",iu:"https://www.dali.edu.cn",dept:"体育学院",url:"https://www.dali.edu.cn/tyxy/",prov:"云南",grp:"main"},
 {rk:291,n:"太原科技大学",tp:"",iu:"https://www.tyust.edu.cn",dept:"体育部",url:"https://ty.tyust.edu.cn/",prov:"山西",grp:"main"},
-{rk:292,n:"黑龙江八一农垦大学",tp:"",iu:"https://www.hlbau.edu.cn",dept:"体育教学部",url:"https://juntibu.byau.edu.cn",prov:"黑龙江",grp:"main"},
+{rk:292,n:"黑龙江八一农垦大学",tp:"",iu:"https://www.byau.edu.cn",dept:"体育教学部",url:"https://juntibu.byau.edu.cn",prov:"黑龙江",grp:"main"},
 {rk:293,n:"宁波工程学院",tp:"",iu:"https://www.nbut.edu.cn",dept:"体育教学部",url:"https://ty.nbut.edu.cn",prov:"浙江",grp:"main"},
 {rk:294,n:"深圳技术大学",tp:"",iu:"https://www.sztu.edu.cn",dept:"体育部",url:"https://tusports.sztu.edu.cn",prov:"广东",grp:"main"},
 {rk:295,n:"河北工程大学",tp:"",iu:"https://www.hebeu.edu.cn",dept:"体育与健康工程学院",url:"https://gongti.hebeu.edu.cn/",prov:"河北",grp:"main"},
-{rk:296,n:"辽宁科技大学",tp:"",iu:"https://www.lnut.edu.cn",dept:"体育部",url:"https://tyb.lnut.edu.cn/",prov:"辽宁",grp:"main"},
+{rk:296,n:"辽宁科技大学",tp:"",iu:"https://www.ustl.edu.cn",dept:"体育部",url:"https://www.ustl.edu.cn/tyb/",prov:"辽宁",grp:"main"},
 {rk:297,n:"北京联合大学",tp:"",iu:"https://www.buu.edu.cn",dept:"体育教学部",url:"https://ldtyb.buu.edu.cn",prov:"北京",grp:"main"},
 {rk:297,n:"北京石油化工学院",tp:"",iu:"https://www.bipt.edu.cn",dept:"体育部",url:"https://www.bipt.edu.cn/pub/tyb/",prov:"北京",grp:"main"},
 {rk:299,n:"新疆农业大学",tp:"",iu:"https://www.xjau.edu.cn",dept:"体育教学部",url:"https://tyb.xjau.edu.cn/",prov:"新疆",grp:"main"},
@@ -319,7 +319,7 @@ const UNIV_CATALOG=[
 {rk:7,n:"江西财经大学",tp:"",iu:"https://www.jxufe.edu.cn",dept:"体育学院",url:"http://jxcdsport.jxufe.edu.cn/",prov:"江西",grp:"fin"},
 {rk:8,n:"浙江工商大学",tp:"",iu:"https://www.zjgsu.edu.cn",dept:"体育工作部",url:"http://tgb.zjgsu.edu.cn/",prov:"浙江",grp:"fin"},
 {rk:9,n:"首都经济贸易大学",tp:"",iu:"https://www.cueb.edu.cn",dept:"体育部",url:"https://tyb.cueb.edu.cn/",prov:"北京",grp:"fin"},
-{rk:10,n:"南京财经大学",tp:"",iu:"https://www.njue.edu.cn",dept:"体育部",url:"https://tyb.nufe.edu.cn/",prov:"江苏",grp:"fin"},
+{rk:10,n:"南京财经大学",tp:"",iu:"https://www.nufe.edu.cn",dept:"体育部",url:"https://tyb.nufe.edu.cn/",prov:"江苏",grp:"fin"},
 /* 政法类 */
 {rk:1,n:"中国政法大学",tp:"211",iu:"https://www.cupl.edu.cn",dept:"体育教学部",url:"https://tyb.cupl.edu.cn/",prov:"北京",grp:"law"},
 {rk:2,n:"华东政法大学",tp:"",iu:"https://www.ecupl.edu.cn",dept:"体育部",url:"https://hztyb.ecupl.edu.cn/",prov:"上海",grp:"law"},
@@ -344,7 +344,7 @@ const UNIV_CATALOG=[
 {rk:8,n:"广州体育学院",tp:"",iu:"https://www.gzsport.edu.cn",dept:"全校",url:"https://www.gzsport.edu.cn/",prov:"广东",grp:"spt"},
 {rk:9,n:"哈尔滨体育学院",tp:"",iu:"https://www.hrbipe.edu.cn",dept:"全校",url:"https://www.hrbipe.edu.cn/",prov:"黑龙江",grp:"spt"},
 {rk:10,n:"南京体育学院",tp:"",iu:"https://www.nsi.edu.cn",dept:"全校",url:"https://www.nsi.edu.cn/",prov:"江苏",grp:"spt"}
-,{rk:334,n:"四北普进学院",tp:"其他",iu:"https://www.sctu.edu.cn",dept:"运动与休闲学院",url:"https://www.sctu.edu.cn/sl/",prov:"四川",grp:"sport_dept"},{rk:335,n:"湖北民族大学",tp:"其他",iu:"https://www.hbmzu.edu.cn",dept:"体育学院",url:"https://www.hbmzu.edu.cn/sports/",prov:"湖北",grp:"sport_dept"},{rk:336,n:"广东第二师范学院",tp:"其他",iu:"https://www.gdei.edu.cn",dept:"体育系",url:"https://www.gdei.edu.cn",prov:"广东",grp:"sport_dept"},{rk:337,n:"国防科技大学",tp:"985",iu:"https://www.nudt.edu.cn",dept:"体育教研室",url:"",prov:"湖南",grp:"main"}
+,{rk:334,n:"四川旅游学院",tp:"其他",iu:"https://www.sctu.edu.cn",dept:"运动与休闲学院",url:"https://www.sctu.edu.cn/sl/",prov:"四川",grp:"sport_dept"},{rk:335,n:"湖北民族大学",tp:"其他",iu:"https://www.hbmzu.edu.cn",dept:"体育学院",url:"https://www.hbmzu.edu.cn/sports/",prov:"湖北",grp:"sport_dept"},{rk:336,n:"广东第二师范学院",tp:"其他",iu:"https://www.gdei.edu.cn",dept:"体育系",url:"https://www.gdei.edu.cn",prov:"广东",grp:"sport_dept"},{rk:337,n:"国防科技大学",tp:"985",iu:"https://www.nudt.edu.cn",dept:"体育教研室",url:"",prov:"湖南",grp:"main"}
 ,{rk:1,n:"香港中文大学",tp:"",iu:"https://www.cuhk.edu.hk/",dept:"体育运动科学系",url:"https://spe.cuhk.edu.hk/people/academic-staff/",prov:"香港",grp:"hmt"}
 ,{rk:2,n:"香港浸会大学",tp:"",iu:"https://www.hkbu.edu.hk/",dept:"体育及健康科学系",url:"https://speh.hkbu.edu.hk/en/people/academic_and_teaching_staff/",prov:"香港",grp:"hmt"}
 ,{rk:3,n:"香港教育大学",tp:"",iu:"https://www.eduhk.hk/",dept:"健康与体育学系",url:"https://hpe.eduhk.hk/about-us/staff/",prov:"香港",grp:"hmt"}
@@ -1034,8 +1034,8 @@ window._ucTp='all';
         '<div class="sd-panel"><div class="sd-panel-title">综合画像 <span>INDEX</span></div><div class="sd-meter">'+sdStrength(s)+'</div><div class="sd-note">指数为本库前端展示用的相对画像，依据人才项目、机构覆盖和学科方向规模估算，不作为正式评价排名。</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">相近学者 <span>RELATED</span></div><div class="sd-related">'+sdRelated(s)+'</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">外部链接 <span>LINKS</span></div>'+
-          (s.url?'<a href="'+s.url+'" target="_blank" class="mlb">查看官方学者主页 ↗</a>':'')+
-          '<a href="'+getInstUrl(s.institution,s)+'" target="_blank" class="mib">访问 '+s.institution+' 官网</a>'+
+          (s.url?'<a href="'+s.url+'" target="_blank" class="mlb">查看'+scholarLinkLabel(s)+' ↗</a>':'')+
+          (s.institution&&getInstUrl(s.institution,s)!=='#'?'<a href="'+getInstUrl(s.institution,s)+'" target="_blank" class="mib">访问 '+s.institution+' 官网</a>':'')+
         '</div>'+
       '</div>'+
     '</div><div class="sd-note">数据来源：高校、医院及科研机构官方网站公开信息。本页为学术参考展示，后续可接入论文、基金、引用趋势与合作网络。</div>';
