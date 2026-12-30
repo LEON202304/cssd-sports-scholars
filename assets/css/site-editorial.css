@@ -24,7 +24,7 @@ body.ed-list .bar{padding-left:0;padding-right:0;background:transparent;border-b
 body.ed-list th{top:76px;background:var(--ed-navy);color:#fff}
 body.ed-list table{border:1px solid var(--ed-line);overflow:visible}
 body.ed-list tbody tr:hover{background:var(--ed-bg2)}
-@media (max-width:700px){body.ed-list th{position:static}body.ed-list table{display:block;overflow-x:auto}}
+@media (max-width:700px){body.ed-list th{position:static}body.ed-list table{display:block;overflow-x:auto;min-width:600px}}
 
 /* 学者 / 院校详情页 */
 body.ed-profile{--navy:#10213f;--navy-700:#3d5a80;--blue:#3d5a80;--gold:#b8975a;--bg:#fff;--line:#dde1e8}
