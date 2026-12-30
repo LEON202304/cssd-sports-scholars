@@ -24,7 +24,7 @@
     if (!banner) return;
     banner.classList.remove('show', 'consent-inline');
     banner.style.display = 'none';
-    document.body.classList.remove('consent-open', 'db-consent-on');
+    document.body.classList.remove('consent-open', 'db-consent-on', 'db-consent-bottom');
     document.documentElement.style.removeProperty('--consent-h');
   }
 
@@ -38,6 +38,12 @@
     banner.classList.remove('show');
     banner.style.display = 'flex';
     banner.removeAttribute('aria-hidden');
+    /* 手机端贴底显示，不占页面高度，因此不加 db-consent-on（那个类用于收掉入流时的重复留白） */
+    if (window.matchMedia && window.matchMedia('(max-width:600px)').matches) {
+      banner.classList.add('consent-bottom');
+      document.body.classList.add('db-consent-bottom');
+      return;
+    }
     document.body.classList.add('db-consent-on');   /* 供 css 收掉重复让位留白 */
   }
 

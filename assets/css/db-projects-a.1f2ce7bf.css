@@ -229,3 +229,19 @@ html.cssd-light body #vw-projects .proj-table td .cssd-st--src-verify{
     margin-left:3px;
   }
 }
+
+/* ───────────────── 6 · 手机端：告知条贴底 + 短文案（2026-12-30） ───────────────── */
+html body #consent-banner .consent-short{display:none}
+@media (max-width:600px){
+  html body #consent-banner .consent-full{display:none}
+  html body #consent-banner .consent-short{display:inline}
+  html body #consent-banner.consent-inline.consent-bottom{
+    position:fixed !important;top:auto !important;bottom:0 !important;left:0 !important;right:0 !important;
+    margin:0 !important;z-index:9999 !important;gap:6px 8px !important;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    border-bottom:0 !important;border-top:1px solid rgba(16,33,63,.14) !important;
+    box-shadow:0 -4px 14px rgba(10,27,49,.12) !important;
+  }
+  html body #consent-banner.consent-inline.consent-bottom p{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important}
+  html body #consent-banner.consent-inline.consent-bottom a.consent-more{display:inline !important}
+}

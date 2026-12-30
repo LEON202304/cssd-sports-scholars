@@ -134,3 +134,27 @@
   html body #vw-scholars:has(#activeFilters .afchip) .inn>:is(.cssd-legend~*:not(#scgrid)){order:1}
   html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar .pv-chip{white-space:nowrap!important;flex:0 0 auto}
 }
+
+/* 首次访问（告知条贴底）且处于搜索/筛选状态：暂时收起视图切换与导出，让首张卡片不被告知条挡住 */
+@media (max-width:600px){
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) .ctlb .cr4{display:none!important}
+}
+@media (max-width:340px){
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) .ctlb{padding-top:6px!important;padding-bottom:6px!important}
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) .ctlb .ci{padding-top:6px!important;padding-bottom:6px!important}
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) #scgrid .sc2{padding:10px!important;min-height:0!important}
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) #scgrid .sdc-av{width:44px!important;height:44px!important;min-width:44px!important;font-size:1.1rem!important}
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) #scgrid :is(.sdc-en,.sdc-tags){display:none!important}
+}
+@media (max-width:340px){
+  html body #vw-scholars:has(#activeFilters .afchip) .sch-branch-tab{font-size:.64rem!important;padding:4px 0!important;letter-spacing:0!important}
+  html body #vw-scholars:not(#_):has(#activeFilters .afchip) .sch-branch-tab:not(#__) span{font-size:11px!important;letter-spacing:-.02em!important;padding:0!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar{gap:6px!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar .pv-toggle{padding-left:8px!important;padding-right:8px!important}
+  html.pv-on body #vw-scholars:has(#activeFilters .afchip) .pv-fbar .pv-chip{padding-left:6px!important;padding-right:6px!important}
+  html body.db-consent-bottom #vw-scholars:has(#activeFilters .afchip) #scgrid .sdc-av{justify-self:start;align-self:start;max-width:44px!important}
+}
+@media (max-width:600px){
+  html body #vw-scholars:not(#_):has(#activeFilters .afchip) .ctlb .sw:not(#__){height:auto!important;min-height:38px!important;max-height:none!important}
+  html body #vw-scholars:not(#_):has(#activeFilters .afchip) .ctlb .sw:not(#__) :is(input,button#qsrch-btn){height:36px!important;min-height:36px!important}
+}
