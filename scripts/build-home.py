@@ -102,7 +102,8 @@ disc = sorted([(k, n, BY.get(k, 0)) for k, n in DISC], key=lambda x: -x[2])
 dmax = max(v for *_, v in disc) or 1
 dsum = sum(v for *_, v in disc) or 1
 # 环形图配色：只用首页的古金与藏青蓝两个色系，按人数从多到少排列
-ATLAS = ["#b8975a", "#d2bc8d", "#ebe1cb", "#c3cfdf", "#9db0c9", "#7b94b5", "#5f7ea8", "#8c93a0"]
+ATLAS = ["#17335a", "#3d5a80", "#5f7a9f", "#94a8c3", "#bccadb", "#b8975a", "#d0b988", "#8c93a0"]
+ATLAS_LIGHT = {3, 4, 5, 6, 7}  # 浅色扇区，占比数字用藏青
 
 
 def atlas_svg():
@@ -123,7 +124,7 @@ def atlas_svg():
         if v / dsum >= .06:
             x, y = at(179, (a + z) / 2).split()
             label = f'<text x="{x}" y="{y}">{v / dsum * 100:.1f}%</text>'
-        out.append(f'<g class="sg" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(146, e)}A146 146 0 {big} 0 {at(146, s)}Z"/>{label}</g>')
+        out.append(f'<g class="sg{' lt' if i in ATLAS_LIGHT else ''}" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(146, e)}A146 146 0 {big} 0 {at(146, s)}Z"/>{label}</g>')
         a = z
     return '<svg viewBox="0 0 500 500" aria-hidden="true" focusable="false">' + "".join(out) + "</svg>"
 
