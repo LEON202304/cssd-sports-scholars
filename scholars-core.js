@@ -1794,7 +1794,7 @@ function renderClassify(){
 
   el.innerHTML = `
   <div style="margin-bottom:28px">
-    <h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.4rem;margin-bottom:8px">学者分类总览 <span style="font-size:.8rem;color:var(--mu);font-weight:400;font-family:'DM Mono',monospace">${800}人 · ${new Set(S.map(s=>s.institution)).size}机构</span></h2>
+    <h2 style="font-family:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',Georgia,serif;font-size:1.4rem;margin-bottom:8px">学者分类总览 <span style="font-size:.8rem;color:var(--mu);font-weight:400;font-family:'DM Mono',monospace">${S.length}人 · ${new Set(S.map(s=>s.institution)).size}机构</span></h2>
     ${dimBar}
   </div>
   ${body}`;
