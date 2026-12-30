@@ -1,0 +1,111 @@
+/* ============================================================================
+   db-projects-c.css · 科研项目查询页（db.html#projects）C 批修复 · 2026-12-30
+   1) 390 筛选条：类别 / 专项 chips 单行横滚时给出右缘渐隐提示，末枚 chip 留呼吸位，
+      容器可键盘聚焦、左右方向键横滚；不再出现「西部 / 体育学」看不见也摸不到的观感。
+   2) 来源（名单附件）列：长文案不再 overflow:hidden 硬裁——
+      · ≤640 卡片布局：整段换行，全文可读；
+      · ≥641 表格布局：单行省略号收口 + title / aria-label 保留完整文案，行高不变。
+   3) 锚点：目标元素统一 scroll-margin-top = 顶栏实高 + 12px（--cssd-nav-h 由同名 js 实时写入）。
+   4) hero 口径说明：390 下按三级说明处理（更小字号、更松行距、降不透明度）。
+   只作用于 #vw-projects；令牌沿用 藏青 #0a1b31 / 古金 #b8975a / 亮金 #d9bd84 / 浅带 #f5f7fa。
+   ============================================================================ */
+
+/* ───────────── 1 · 390 筛选条：横滚可达性 ───────────── */
+
+@media (max-width: 640px) {
+  html body #vw-projects .proj-tools .proj-chips {
+    /* 末枚 chip 与右缘留白，滚到底时不贴边 */
+    padding-right: 18px !important;
+    scroll-padding-inline: 12px;
+    scroll-behavior: smooth;
+  }
+  /* 还有未露出的内容时，右缘 34px 渐隐，提示可以继续滑 */
+  html body #vw-projects .proj-tools .proj-chips.is-hscroll {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), rgba(0, 0, 0, .1) 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), rgba(0, 0, 0, .1) 100%);
+  }
+  /* 滚到右端后去掉右缘渐隐 */
+  html body #vw-projects .proj-tools .proj-chips.is-hscroll.at-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  /* 键盘可达：聚焦时给一条直角细线描边，不引入圆角 */
+  html body #vw-projects .proj-tools .proj-chips:focus-visible {
+    outline: 1px solid #b8975a;
+    outline-offset: 2px;
+  }
+}
+
+/* ───────────── 2 · 来源（名单附件）列：从硬裁改为可读 ───────────── */
+
+html body #vw-projects #projSourceRows td.proj-annex-cell {
+  white-space: normal !important;
+  overflow: hidden;
+}
+
+html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
+  display: block;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 表格布局（≥641）：单行省略号收口，完整文案走 title / aria-label，行高不动 */
+html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
+  white-space: nowrap !important;
+  text-overflow: ellipsis;
+}
+
+html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp a.proj-link {
+  white-space: nowrap !important;
+}
+
+@media (max-width: 640px) {
+  /* 卡片布局：文案整段换行，右侧对齐，与左侧「名单附件」标签分行不打架 */
+  html body #vw-projects #projSourceRows td.proj-annex-cell {
+    align-items: flex-start !important;
+    text-align: right;
+  }
+  html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: right;
+    white-space: normal !important;
+    line-height: 1.45;
+    text-overflow: clip;
+  }
+  html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp a.proj-link {
+    white-space: normal !important;
+  }
+}
+
+/* ───────────── 3 · 锚点对齐顶栏实高 ───────────── */
+
+html body #vw-projects,
+html body #vw-projects [id] {
+  scroll-margin-top: calc(var(--cssd-nav-h, 68px) + 12px);
+}
+
+@media (max-width: 640px) {
+  html body #vw-projects,
+  html body #vw-projects [id] {
+    scroll-margin-top: calc(var(--cssd-nav-h, 60px) + 12px);
+  }
+}
+
+/* ───────────── 4 · hero 口径说明：390 降为三级说明 ───────────── */
+
+@media (max-width: 640px) {
+  html body #vw-projects#vw-projects .proj-kpi-scope {
+    font-size: .64rem !important;
+    line-height: 1.62 !important;
+    margin-top: 10px !important;
+    padding-top: 9px;
+    border-top: 1px solid rgba(184, 151, 90, .22);
+    letter-spacing: .006em;
+    opacity: .8;
+  }
+  html body #vw-projects#vw-projects .proj-kpi-scope b {
+    font-weight: 700;
+  }
+}
