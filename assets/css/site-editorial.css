@@ -1423,6 +1423,7 @@ html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero:
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero::after{content:"";position:absolute;left:max(20px,calc((100vw - 1240px)/2));bottom:0;width:46px;height:3px;background:var(--ed-gold)}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero h2{margin:0 0 8px;color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:var(--ed-head)!important;font-size:36px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:.14em!important}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-hero p{margin:0;color:rgba(236,241,248,.76)!important;-webkit-text-fill-color:rgba(236,241,248,.76)!important;font-family:var(--ed-head);font-size:14px;line-height:1.9}
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cssd-cal-navbtn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal .cc-body{max-width:1280px;margin:0 auto;padding:0 20px;box-sizing:border-box}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-confcal #confcal{margin:24px 0 0!important;scroll-margin-top:600px}
 @media(max-width:720px){

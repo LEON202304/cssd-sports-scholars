@@ -6,7 +6,7 @@
   var SITE_ROOT=SCRIPT&&SCRIPT.src?new URL('../../',SCRIPT.src).href:'/';
   var host=document.createElement('div');host.id='site-header';host.className=isDb?'on-db wait':'wait';
   var root=host.attachShadow({mode:'open'});
-  root.innerHTML=('<link id="hcss" rel="stylesheet" href="__ROOT__assets/css/home-editorial.css?v=87e06347">'+
+  root.innerHTML=('<link id="hcss" rel="stylesheet" href="__ROOT__assets/css/home-editorial.css?v=16408a4b">'+
     '<style>:host{--navy:#0a1b31;--ink:#10213f;--mute:#646d7e;--line:#dde1e8;--link:#3d5a80;--gold:#b8975a;--gold-l:#d9bd84;--bg2:#f5f7fa;--serif:"HeaderSerif","Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;font:16px/1.6 var(--serif);color:var(--ink);text-align:left;letter-spacing:normal}'+
     '.top{position:static;margin:0;background:var(--navy)}:host(.wait) .top{height:76px;overflow:hidden}:host(.wait) .nav{visibility:hidden}:host(.wait.on-db) .top{height:68px}.nav{border-bottom:0}.nav ul a[aria-current]{color:#fff;border-color:var(--gold-l)}'+
     '.tool{background:none;border:1px solid rgba(217,189,132,.5);color:var(--gold-l);font:13px var(--serif);padding:4px 12px;cursor:pointer;white-space:nowrap;margin:0}'+

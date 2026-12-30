@@ -131,6 +131,26 @@
     return _cachedRefToday;
   }
 
+  /* ── 会议字段的展示格式（文案规范 v1：CAL-009/010/011/016）──
+     只在展示层整理写法，不改 CALENDAR_EVENTS 的字段；未核实的日期、地点、节点统一显示“待公布”。 */
+  function confPending(v) {
+    var t = String(v || '').trim();
+    return (!t || t === '—' || /^(待定|详见|未知|TBD$|待官方公布$|待官方公告$|会期待正式公告$)/i.test(t)) ? '待公布' : t;
+  }
+  function confHostText(ev) { return confPending(String(ev.host || '').replace(/\s+\/\s+/g, '、')); }
+  function confTimeText(ev) {
+    var parse = function (v) { var m = String(v || '').match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/); return m ? [+m[1], +m[2] || 0, +m[3] || 0] : null; };
+    var a = parse(ev.start), b = parse(ev.end) || a;
+    if (!a) return confPending(ev.hold);
+    if (!a[1]) return a[0] + ' 年（具体日期待公布）';
+    if (!a[2]) return a[0] + ' 年 ' + a[1] + ' 月（具体日期待公布）';
+    var ymd = function (d) { return d[0] + ' 年 ' + d[1] + ' 月 ' + d[2] + ' 日'; };
+    var note = String(ev.hold || '').match(/（[^）]*）\s*$/);
+    var text = (a[0] !== b[0] || a[1] !== b[1]) ? ymd(a) + '–' + ymd(b)
+      : (a[2] !== b[2] ? a[0] + ' 年 ' + a[1] + ' 月 ' + a[2] + '–' + b[2] + ' 日' : ymd(a));
+    return text + (note ? note[0] : '');
+  }
+
   function calcDiffDays(targetDateStr, refDateStr) {
     var t1 = new Date(targetDateStr + 'T00:00:00').getTime(), t0 = new Date(refDateStr + 'T00:00:00').getTime();
     return (isNaN(t1) || isNaN(t0)) ? 0 : Math.round((t1 - t0) / 86400000);
@@ -155,7 +175,7 @@
   var CONF_PHASE_LABEL = { ended: '已结束', live: '进行中', upcoming: '即将召开' };
   function confPhaseLabel(ev) {
     var ph = confPhase(ev);
-    return CONF_PHASE_LABEL[ph] || String((ev && ev.status) || '');
+    return CONF_PHASE_LABEL[ph] || '待公布';
   }
   /* 首页立项区口径说明：数字随数据实时变化，文案只在这里生成一处，避免两处写死 */
   function scopeLegendHtml(nssfcTotal, moeTotal) {
@@ -478,7 +498,7 @@
     unifyPageTypography();
     var refToday = getRefTodayStr();
     var html = '<div class="c-fxb" style="margin-bottom:16px;background:#fafafa!important;padding:12px 16px;border-radius:8px;border:1px solid #e4e4e7;">' +
-      '<div class="c-fx" style="flex:1;min-width:220px;"><input type="search" id="cal-q" class="c-inp" aria-label="搜索会议" placeholder="搜索会议名称、主办学会（如中国体育科学学会）、承办高校、举办城市..."></div>' +
+      '<div class="c-fx" style="flex:1;min-width:220px;"><input type="search" id="cal-q" class="c-inp" aria-label="搜索会议" placeholder="搜索会议名称、主办机构或地点"></div>' +
       '<div class="c-fx" id="cal-filter-tabs">' +
         '<button type="button" class="cssd-tb-btn active" data-f="upcoming">近期与待开会议</button>' +
         '<button type="button" class="cssd-tb-btn" data-f="national">国家级/学会重点</button>' +
@@ -515,27 +535,28 @@
             ? '<span class="c-bdg b-key">⏳ 距举办 ' + Math.max(diff, 0) + ' 天</span>'
             : (phase === 'live'
               ? '<span class="c-bdg b-yth">进行中</span>'
-              : '<span class="c-bdg b-gen">已结束</span>');
+              : (phase === 'ended'
+                ? '<span class="c-bdg b-gen">已结束</span>'
+                : '<span class="c-bdg b-gen">待公布</span>'));
           var lvlBadge = ev.level === 'national'
             ? '<span class="c-bdg" style="background:#fef2f2!important;color:#dc2626!important;border:1px solid #fecaca;">' + ev.type + '</span>'
             : (ev.level === 'intl' ? '<span class="c-bdg" style="background:#f0f9ff!important;color:#0284c7!important;border:1px solid #bae6fd;">' + ev.type + '</span>' : '<span class="c-bdg b-my">' + ev.type + '</span>');
-          var dateRange = (ev.end && ev.end !== ev.start) ? (ev.start + ' 至 ' + ev.end.slice(5)) : ev.start;
           var linkBtn = ev.url ? '<a href="' + ev.url + '" target="_blank" rel="noopener" class="cssd-cite-btn" style="text-decoration:none;padding:6px 10px;">官方通知/详情 ↗</a>' : '';
           return '<div class="c-card c-fxb" style="background:#ffffff!important;border:1px solid #e4e4e7!important;border-radius:16px;padding:16px;">' +
             '<div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">' +
               '<div style="min-width:76px;text-align:center;background:#fff7ed!important;border:1px solid #fed7aa;border-radius:8px;padding:8px;">' +
                 '<div style="font-size:12px;line-height:16px;color:#9a3412!important;font-weight:600;font-variant-numeric:tabular-nums;">' + ev.start.slice(0, 7) + '</div>' +
-                '<div style="font-size:20px;line-height:28px;font-weight:700;color:#ea580c!important;font-variant-numeric:tabular-nums;">' + ev.start.slice(8) + '日</div>' +
+                '<div style="font-size:20px;line-height:28px;font-weight:700;color:#ea580c!important;font-variant-numeric:tabular-nums;">' + (ev.start.slice(8) ? ev.start.slice(8) + '日' : '待公布') + '</div>' +
               '</div>' +
               '<div style="flex:1;min-width:200px;">' +
-                '<div class="c-fx" style="margin-bottom:4px;">' + lvlBadge + badge + '<span style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">会议举办期：' + dateRange + '</span></div>' +
+                '<div class="c-fx" style="margin-bottom:4px;">' + lvlBadge + badge + '<span style="font-size:12px;line-height:16px;color:#52525b!important;font-variant-numeric:tabular-nums;">时间：' + confTimeText(ev) + '</span></div>' +
                 '<div style="font-size:16px!important;line-height:24px!important;font-weight:600!important;color:#0a1b31!important;margin-bottom:4px;">' + ev.title + '</div>' +
-                '<div style="font-size:14px;line-height:20px;color:#334155!important;">举办城市/院校：<b style="color:#0a1b31!important;font-weight:600;">' + ev.loc + '</b> · 主办/承办：' + ev.host + '</div>' +
+                '<div style="font-size:14px;line-height:20px;color:#334155!important;">地点：<b style="color:#0a1b31!important;font-weight:600;">' + confPending(ev.loc) + '</b> · 主办·承办：' + confHostText(ev) + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="c-fx">' + linkBtn + '<button type="button" class="cssd-tb-btn moe cal-dl-ics" data-idx="' + idx + '">导出日历提醒 (.ics)</button></div>' +
           '</div>';
-        }).join('') || '<div style="padding:24px;text-align:center;color:#52525b!important;font-size:14px;line-height:20px;">暂无匹配的学术会议</div>';
+        }).join('') || '<div style="padding:24px;text-align:center;color:#52525b!important;font-size:14px;line-height:20px;">未找到匹配的会议；请调整关键词或清除筛选后重试。</div>';
 
         listBox.querySelectorAll('.cal-dl-ics').forEach(function(b) {
           b.onclick = function() { downloadICS(rows[Number(b.getAttribute('data-idx'))]); };
@@ -648,7 +669,7 @@
           '<div class="cssd-cal-state" id="cal-cd-state" hidden></div>' +
         '</div>' +
         '<div class="cssd-cal-nodes">' +
-          '<div class="cal-node cal-node--cfp" hidden><div class="t">征文投稿截止</div><div id="cal-node-cfp" class="cssd-cal-node-date"></div></div>' +
+          '<div class="cal-node cal-node--cfp" hidden><div class="t">投稿截止</div><div id="cal-node-cfp" class="cssd-cal-node-date"></div></div>' +
           '<div class="cal-node cal-node--accept" hidden><div class="t">录用通知发布</div><div id="cal-node-notice" class="cssd-cal-node-date"></div></div>' +
           '<div class="cal-node cal-node--reg" hidden><div class="t">注册缴费 / 报到</div><div id="cal-node-reg" class="cssd-cal-node-date"></div></div>' +
           '<div class="cal-node cal-node--event" hidden><div class="t">会议正式举办</div><div id="cal-node-hold" class="cssd-cal-node-date"></div></div>' +
@@ -678,7 +699,7 @@
         if (stateEl) { stateEl.hidden = true; stateEl.innerHTML = ''; }
         return ph;
       }
-      var span = ev && (ev.hold || ((ev.start && ev.end) ? (ev.start + ' ~ ' + ev.end) : (ev.start || '')));
+      var span = ev && confTimeText(ev);
       if (kicker) {
         kicker.hidden = false;
         kicker.innerHTML = (ph === 'ended' ? '已结束' : '进行中') +
@@ -722,17 +743,22 @@
     function showCalNode(sel, value) {
       var el = bar.querySelector(sel);
       var node = el ? el.closest('.cal-node') : null;
-      var text = String(value || '').trim();
-      if (!text || text === '—' || /^待定|详见|未知|TBD$/i.test(text)) {
-        if (node) node.hidden = true;
-        if (el) setTxt(el, '');
-        return;
-      }
+      var text = confPending(value);
       if (node) node.hidden = false;
       setTxt(el, text);
     }
 
+    /* 上一场 / 下一场按会议时间先后取相邻一场，首尾返回 -1（对应按钮禁用） */
+    var timeOrder = featuredList.map(function(_, i) { return i; }).sort(function(a, b) {
+      return String(featuredList[a].start).localeCompare(String(featuredList[b].start)) || a - b;
+    });
+    function neighbor(step) {
+      var i = timeOrder[timeOrder.indexOf(_activeCalIdx) + step];
+      return i === undefined ? -1 : i;
+    }
+
     function selectConf(idx) {
+      if (idx < 0) return;
       _activeCalIdx = (idx + featuredList.length) % featuredList.length;
       var ev = featuredList[_activeCalIdx];
       bar.querySelectorAll('.cssd-cal-tab').forEach(function(btn, bIdx) {
@@ -742,14 +768,15 @@
       });
       setTxt(bar.querySelector('#cal-hero-badge'), (ev.type || '') + (confPhaseLabel(ev) ? ' · ' + confPhaseLabel(ev) : ''));
       setTxt(bar.querySelector('#cal-hero-title'), ev.title);
-      setTxt(bar.querySelector('#cal-hero-host'), ev.host ? ('主办 / 承办：' + ev.host) : '');
-      var when = ev.hold || ((ev.start && ev.end) ? (ev.start + ' ~ ' + ev.end) : (ev.start || ''));
-      setTxt(bar.querySelector('#cal-pill-time'), when ? ('时间　' + when) : '');
-      setTxt(bar.querySelector('#cal-pill-loc'), ev.loc ? ('地点　' + ev.loc) : '');
+      setTxt(bar.querySelector('#cal-hero-host'), '主办·承办：' + confHostText(ev));
+      setTxt(bar.querySelector('#cal-pill-time'), '时间　' + confTimeText(ev));
+      setTxt(bar.querySelector('#cal-pill-loc'), '地点　' + confPending(ev.loc));
+      bar.querySelector('#cal-prev-btn').disabled = neighbor(-1) < 0;
+      bar.querySelector('#cal-next-btn').disabled = neighbor(1) < 0;
       showCalNode('#cal-node-cfp', ev.cfp);
       showCalNode('#cal-node-notice', ev.notice);
       showCalNode('#cal-node-reg', ev.reg);
-      showCalNode('#cal-node-hold', ev.hold);
+      showCalNode('#cal-node-hold', confTimeText(ev));
       updateCountdownDigits();
       syncCountdownTimer(ev);
     }
@@ -763,8 +790,8 @@
     bar.querySelectorAll('.cssd-cal-tab').forEach(function(btn) {
       btn.onclick = function() { selectConf(Number(btn.getAttribute('data-idx'))); };
     });
-    bar.querySelector('#cal-prev-btn').onclick = function() { selectConf(_activeCalIdx - 1); };
-    bar.querySelector('#cal-next-btn').onclick = function() { selectConf(_activeCalIdx + 1); };
+    bar.querySelector('#cal-prev-btn').onclick = function() { selectConf(neighbor(-1)); };
+    bar.querySelector('#cal-next-btn').onclick = function() { selectConf(neighbor(1)); };
     bar.querySelector('#open-full-cal').onclick = showAcademicCalendarModal;
     bar.querySelector('#cal-act-all').onclick = showAcademicCalendarModal;
     bar.querySelector('#cal-act-ics').onclick = function() { downloadICS(featuredList[_activeCalIdx]); };
