@@ -22,6 +22,7 @@
 import hashlib
 import html
 import json
+import math
 import os
 import pathlib
 import re
@@ -99,7 +100,33 @@ DISC = [("pe", "体育教育学"), ("mgmt", "体育管理学"), ("hu", "体育�
         ("sci", "运动人体科学"), ("trad", "民族传统体育学"), ("rehab", "运动康复学"), ("psych", "运动心理学")]
 disc = sorted([(k, n, BY.get(k, 0)) for k, n in DISC], key=lambda x: -x[2])
 dmax = max(v for *_, v in disc) or 1
-dsum = sum(v for *_, v in disc)
+dsum = sum(v for *_, v in disc) or 1
+# 环形图配色：只用首页的古金与藏青蓝两个色系，按人数从多到少排列
+ATLAS = ["#b8975a", "#d2bc8d", "#ebe1cb", "#c3cfdf", "#9db0c9", "#7b94b5", "#5f7ea8", "#8c93a0"]
+
+
+def atlas_svg():
+    """学科版图环形图（构建期生成的静态 SVG，不依赖脚本即可显示；交互见 assets/js/home-atlas.js）。"""
+    at = lambda r, t: f"{250 + r * math.sin(t):.2f} {250 - r * math.cos(t):.2f}"
+    ticks = {True: "", False: ""}
+    for i in range(100):
+        t = i * math.tau / 100
+        ticks[i % 5 == 0] += f"M{at(228 if i % 5 == 0 else 232, t)}L{at(236, t)}"
+    out = [f'<path class="tk" d="{ticks[False]}"/><path class="tk mj" d="{ticks[True]}"/>',
+           '<circle class="rg" cx="250" cy="250" r="223"/><circle class="rg" cx="250" cy="250" r="136"/>']
+    a = 0.0
+    for i, (_, _, v) in enumerate(disc):
+        z = a + v / dsum * math.tau
+        big = int(z - a > math.pi)
+        s, e = a + .008, max(z - .008, a + .009)
+        label = ""
+        if v / dsum >= .06:
+            x, y = at(179, (a + z) / 2).split()
+            label = f'<text x="{x}" y="{y}">{v / dsum * 100:.1f}%</text>'
+        out.append(f'<g class="sg" data-i="{i}"><path fill="{ATLAS[i]}" d="M{at(212, s)}A212 212 0 {big} 1 {at(212, e)}L{at(146, e)}A146 146 0 {big} 0 {at(146, s)}Z"/>{label}</g>')
+        a = z
+    return '<svg viewBox="0 0 500 500" aria-hidden="true" focusable="false">' + "".join(out) + "</svg>"
+
 
 fmt = lambda n: f"{n:,}"
 updated = max(stats["generated_at"][:10], lead["date"], *[n["date"] for n in news])
@@ -169,8 +196,8 @@ def tpl():
                 f'<p class="tt-src">{src}</p></li>')
     tt_html = "".join(view_card(v) for v in views)
     disc_html = "".join(f'''
-        <a class="cell" href="db.html?disc={k}#scholars"><b>{fmt(v)}</b><span>{E(n)}</span>
-          <i style="--w:{v / dmax * 100:.1f}%"></i></a>''' for k, n, v in disc)
+          <li><a class="at-row" href="db.html?disc={k}#scholars" data-i="{i}" data-name="{E(n)}" data-n="{fmt(v)}" data-p="{v / dsum * 100:.1f}%" style="--c:{ATLAS[i]};--w:{v / dmax * 100:.1f}%">
+            <span class="at-name"><i></i>{E(n)}</span><span class="at-bar"><i></i></span><b>{fmt(v)}</b><span class="at-pct">{v / dsum * 100:.1f}%</span></a></li>''' for i, (k, n, v) in enumerate(disc))
     orig_html = "".join(f'''
         <li><a href="{E(o["link"])}" target="_blank" rel="noopener"><b class="yr">{o["year"]}</b><i class="dot"></i>
           <strong>{E(o["person"])}</strong><span>{E(o["inst"])}</span><span>时称{E(o["then"])}</span></a></li>''' for o in origins)
@@ -276,13 +303,27 @@ def tpl():
 
   <section class="sec wrap" aria-labelledby="h-xk">
     <div class="sh"><h2 id="h-xk">学科版图</h2><a href="db.html#disciplines">分类总览 →</a></div>
-    <div class="grid">{disc_html}
+    <div class="atlas" id="atlas">
+      <div class="at-head"><p><b>体育学科研究方向</b><small>DISCIPLINARY ATLAS</small></p><p class="at-count"><b>{len(disc)}</b>个主要研究方向</p></div>
+      <div class="at-body">
+        <div class="at-fig">
+          <div class="at-ring">{atlas_svg()}
+            <div class="at-mid"><span id="at-name">所列方向人数合计</span><b id="at-n">{fmt(dsum)}</b><span>人</span><i></i><em id="at-p">{len(disc)} 个研究方向</em></div>
+          </div>
+          <p class="at-tip"><span id="at-hint">点击环形扇区，查看该方向占比</span><a id="at-go" href="db.html#scholars" hidden>查看该方向学者 →</a><button type="button" id="at-reset" hidden>恢复总览</button></p>
+        </div>
+        <div class="at-data">
+          <p class="at-cols" aria-hidden="true"><span>研究方向</span><span>相对规模</span><span>人数</span><span>占比</span></p>
+          <ol>{disc_html}
+          </ol>
+        </div>
+      </div>
+      <p class="at-foot"><span>八个主要研究方向合计 <b>{fmt(dsum)}</b> 人，其他方向未列 · 不构成学术排名</span><span>点击方向名称，进入学者列表</span></p>
     </div>
-    <p class="note">八个主要研究方向合计 {fmt(dsum)} 人，其他方向未列 · 不构成学术排名</p>
     <details class="scope" id="scope"><summary>统计口径说明</summary>
       <ul>
         <li>学者、机构、期刊与立项数为 {stats["generated_at"][:10]} 的站内收录快照，不代表全国总量。</li>
-        <li>学科版图按每位学者的主要研究方向计数，每人只计一次；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
+        <li>学科版图按每位学者的主要研究方向计数，每人只计一次；占比以所列方向合计 {fmt(dsum)} 人为分母，相对规模以人数最多的方向为基准；另有 {fmt(C["scholars"] - dsum)} 人属于其他方向或尚未标注。</li>
         <li>立项记录含国家社科基金体育学项目，以及 2026 年教育部人文社科体育学项目。</li>
       </ul>
     </details>
@@ -328,6 +369,7 @@ def tpl():
 </div>
 <script src="{ver("assets/js/home-consent.js")}" defer></script>
 <script src="{ver("assets/js/home-menu.js")}" defer></script>
+<script src="{ver("assets/js/home-atlas.js")}" defer></script>
 <script src="{ver("assets/js/site-search.js")}" data-index="{ver("assets/data/search-index.json")}" defer></script>
 <script src="assets/js/analytics-consent.js" defer></script>
 </body>
