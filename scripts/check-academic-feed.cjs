@@ -69,7 +69,7 @@ assert.equal(standards[0].category, 'policy', '立项 maps to policy');
 assert.match(standards[0].summary, /联合立项公告/);
 assert.match(standards[0].summary, /尚未发布或实施/);
 assert.equal(/已经发布|已经实施|正式发布|现已实施|标准已发布|标准已实施/.test(standards[0].title + standards[0].summary), false);
-const chengguoUrl = 'https://www.nopss.gov.cn/n1/2026/1118/c431033-40836449.html';
+const chengguoUrl = 'https://download.people.com.cn/yunying4/sixteen17949885191.pdf';
 const consortiumUrl = 'https://www.csss.cn/a2430.html';
 const forumUrl = 'https://www.bsu.edu.cn/xyyw/c649e4c1511842c08341a16b9527a6d4.htm';
 const marathonUrl = 'https://www.sport.gov.cn/n20001280/n20067662/n20067613/c30263557/content.html';
