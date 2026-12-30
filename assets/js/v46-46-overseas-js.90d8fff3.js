@@ -2,9 +2,9 @@
 (function(){
   var VERSION='v4.6-87';
   var DATA=[
-    {"id":"A001","cn":"谷香丽","en":"Xiangli Gu","title":"Associate Professor","univ":"University of Texas at Arlington","role":"Past President(前任会长 2026-2027；2025-2026 会长)","field":"体育活动与健康促进","source":"2025 ICSPAH Newsletter / icspah.org","cred":"A-官方文件确认"},
+    {"id":"A001","cn":"顾湘丽","en":"Xiangli Gu","title":"Associate Professor","univ":"University of Texas at Arlington","role":"Past President(前任会长 2026-2027；2025-2026 会长)","field":"体育活动与健康促进","source":"2025 ICSPAH Newsletter / icspah.org","cred":"A-官方文件确认"},
     {"id":"A002","cn":"付优","en":"You Fu","title":"Associate Professor","univ":"University of Nevada, Reno","role":"President-Elect(候任会长 2025-2026)","field":"身体活动、久坐与健康促进","source":"2025 ICSPAH Newsletter；University of Nevada, Reno 官方主页","cred":"A-官方文件确认"},
-    {"id":"A003","cn":"张健","en":"James J. Zhang","title":"Professor","univ":"University of Georgia","role":"Past President(前任会长)兼提名委员会主席","field":"体育管理","source":"2025 ICSPAH Newsletter","cred":"A-官方文件确认"},
+    {"id":"A003","cn":"张建辉","en":"James J. Zhang","title":"Professor","univ":"University of Georgia","role":"Past President(前任会长)兼提名委员会主席","field":"体育管理","source":"2025 ICSPAH Newsletter","cred":"A-官方文件确认"},
     {"id":"A004","cn":"王宝福","en":"Baofu Wang","title":"Assistant Professor","univ":"SUNY Cortland","role":"Secretary(秘书 2026-2027)；2024-25 Early Career Research Award；终身会员(2022)","field":"体育教师教育(PETE)","source":"2025/2023 Newsletter","cred":"A-官方文件确认"},
     {"id":"A005","cn":"邓安琪","en":"Anqi Deng","title":"Assistant Professor","univ":"University of Arkansas","role":"Treasurer(财务长 2026-2027)","field":"体育教学、身体活动干预与青少年健康","source":"University of Arkansas HHPR / BRIDGE Lab 官方页；ICSPAH 2026-2027 执委会","cred":"A-官方主页确认"},
     {"id":"A006","cn":"刘静文","en":"Jingwen Liu","title":"Associate Professor","univ":"California State University, Fullerton","role":"Business Manager(业务主管 2026-2027)","field":"体育教师教育、教师身份与体育教学","source":"ICSPAH 2026-2027 执委会；CSUF Kinesiology / CSUF News 官方页","cred":"A-官方主页确认"},
