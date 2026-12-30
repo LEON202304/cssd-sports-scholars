@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "source": "cssd-xuejie-scraper",
   "statusHint": "live",
   "items": [
@@ -37,6 +37,13 @@
       "org": "广州体育学院",
       "date": "2026-12-22",
       "link": "http://news.gzsport.edu.cn/info/18568"
+    },
+    {
+      "type": "meet",
+      "title": "关于第十五届全国体育科学大会征文选题的通知",
+      "org": "西安体育学院",
+      "date": "2026-12-22",
+      "link": "https://www.xaipe.edu.cn/info/1008/137034.htm"
     },
     {
       "type": "meet",
@@ -152,13 +159,6 @@
     },
     {
       "type": "meet",
-      "title": "关于第十五届全国体育科学大会征文选题的通知",
-      "org": "西安体育学院",
-      "date": "2026-12",
-      "link": "https://www.xaipe.edu.cn/info/1008/137034.htm"
-    },
-    {
-      "type": "meet",
       "title": "关于举办第二十二届高等学校体育学院院长/系主任研讨会暨第三届高校体育学院院长联席会议的通知（山东体育学院济南校区）",
       "org": "山东体育学院",
       "date": "2026-11-30",
@@ -194,10 +194,10 @@
     },
     {
       "type": "meet",
-      "title": "2026年体育文化与社会学学术研讨会征文通知（泰山学院）",
-      "org": "山东体育学院",
-      "date": "2026-10-23",
-      "link": "https://www.sdpei.edu.cn/2026/1023/c1393a87390/page.htm"
+      "title": "七秩首体|体美赋能・艺创未来——2026 年体育院校艺术专业建设研讨会在我校举行",
+      "org": "首都体育学院",
+      "date": "2026-11-04",
+      "link": "https://news.cupes.edu.cn/zhxw/1f1cc3aeae5b4e6dbe3b212452717aa9.htm"
     }
   ]
 }

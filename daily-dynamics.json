@@ -1,8 +1,16 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "source": "C刊官网 + 体育院校官网（GitHub Actions 每日）",
   "statusHint": "live",
   "items": [
+    {
+      "cat": "院校",
+      "source": "南京体育学院",
+      "section": "学校主页",
+      "title": "以述促改强根基 以评促建促发展——运动健康学院召开2026年度基层党支部书记抓党建工作述职评议会议",
+      "date": "2026-12-30",
+      "link": "https://www.nsi.edu.cn/73/50/c2342a95056/page.htm"
+    },
     {
       "cat": "院校",
       "source": "南京体育学院",
@@ -15,17 +23,17 @@
       "cat": "院校",
       "source": "南京体育学院",
       "section": "学校主页",
-      "title": "马克思主义学院直属党支部理论学习中心组召开2026年第12次学习（扩大）会",
-      "date": "2026-12-30",
-      "link": "https://www.nsi.edu.cn/73/3e/c2342a95038/page.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "南京体育学院",
-      "section": "学校主页",
       "title": "南京体育学院侨界代表参加江苏第二师范学院统一战线新春音乐会",
       "date": "2026-12-30",
       "link": "https://www.nsi.edu.cn/73/38/c2347a95032/page.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "广州体育学院",
+      "section": "广体要闻",
+      "title": "▸ 学校举行学习贯彻党的二十届五中全会精神宣讲报告会 副校长侯晓晖作专题宣讲",
+      "date": "2026-12-30",
+      "link": "http://news.gzsport.edu.cn:80/info/18626"
     },
     {
       "cat": "院校",
@@ -42,6 +50,22 @@
       "title": "清远校区图书馆设备购置项目验收公示",
       "date": "2026-12-30",
       "link": "http://www.gzsport.edu.cn:80/info/18617"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "我校举行2026年下半年党员基本培训第二次集中大课 本网讯…",
+      "date": "2026-12-30",
+      "link": "https://www.xaipe.edu.cn/info/1081/137254.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "西安体育学院",
+      "section": "学校主页",
+      "title": "我校召开2027年本科招生宣传工作启动会 本网讯…",
+      "date": "2026-12-30",
+      "link": "https://www.xaipe.edu.cn/info/1081/137234.htm"
     },
     {
       "cat": "院校",
@@ -93,14 +117,6 @@
     },
     {
       "cat": "院校",
-      "source": "广州体育学院",
-      "section": "公告栏",
-      "title": "（立项公示）南门体育馆配电设备安装工程",
-      "date": "2026-12-29",
-      "link": "http://www.gzsport.edu.cn:80/info/18619"
-    },
-    {
-      "cat": "院校",
       "source": "首都体育学院",
       "section": "新闻网",
       "title": "荣耀绽放！首体院学子夏焱入围中国五人制金球奖候选名单！",
@@ -127,25 +143,17 @@
       "cat": "院校",
       "source": "广州体育学院",
       "section": "公告栏",
-      "title": "（立项公示）南门体育馆屋面室外球场改造工程",
+      "title": "（立项公示）南门体育馆配电设备安装工程",
       "date": "2026-12-29",
-      "link": "http://www.gzsport.edu.cn:80/info/18618"
+      "link": "http://www.gzsport.edu.cn:80/info/18619"
     },
     {
       "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "访企拓岗促就业 校企协同育人才——副校长毕德鹏带队赴立讯精密、南通铁人开展访企拓岗 本网讯…",
-      "date": "2026-12-28",
-      "link": "https://www.xaipe.edu.cn/info/1081/137184.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "西安体育学院",
-      "section": "学校主页",
-      "title": "《红旗文稿》刊发我校党委书记祁玉龙理论文章…",
-      "date": "2026-12-28",
-      "link": "https://www.xaipe.edu.cn/info/1081/137164.htm"
+      "source": "首都体育学院",
+      "section": "通知公告",
+      "title": "首都体育学院滑雪实践教学（运训专业冰雪方向）项目比选结果公示",
+      "date": "2026-12-29",
+      "link": "https://www.cupes.edu.cn/docs/2026-12/bf1d268694874545bdf3f045f58443a9.pdf"
     },
     {
       "cat": "院校",
@@ -159,17 +167,9 @@
       "cat": "院校",
       "source": "西安体育学院",
       "section": "学校主页",
-      "title": "2026- 年秋季学期第十八周会议安排表",
+      "title": "西体筑新馆，匠心庆封顶——我校鄠邑校区排球馆项目顺利封顶 本网讯…",
       "date": "2026-12-28",
-      "link": "https://www.xaipe.edu.cn/info/1039/137154.htm"
-    },
-    {
-      "cat": "院校",
-      "source": "首都体育学院",
-      "section": "新闻网",
-      "title": "体育教育训练学院召开专业学位硕士研究生实习总结表彰暨动员大会",
-      "date": "2026-12-28",
-      "link": "https://news.cupes.edu.cn/jjxy/89a180e0f25842f3b04dc8a9ab5c6d22.htm"
+      "link": "https://www.xaipe.edu.cn/info/1081/137244.htm"
     },
     {
       "cat": "院校",
@@ -786,6 +786,14 @@
       "title": "09 19 国家冰雪运动学院建设 哈尔滨体育学院建校70周年高质量发展大会隆重举行",
       "date": "",
       "link": "https://www.hrbipe.edu.cn/info/1045/8624.htm"
+    },
+    {
+      "cat": "院校",
+      "source": "哈尔滨体育学院",
+      "section": "学校主页",
+      "title": "12 24 以清廉家风涵养清风正气 以实干担当践行育人使命——机关党委开展廉洁文化月主题党日活动",
+      "date": "",
+      "link": "https://www.hrbipe.edu.cn/info/1045/8836.htm"
     }
   ]
 }

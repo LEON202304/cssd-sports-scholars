@@ -1,5 +1,32 @@
 [
   {
+    "journal": "Medicine & Science in Sports & Exercise",
+    "title": "Patient Characteristics Related with Resistance Training Response in Breast Cancer Patients Undergoing Cancer Treatment",
+    "authors": "Maximilian Koeppel, Martina E. Schmidt, Karen Steindorf, Joachim Wiskemann",
+    "link": "https://doi.org/10.1249/mss.0000000000004253",
+    "date": "2026-12-30",
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "接受癌症治疗的乳腺癌患者中与阻力训练反应相关的患者特征"
+  },
+  {
+    "journal": "Medicine & Science in Sports & Exercise",
+    "title": "White Matter Microstructure in the Posterior Corpus Callosum Is Associated with Acquisition of a Novel Ball-Related Motor Skill",
+    "authors": "Nobuaki Mizuguchi, Hiroshi Kadota, Sho K. Sugawara, Hirofumi Sekiguchi",
+    "link": "https://doi.org/10.1249/mss.0000000000004252",
+    "date": "2026-12-30",
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "后胼胝体的白质微观结构与新球类运动技能的习得相关"
+  },
+  {
+    "journal": "Medicine & Science in Sports & Exercise",
+    "title": "Age-Related Differences in Ventilatory Thresholds Across Adulthood",
+    "authors": "Domingo Jesús Ramos‑Campo, Isabel Guisado‑Cuadrado, José Antonio Benítez‑Muñoz, Hadi Nobari, Rocío Cupeiro, Alberto Armero‑Sotillo, Miguel Ángel Rojo Tirado, Ana B. Peinado, Pedro J. Benito‑Peinado",
+    "link": "https://doi.org/10.1249/mss.0000000000004246",
+    "date": "2026-12-29",
+    "journalZh": "《运动医学与科学》",
+    "titleZh": "成年期通气阈值的年龄相关差异"
+  },
+  {
     "journal": "Journal of Sports Sciences",
     "title": "Testing the feasibility, fidelity and preliminary broad construct validity of a VR-based decision-making assessment in para sport: A pilot study in Boccia",
     "authors": "Iris Willaert, Ulysse Merrheim, Julien Clément, Thomas Romeas",
@@ -52,33 +79,6 @@
     "date": "2026-12-28",
     "journalZh": "《体育科学杂志》",
     "titleZh": "基于力量-速度曲线的个性化力量训练，以提高青少年篮球运动员的弹跳能力"
-  },
-  {
-    "journal": "Medicine & Science in Sports & Exercise",
-    "title": "Brain Network Plasticity Underlying Tai Chi–Enhanced Dynamic Postural Control in Older Adults with Mild Cognitive Impairment: A Randomized Trial",
-    "authors": "Hongen Liu, Qing Miao, Weihua He, Yifei Wang, Yan Chen",
-    "link": "https://doi.org/10.1249/mss.0000000000004245",
-    "date": "2026-12-24",
-    "journalZh": "《运动医学与科学》",
-    "titleZh": "太极拳增强轻度认知障碍老年人动态姿势控制背后的脑网络可塑性：一项随机试验"
-  },
-  {
-    "journal": "Medicine & Science in Sports & Exercise",
-    "title": "Physical Activity and Cause Specific Mortality in Breast, Colon, and Prostate Cancer: A Pooled Analysis of Six Cohorts",
-    "authors": "Lauren C. Bates-Fraser, Charles E. Matthews, I-Min Lee, Christina C. Newton, Steven C. Moore, Kathryn E. Chiang, Lauren R. Teras, Den E Bloodworth, A. Heather Eliassen, Lorelei Mucci, Brigid M. Lynch, Meir Stampfer, Mingyang Song, Kristen D. Brantley, Konrad H. Stopsack, Alpa V. Patel, Erika Rees-Punia",
-    "link": "https://doi.org/10.1249/mss.0000000000004241",
-    "date": "2026-12-22",
-    "journalZh": "《运动医学与科学》",
-    "titleZh": "体育活动与乳腺癌、结肠癌和前列腺癌的特定病因死亡率：六个队列的汇总分析"
-  },
-  {
-    "journal": "Medicine & Science in Sports & Exercise",
-    "title": "Head Impact Frequency and Magnitude Are Associated with Corticospinal Inhibition after Combat Sports Sparring",
-    "authors": "Nasir Uddin, Patrick Schoenmakers, Thomas Adams, Leeza Voyevoda, Ben Jones, Stephen Patterson, Dawson Kidgell, Alan J. Pearce, Mark Waldron, Jamie Tallent",
-    "link": "https://doi.org/10.1249/mss.0000000000004244",
-    "date": "2026-12-21",
-    "journalZh": "《运动医学与科学》",
-    "titleZh": "头部撞击的频率和强度与对抗性运动对抗训练后的皮质脊髓抑制相关"
   },
   {
     "journal": "天津体育学院学报",
@@ -165,30 +165,30 @@
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Human development and gender inequality are associated with cardiorespiratory fitness: A global systematic review of V̇O2peak",
-    "authors": "Nicolas J. Pillon, Joaquin Ortiz de Zevallos, Juleen R. Zierath, Barbara E. Ainsworth",
-    "link": "https://doi.org/10.1016/j.jshs.2025.101098",
+    "title": "Combined strength and aerobic training vs. aerobic training alone in patients with heart failure: A systematic review and meta-analysis",
+    "authors": "Tasuku Terada, Tim Kambic, Takumi Noda, Genki Kai, Rod S. Taylor, Jennifer L. Reed, Kentaro Kamiya",
+    "link": "https://doi.org/10.1016/j.jshs.2026.101136",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
-    "titleZh": "人类发展与性别不平等与心肺健康的关系：一项关于V̇O2峰值的全球系统性综述"
+    "titleZh": "心力衰竭患者的力量和有氧运动联合训练与单独有氧运动训练的比较：一项系统综述和荟萃分析"
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Dose‒response associations of self-reported and device-measured physical activity with major adverse cardiovascular events in people with prevalent diseases",
-    "authors": "Miguel Adriano Sanchez-Lastra, Borja del Pozo Cruz, Jakob Tarp, Knut Eirik Dalene, Tormod S. Nilsen, Ding Ding, Ulf Ekelund",
-    "link": "https://doi.org/10.1016/j.jshs.2025.101116",
+    "title": "Contraction mode determines local metabolic and neuroendocrine responses to perfusion-restricted exercise",
+    "authors": "Sanghyeon Ji, Alexander Franz, Inga Schifferdecker, Alberto Rotger, Julian Alexander von Hasselbach, Silvia Achtzehn, Michael Boschmann, Michael Behringer, Patrick Wahl",
+    "link": "https://doi.org/10.1016/j.jshs.2026.101197",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
-    "titleZh": "自我报告和设备测量身体活动与患有常见疾病的人群发生重大心血管不良事件之间的剂量-反应关系"
+    "titleZh": "收缩模式决定了局部代谢和神经内分泌对灌注受限运动的反应"
   },
   {
     "journal": "Journal of Sport and Health Science",
-    "title": "Physical activity influences immunity with an assist from the gut microbiome",
-    "authors": "David C. Nieman",
-    "link": "https://doi.org/10.1016/j.jshs.2025.101086",
+    "title": "Deficits in quadriceps voluntary activation following anterior cruciate ligament reconstruction do not improve over time despite increases in quadriceps strength: A systematic review with meta-regression analyses of temporal trends",
+    "authors": "Shane C. Scott, Daniel Kadlec, Dana Hince, Kieren G. Hill, Ebonie Rio, Ann-Maree Vallence, George H. White, Myles C. Murphy",
+    "link": "https://doi.org/10.1016/j.jshs.2026.101160",
     "date": "2026-12",
     "journalZh": "《运动与健康科学》",
-    "titleZh": "体育锻炼在肠道微生物组的协助下影响免疫力"
+    "titleZh": "前交叉韧带重建术后股四头肌自主激活的缺陷不会随着时间的推移而改善，尽管股四头肌力量有所增加：一项对时间趋势进行荟萃回归分析的系统综述"
   },
   {
     "journal": "Scandinavian Journal of Medicine & Science in Sports",
