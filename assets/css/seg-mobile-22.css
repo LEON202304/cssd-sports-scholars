@@ -158,3 +158,11 @@
   html body #vw-scholars:not(#_):has(#activeFilters .afchip) .ctlb .sw:not(#__){height:auto!important;min-height:38px!important;max-height:none!important}
   html body #vw-scholars:not(#_):has(#activeFilters .afchip) .ctlb .sw:not(#__) :is(input,button#qsrch-btn){height:36px!important;min-height:36px!important}
 }
+#privacy-note{display:none}
+@media (max-width:600px){
+  html body #privacy-note{display:block;margin:0;padding:18px 16px 22px;background:#F5F7FA;border-top:1px solid #D9DEE7;color:#3D4A63;font-size:13px;line-height:1.75;text-align:left}
+  html body #privacy-note .pn-title{display:block;color:#10213F;font-size:14px;margin-bottom:4px}
+  html body #privacy-note p{margin:0 0 6px;color:inherit;font-size:inherit}
+  html body #privacy-note button{background:none;border:0;padding:8px 0;min-height:40px;color:#10213F;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+  html body.db-consent-bottom #privacy-note{padding-bottom:128px}
+}
