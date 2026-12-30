@@ -214,11 +214,6 @@
       nums[2].textContent=String(data.filter(function(d){return /^A/.test(d.cred);}).length);
       nums[3].textContent=String(unique(data.map(function(d){return fieldBucket(d.field);})).length);
     }
-    var note=document.querySelector('.ov-note');
-    if(note&&!note.__v49){
-      note.innerHTML+=' <br>v4.6-49/expand：在截图线索基础上继续扩容海外华人体育学者；C 级「待核」为浅灰轻标签，不以正式确认对外口径。';
-      note.__v49=true;
-    }
   }
   /* 检索规则与学者库一致（cssdSearchPool，见 sports-univ-catalog.js）；主脚本未就绪时退回包含匹配 */
   var pool=null;
@@ -243,7 +238,7 @@
     });
     var info=document.getElementById('ovInfo');
     var withPh=rows.filter(function(d){return !!(d.ph||(window.CSSD_OV_PH||{})[d.id]);}).length;
-    if(info)info.innerHTML='当前显示 <b>'+rows.length+'</b> / '+DATA.length+' 位海外华人学者 · 其中 <b>'+withPh+'</b> 位配官网页人像 · 可用上方搜索/高校/方向/可信度筛选（名单变长后勿一屏硬翻）'+(rows.length&&hits&&hits.loose?'<br>'+esc(window.cssdLooseText(hits.loose,'本名录')):'');
+    if(info)info.innerHTML='当前显示 <b>'+rows.length+'</b> / '+DATA.length+' 位海外华人学者 · 其中 <b>'+withPh+'</b> 位配官网页人像 · 可用上方搜索/高校/方向/可信度筛选'+(rows.length&&hits&&hits.loose?'<br>'+esc(window.cssdLooseText(hits.loose,'本名录')):'');
     if(!rows.length){list.innerHTML='<div class="ov-empty">没有匹配的学者，请调整关键词或筛选条件。</div>';return;}
     list.innerHTML=rows.map(function(d){
       var ph=d.ph||(window.CSSD_OV_PH||{})[d.id]||'';

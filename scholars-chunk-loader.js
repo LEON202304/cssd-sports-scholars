@@ -6,7 +6,7 @@
  */
 (function(){
   var INDEX_SRC = 'scholars-index.js';
-  var MANIFEST_SRC = 'scholars-manifest.json';
+  var MANIFEST_SRC = 'scholars-manifest.json?v=20261230';
   var loadedChunks = {};
   var loading = {};
   var indexLoaded = false;
@@ -139,6 +139,8 @@
       var promises = keys.filter(function(k){ return !loadedChunks[k]; }).map(function(k){
         if (loading[k]) return loading[k];
         var file = manifest.chunks[k] && manifest.chunks[k].file;
+        /* 分片文件名固定而缓存很长：带上内容哈希，数据修订后浏览器才会取新文件 */
+        if (file && manifest.chunks[k].hash) file += '?v=' + manifest.chunks[k].hash;
         if (!file) return Promise.resolve();
         var varName = 'CSSD_SCHOLAR_CHUNK_' + k.toUpperCase().replace(/-/g,'_');
         loading[k] = loadScript(file, function(){ return !!window[varName]; }).then(function(){
