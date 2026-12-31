@@ -47,8 +47,8 @@
     "mgmt-3": {
       "file": "scholars-chunk-mgmt-3.js",
       "count": 261,
-      "size": 307507,
-      "hash": "95a46fa2",
+      "size": 307569,
+      "hash": "9618e69e",
       "parent": "mgmt"
     },
     "other": {
@@ -89,8 +89,8 @@
     "pe-4": {
       "file": "scholars-chunk-pe-4.js",
       "count": 22,
-      "size": 17562,
-      "hash": "af7bb1aa",
+      "size": 17618,
+      "hash": "f3c1a307",
       "parent": "pe"
     },
     "psych": {
