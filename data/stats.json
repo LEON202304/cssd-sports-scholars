@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27T23:40:31+08:00",
+  "generated_at": "2026-12-31T10:25:50+08:00",
   "source": "http://localhost:8811/db.html",
   "method": "headless Chromium 读取运行时全局量（window.S / NOPSS_SPORTS_PROJECTS / JNL_CN / JNL_INT）",
   "counts": {
-    "scholars": 6273,
+    "scholars": 6271,
     "institutions": 595,
     "journals": 241,
     "journals_cn": 98,
@@ -15,7 +15,7 @@
     "nopss_new_scholar": 2420,
     "nopss_matched_scholar": 636
   },
-  "kpi_text": "6,273 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
+  "kpi_text": "6,271 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
   "legacy_monolith": {
     "files": [
       {
@@ -29,11 +29,11 @@
     "checked_at": "2026-12-25T08:27:26+08:00"
   },
   "byDisc": {
-    "sci": 645,
+    "sci": 644,
     "psych": 111,
     "rehab": 422,
     "pe": 1496,
-    "mgmt": 942,
+    "mgmt": 941,
     "trad": 474,
     "train": 434,
     "hu": 758,

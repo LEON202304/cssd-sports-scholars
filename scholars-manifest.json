@@ -1,5 +1,5 @@
 {
-  "total": 6176,
+  "total": 6174,
   "strategy": "disc + size-split (target <=300KB)",
   "chunks": {
     "eng": {
@@ -46,9 +46,9 @@
     },
     "mgmt-3": {
       "file": "scholars-chunk-mgmt-3.js",
-      "count": 261,
-      "size": 307569,
-      "hash": "9618e69e",
+      "count": 260,
+      "size": 306799,
+      "hash": "21abd449",
       "parent": "mgmt"
     },
     "other": {
@@ -89,8 +89,8 @@
     "pe-4": {
       "file": "scholars-chunk-pe-4.js",
       "count": 22,
-      "size": 17618,
-      "hash": "f3c1a307",
+      "size": 18881,
+      "hash": "c4a76a59",
       "parent": "pe"
     },
     "psych": {
@@ -109,9 +109,9 @@
     },
     "sci-1": {
       "file": "scholars-chunk-sci-1.js",
-      "count": 564,
-      "size": 433030,
-      "hash": "bfdb337d",
+      "count": 563,
+      "size": 430714,
+      "hash": "2c3be08c",
       "parent": "sci"
     },
     "sci-2": {
