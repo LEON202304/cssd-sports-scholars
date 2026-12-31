@@ -59,7 +59,19 @@ BY = stats.get("byDisc") or {}
 # ── 人物志 ──
 arts = [a for a in load("wechat-articles.json")["articles"] if a.get("column") == "人物志"]
 arts.sort(key=lambda a: a["date"], reverse=True)
-lead, side = arts[0], arts[1:4]
+
+
+def has_cover(a):
+    """封面文件确实存在才参与首页展示：缺图时不至于让整批构建失败。"""
+    p = a.get("cover") or ""
+    return bool(p) and (ROOT / p).exists()
+
+
+_arts_ok = [a for a in arts if has_cover(a)]
+lead, side = arts[0], []
+if _arts_ok:                     # 有封面的优先；全缺时头条降级为占位，右栏留空，绝不因缺图崩掉构建
+    arts = _arts_ok
+    lead, side = arts[0], arts[1:4]
 
 # 公众号“体育学人前沿”的人物志合集
 ALBUM = "https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU0MjM4MzY2Ng==&action=getalbum&album_id=4746184274632949768"
@@ -221,6 +233,14 @@ def ver(path):
 
 
 def tpl():
+    if has_cover(lead):
+        lead_img = (f'<img src="{E(cover(lead["cover"]))}" alt="{E(lead["title"])}" '
+                    f'width="{lead.get("coverW", 1280)}" height="{lead.get("coverH", 544)}" '
+                    'fetchpriority="high" decoding="async">')
+        preload_lead = f'<link rel="preload" as="image" href="{E(cover(lead["cover"]))}" fetchpriority="high">'
+    else:
+        lead_img = '<div class="lead-ph" role="img" aria-label="封面待补"></div>'
+        preload_lead = ""
     side_html = "".join(f'''
         <li><a href="{E(a["url"])}" target="_blank" rel="noopener">
           <img src="{E(t[0])}" alt="" width="{t[1] // 2}" height="{t[2] // 2}" loading="lazy" decoding="async">
@@ -279,7 +299,7 @@ def tpl():
     {"@type": "Dataset", "name": "中国体育学者与国家级科研课题数据库", "description": desc, "url": "https://tiyuxueren.com/db.html",
      "license": "https://creativecommons.org/licenses/by-nc/4.0/", "dateModified": updated, "creator": {"@type": "Organization", "name": "体育学人"}}]}, ensure_ascii=False)}
 </script>
-<link rel="preload" as="image" href="{E(cover(lead["cover"]))}" fetchpriority="high">
+{preload_lead}
 <link rel="stylesheet" href="{ver("assets/css/home-editorial.css")}">
 </head>
 <body>
@@ -335,7 +355,7 @@ def tpl():
     <p class="intro">记录中国体育学者的治学轨迹与学术贡献。</p>
     <div class="rwz">
       <a class="lead" href="{E(lead["url"])}" target="_blank" rel="noopener">
-        <img src="{E(cover(lead["cover"]))}" alt="{E(lead["title"])}" width="{lead.get("coverW", 1280)}" height="{lead.get("coverH", 544)}" fetchpriority="high" decoding="async">
+        {lead_img}
         <p>{E(clip(lead["summary"]))}</p>
         <time datetime="{lead["date"]}">{md(lead["date"])}</time>
       </a>
