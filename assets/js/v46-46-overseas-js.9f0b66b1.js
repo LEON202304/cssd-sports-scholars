@@ -8,7 +8,7 @@
     {"id":"A004","cn":"王宝福","en":"Baofu Wang","title":"Assistant Professor","univ":"SUNY Cortland","role":"Secretary(秘书 2026-2027)；2024-25 Early Career Research Award；终身会员(2022)","field":"体育教师教育(PETE)","source":"2025/2023 Newsletter","cred":"A-官方文件确认"},
     {"id":"A005","cn":"邓安琪","en":"Anqi Deng","title":"Assistant Professor","univ":"University of Arkansas","role":"Treasurer(财务长 2026-2027)","field":"体育教学、身体活动干预与青少年健康","source":"University of Arkansas HHPR / BRIDGE Lab 官方页；ICSPAH 2026-2027 执委会","cred":"A-官方主页确认"},
     {"id":"A006","cn":"刘静文","en":"Jingwen Liu","title":"Associate Professor","univ":"California State University, Fullerton","role":"Business Manager(业务主管 2026-2027)","field":"体育教师教育、教师身份与体育教学","source":"ICSPAH 2026-2027 执委会；CSUF Kinesiology / CSUF News 官方页","cred":"A-官方主页确认"},
-    {"id":"A007","cn":"吴彩访","en":"Caifang Wu","title":"Ph.D. Student","univ":"University of Texas at Arlington","role":"Student Representative(学生代表 2025-2026)兼简报委员","field":"—","source":"2025 ICSPAH Newsletter；ICSPAH 官网中文页","cred":"A-官方文件确认"},
+    {"id":"A007","cn":"吴彩访","en":"Caifang Wu","title":"Ph.D. Student","univ":"University of Texas at Arlington","role":"Student Representative(学生代表 2025-2026)兼简报委员","field":"儿童青少年疾病与认知功能障碍干预","source":"2025 ICSPAH Newsletter；ICSPAH 官网中文页","cred":"A-官方文件确认"},
     {"id":"A008","cn":"陈蔚云","en":"Weiyun Chen","title":"Associate Professor","univ":"University of Michigan","role":"Past President(2023-2024)；微信讲座组织者","field":"体育课程与教学、青少年健康","source":"2025/2023 Newsletter","cred":"A-官方文件确认"},
     {"id":"A009","cn":"李卫东","en":"Weidong Li","title":"Professor","univ":"Ohio State University","role":"Past President(2022-2023)；终身会员(2013)；NAK Fellow #653","field":"学生动机、体重歧视、生活方式干预","source":"Ohio State EHE 官方教师页（person/li.832）；2025/2023 Newsletter","cred":"A-官方文件确认"},
     {"id":"A010","cn":"沈波","en":"Bo Shen","title":"Professor of Physical Education and Physical Activity Leadership","univ":"Wayne State University","role":"ICSPAH 前会长；SHAPE America Research Fellow；IJPAH 主编","field":"动机、体育课程教学、身体活动干预、适应性体育(ASD)","source":"Wayne State 官方主页（education.wayne.edu/profile/av4286）","cred":"A-官方主页确认","ph":"assets/overseas/bo_shen.jpg","url":"https://education.wayne.edu/profile/av4286"},
@@ -32,8 +32,10 @@
   window.CSSD_OVERSEAS_SCHOLARS=DATA;
   /* 快照首批名单的高校/方向/可信度：晚到脚本（v46-49）会向共享数组 push 追加记录，
      下拉选项需保持与开机首帧一致，不能在首次聚焦时读到被扩充后的合并名单。 */
-  var _OV_UNIV_SNAP=unique(DATA.map(function(d){return d.univ;}));
-  var _OV_FIELD_SNAP=unique(DATA.map(function(d){return fieldBucket(d.field);}));
+  /* 选项取自完整名录：后续脚本会往 CSSD_OVERSEAS_SCHOLARS 追加学者，不能在此处提前快照 */
+  function _ovAll(){return window.CSSD_OVERSEAS_SCHOLARS||DATA;}
+  function _ovUnivs(){return unique(_ovAll().map(function(d){return d.univ;}));}
+  function _ovFields(){return unique(_ovAll().map(function(d){return fieldBucket(d.field);}));}
   var _OV_CRED_SNAP=['A','B','C'];
   function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -88,12 +90,12 @@
   }
   function initFilters(){
     if(window.__cssdLazyOpts){
-      window.__cssdLazyOpts.watch('ovUniv',function(){fillSelect('ovUniv','全部高校/机构',_OV_UNIV_SNAP);});
-      window.__cssdLazyOpts.watch('ovField',function(){fillSelect('ovField','全部研究方向',_OV_FIELD_SNAP);});
+      window.__cssdLazyOpts.watch('ovUniv',function(){fillSelect('ovUniv','全部高校/机构',_ovUnivs());});
+      window.__cssdLazyOpts.watch('ovField',function(){fillSelect('ovField','全部研究方向',_ovFields());});
       window.__cssdLazyOpts.watch('ovCred',function(){fillSelect('ovCred','全部可信度',_OV_CRED_SNAP);});
     }else{
-      fillSelect('ovUniv','全部高校/机构',_OV_UNIV_SNAP);
-      fillSelect('ovField','全部研究方向',_OV_FIELD_SNAP);
+      fillSelect('ovUniv','全部高校/机构',_ovUnivs());
+      fillSelect('ovField','全部研究方向',_ovFields());
       fillSelect('ovCred','全部可信度',_OV_CRED_SNAP);
     }
     ['ovQ','ovUniv','ovField','ovCred'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener(id==='ovQ'?'input':'change',function(){if(!el.__cssdV49Bound)render();});});
