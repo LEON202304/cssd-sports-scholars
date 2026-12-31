@@ -14,7 +14,7 @@ python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一�
 ```
 
 ## 提交方式（main 可直接推送，保护规则已于 2026-12-29 停用）
-各工具可以直接推送 main，推送后自动部署上线。`home` 与 `check` 仍会在每次推送后运行，只提醒，不拦截。
+各工具可以直接推送 main。**推送 main 不会立即更新主站**：主站只从 `release` 分支构建，`publish-release.yml` 每天北京时间 08:00、13:00、20:00 后把 main 集中同步过去（EdgeOne 免费版每月构建时长有限）。急用时手动运行 `gh workflow run publish-release.yml`，不要直接推送 `release`。GitHub Pages 镜像仍随 main 更新，可用来核对。`home` 与 `check` 仍会在每次推送后运行，只提醒，不拦截。
 
 推送前：
 1. `git fetch origin && git rebase origin/main`。`db.html` 冲突时以 main 的加载规则（规则 11、12）为准，只补回自己的改动。

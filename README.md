@@ -46,7 +46,7 @@ CSSD 是一个纯静态、可离线运行的学术资源数据库，系统整理
 - **部署**：
   - 主站由 **EdgeOne Pages** 托管（国内加速、HTTPS、安全响应头与缓存策略见 `edgeone.json`）
   - 镜像由 **GitHub Pages** 自动构建
-  - 二者均以本仓库 `main` 分支为唯一内容源
+  - 内容源均为 `main`；镜像随 `main` 更新，主站从 `release` 分支构建，由 `publish-release.yml` 每天集中同步 3 次（北京时间 08:00、13:00、20:00 后）
 
 ## 缓存与发布（cache-bust）
 
@@ -60,7 +60,7 @@ EdgeOne 对带内容哈希的资产（`portal.<hash>.js/css`、`sports-*.js`、`
 2. 在仓库根目录执行：`node scripts/cache-bust.mjs`（会按 sha256 前 8 位重命名，并改 HTML 引用）
 3. 可选自检：`node scripts/cache-bust.mjs --check`（有漂移则 exit 1）
 4. 把**新文件名 + 更新后的 HTML** 一起提交并推到 `main`（旧 hash 文件可留在 Git 历史；CDN 上旧对象自然过期即可）
-5. EdgeOne / GitHub Pages 随 `main` 发布；勿只覆盖旧 immutable 路径
+5. GitHub Pages 随 `main` 发布，EdgeOne 主站每天集中发布 3 次（急用可手动运行 `publish-release.yml`）；勿只覆盖旧 immutable 路径
 
 `--dry` 可只看计划不落盘。
 
@@ -84,7 +84,7 @@ node scripts/build-perf-split.mjs --check     # CI：资产哈希 + 内联清零
 
 ## 自动化：学术动态每日更新
 
-每日由 **GitHub Actions**（`.github/workflows/update-papers.yml`，北京时间约 07:17）自动运行 `update_latest_papers.py`、`update_xuejie_news.py` 与 `update_daily_dynamics.py`，抓取期刊最新论文、学界动态与每日动态日报，按标题去重合并写入四个 JSON；**有变化才提交到 `main`，随后 EdgeOne 主站与 GitHub Pages 镜像自动发布**。
+每日由 **GitHub Actions**（`.github/workflows/update-papers.yml`，北京时间约 07:17）自动运行 `update_latest_papers.py`、`update_xuejie_news.py` 与 `update_daily_dynamics.py`，抓取期刊最新论文、学界动态与每日动态日报，按标题去重合并写入四个 JSON；**有变化才提交到 `main`，GitHub Pages 镜像随即发布，EdgeOne 主站在下一个集中发布时段更新**。
 
 **数据来源（均为公开页面，不处理登录与验证码）：**
 

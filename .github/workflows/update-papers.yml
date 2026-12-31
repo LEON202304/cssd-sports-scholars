@@ -8,7 +8,7 @@ name: Update Latest Papers
 #   2) 学界动态（荣誉/活动/会议）→ xuejie-snapshot.json
 #   3) 每日动态日报 → daily-dynamics.json
 #   4) 公众号人物志新文章与封面 → wechat-articles.json / assets/wechat/
-# 有变更才推 main，EdgeOne 自动部署。
+# 有变更才推 main；主站由 publish-release.yml 集中发布。
 on:
   schedule:
     - cron: '17 23 * * *'   # UTC 23:17 ≈ 北京 07:17

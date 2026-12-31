@@ -1,0 +1,52 @@
+name: Publish Release
+# 集中发布：把 main 快进到 release，EdgeOne 主站只从 release 构建。
+# 免费版每月只有 300 分钟构建时长，不能每次推送 main 都构建。
+# 发布时段（北京时间）：08:00、13:00、20:00，每个时段最多发布一次，main 无变化则跳过。
+# GitHub 定时任务常延迟数小时，所以每 30 分钟检查一次，时段内没发过就补发。
+# 急用：在 Actions 页手动运行，或 `gh workflow run publish-release.yml`，立即发布。
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fast-forward release to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          main=$(git rev-parse HEAD)
+          rel=$(git rev-parse origin/release)
+          if [ "$main" = "$rel" ]; then echo "main 无新内容，跳过"; exit 0; fi
+          if [ "$EVENT" = schedule ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/activity?ref=refs/heads/release&per_page=1" --jq '.[0].timestamp')
+            due=$(LAST="$last" python3 - <<'P'
+          import datetime as d, os
+          tz = d.timezone(d.timedelta(hours=8))
+          now = d.datetime.now(tz)
+          slots = [d.datetime.combine(now.date() - d.timedelta(days=k), d.time(h), tz) for k in (0, 1) for h in (20, 13, 8)]
+          slot = max(s for s in slots if s <= now)
+          last = d.datetime.fromisoformat(os.environ["LAST"].replace("Z", "+00:00"))
+          print("yes" if last < slot else "no")
+          P
+            )
+            if [ "$due" != yes ]; then echo "本时段已发布（$last），跳过"; exit 0; fi
+          fi
+          git push origin "$main:refs/heads/release"
+          echo "已发布 $(git rev-list --count "$rel..$main") 个提交：$main" | tee -a "$GITHUB_STEP_SUMMARY"

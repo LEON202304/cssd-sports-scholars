@@ -73,6 +73,8 @@
 ### 4.3 线上复验（推送后 10 分钟内）
 `node scripts/preflight.mjs --base https://tiyuxueren.com` 全绿，并记录：线上 HTML 与 `HEAD:index.html` 哈希一致、引擎脚本 HTTP 200、KPI 数值与本地一致。
 
+**主站集中发布**：主站从 `release` 构建，每天 3 次；推送 `main` 后先在 GitHub Pages 镜像复验，需立即上线时手动运行 `publish-release.yml`。
+
 **部署时延经验值**：EdgeOne 构建到生效约 3–8 分钟；HTML 缓存 `max-age=300`。核验前先等待文件可达，不要用 404 直接判定失败（但也必须最终确认 200）。
 
 ---
