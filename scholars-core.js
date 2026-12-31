@@ -50,7 +50,7 @@ const GRAD_DISC_GROUPS={edu_train:{label:'\u4f53\u80b2\u6559\u80b2\u8bad\u7ec3\u
 /* ═══ HELPERS ═══ */
 /* 学者目录只展示称号：过滤采集来源、身份/单位说明与立项记录 */
 function isTalentHat(h){
-  return !/导入|采集|^(武汉体育学院官网导师库|深圳大学体育学院专任教师|985高校体育学院|2026教育部社科)$/.test(String(h||'').trim());
+  return !/导入|采集|^(武汉体育学院官网导师库|武汉体育学院学院官网师资页|深圳大学体育学院专任教师|985高校体育学院|2026教育部社科)$/.test(String(h||'').trim());
 }
 function hS(h){
   if(h.includes('院士'))return'院士';
