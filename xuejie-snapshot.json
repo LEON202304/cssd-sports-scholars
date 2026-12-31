@@ -1,8 +1,15 @@
 {
-  "generatedAt": "2026-12-31",
+  "generatedAt": "2027-01-01",
   "source": "cssd-xuejie-scraper",
   "statusHint": "live",
   "items": [
+    {
+      "type": "meet",
+      "title": "中国体育科学学会 中国健康管理协会 关于对《体育医院服务基本要求》团体标准公开征求意见的通知",
+      "org": "中国体育科学学会",
+      "date": "2026-12-31",
+      "link": "https://www.csss.cn/a2451.html"
+    },
     {
       "type": "event",
       "title": "[媒体聚焦] 2026中俄体育发展论坛在首都体育学院召开",
@@ -191,13 +198,6 @@
       "org": "广州体育学院",
       "date": "2026-11-26",
       "link": "https://mp.weixin.qq.com/s/j7lCKlCoKTmgYUB3tBg4DA"
-    },
-    {
-      "type": "meet",
-      "title": "2026年体育文化与社会学学术研讨会征文通知（泰山学院）",
-      "org": "山东体育学院",
-      "date": "2026-10-23",
-      "link": "https://www.sdpei.edu.cn/2026/1023/c1393a87390/page.htm"
     }
   ]
 }
