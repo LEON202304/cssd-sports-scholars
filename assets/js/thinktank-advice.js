@@ -13,7 +13,7 @@
     return items.filter(function(r){
       if(state.cat&&r.category!==state.cat||state.person&&r.name!==state.person||state.org&&r.org!==state.org||state.adopted&&!r.adopted) return false;
       if(kind&&r.kind!==kind||year&&r.date.slice(0,4)!==year) return false;
-      var text=[r.name,r.role,r.org,r.topic,r.category,r.advice,r.quote,r.title,r.media,r.occasion].join(' ').toLowerCase();
+      var text=[r.name,r.role,r.org,r.topic,r.category,r.keywords,r.advice,r.quote,r.title,r.media,r.occasion].join(' ').toLowerCase();
       return words.every(function(w){return text.indexOf(w)>-1;});
     });
   }
