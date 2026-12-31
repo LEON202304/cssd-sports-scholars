@@ -66,8 +66,8 @@ function verifyPage(file, expectCanonical, entityType, label) {
   }
   // 内链：返回首页 + 同机构链接
   check(html.includes(`${SITE}/index.html`), `${label}: 缺少返回首页链接`);
-  const instLink = html.match(/href="https:\/\/www\.tiyuxueren\.com\/institution\//);
-  const peerLink = html.match(/href="https:\/\/www\.tiyuxueren\.com\/scholar\//);
+  const instLink = html.match(/href="https:\/\/tiyuxueren\.com\/institution\//);
+  const peerLink = html.match(/href="https:\/\/tiyuxueren\.com\/scholar\//);
   if (entityType === 'Person') check(!!instLink, `${label}: 缺少所属机构内链`);
   else check(/<ul class="linklist">[\s\S]*?<li><a /.test(html), `${label}: 缺少学者名录内链`);
   console.log(`✓ ${label}  title=${title}`);
