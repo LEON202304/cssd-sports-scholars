@@ -164,5 +164,5 @@
   html body #privacy-note .pn-title{display:block;color:#10213F;font-size:14px;margin-bottom:4px}
   html body #privacy-note p{margin:0 0 6px;color:inherit;font-size:inherit}
   html body #privacy-note button{background:none;border:0;padding:8px 0;min-height:40px;color:#10213F;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-  html body.db-consent-bottom #privacy-note{padding-bottom:128px}
+  html body.db-consent-bottom #privacy-note{padding-bottom:260px}
 }

@@ -1706,4 +1706,4 @@ body.ed-list .tbl-x table{overflow:visible!important}
 html body #vw-scholars .sc2.sdc{position:relative}
 html body #vw-scholars .sc2.sdc .sdc-go{position:absolute;inset:0;z-index:1;border:0;text-decoration:none;color:transparent;font-size:0}
 html body #vw-scholars .sc2.sdc .sdc-go:focus-visible{outline:2px solid var(--ed-gold,#b8975a);outline-offset:2px}
-html body #vw-scholars .sc2.sdc .sdc-cmp{position:relative;z-index:2}
+html body #vw-scholars .sc2.sdc .sdc-cmp{position:absolute;z-index:2}
