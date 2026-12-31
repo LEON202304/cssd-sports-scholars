@@ -170,52 +170,21 @@ def cn_num(n):
 updated = max(stats["generated_at"][:10], lead["date"], *[n["date"] for n in news])
 
 
-# 人物志小卡缩略图：从公众号封面裁出人像区，不用整张海报缩图——小卡只有 168×112，
-# 海报上的长文案在这个尺寸下糊成一团。规则：3:2、头顶约 5% 边距、人像占画面 4—5 成、
-# 框内不出现海报标题字。框按封面人工核定（像素，基于 1280×544 原图）。
-# 个别封面（马约翰：人物像正好压在海报文字左侧，右侧再宽就切到标题）按 3:2 框不下完整人像，
-# 退为「人物区 340×330 等比放大到高 224 + 左右用自身边缘像素拉伸补满」——不裁脸、不带字、不换图。
-# 未登记的封面退回居中 3:2 裁切。
-THUMB_BOX = {
-    "wx-20261215-lvwangang-story": (760, 0, 520, 347),
-    "wx-20261211-yanghua-story": (800, 0, 460, 307),
-    "wx-20261206-majohn-story": (0, 0, 340, 330),
-}
-THUMB_PAD = {"wx-20261206-majohn-story"}  # 上述「裁不下完整人像」的封面：左右补边而不是裁脸
-THUMB_W, THUMB_H = 336, 224  # 3:2，对应 168×112 CSS 像素（DPR 2）
+# 人物志小卡缩略图：用公众号推文的完整封面（不裁切），只做缩小。
+THUMB_W = 480  # 对应最宽约 240 CSS 像素（DPR 2）
 
 
 def thumb(a):
-    """人物志小卡缩略图：裁人像区后按封面内容指纹命名——换内容即换 URL，绕开一年长缓存。"""
+    """返回 (路径, 宽, 高)。按封面内容指纹命名——换内容即换 URL，绕开一年长缓存。"""
     src = ROOT / cover(a["cover"])
-    box = THUMB_BOX.get(a["id"])
-    pad = a["id"] in THUMB_PAD
-    h8 = hashlib.sha1(src.read_bytes() + f'{box or "center"}{"pad" if pad else ""}:{THUMB_W}x{THUMB_H}'.encode()).hexdigest()[:8]
+    h8 = hashlib.sha1(src.read_bytes() + f"full:{THUMB_W}".encode()).hexdigest()[:8]
     out = f'assets/wechat/thumb/{a["id"]}.{h8}.webp'
+    w, h = THUMB_W, round(THUMB_W * a.get("coverH", 544) / a.get("coverW", 1280))
     if not (ROOT / out).exists() and "--check" not in sys.argv:
         from PIL import Image
         (ROOT / out).parent.mkdir(exist_ok=True)
-        im = Image.open(src).convert("RGB")
-        if box:
-            x, y, w, h = box
-        else:  # 居中 3:2
-            h = min(im.height, round(im.width * THUMB_H / THUMB_W))
-            w = round(h * THUMB_W / THUMB_H)
-            x, y = (im.width - w) // 2, (im.height - h) // 2
-        im = im.crop((x, y, x + w, y + h))
-        if pad:  # 等比放大到高 224，左右用自身边缘像素拉伸补满，避免裁掉下巴或带入标题字
-            pw = round(im.width * THUMB_H / im.height)
-            im = im.resize((pw, THUMB_H), Image.LANCZOS)
-            canvas = Image.new("RGB", (THUMB_W, THUMB_H))
-            side = max(0, (THUMB_W - pw) // 2)
-            canvas.paste(im.crop((0, 0, 8, THUMB_H)).resize((side, THUMB_H), Image.LANCZOS), (0, 0))
-            canvas.paste(im, (side, 0))
-            canvas.paste(im.crop((pw - 8, 0, pw, THUMB_H)).resize((THUMB_W - side - pw, THUMB_H), Image.LANCZOS), (side + pw, 0))
-            im = canvas
-        else:
-            im = im.resize((THUMB_W, THUMB_H), Image.LANCZOS)
-        im.save(ROOT / out, quality=86, method=6)
-    return out
+        Image.open(src).convert("RGB").resize((w, h), Image.LANCZOS).save(ROOT / out, quality=86, method=6)
+    return out, w, h
 
 
 def clip(text, limit=52):
@@ -225,6 +194,9 @@ def clip(text, limit=52):
         if out and len(out) + len(part) > limit:
             break
         out += part
+    head, sep, tail = out.rstrip("，。").rpartition("。")
+    if sep and len(tail) < 8:  # 不留“火炬。”这样的半句尾巴
+        out = head
     return out.rstrip("，。") + "。"
 
 
@@ -251,8 +223,8 @@ def ver(path):
 def tpl():
     side_html = "".join(f'''
         <li><a href="{E(a["url"])}" target="_blank" rel="noopener">
-          <img src="{E(thumb(a))}" alt="" width="{THUMB_W // 2}" height="{THUMB_H // 2}" loading="lazy" decoding="async">
-          <span><b>{E(a["title"])}</b><time datetime="{a["date"]}">{md(a["date"])}</time></span></a></li>''' for a in side)
+          <img src="{E(t[0])}" alt="" width="{t[1] // 2}" height="{t[2] // 2}" loading="lazy" decoding="async">
+          <span><b>{E(a["title"])}</b><time datetime="{a["date"]}">{md(a["date"])}</time></span></a></li>''' for a, t in ((a, thumb(a)) for a in side))
     proj_html = "".join(f'''
         <li><p class="meta"><em>{E(p["tag"])}</em>{E(p["who"])}<span>{E(p["org"])}</span></p>
           <a href="{p["link"]}">{E(p["title"])}</a></li>''' for p in proj)

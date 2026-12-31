@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-31",
   "account": {
     "name": "体育学人",
     "displayName": "体育学人前沿",
@@ -17,6 +17,20 @@
     "竞争格局"
   ],
   "articles": [
+    {
+      "id": "wx-20261228-2247485928-1",
+      "title": "王家宏：火炬之外，一棒接一棒",
+      "summary": "一个教篮球的人，把一个系做成了学科，把教材写进了国家级规划，67 岁又拿下一个国家社科重大项目。火炬，只是他跑过的其中一棒。",
+      "cover": "assets/wechat/wx-20261228-2247485928-1.jpg",
+      "coverW": 1280,
+      "coverH": 544,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU0MjM4MzY2Ng==&mid=2247485928&idx=1&sn=24b58fb3c0d6c3f25feaf4ec8d6fd0ce",
+      "date": "2026-12-28",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": true
+    },
     {
       "id": "wx-20261222-wangjian-story",
       "title": "王健：从田径少年到长江学者的学校体育之路",

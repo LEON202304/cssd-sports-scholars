@@ -82,7 +82,7 @@ main > .sec:first-child{padding-top:32px}
 .scope ul{margin:8px 0 0;padding:14px 18px 14px 34px;background:var(--bg2);line-height:1.9;list-style:disc}
 
 /* 人物志 */
-.rwz{display:grid;grid-template-columns:779px 1fr;gap:32px}
+.rwz{display:grid;grid-template-columns:720px 1fr;gap:32px}
 .lead img{width:100%;aspect-ratio:1280/544;object-fit:cover;background:var(--navy)}
 .lead p{margin-top:16px;font-size:15px;color:#10213f}
 .lead time,.side time{display:block;font-size:13px;color:var(--mute);margin-top:4px}
@@ -91,7 +91,7 @@ main > .sec:first-child{padding-top:32px}
 .side li+li{border-top:1px solid var(--line)}
 .side a{display:flex;flex:1;gap:14px;align-items:center;padding:12px 0}
 .side li:first-child a{padding-top:12px}
-.side img{width:200px;height:auto;aspect-ratio:1280/544;object-fit:cover;flex:none;background:var(--bg2)}
+.side img{width:224px;height:auto;aspect-ratio:1280/544;object-fit:cover;flex:none;background:var(--bg2)}
 .side b{display:block;font-weight:700;font-size:16px;line-height:1.55}
 .side a:hover b,.lead:hover p{color:var(--link)}
 
@@ -321,8 +321,8 @@ main > .sec:first-child{padding-top:32px}
   .foot .r{text-align:left;line-height:1.9}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:1279px) and (min-width:961px){ .side a{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0} .side li:first-child a{padding-top:10px} .side img{width:168px} }
-@media (max-width:420px){ .side img{width:132px} }
+@media (max-width:1279px) and (min-width:961px){ .side img{width:150px} }
+@media (max-width:600px){ .side a{flex-direction:column;align-items:stretch;gap:8px;padding:14px 0} .side img{width:100%} }
 /* 全部栏目：窄屏适配 */
 @media (max-width:960px){ .panel .wrap{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:700px){
@@ -449,11 +449,6 @@ html{scroll-padding-top:110px}
   section[aria-labelledby="h-xk"]{padding-bottom:48px}
   .tt{padding-top:56px}
 }
-
-/* 6. 人物志小卡：缩略图改 3:2 人像区（生成器裁切，见 scripts/build-home.py 的 THUMB_BOX），
-   两栏排布时 168×112，窄屏 132×88，其余宽度沿用原规则 */
-.side img{aspect-ratio:3/2;object-fit:cover;object-position:50% 50%}
-@media (min-width:1280px){.side img{width:168px}}
 
 /* 7. 页脚站内索引：3 列 × 3 行等宽栅格，行距列距统一（原 flex 换行成 4+4+1，间距不匀） */
 .fc-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;

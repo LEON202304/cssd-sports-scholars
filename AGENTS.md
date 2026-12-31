@@ -35,7 +35,7 @@ python3 scripts/build-home.py --check   # 校验 index.html 与生成结果一�
 5. 旧深链（`/#view`、`/?q=`、`/?scholar=`）由首页自动转到 `db.html`，不要删掉那段跳转脚本。
 6. 文档与脚本里历史遗留的“index.html”（拆包、预算、加载链、渲染门禁）均指现在的 `db.html`。
 
-7. 首页短标题在 `data/home-titles.json`，学脉在 `data/home-lineage.json`，人物志右侧缩略图由文章封面自动生成到 `assets/wechat/thumb/`（完整封面，不裁切）。生成依赖 `pip install fonttools brotli pillow`。
+7. 首页短标题在 `data/home-titles.json`，学脉在 `data/home-lineage.json`，人物志右侧缩略图由文章封面自动生成到 `assets/wechat/thumb/`（完整封面，不裁切）。人物志新文章由每日任务中的 `scripts/sync-rwz.py` 从公众号合集同步（只收比现有最新一篇更新的），首页按日期自动排位。生成依赖 `pip install fonttools brotli pillow`。
 8. 首页顶部“全部栏目”由 `data/home-menu.json` 生成；db.html 导航增删栏目时要同步更新。改 `db-deeplinks.js` 时递增 db.html 里的 `?v=`。
 
 9. 子页面与首页共用顶部栏和主题：`assets/js/site-header.js`（由首页顶部栏生成，勿手改，模板在 `scripts/site-header.template.js`）和 `assets/css/site-editorial.css`。改了首页顶部、主题样式，或重新生成 `scholar/`、`institution/` 页面后，运行 `python3 scripts/build-site-theme.py`（页面新增汉字时加 `--font`）。青绿色与大圆角由 `site-header.js` 在运行时统一换成首页配色。

@@ -7,6 +7,7 @@ name: Update Latest Papers
 #   1) 重点体育学期刊最新论文 → latest_papers.json / news-snapshot.json
 #   2) 学界动态（荣誉/活动/会议）→ xuejie-snapshot.json
 #   3) 每日动态日报 → daily-dynamics.json
+#   4) 公众号人物志新文章与封面 → wechat-articles.json / assets/wechat/
 # 有变更才推 main，EdgeOne 自动部署。
 on:
   schedule:
@@ -39,7 +40,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 lxml
+          pip install requests beautifulsoup4 lxml pillow
 
       - name: Run paper update script
         env:
@@ -58,6 +59,10 @@ jobs:
         run: python update_daily_dynamics.py
         continue-on-error: true
 
+      - name: Sync 人物志 (公众号合集)
+        run: python scripts/sync-rwz.py
+        continue-on-error: true
+
       - name: Rebuild static homepage (首页学界/立项/人物志)
         run: |
           pip install fonttools brotli pillow
@@ -67,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest_papers.json news-snapshot.json xuejie-snapshot.json daily-dynamics.json index.html assets/fonts assets/wechat/thumb
+          git add latest_papers.json news-snapshot.json xuejie-snapshot.json daily-dynamics.json index.html assets/fonts wechat-articles.json assets/wechat
           if git diff --cached --quiet; then
             echo "数据无变化，跳过提交"
             exit 0
