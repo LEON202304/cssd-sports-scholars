@@ -75,6 +75,8 @@ def main():
             out = ROOT / rec["cover"]
             im.save(out, quality=88, optimize=True)
             im.save(out.with_suffix(".webp"), quality=84, method=6)
+            # db.html 的 <picture> 首选 AVIF，缺文件会直接显示裂图
+            im.save(out.with_suffix(".avif"), quality=60)
     if not new:
         print("人物志已是最新", latest)
     elif "--dry-run" not in sys.argv:
