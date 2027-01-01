@@ -1,8 +1,15 @@
 {
-  "generatedAt": "2027-01-01",
+  "generatedAt": "2027-01-02",
   "source": "cssd-xuejie-scraper",
   "statusHint": "live",
   "items": [
+    {
+      "type": "meet",
+      "title": "喜报｜我校舞蹈表演专业学子亮相央视元旦晚会张掖分会场 本网讯…",
+      "org": "西安体育学院",
+      "date": "2027-01-01",
+      "link": "https://www.xaipe.edu.cn/info/1081/137344.htm"
+    },
     {
       "type": "meet",
       "title": "中国体育科学学会 中国健康管理协会 关于对《体育医院服务基本要求》团体标准公开征求意见的通知",
@@ -191,13 +198,6 @@
       "org": "广州体育学院",
       "date": "2026-11-28",
       "link": "http://news.gzsport.edu.cn/info/18394"
-    },
-    {
-      "type": "meet",
-      "title": "2026年体育文化与社会学学术研讨会征文通知（泰山学院）",
-      "org": "山东体育学院",
-      "date": "2026-10-23",
-      "link": "https://www.sdpei.edu.cn/2026/1023/c1393a87390/page.htm"
     }
   ]
 }

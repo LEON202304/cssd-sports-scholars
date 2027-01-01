@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
   "account": {
     "name": "体育学人",
     "displayName": "体育学人前沿",
@@ -17,6 +17,20 @@
     "竞争格局"
   ],
   "articles": [
+    {
+      "id": "wx-20270101-2247486017-1",
+      "title": "纪念“现代奥林匹克之父”顾拜旦诞辰164周年",
+      "summary": "2027年1月1日，是“现代奥林匹克之父”顾拜旦诞辰164周年。重读他的生平与思想，他不只复兴了奥运会，更是一位毕生主张以体育育人的教育家。",
+      "cover": "assets/wechat/wx-20270101-2247486017-1.jpg",
+      "coverW": 1280,
+      "coverH": 544,
+      "url": "https://mp.weixin.qq.com/s?__biz=MzU0MjM4MzY2Ng==&mid=2247486017&idx=1&sn=411d5590d246f9202c892d7ccce92acc",
+      "date": "2027-01-01",
+      "read": "",
+      "like": "",
+      "column": "人物志",
+      "featured": true
+    },
     {
       "id": "wx-20261228-2247485928-1",
       "title": "王家宏：火炬之外，一棒接一棒",
