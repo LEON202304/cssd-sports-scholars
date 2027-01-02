@@ -1,5 +1,5 @@
 {
-  "_comment": "EdgeOne Pages 项目配置：缓存策略 + 安全响应头。放在项目根目录，随项目一起部署。带内容哈希的 JS/CSS（portal.<hash>.*、sports-*、home-news.*、home-xuejie.*、portal.premium.<hash>.css）一律 immutable 长缓存——内容变更必须换新文件名并同步改 HTML（见 scripts/cache-bust.mjs），禁止同名覆盖。若部署方式不支持本文件，请在 EdgeOne 控制台的「规则引擎 / 响应头配置」中按同样内容手工添加。",
+  "_comment": "EdgeOne Pages 项目配置：缓存策略 + 安全响应头。放在项目根目录，随项目一起部署。带内容哈希或 ?v=<hash> 的 JS/CSS/字体/静态图片一律 immutable 长缓存（见 scripts/cache-bust.mjs 与 scripts/build-site-theme.py）；HTML 与每日数据文件使用短缓存 + stale-while-revalidate。",
   "headers": [
     {
       "_rule": "全站基础安全响应头",
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "_rule": "HTML 主文档：短缓存 + 后台静默刷新，兼顾新鲜度与速度",
+      "_rule": "HTML 主文档与子页面：短缓存 + 后台静默刷新，兼顾新鲜度与速度",
       "source": "/",
       "headers": [
         {
@@ -52,6 +52,76 @@
       ]
     },
     {
+      "_rule": "完整数据库应用 HTML：短缓存",
+      "source": "/db.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "独立子页面 HTML：短缓存",
+      "source": "/papers.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "2026 国社科专题页 HTML：短缓存",
+      "source": "/nssf2026.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "2026 教社科专题页 HTML：短缓存",
+      "source": "/nse2026.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "智库页 HTML：短缓存",
+      "source": "/thinktanks.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "学者静态 SEO 页：短缓存",
+      "source": "/scholar/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "机构静态 SEO 页：短缓存",
+      "source": "/institution/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "_rule": "带内容哈希的数据脚本：一年长缓存（文件名随内容变化，无失效风险）",
       "source": "/sports-*.js",
       "headers": [
@@ -62,7 +132,7 @@
       ]
     },
     {
-      "_rule": "带内容哈希的样式/脚本：一年长缓存",
+      "_rule": "带内容哈希的样式：一年长缓存",
       "source": "/portal.*.css",
       "headers": [
         {
@@ -78,6 +148,136 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "智库页带内容哈希资产：一年长缓存",
+      "source": "/home-thinktanks.*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "学术动态带内容哈希资产：一年长缓存",
+      "source": "/academic-feed.*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "论文库带内容哈希样式：一年长缓存",
+      "source": "/papers.*.css",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "带内容哈希或 ?v= 版本的 CSS 资产：一年长缓存",
+      "source": "/assets/css/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "带内容哈希或 ?v= 版本的 JS 资产：一年长缓存",
+      "source": "/assets/js/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "编辑部主题带内容哈希资产：一年长缓存",
+      "source": "/assets/theme/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "polish 带内容哈希或 ?v= 资产：一年长缓存",
+      "source": "/assets/polish/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "子集字体（内容哈希命名）：一年长缓存",
+      "source": "/assets/fonts/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "港澳台学者头像（WebP）：一年长缓存",
+      "source": "/assets/hmt/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "海外华人学者头像（WebP）：一年长缓存",
+      "source": "/assets/overseas/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "期刊封面图（WebP）：一年长缓存",
+      "source": "/assets/journals/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "人物志内容哈希缩略图（WebP）：一年长缓存",
+      "source": "/assets/wechat/thumb/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "搜索索引 JSON（调用方带 ?v=，无参兜底 1 小时）：中等缓存",
+      "source": "/assets/data/search-index.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
     },
@@ -98,26 +298,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "_rule": "首页学术动态脚本（内容哈希）：一年长缓存",
-      "source": "/home-news.*.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "_rule": "首页学界动态脚本（内容哈希）：一年长缓存",
-      "source": "/home-xuejie.*.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -148,6 +328,26 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "学者分片清单 JSON：短缓存",
+      "source": "/scholars-manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "_rule": "公众号人物志文章 JSON（每日自动更新）：短缓存",
+      "source": "/wechat-articles.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=3600"
         }
       ]
     },
