@@ -1,0 +1,50 @@
+name: 学者信息纠错 / 认领
+description: 反馈学者单位、职称、头衔、研究方向、主页链接变更或认领学者档案
+title: "[信息纠错] 学者姓名 - 所属机构"
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢协助完善体育学人数据库。请提供可核验的官方来源链接（院校官网师资页、公告或论文主页），维护者核实后会同步更新。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 单位 / 职称 / 职务变更
+        - 官方主页 / 简介 / 研究方向补全
+        - 人才头衔 / 荣誉 / 立项纠错
+        - 重复记录或误合并
+        - 学者本人认领 / 新增收录
+        - 其他问题
+    validations:
+      required: true
+  - type: input
+    id: scholar
+    attributes:
+      label: 学者姓名与页面链接（或 ID）
+      placeholder: 例如：张三（ID: 1234） / https://tiyuxueren.com/scholar/1234.html
+    validations:
+      required: true
+  - type: input
+    id: institution
+    attributes:
+      label: 所属机构
+      placeholder: 例如：北京体育大学 教育学院
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 需要修改或补充的内容
+      placeholder: 请写明「当前显示」→「建议改为」
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方核验链接
+      placeholder: https://...（院校官网师资页、官方公告等）
+    validations:
+      required: false

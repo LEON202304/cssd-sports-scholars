@@ -43,3 +43,6 @@ jobs:
 
       - name: Run discipline inference unit tests
         run: node --test tests/discipline-infer.test.mjs
+
+      - name: Verify scholar data integrity and portrait links
+        run: node scripts/check-data-integrity.mjs
