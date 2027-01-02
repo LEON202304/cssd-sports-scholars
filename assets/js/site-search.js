@@ -10,7 +10,10 @@
 
   function load() {
     if (!loading) loading = fetch(ROOT + IDXURL).then(function (r) { return r.json(); }).then(function (d) {
+      var orgs = d.orgs || [], titles = d.titles || [];
       d.items.forEach(function (it) {
+        if (typeof it.o === 'number') it.o = orgs[it.o] || '';
+        if (typeof it.ti === 'number') it.ti = titles[it.ti] || '';
         it._n = norm(it.n);
         it._x = norm([it.o, it.w, it.ti, it.k, (it.a || []).join(' ')].join(' '));
         it._p = it.p ? it.p.split(' ').map(function (x) { return x.split('/'); }) : null;

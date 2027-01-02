@@ -79,7 +79,25 @@ def build():
     for it in items:  # 去掉空字段，压缩体积
         for k in [k for k, v in it.items() if v in ("", [], 0) and k not in ("id",)]:
             del it[k]
-    return json.dumps({"v": 1, "aliases": aliases, "items": items},
+    orgs, titles, org_idx, title_idx = [], [], {}, {}
+    for it in items:
+        if "o" in it:
+            val = it["o"]
+            idx = org_idx.get(val)
+            if idx is None:
+                idx = len(orgs)
+                orgs.append(val)
+                org_idx[val] = idx
+            it["o"] = idx
+        if "ti" in it:
+            val = it["ti"]
+            idx = title_idx.get(val)
+            if idx is None:
+                idx = len(titles)
+                titles.append(val)
+                title_idx[val] = idx
+            it["ti"] = idx
+    return json.dumps({"v": 2, "aliases": aliases, "orgs": orgs, "titles": titles, "items": items},
                       ensure_ascii=False, separators=(",", ":")) + "\n"
 
 if __name__ == "__main__":
