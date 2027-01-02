@@ -321,7 +321,22 @@ window.addEventListener('load',function(){if(document.getElementById('vw-academi
   try{ for(var k in GRAD_DISC_GROUPS) GLAB[k]=GRAD_DISC_GROUPS[k].label; }catch(e){}
   var RLAB=(typeof RL!=='undefined')?RL:{};
   function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
-  function gv(name){ try{ return eval('typeof '+name+'!=="undefined"?'+name+':""'); }catch(e){ return ''; } }
+  function gv(name){
+    try{
+      switch(name){
+        case 'q': return typeof q!=='undefined'?q:'';
+        case 'discGroup': return typeof discGroup!=='undefined'?discGroup:'';
+        case 'disc': return typeof disc!=='undefined'?disc:'';
+        case 'hat': return typeof hat!=='undefined'?hat:'';
+        case 'cat': return typeof cat!=='undefined'?cat:'';
+        case 'prov': return typeof prov!=='undefined'?prov:'';
+        case 'inst': return typeof inst!=='undefined'?inst:'';
+        case 'gender': return typeof gender!=='undefined'?gender:'';
+        case 'role': return typeof role!=='undefined'?role:'';
+        default: return '';
+      }
+    }catch(e){ return ''; }
+  }
   function build(){
     var host=document.getElementById('activeFilters');
     if(!host) return;
@@ -710,7 +725,7 @@ function init(){build();addNav();}if(document.readyState==="loading")document.ad
     if(scgrid&&window.MutationObserver){
       new MutationObserver(fixScholarTableMode).observe(scgrid,{childList:true,subtree:false});
     }
-    setInterval(fixScholarTableMode,700);
+    setTimeout(fixScholarTableMode, 800);
     if(typeof window.initHome==='function')setTimeout(window.initHome,0);
   });
 })();

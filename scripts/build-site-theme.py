@@ -82,7 +82,7 @@ for p in PAGES:
     s = re.sub(r'\r?\n?<link rel="stylesheet" href="(?:\.\./)?/?assets/css/site-editorial\.css[^>]*>', "", s)
     s = re.sub(r'\r?\n?<script src="(?:\.\./)?/?assets/js/site-header\.js[^>]*></script>', "", s)
     nl = "\r\n" if "\r\n" in s else "\n"
-    rel = "../" if "/" in p else ""
+    rel = "/" if p == "404.html" else ("../" if "/" in p else "")
     link = f'<link rel="stylesheet" href="{rel}{ver("assets/css/site-editorial.css")}">'
     tag = f'<script src="{rel}{ver("assets/js/site-header.js")}"></script>'
     s = s.replace("</head>", link + nl + "</head>", 1) if nl + link not in s else s

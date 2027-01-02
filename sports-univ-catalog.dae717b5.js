@@ -1035,8 +1035,8 @@ window._ucTp='all';
         '<div class="sd-panel"><div class="sd-panel-title">综合画像 <span>INDEX</span></div><div class="sd-meter">'+sdStrength(s)+'</div><div class="sd-note">指数为本库前端展示用的相对画像，依据人才项目、机构覆盖和学科方向规模估算，不作为正式评价排名。</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">相近学者 <span>RELATED</span></div><div class="sd-related">'+sdRelated(s)+'</div></div>'+
         '<div class="sd-panel"><div class="sd-panel-title">外部链接 <span>LINKS</span></div>'+
-          (s.url?'<a href="'+s.url+'" target="_blank" class="mlb">查看'+scholarLinkLabel(s)+' ↗</a>':'')+
-          (s.institution&&getInstUrl(s.institution,s)!=='#'?'<a href="'+getInstUrl(s.institution,s)+'" target="_blank" class="mib">访问 '+s.institution+' 官网</a>':'')+
+          (s.url?'<a href="'+s.url+'" target="_blank" rel="noopener" class="mlb">查看'+scholarLinkLabel(s)+' ↗</a>':'')+
+          (s.institution&&getInstUrl(s.institution,s)!=='#'?'<a href="'+getInstUrl(s.institution,s)+'" target="_blank" rel="noopener" class="mib">访问 '+s.institution+' 官网</a>':'')+
         '</div>'+
       '</div>'+
     '</div><div class="sd-note">数据来源：高校、医院及科研机构官方网站公开信息。本页为学术参考展示，后续可接入论文、基金、引用趋势与合作网络。</div>';

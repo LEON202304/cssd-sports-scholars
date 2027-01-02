@@ -1477,7 +1477,7 @@ function buildPECard(s){
     </div>
     <div class="pcard-foot">
       <span class="ptitle-badge">${s.title.split('、')[0]}</span>
-      ${s.url?`<a href="${s.url}" target="_blank" style="font-size:.7rem;font-weight:600;color:#3D5A80;padding:3px 9px;border:1px solid rgba(30,53,80,.22);border-radius:4px;transition:var(--tr)" onclick="event.stopPropagation()">${scholarLinkLabel(s)} ↗</a>`:''}
+      ${s.url?`<a href="${s.url}" target="_blank" rel="noopener" style="font-size:.7rem;font-weight:600;color:#3D5A80;padding:3px 9px;border:1px solid rgba(30,53,80,.22);border-radius:4px;transition:var(--tr)" onclick="event.stopPropagation()">${scholarLinkLabel(s)} ↗</a>`:''}
     </div>
   </div>`;
 }
@@ -1852,8 +1852,8 @@ function openMod(s){
     ${plainHon.length?`<div class="ml">学术荣誉与兼职</div><div class="mv">${esc(plainHon.join(' · '))}</div>`:''}
     ${sourceRoleList(s).length?`<div class="ml">来源角色</div><div class="mv">${sourceRoleTags(s)}</div>`:''}
     <div class="ml">官方链接</div>
-    ${s.url?`<a href="${s.url}" target="_blank" class="mlb">🎓 查看${scholarLinkLabel(s)} ↗</a>`:`<span class="mlb" style="opacity:.4;cursor:default;pointer-events:none;">🔗 暂无可用官方链接</span>`}
-    ${s.institution&&getInstUrl(s.institution,s)!=='#'?`<a href="${getInstUrl(s.institution,s)}" target="_blank" class="mib">🏛 访问 ${s.institution} 官网</a>`:''}
+    ${s.url?`<a href="${s.url}" target="_blank" rel="noopener" class="mlb">🎓 查看${scholarLinkLabel(s)} ↗</a>`:`<span class="mlb" style="opacity:.4;cursor:default;pointer-events:none;">🔗 暂无可用官方链接</span>`}
+    ${s.institution&&getInstUrl(s.institution,s)!=='#'?`<a href="${getInstUrl(s.institution,s)}" target="_blank" rel="noopener" class="mib">🏛 访问 ${s.institution} 官网</a>`:''}
     <div class="mn">ℹ️ 数据来源：${srcHtml} · 仅供学术参考 · <button onclick="openClaimModal(${s.id})" style="background:none;border:none;color:#1E3550;font-size:.7rem;cursor:pointer;font-family:inherit;padding:0;text-decoration:underline;">信息有误？点此认领/纠错 ✏️</button></div>
   `;
   // ── 认领提示条 ──
@@ -2607,8 +2607,8 @@ function dpBuildMaster(){
   H+='<div style="background:rgba(184,151,90,.05);border:1px solid rgba(184,151,90,.15);border-radius:10px;padding:12px;margin-bottom:18px;">';
   H+='<div style="font-size:.7rem;font-weight:700;color:#83662A;margin-bottom:6px;">📡 官方查询渠道</div>';
   H+='<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-  H+='<a href="https://yz.chsi.com.cn/" target="_blank" style="font-size:.72rem;color:#3D5A80;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(61,90,128,.08);border:1px solid rgba(61,90,128,.2);">🔗 研招信息网</a>';
-  H+='<a href="http://www.cdgdc.edu.cn/" target="_blank" style="font-size:.72rem;color:#1E3550;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(61,90,128,.08);border:1px solid rgba(61,90,128,.2);">🔗 教育部学位中心</a>';
+  H+='<a href="https://yz.chsi.com.cn/" target="_blank" rel="noopener" style="font-size:.72rem;color:#3D5A80;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(61,90,128,.08);border:1px solid rgba(61,90,128,.2);">🔗 研招信息网</a>';
+  H+='<a href="http://www.cdgdc.edu.cn/" target="_blank" rel="noopener" style="font-size:.72rem;color:#1E3550;text-decoration:none;padding:3px 9px;border-radius:5px;background:rgba(61,90,128,.08);border:1px solid rgba(61,90,128,.2);">🔗 教育部学位中心</a>';
   H+='</div></div>';
   H+='<div style="background:#ffffff05;border:1px solid rgba(184,151,90,.2);border-radius:12px;padding:14px;">';
   H+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #ffffff0a;">';
