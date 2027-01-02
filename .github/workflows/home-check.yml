@@ -15,3 +15,5 @@ jobs:
         run: python scripts/build-home.py --check
       - name: subpages must share the homepage header and theme
         run: python scripts/build-site-theme.py --check
+      - name: pinyin table must cover all scholar names
+        run: python scripts/build-pinyin.py --check

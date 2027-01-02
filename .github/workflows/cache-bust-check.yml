@@ -34,3 +34,12 @@ jobs:
 
       - name: Verify content hashes match filenames
         run: node scripts/cache-bust.mjs --check
+
+      - name: Verify db.html split hashes and budget
+        run: node scripts/build-perf-split.mjs --check
+
+      - name: Verify zero references to legacy monolith data
+        run: node scripts/check-legacy-refs.mjs
+
+      - name: Run discipline inference unit tests
+        run: node --test tests/discipline-infer.test.mjs
