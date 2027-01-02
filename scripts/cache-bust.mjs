@@ -64,6 +64,8 @@ const HASHED = [
   // 智库页（此前文件名哈希与内容不符：e3f8e29a ≠ 实际内容）
   { pattern: /^home-thinktanks\.([0-9a-f]{8})\.js$/, kind: 'home-thinktanks.js' },
   { pattern: /^home-thinktanks\.([0-9a-f]{8})\.css$/, kind: 'home-thinktanks.css' },
+  // 学术动态信息流
+  { pattern: /^academic-feed\.([0-9a-f]{8})\.(js|css)$/, kind: 'academic-feed.*' },
 ];
 
 /** 尚未带哈希、但可能按长缓存下发的固定名 → 首次纳入哈希 */

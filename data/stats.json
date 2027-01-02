@@ -3,7 +3,7 @@
   "source": "http://localhost:8811/db.html",
   "method": "headless Chromium 读取运行时全局量（window.S / NOPSS_SPORTS_PROJECTS / JNL_CN / JNL_INT）",
   "counts": {
-    "scholars": 6271,
+    "scholars": 6269,
     "institutions": 595,
     "journals": 241,
     "journals_cn": 98,
@@ -15,8 +15,8 @@
     "nopss_new_scholar": 2420,
     "nopss_matched_scholar": 636
   },
-  "counts_note": "6,271 = 静态分片学者 6,174（scholars-chunk-*.js / scholars-meta.json） + 运行时补充 97（enhanced-scholars.js 注入的 2026 教育部人文社科立项负责人，已归入 hu/sci/pet/trad）",
-  "kpi_text": "6,271 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
+  "counts_note": "6,269 = 静态分片学者 6,172（scholars-chunk-*.js / scholars-meta.json） + 运行时补充 97（enhanced-scholars.js 注入的 2026 教育部人文社科立项负责人，已归入 hu/sci/pet/trad）",
+  "kpi_text": "6,269 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
   "legacy_monolith": {
     "files": [
       {
@@ -30,18 +30,18 @@
     "checked_at": "2027-01-02T12:48:00+08:00"
   },
   "byDisc": {
-    "sci": 702,
+    "sci": 705,
     "psych": 119,
-    "rehab": 423,
+    "rehab": 428,
     "pet": 470,
-    "mgmt": 941,
+    "mgmt": 951,
     "trad": 475,
-    "train": 442,
-    "pe": 1502,
-    "hu": 795,
+    "train": 445,
+    "pe": 1507,
+    "hu": 797,
     "law": 45,
     "eng": 36,
     "outdoor": 40,
-    "": 281
+    "": 251
   }
 }
