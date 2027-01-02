@@ -570,18 +570,14 @@ for (const s of cssOut) {
     start: at,
     end: at,
     prio: 2,
-    html:
-      `<link rel="stylesheet" href="assets/css/${s.name}" media="print" onload="this.media='all'">` +
-      `<noscript><link rel="stylesheet" href="assets/css/${s.name}"></noscript>\n`,
+    html: `<link rel="stylesheet" href="assets/css/${s.name}">\n`,
   });
 }
 insertions.push({
   start: blocks[THEME_IDX >= 0 ? THEME_IDX : 0].start,
   end: blocks[THEME_IDX >= 0 ? THEME_IDX : 0].start,
   prio: 1,
-  html:
-    `<link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/${lightAutoName}" media="print" onload="this.media='all'">` +
-    `<noscript><link rel="stylesheet" href="assets/css/${lightAutoName}"></noscript>\n`,
+  html: `<link rel="stylesheet" id="cssd-light-auto-file" href="assets/css/${lightAutoName}">\n`,
 });
 
 // 所有样式块替换为空，仅第一块位置放关键样式

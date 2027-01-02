@@ -102,6 +102,9 @@ for p in PAGES:
     if p == "thinktanks.html":
         for f in ("assets/js/thinktank-advice.js", "assets/data/thinktank-advice.json"):
             s = re.sub(re.escape(f) + r'(?:\?v=[0-9a-f]+)?"', ver(f) + '"', s)
+    if p == "papers.html":
+        for f in ("portal.polish.css", "papers.js"):
+            s = re.sub(re.escape(f) + r'(?:\?v=[0-9a-f]+)?"', ver(f) + '"', s)
     emit(p, s)
 
 if CHECK and stale:

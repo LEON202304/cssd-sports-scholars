@@ -53,7 +53,7 @@
 
   function search(raw) {
     var q = norm(raw); if (!q || !IDX) return null;
-    var terms = [q], al = IDX.aliases;
+    var terms = [q], al = IDX.aliases || {};
     Object.keys(al).forEach(function (k) { if (norm(k) === q) terms.push(norm(al[k])); });
     var res = { s: [], i: [], j: [], p: [] };
     IDX.items.forEach(function (it) {

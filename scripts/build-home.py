@@ -422,7 +422,7 @@ def tpl():
 <script src="{ver("assets/js/home-menu.js")}" defer></script>
 <script src="{ver("assets/js/home-atlas.js")}" defer></script>
 <script src="{ver("assets/js/site-search.js")}" data-index="{ver("assets/data/search-index.json")}" defer></script>
-<script src="assets/js/analytics-consent.js" defer></script>
+<script src="{ver("assets/js/analytics-consent.js")}" defer></script>
 </body>
 </html>
 '''
