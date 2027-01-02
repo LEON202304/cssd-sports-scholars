@@ -52,7 +52,7 @@
 <link rel="stylesheet" href="assets/css/site-editorial.css?v=c6dd48d6">
 </head>
 <body class="ed-page ed-list">
-<script src="assets/js/site-header.js?v=3adf8fc7"></script>
+<script src="assets/js/site-header.js?v=57ed2447"></script>
 <a class="sp-skip" href="#main">跳到立项列表</a>
 <header role="none">
   <h1>2026年全国教育科学规划项目「体育相关」立项一览</h1>
@@ -121,9 +121,19 @@ function init(){
   renderCards();
   sel.onchange=()=>{state.cat=sel.value;draw();};
   document.getElementById("q").oninput=e=>{state.q=e.target.value.trim();draw();};
-  document.querySelectorAll("th").forEach(th=>th.onclick=()=>{
-    const k=th.dataset.k; if(state.sort===k)state.dir*=-1; else{state.sort=k;state.dir=1;} draw();
+  function syncSortAria(){
+    document.querySelectorAll("th[data-k]").forEach(h=>{
+      h.setAttribute("aria-sort", state.sort===h.dataset.k ? (state.dir>0?"ascending":"descending") : "none");
+    });
+  }
+  document.querySelectorAll("th[data-k]").forEach(th=>{
+    th.setAttribute("tabindex","0");
+    th.setAttribute("role","button");
+    const toggle=()=>{ const k=th.dataset.k; if(state.sort===k)state.dir*=-1; else{state.sort=k;state.dir=1;} draw(); syncSortAria(); };
+    th.onclick=toggle;
+    th.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } };
   });
+  syncSortAria();
   document.getElementById("exp").onclick=exportCSV;
   draw();
 }

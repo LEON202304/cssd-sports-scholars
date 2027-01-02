@@ -1476,8 +1476,8 @@ function buildPECard(s){
       ${topHon}
     </div>
     <div class="pcard-foot">
-      <span class="ptitle-badge">${s.title.split('、')[0]}</span>
-      ${s.url?`<a href="${s.url}" target="_blank" rel="noopener" style="font-size:.7rem;font-weight:600;color:#3D5A80;padding:3px 9px;border:1px solid rgba(30,53,80,.22);border-radius:4px;transition:var(--tr)" onclick="event.stopPropagation()">${scholarLinkLabel(s)} ↗</a>`:''}
+      <span class="ptitle-badge">${esc(s.title.split('、')[0])}</span>
+      ${s.url&&/^https?:\/\//i.test(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="font-size:.7rem;font-weight:600;color:#3D5A80;padding:3px 9px;border:1px solid rgba(30,53,80,.22);border-radius:4px;transition:var(--tr)" onclick="event.stopPropagation()">${scholarLinkLabel(s)} ↗</a>`:''}
     </div>
   </div>`;
 }
@@ -1852,8 +1852,8 @@ function openMod(s){
     ${plainHon.length?`<div class="ml">学术荣誉与兼职</div><div class="mv">${esc(plainHon.join(' · '))}</div>`:''}
     ${sourceRoleList(s).length?`<div class="ml">来源角色</div><div class="mv">${sourceRoleTags(s)}</div>`:''}
     <div class="ml">官方链接</div>
-    ${s.url?`<a href="${s.url}" target="_blank" rel="noopener" class="mlb">🎓 查看${scholarLinkLabel(s)} ↗</a>`:`<span class="mlb" style="opacity:.4;cursor:default;pointer-events:none;">🔗 暂无可用官方链接</span>`}
-    ${s.institution&&getInstUrl(s.institution,s)!=='#'?`<a href="${getInstUrl(s.institution,s)}" target="_blank" rel="noopener" class="mib">🏛 访问 ${s.institution} 官网</a>`:''}
+    ${s.url&&/^https?:\/\//i.test(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener" class="mlb">🎓 查看${scholarLinkLabel(s)} ↗</a>`:`<span class="mlb" style="opacity:.4;cursor:default;pointer-events:none;">🔗 暂无可用官方链接</span>`}
+    ${s.institution&&/^https?:\/\//i.test(getInstUrl(s.institution,s))?`<a href="${esc(getInstUrl(s.institution,s))}" target="_blank" rel="noopener" class="mib">🏛 访问 ${esc(s.institution)} 官网</a>`:''}
     <div class="mn">ℹ️ 数据来源：${srcHtml} · 仅供学术参考 · <button onclick="openClaimModal(${s.id})" style="background:none;border:none;color:#1E3550;font-size:.7rem;cursor:pointer;font-family:inherit;padding:0;text-decoration:underline;">信息有误？点此认领/纠错 ✏️</button></div>
   `;
   // ── 认领提示条 ──

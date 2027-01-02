@@ -32,16 +32,16 @@
   "byDisc": {
     "sci": 705,
     "psych": 119,
-    "rehab": 428,
+    "rehab": 429,
     "pet": 470,
     "mgmt": 951,
     "trad": 475,
-    "train": 445,
+    "train": 449,
     "pe": 1507,
     "hu": 797,
     "law": 45,
-    "eng": 36,
+    "eng": 37,
     "outdoor": 40,
-    "": 251
+    "": 245
   }
 }
