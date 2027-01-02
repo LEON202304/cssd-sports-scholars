@@ -115,7 +115,7 @@ const scored = all
     a.id - b.id
   );
 
-const TOP_N = 20;
+const TOP_N = 100;
 const topScholars = scored.slice(0, TOP_N);
 const scholarIds = new Set(topScholars.map((r) => r.id));
 
