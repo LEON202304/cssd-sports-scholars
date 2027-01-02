@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="portal.c53466f2.css">
   <link rel="stylesheet" href="portal.polish.css">
   <link rel="preload" as="fetch" href="assets/papers/papers.json?v=20261231" crossorigin>
-  <link rel="stylesheet" href="papers.bf0c0eb2.css">
+  <link rel="stylesheet" href="papers.5e01367e.css">
   <script defer src="papers.js"></script>
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=048b1b58">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=9b889b10">
 </head>
 <body class="ed-page ed-papers pw-standalone">
 <script src="assets/js/site-header.js?v=ed894253"></script>
@@ -40,15 +40,16 @@
   <main class="pw-page">
     <div class="sp-wrap">
       <section class="pw-hero" aria-labelledby="pwH1">
-        <h1 id="pwH1">体育学人 · 论文知识库</h1>
-        <p>收录 11,439 篇体育学术论文与资料，按 15 个可筛选分类组织，覆盖运动训练、竞技体育、学校体育与青少年、体育产业、体育政策与治理、传统体育与武术、运动康复学等方向。本站索引标题与分类用于快速定位，全文保存在腾讯 ima 知识库。</p>
-        <ul class="pw-kpis">
-          <li>论文 11,439 篇</li>
-          <li>分类 15 个</li>
-          <li>PDF 11,387 篇</li>
-          <li>标注作者 10,062 篇</li>
-          <li>更新 2026-12-27</li>
-        </ul>
+        <p class="pw-eyebrow">PAPER LIBRARY</p>
+        <h1 id="pwH1">论文知识库</h1>
+        <p class="pw-lede">收录 11,439 篇体育学术论文与资料，按 15 个可筛选分类组织，覆盖运动训练、竞技体育、学校体育与青少年、体育产业、体育政策与治理、传统体育与武术、运动康复学等方向。本站索引标题与分类用于快速定位，全文保存在腾讯 ima 知识库。</p>
+        <dl class="pw-stats">
+          <div><dt>论文</dt><dd>11,439</dd></div>
+          <div><dt>分类</dt><dd>15</dd></div>
+          <div><dt>PDF 全文</dt><dd>11,387</dd></div>
+          <div><dt>标注作者</dt><dd>10,062</dd></div>
+        </dl>
+        <p class="pw-stamp">索引更新于 <time datetime="2026-12-27">2026-12-27</time></p>
       </section>
 
       <section class="pw-reprint" aria-labelledby="pwReprintTitle">
@@ -69,14 +70,23 @@
         </div>
       </section>
 
-      <section class="pw-tools" aria-label="检索与筛选">
-        <div class="pw-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="pwQ" type="search" placeholder="搜论文标题关键词，如 体教融合 / 校园足球 / 青少年体质" aria-label="按标题检索论文" autocomplete="off" spellcheck="false">
+      <section class="ed-filter" aria-label="检索与筛选">
+        <div class="ed-field ed-f-search">
+          <label for="pwQ">搜索标题</label>
+          <span class="ed-in">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="pwQ" type="search" placeholder="搜论文标题，如 体教融合 / 校园足球" aria-label="按标题检索论文" autocomplete="off" spellcheck="false">
+          </span>
         </div>
-        <label class="pw-sel"><span>分类</span><select id="pwCat" aria-label="按分类筛选"><option value="">全部分类</option></select></label>
-        <label class="pw-sel"><span>类型</span><select id="pwType" aria-label="按文件类型筛选"><option value="">全部类型</option></select></label>
-        <button class="pw-btn" id="pwReset" type="button">清除条件</button>
+        <div class="ed-field ed-f-1">
+          <label for="pwCat">分类</label>
+          <select id="pwCat"><option value="">全部分类</option></select>
+        </div>
+        <div class="ed-field ed-f-2">
+          <label for="pwType">类型</label>
+          <select id="pwType"><option value="">全部类型</option></select>
+        </div>
+        <button class="ed-clear" id="pwReset" type="button">清除条件</button>
       </section>
 
       <p class="pw-count" role="status" aria-live="polite"><span id="pwCount">正在载入索引…</span> <span id="pwPageInfo"></span></p>

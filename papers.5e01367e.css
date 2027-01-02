@@ -1,5 +1,8 @@
-/* 论文知识库 · 页面样式（v2，2026-12-27：并入 polish 设计语言）
-   公共头由 portal.css / portal.polish.css 提供；本文件只做本页视觉，不改交互。
+/* 论文知识库 · 页面样式（v3，2027-01-02 F 批）
+   hero（眉题/标题/导语/统计行/贯版心金线）与筛选条（.ed-filter）已迁到
+   assets/css/site-editorial.css，与 db 栏目、智库页共用同一套编辑风；
+   本文件只保留结果列表、分页、详情抽屉等本页私有样式。
+   公共头由 portal.css / portal.polish.css 提供。
    设计口径：顶栏胶囊化、卡片圆角 16 / 边框 #E3E8EF / 阴影 0 10px 28px rgba(10,42,67,.07)、
             按钮 pill、输入框 44px + 青绿 focus 环、正文 15px/1.7、次要文字 ≥13px、
             桌面点击区 ≥40、移动 ≥44。复用 --sp-* / --sp-accent 既有变量，不新建 token。 */
@@ -46,42 +49,8 @@ html.cssd-light body.pw-standalone .sp-brandmark{
 .pw-page{padding:calc(var(--sp-nav-h, 68px) + 20px) 0 64px}
 .pw-standalone .sp-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 
-.pw-hero{
-  background:linear-gradient(135deg,#0A2A43,#124B63 58%,#1C7568);color:#fff;
-  border-radius:18px;padding:28px 28px 24px;
-  box-shadow:0 10px 28px rgba(10,42,67,.16);
-}
-.pw-hero h1{margin:0 0 10px;font-size:28px;line-height:1.32;letter-spacing:.01em;color:#fff}
-.pw-hero p{margin:0;color:rgba(255,255,255,.92);font-size:15px;line-height:1.75;max-width:64em}
-.pw-kpis{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.pw-kpis li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:5px 13px;font-size:13px;letter-spacing:.02em}
 
 /* ---------- 3. 检索区：卡片语言 + 44px 控件 ---------- */
-.pw-tools{
-  background:#fff;border:1px solid #E3E8EF;border-radius:16px;padding:16px;
-  margin:16px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;
-  box-shadow:0 10px 28px rgba(10,42,67,.07);
-}
-.pw-search{position:relative;flex:1 1 340px;min-width:220px}
-.pw-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#6E7F97;pointer-events:none}
-#pwQ{
-  width:100%;box-sizing:border-box;height:44px;padding:0 14px 0 42px;
-  border:1px solid #DCE3EB;border-radius:12px;font-size:15px;color:#0A2A43;background:#fff;
-  transition:border-color .18s ease,box-shadow .18s ease;
-}
-#pwQ::placeholder{color:#6E7F97}
-#pwQ:focus{outline:2.5px solid #1E8A6D;outline-offset:1px;border-color:#1E8A6D;box-shadow:0 0 0 4px rgba(30,138,109,.12)}
-.pw-sel{display:flex;flex-direction:column;gap:4px}
-.pw-sel span{font-size:13px;color:#4B5C74;letter-spacing:.03em}
-.pw-sel select{height:44px;padding:0 10px;border:1px solid #DCE3EB;border-radius:12px;background:#fff;font-size:14px;color:#0A2A43;max-width:236px}
-.pw-sel select:focus{outline:2.5px solid #1E8A6D;outline-offset:1px;border-color:#1E8A6D;box-shadow:0 0 0 4px rgba(30,138,109,.12)}
-.pw-btn{
-  min-height:44px;padding:0 18px;border:1px solid #DCE3EB;background:#fff;border-radius:999px;
-  color:#22374F;font-size:13.5px;font-weight:600;cursor:pointer;
-  transition:border-color .18s ease,color .18s ease,background .18s ease;
-}
-.pw-btn:hover{border-color:rgba(30,138,109,.45);color:#0F5B4F;background:#F5FAF8}
-.pw-btn:focus-visible{outline:2.5px solid #1E8A6D;outline-offset:2px}
 
 .pw-count{margin:16px 2px 10px;color:#4B5C74;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 .pw-count b{color:#0A2A43;font-size:16px}
@@ -186,24 +155,12 @@ html.cssd-light body.pw-standalone .sp-brandmark{
   .pw-nav a{padding:0 10px;font-size:13px}
   .pw-nav a[aria-current="page"]::after{bottom:-12px;left:10px;right:10px}
   .pw-standalone .sp-wrap{padding:0 14px}
-  .pw-hero{padding:20px 18px;border-radius:16px}
-  .pw-hero h1{font-size:21px}
-  .pw-hero p{font-size:14px;line-height:1.72}
 }
 @media (max-width:720px){
   .pw-page{padding:calc(var(--sp-nav-h-sm, 56px) + 14px) 0 48px}
-  .pw-hero{padding:14px 14px 12px}
-  .pw-hero p{font-size:13.5px;line-height:1.72}
-  .pw-kpis{gap:6px;margin-top:12px}
-  .pw-kpis li{font-size:13px;padding:4px 11px}
-  .pw-kpis li:nth-child(n+3){display:none}
-  .pw-tools{padding:13px;gap:10px}
-  .pw-sel{flex:1 1 46%}
-  .pw-sel select{max-width:none;width:100%}
   .pw-item{grid-template-columns:1fr;gap:7px;padding:14px 15px}
   .pw-meta{justify-content:flex-start;flex-wrap:wrap}
   .pw-pg{min-width:44px;height:44px}
-  .pw-btn{min-height:44px}
   /* 手机：整屏底部抽屉，操作区固定可见 */
   .pw-drawer{
     left:0;right:0;top:auto;bottom:0;width:100%;

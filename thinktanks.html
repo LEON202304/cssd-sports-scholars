@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="home-thinktanks.2e60de61.css">
   <script defer src="home-thinktanks.b0310a47.js"></script>
   <script defer src="assets/js/thinktank-advice.js?v=3f03d7e0"></script>
-<link rel="stylesheet" href="assets/css/site-editorial.css?v=048b1b58">
+<link rel="stylesheet" href="assets/css/site-editorial.css?v=9b889b10">
 </head>
 <body class="ed-page ed-tt tt-standalone">
 <script src="assets/js/site-header.js?v=ed894253"></script>
@@ -29,22 +29,35 @@
     <header class="tp-hero">
       <p class="tp-eyebrow">THINK TANK</p>
       <h1>体育智库</h1>
-      <p>体育学者就学校体育、全民健身、体育产业和体育法治等议题提出的公开建议，以及体育智库与研究机构名录。每条内容均附原文出处。</p>
-      <nav aria-label="本页内容"><a href="#advice">建言献策</a><a href="#directory">智库名录</a></nav>
+      <p class="tp-lede">体育学者就学校体育、全民健身、体育产业和体育法治等议题提出的公开建议，以及体育智库与研究机构名录。每条内容均附原文出处。</p>
+      <nav class="tp-actions" aria-label="本页内容"><a href="#advice">建言献策</a><a href="#directory">智库名录</a></nav>
     </header>
     <section id="advice" class="ad" aria-labelledby="adTitle" data-src="assets/data/thinktank-advice.json?v=975b55fe">
       <h2 id="adTitle">建言献策</h2>
       <p class="ad-count" id="adCount" role="status" aria-live="polite" tabindex="-1">正在加载建言内容…</p>
       <noscript><p>请启用 JavaScript，以查看建言内容。</p></noscript>
       <div id="adPanel" hidden>
-        <div class="ad-controls">
-          <label><span>搜索建言</span><input id="adQuery" type="search" placeholder="人物、单位、话题或关键词" autocomplete="off"></label>
-          <label><span>类型</span><select id="adKind"><option value="">全部类型</option></select></label>
-          <label><span>年份</span><select id="adYear"><option value="">全部年份</option></select></label>
+        <div class="ad-controls ed-filter">
+          <div class="ed-field ed-f-search">
+            <label for="adQuery">搜索建言</label>
+            <span class="ed-in">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+              <input id="adQuery" type="search" placeholder="人物、单位、话题或关键词" autocomplete="off">
+            </span>
+          </div>
+          <div class="ed-field ed-f-1">
+            <label for="adKind">类型</label>
+            <select id="adKind"><option value="">全部类型</option></select>
+          </div>
+          <div class="ed-field ed-f-2">
+            <label for="adYear">年份</label>
+            <select id="adYear"><option value="">全部年份</option></select>
+          </div>
+          <button type="button" class="ed-clear" id="adReset">清除筛选</button>
         </div>
         <div class="ad-chips" id="adCats" role="group" aria-label="按话题筛选"></div>
         <details class="ad-people"><summary id="adPeopleSum">按人物查看</summary><div class="ad-chips" id="adPeople" role="group" aria-label="按人物筛选"></div></details>
-        <div class="ad-opts"><label><input type="checkbox" id="adAdopted"> 只看有采纳、批示或答复记录的</label><button type="button" id="adReset">清除筛选</button></div>
+        <div class="ad-opts"><label><input type="checkbox" id="adAdopted"> 只看有采纳、批示或答复记录的</label></div>
         <ul class="ad-list" id="adList"></ul>
         <p class="ad-more"><button type="button" id="adMore" aria-controls="adList"></button></p>
         <p class="ad-note">职务为发表时的公开身份，可能与现任职不同。建议要点为编者摘编，请以原文为准。采纳、批示与答复情况仅依据来源网页的明确记载标注。内容整理于2026年12月31日，并非全部建言。</p>

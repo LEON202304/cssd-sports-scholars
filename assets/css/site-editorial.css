@@ -125,23 +125,22 @@ body.ed-list footer{max-width:1280px;margin:0 auto;color:var(--ed-mute);font-siz
 body.ed-papers{background:#fff!important;color:var(--ed-body)!important;font-family:var(--ed-head)}
 body.ed-papers .pw-page{padding:0 0 64px!important}
 body.ed-papers .sp-wrap,body.ed-papers .pw-standalone .sp-wrap{max-width:1280px!important;padding:0 20px!important;box-sizing:border-box!important}
-body.ed-papers .pw-hero{position:relative;overflow:hidden;margin:0 calc(50% - 50vw)!important;padding:54px max(20px,calc((100vw - 1240px)/2)) 48px!important;border-radius:0!important;background:radial-gradient(900px 420px at 50% 0,#17335a 0,transparent 72%),var(--ed-navy)!important;box-shadow:none!important;color:#fff!important;text-align:center}
-body.ed-papers .pw-hero::after{content:"";position:absolute;right:-180px;top:-70px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 24px,rgba(184,151,90,.13) 24px 25px);pointer-events:none}
-body.ed-papers .pw-hero h1{position:relative;z-index:1;margin:0 0 12px!important;font-family:var(--ed-head);font-size:clamp(28px,3.2vw,42px)!important;line-height:1.42;letter-spacing:.1em;font-weight:700;color:#fff!important}
-body.ed-papers .pw-hero p{position:relative;z-index:1;max-width:820px;margin:0 auto;color:#cbd3e1!important;font-size:14.5px!important;line-height:1.9}
-body.ed-papers .pw-kpis{position:relative;z-index:1;justify-content:center;gap:10px 14px;margin:22px 0 0!important}
-body.ed-papers .pw-kpis li{padding:5px 14px!important;border:1px solid rgba(184,151,90,.38)!important;border-radius:0!important;background:transparent!important;color:#b8975a!important;font-size:13px!important;letter-spacing:.04em}
-body.ed-papers .pw-tools{margin:26px 0 0!important;padding:16px 18px!important;border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;gap:12px 14px!important}
-body.ed-papers .pw-search svg{color:#8b95a6!important}
-body.ed-papers #pwQ{height:44px!important;border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;color:var(--ed-ink)!important;font-family:var(--ed-head);font-size:14.5px!important;padding-left:42px!important}
-body.ed-papers #pwQ::placeholder{color:#8b95a6!important}
-body.ed-papers #pwQ:focus,body.ed-papers #pwQ:focus-visible{outline:2px solid var(--ed-gold)!important;outline-offset:0!important;border-color:var(--ed-gold)!important;box-shadow:none!important}
-body.ed-papers .pw-sel span{color:var(--ed-mute)!important;font-size:12.5px!important;letter-spacing:.04em}
-body.ed-papers .pw-sel select{height:44px!important;border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;color:var(--ed-ink)!important;font-family:var(--ed-head);font-size:14px!important}
-body.ed-papers .pw-sel select:focus{outline:2px solid var(--ed-gold)!important;outline-offset:0!important;border-color:var(--ed-gold)!important;box-shadow:none!important}
-body.ed-papers .pw-btn{min-height:44px!important;padding:0 18px!important;border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;color:var(--ed-ink)!important;font-family:var(--ed-head);font-size:13.5px;font-weight:700;letter-spacing:.04em}
-body.ed-papers .pw-btn:hover{border-color:var(--ed-gold)!important;background:#fff!important;color:var(--ed-gold-ink)!important}
-body.ed-papers .pw-btn:focus-visible{outline:2px solid var(--ed-gold)!important;outline-offset:2px!important}
+/* F 批：hero 与 db 栏目同节奏 —— 左对齐眉题 → 标题 → 导语 → 统计行 → 贯版心古金细线。
+   原「居中眉题 + 居中标题 + 居中导语 + 5 枚描边 chip + 中段 46px 短线」作废。 */
+body.ed-papers .pw-hero{position:relative;overflow:hidden;margin:0 calc(50% - 50vw)!important;padding:54px max(20px,calc((100vw - 1240px)/2)) 44px!important;border-radius:0!important;background:var(--ed-navy)!important;box-shadow:none!important;color:#fff!important;text-align:left}
+body.ed-papers .pw-hero::before{content:"";position:absolute;right:-180px;top:-70px;width:460px;height:460px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 24px,rgba(184,151,90,.13) 24px 25px);pointer-events:none;z-index:0}
+body.ed-papers .pw-hero::after{content:"";position:absolute;left:max(20px,calc((100vw - 1240px)/2));right:max(20px,calc((100vw - 1240px)/2));bottom:0;height:1px;z-index:2;background:linear-gradient(90deg,rgba(184,151,90,.95) 0,rgba(184,151,90,.55) 35%,rgba(184,151,90,.16) 100%)}
+body.ed-papers .pw-eyebrow{position:relative;z-index:1;margin:0 0 10px;color:var(--ed-gold);font-size:13px;font-weight:700;line-height:1.7;letter-spacing:.24em;text-transform:uppercase}
+body.ed-papers .pw-hero h1{position:relative;z-index:1;margin:0 0 8px!important;font-family:var(--ed-head);font-size:clamp(26px,2.6vw,36px)!important;line-height:1.35;letter-spacing:.14em;font-weight:700;color:#fff!important}
+body.ed-papers .pw-lede{position:relative;z-index:1;max-width:78ch!important;margin:0!important;color:rgba(236,241,248,.72)!important;font-size:14px!important;line-height:1.9}
+/* 统计行：数字大字 + 标签小字 + 古金细线分隔（与首页 .kpi 同一套语言） */
+body.ed-papers .pw-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:baseline;margin:22px 0 0!important;padding:0}
+body.ed-papers .pw-stats>div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:8px;padding:0 28px;border-left:1px solid rgba(184,151,90,.28)}
+body.ed-papers .pw-stats>div:first-child{padding-left:0;border-left:0}
+body.ed-papers .pw-stats dd{margin:0;color:#d9bd84;font-size:28px;line-height:1.2;letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+body.ed-papers .pw-stats dt{margin:0;color:#d3d9e4;font-size:13.5px;line-height:1.4;letter-spacing:.04em;white-space:nowrap}
+body.ed-papers .pw-stamp{position:relative;z-index:1;margin:12px 0 0!important;color:rgba(236,241,248,.58)!important;font-size:12.5px!important;line-height:1.6;letter-spacing:.02em}
+body.ed-papers .pw-stamp time{font-variant-numeric:lining-nums tabular-nums}
 body.ed-papers .pw-count{margin:20px 2px 10px!important;color:var(--ed-mute)!important;font-size:13.5px!important}
 body.ed-papers .pw-count b{color:var(--ed-ink)!important;font-size:16px;font-weight:700}
 body.ed-papers .pw-list{border:1px solid var(--ed-line)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
@@ -180,16 +179,25 @@ body.ed-papers .pw-a:focus-visible{outline:2px solid var(--ed-gold)!important;ou
 body.ed-papers .pw-hint,body.ed-papers #pwDId{color:var(--ed-mute)!important}
 body.ed-papers .pw-skel-t,body.ed-papers .pw-skel-m{background:linear-gradient(90deg,#eef1f5,#f8f9fb,#eef1f5)!important;border-radius:0!important}
 body.ed-papers .pw-mask{background:rgba(6,16,30,.5)!important}
+@media (max-width:900px){
+  /* 窄屏：装饰同心圆落在统计行背后，反而抢字；与 D 批会议日历同口径收起 */
+  body.ed-papers .pw-hero::before{content:none!important;display:none!important}
+  /* 统计行改 2×2 栅格，四项不再挤在一行；单元格内数字靠左（row-reverse 下 flex-end 即视觉靠左） */
+  body.ed-papers .pw-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}
+  body.ed-papers .pw-stats>div{justify-content:flex-end;padding:0 20px}
+  body.ed-papers .pw-stats>div:nth-child(odd){padding-left:0;border-left:0}
+  body.ed-papers .pw-stats>div:nth-child(even){border-left:1px solid rgba(184,151,90,.28)}
+}
 @media (max-width:820px){
   body.ed-papers .sp-wrap,body.ed-papers .pw-standalone .sp-wrap{padding:0 14px!important}
-  body.ed-papers .pw-hero{padding:38px 20px 34px!important}
-  body.ed-papers .pw-hero h1{font-size:26px!important}
-  body.ed-papers .pw-hero p{font-size:13.5px!important}
-  body.ed-papers .pw-tools{padding:14px!important}
+  body.ed-papers .pw-hero{padding:34px 16px 30px!important}
+  body.ed-papers .pw-hero::after{left:16px;right:16px}
+  body.ed-papers .pw-hero h1{font-size:26px!important;letter-spacing:.12em}
+  body.ed-papers .pw-lede{font-size:13.5px!important}
   body.ed-papers .pw-drawer{width:min(720px,100vw)!important}
 }
 @media (max-width:720px){
-  body.ed-papers .pw-kpis li{padding:4px 11px!important}
+  body.ed-papers .pw-stats{margin-top:18px!important}
   body.ed-papers .pw-item{padding:13px 14px!important}
   body.ed-papers .pw-dh{padding:16px 16px!important}
   body.ed-papers .pw-db{padding:16px 16px 18px!important}
@@ -624,24 +632,25 @@ html.theme-editorial body .vw{scroll-margin-top:76px}
 
 /* ===== 体育智库页：藏青头部 + 建言献策 + 智库名录 ===== */
 body.ed-tt .tt-page{padding:0!important}
-body.ed-tt .tp-hero{padding:44px 20px 36px;background:var(--ed-navy);color:#fff;text-align:center}
-body.ed-tt .tp-hero .tp-eyebrow{margin:0 0 6px;color:#d8c08e;font-size:13px;font-weight:700;letter-spacing:.24em}
-body.ed-tt .tp-hero h1{margin:0;color:#fff!important;font-size:38px;line-height:1.35;letter-spacing:.12em}
-body.ed-tt .tp-hero p:not(.tp-eyebrow){max-width:760px;margin:14px auto 22px;color:#d5dce7;font-size:15px;line-height:1.9}
-body.ed-tt .tp-hero nav{display:flex;justify-content:center;gap:12px}
-body.ed-tt .tp-hero nav a{padding:10px 24px;border:1px solid var(--ed-gold);color:#fff;font-size:15px;text-decoration:none}
-body.ed-tt .tp-hero nav a:hover{background:var(--ed-gold);color:var(--ed-navy)}
+/* F 批：hero 与 papers / db 栏目同节奏 —— 左对齐眉题 → 标题 → 导语 → 两个描边动作（同排左对齐）→ 贯版心古金细线 */
+body.ed-tt .tp-hero{position:relative;padding:54px max(20px,calc((100vw - 1240px)/2)) 44px;background:var(--ed-navy);color:#fff;text-align:left;box-sizing:border-box}
+body.ed-tt .tp-hero::after{content:"";position:absolute;left:max(20px,calc((100vw - 1240px)/2));right:max(20px,calc((100vw - 1240px)/2));bottom:0;height:1px;z-index:2;background:linear-gradient(90deg,rgba(184,151,90,.95) 0,rgba(184,151,90,.55) 35%,rgba(184,151,90,.16) 100%)}
+body.ed-tt .tp-hero .tp-eyebrow{margin:0 0 10px;color:var(--ed-gold);font-size:13px;font-weight:700;line-height:1.7;letter-spacing:.24em}
+body.ed-tt .tp-hero h1{margin:0 0 8px;color:#fff!important;font-size:clamp(26px,2.6vw,36px);line-height:1.35;letter-spacing:.14em;font-weight:700}
+body.ed-tt .tp-hero p.tp-lede{max-width:78ch;margin:0;color:rgba(236,241,248,.72);font-size:14px;line-height:1.9}
+body.ed-tt .tp-hero nav.tp-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin:22px 0 0}
+body.ed-tt .tp-hero nav.tp-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1px solid rgba(184,151,90,.55);color:#fff;font-size:14px;font-weight:700;letter-spacing:.06em;text-decoration:none;background:rgba(255,255,255,.03)}
+body.ed-tt .tp-hero nav.tp-actions a:hover{background:var(--ed-gold);border-color:var(--ed-gold);color:var(--ed-navy)}
 body.ed-tt .ad,body.ed-tt .tp-dir{max-width:1280px;margin:0 auto;padding:40px 20px 0;box-sizing:border-box;scroll-margin-top:76px}
 body.ed-tt .tp-dir{padding-top:56px;padding-bottom:56px}
 body.ed-tt .ad h2,body.ed-tt #homeThinkTanks#homeThinkTanks h2{margin:0;padding:0;color:var(--ed-ink)!important;font-family:var(--ed-head);font-size:28px;font-weight:700;line-height:1.4;letter-spacing:.08em}
 body.ed-tt .ad h2::before,body.ed-tt .ad h2::after,body.ed-tt #homeThinkTanks h2::before,body.ed-tt #homeThinkTanks h2::after{content:none!important}
-body.ed-tt :is(#advice#advice#advice :not(h2),#homeThinkTanks#homeThinkTanks#homeThinkTanks :is(.tt-profile,.tt-profile *,.tt-org-advice,.tt-intro)),body.ed-tt .tp-hero p:not(.tp-eyebrow){font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif!important}
+body.ed-tt :is(#advice#advice#advice :not(h2),#homeThinkTanks#homeThinkTanks#homeThinkTanks :is(.tt-profile,.tt-profile *,.tt-org-advice,.tt-intro)),body.ed-tt .tp-hero p:not(.tp-eyebrow):not(.tp-lede){font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif!important}
 body.ed-tt :is(#advice .ad-text,#advice blockquote,#advice .ad-src,#advice .ad-who span,#homeThinkTanks .tt-profile,#homeThinkTanks .tt-intro,.tp-hero p:not(.tp-eyebrow)){font-weight:400!important}
 body.ed-tt .ad :is(button,a,input,select,summary):focus-visible,body.ed-tt .tp-hero a:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
 body.ed-tt .ad-count{margin:6px 0 20px;color:var(--ed-mute);font-size:14px;outline:0}
-body.ed-tt .ad-controls{display:grid;grid-template-columns:minmax(0,1fr) 180px 160px;gap:14px;margin-bottom:16px}
-body.ed-tt .ad-controls label{display:grid;gap:6px;min-width:0;color:var(--ed-mute);font-size:13px}
-body.ed-tt .ad-controls :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #b9c1ce;border-radius:0;background:#fff;color:var(--ed-ink);font-size:16px}
+/* 筛选条结构见文件末尾「F 批 · 筛选条统一组件」；此处只留本页间距与 chips 语言 */
+body.ed-tt .ad-controls{margin:0 0 16px!important}
 body.ed-tt .ad-chips{display:flex;flex-wrap:wrap;gap:8px}
 body.ed-tt .ad-chips button,body.ed-tt .ad-more button,body.ed-tt #homeThinkTanks .tt-org-advice{min-height:38px;padding:6px 13px;border:1px solid var(--ed-line);border-radius:0;background:#fff;color:var(--ed-ink);font-size:14px;cursor:pointer}
 body.ed-tt :is(.ad-chips,.ad-more) button:hover,body.ed-tt #homeThinkTanks .tt-org-advice:hover{border-color:var(--ed-gold)}
@@ -649,10 +658,10 @@ body.ed-tt .ad-chips button[aria-pressed="true"]{border-color:var(--ed-navy);bac
 body.ed-tt .ad-people{margin-top:14px}
 body.ed-tt .ad-people summary{width:max-content;padding:8px 0;color:var(--ed-link);font-size:14px;cursor:pointer}
 body.ed-tt .ad-people .ad-chips{max-height:260px;margin-top:6px;padding:12px;overflow-y:auto;background:var(--ed-bg2)}
-body.ed-tt .ad-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:8px 0 14px;font-size:14px}
+/* 清除动作已并入筛选行右端；本行只剩「只看有采纳…」一个复选框 */
+body.ed-tt .ad-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 20px;margin:0 0 14px;font-size:14px}
 body.ed-tt .ad-opts label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer}
 body.ed-tt .ad-opts input{width:18px;height:18px;margin:0;accent-color:var(--ed-navy)}
-body.ed-tt .ad-opts button{min-height:38px;padding:0;border:0;background:none;color:var(--ed-link);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 body.ed-tt .ad-list{margin:0;padding:0;border-top:1px solid #8b96aa;list-style:none}
 body.ed-tt .ad-item{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--ed-line);outline:0}
 body.ed-tt .ad-who strong{display:block;color:var(--ed-ink);font-size:19px;line-height:1.5}
@@ -677,14 +686,20 @@ body.ed-tt #homeThinkTanks .tt-org-advice{margin-top:10px;font-family:inherit}
 body.ed-tt .ad [hidden]{display:none!important}
 @media (max-width:700px){
   body.ed-tt .tp-hero{padding:30px 16px 26px}
-  body.ed-tt .tp-hero h1{font-size:28px}
-  body.ed-tt .tp-hero p:not(.tp-eyebrow){margin:10px auto 18px;font-size:14px}
+  body.ed-tt .tp-hero::after{left:16px;right:16px}
+  body.ed-tt .tp-hero h1{font-size:26px}
+  body.ed-tt .tp-hero p.tp-lede{font-size:13.5px;line-height:1.85}
+  body.ed-tt .tp-hero nav.tp-actions{margin-top:18px;gap:8px}
+  body.ed-tt .tp-hero nav.tp-actions a{min-height:44px;padding:0 16px;font-size:13.5px}
   body.ed-tt .ad,body.ed-tt .tp-dir{padding-left:16px;padding-right:16px;scroll-margin-top:109px}
   body.ed-tt .ad{padding-top:28px}
   body.ed-tt .ad h2,body.ed-tt #homeThinkTanks#homeThinkTanks h2{font-size:24px}
-  body.ed-tt .ad-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-  body.ed-tt .ad-controls label:first-child{grid-column:1/-1}
-  body.ed-tt .ad-chips button{padding:6px 10px;font-size:13px}
+  /* 话题 chips：窄屏改单行横向滚动（与会议日历 chips 同做法），不再堆成 7 行 */
+  body.ed-tt .ad-chips{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
+  body.ed-tt .ad-chips::-webkit-scrollbar{height:0}
+  body.ed-tt .ad-chips button{flex:0 0 auto;padding:6px 10px;font-size:13px}
+  body.ed-tt .ad-people .ad-chips{flex-wrap:wrap!important;overflow:visible;-webkit-mask-image:none;mask-image:none}
   body.ed-tt .ad-item{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}
   body.ed-tt .ad-who span{margin-top:2px}
   body.ed-tt #homeThinkTanks .tt-table :is(tbody,tr,tbody th,tbody td:last-child){display:block;width:auto!important}
@@ -1644,11 +1659,12 @@ body.ed-list .tbl-x-hint{display:none}
   body.ed-list .tbl-x::-webkit-scrollbar-thumb{background:rgba(184,151,90,.55)}
   body.ed-list .tbl-x::-webkit-scrollbar-track{background:var(--ed-line)}
 }
-/* papers 移动端：5 个 KPI chip 全部显示（换行），不再隐藏第 3 项起 */
+/* papers 移动端：统计行字号收一档（栅格在 ≤900 已切 2×2） */
 @media(max-width:700px){
-  body.ed-papers .pw-kpis{display:flex!important;flex-wrap:wrap!important;gap:6px 8px!important}
-  body.ed-papers .pw-kpis li,
-  body.ed-papers .pw-kpis li:nth-child(n+3){display:inline-flex!important;align-items:center;white-space:nowrap}
+  body.ed-papers .pw-stats{gap:12px 0}
+  body.ed-papers .pw-stats dd{font-size:23px}
+  body.ed-papers .pw-stats dt{font-size:12.5px}
+  body.ed-papers .pw-stamp{font-size:12px!important}
 }
 /* 学者卡直角去投影：压过 portal.c53466f2.css 的 #vw-scholars .sc2{box-shadow:var(--sp-shadow)!important}（ID 级优先级） */
 html body #vw-scholars .sc2.sdc{box-shadow:none!important;border-radius:0!important}
@@ -1689,8 +1705,8 @@ html.theme-editorial body #consent-banner.consent-inline{
   box-shadow:0 -10px 30px rgba(7,9,26,.16)!important;
 }
 
-/* 深底 hero → 浅底内容：统一 46×3 古金短线（居中 hero 居中，左对齐 hero 贴内容左缘） */
-html body.ed-papers .pw-hero::before{content:"";display:block;position:absolute;left:50%;bottom:0;width:46px;height:3px;transform:translateX(-50%);background:var(--ed-gold);z-index:2;pointer-events:none}
+/* 深底 hero → 浅底内容：其他栏目保留 46×3 古金短线贴内容左缘；
+   papers 自 F 批起改用「贯穿版心的 1px 古金细线」，短线规则已在 .pw-hero::after 处废置。 */
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-scholars#vw-scholars .ph::after{content:""!important;display:block!important;position:absolute!important;left:max(20px,calc((100vw - 1240px)/2))!important;bottom:0!important;width:46px!important;height:3px!important;background:var(--ed-gold)!important;z-index:2;pointer-events:none}
 html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-journals#vw-journals .jnl-hero::after{content:""!important;display:block!important;position:absolute!important;left:max(20px,calc((100vw - 1240px)/2))!important;bottom:0!important;width:46px!important;height:3px!important;background:var(--ed-gold)!important;z-index:2;pointer-events:none}
 
@@ -1707,3 +1723,96 @@ html body #vw-scholars .sc2.sdc{position:relative}
 html body #vw-scholars .sc2.sdc .sdc-go{position:absolute;inset:0;z-index:1;border:0;text-decoration:none;color:transparent;font-size:0}
 html body #vw-scholars .sc2.sdc .sdc-go:focus-visible{outline:2px solid var(--ed-gold,#b8975a);outline-offset:2px}
 html body #vw-scholars .sc2.sdc .sdc-cmp{position:absolute;z-index:2;width:auto;min-width:28px;padding:0 6px!important;white-space:nowrap}
+
+/* ═══════════════════════════════════════════════════════════════════
+   F 批 · 筛选条统一组件（papers.html / thinktanks.html 同一套结构与样式）
+   结构：一行「搜索 + 下拉 + 下拉 + 清除（右端）」，chips 紧随其下。
+   ≤900 宽：搜索独占首行（占位完整可读），下拉与清除同处次行，清除贴右缘。
+   ═══════════════════════════════════════════════════════════════════ */
+body.ed-page .ed-filter{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 220px 170px auto;
+  grid-template-areas:"s c t r";
+  gap:12px 14px;
+  align-items:end;
+  margin:0 0 16px;
+  padding:16px 18px;
+  border:1px solid var(--ed-line);
+  background:#fff;
+  box-sizing:border-box;
+}
+body.ed-page .ed-filter .ed-field{display:grid;gap:5px;align-content:end;min-width:0}
+body.ed-page .ed-filter .ed-field>label{display:block;margin:0;color:var(--ed-mute);font-size:12.5px;line-height:1.4;letter-spacing:.04em}
+body.ed-page .ed-filter .ed-in{position:relative;display:block;min-width:0}
+body.ed-page .ed-filter .ed-in svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8b95a6;pointer-events:none}
+body.ed-page .ed-filter input[type="search"]{
+  box-sizing:border-box;width:100%;height:44px;min-width:0;
+  padding:0 12px 0 40px;border:1px solid var(--ed-line);border-radius:0;
+  background:#fff;color:var(--ed-ink);font-family:var(--ed-head);font-size:14.5px;
+}
+body.ed-page .ed-filter input[type="search"]::placeholder{color:#8b95a6;opacity:1}
+body.ed-page .ed-filter select{
+  box-sizing:border-box;width:100%;height:44px;min-width:0;padding:0 8px;
+  border:1px solid var(--ed-line);border-radius:0;background:#fff;color:var(--ed-ink);
+  font-family:var(--ed-head);font-size:14px;
+}
+body.ed-page .ed-filter :is(input,select):focus-visible{outline:2px solid var(--ed-gold);outline-offset:0;border-color:var(--ed-gold)}
+body.ed-page .ed-filter .ed-f-search{grid-area:s}
+body.ed-page .ed-filter .ed-f-1{grid-area:c}
+body.ed-page .ed-filter .ed-f-2{grid-area:t}
+body.ed-page .ed-filter .ed-clear{
+  grid-area:r;min-height:44px;padding:0 18px;
+  border:1px solid var(--ed-line);border-radius:0;background:#fff;
+  color:var(--ed-ink);font-family:var(--ed-head);font-size:13.5px;font-weight:700;
+  letter-spacing:.04em;white-space:nowrap;cursor:pointer;
+  transition:border-color .18s ease,color .18s ease;
+}
+body.ed-page .ed-filter .ed-clear:hover{border-color:var(--ed-gold);color:var(--ed-gold-ink)}
+body.ed-page .ed-filter .ed-clear:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
+@media (max-width:900px){
+  body.ed-page .ed-filter{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"s s s" "c t r"}
+}
+@media (max-width:560px){
+  body.ed-page .ed-filter{padding:13px;gap:10px}
+  body.ed-page .ed-filter .ed-clear{padding:0 12px;font-size:13px}
+}
+/* 本页间距：papers 紧跟 hero，thinktanks 在 h2 与计数之后 */
+body.ed-papers .ed-filter{margin:26px 0 0}
+body.ed-tt .ed-filter{margin:0 0 16px}
+
+/* F 批：复印转载专栏（上游 31064da 新增区块）与编辑风对齐 —— 只改视觉皮肤，
+   条目、顺序、可点状态与 JS 交互一律不动 */
+body.ed-papers .pw-reprint{
+  margin:16px 0 0;padding:18px 20px;background:#fff;
+  border:1px solid var(--ed-line);border-radius:0;box-shadow:none;
+}
+body.ed-papers .pw-reprint-head{margin-bottom:14px}
+body.ed-papers .pw-reprint-eyebrow{color:var(--ed-gold-ink);font-family:var(--ed-head);font-size:12px;letter-spacing:.2em}
+body.ed-papers .pw-reprint-copy h2{margin:8px 0 6px;color:var(--ed-ink);font-family:var(--ed-head);font-size:20px;font-weight:700;letter-spacing:.06em}
+body.ed-papers .pw-reprint-copy p{color:var(--ed-body);font-family:var(--ed-head);font-size:13.5px;line-height:1.75}
+body.ed-papers .pw-rep-tabs{gap:8px;background:transparent;padding:0}
+body.ed-papers .pw-rep-tab{
+  min-height:38px;padding:0 14px;border:1px solid var(--ed-line);border-radius:0;
+  background:#fff;color:var(--ed-body);font-family:var(--ed-head);
+  font-size:13px;font-weight:400;box-shadow:none;
+}
+body.ed-papers .pw-rep-tab:hover{color:var(--ed-gold-ink);border-color:var(--ed-gold)}
+body.ed-papers .pw-rep-tab.is-on{background:var(--ed-navy);border-color:var(--ed-navy);color:#fff;font-weight:700;box-shadow:none}
+body.ed-papers .pw-rep-tab:focus-visible{outline:2px solid var(--ed-gold);outline-offset:2px}
+body.ed-papers .pw-rep-item{border-top:1px solid var(--ed-line);background:#fff}
+body.ed-papers button.pw-rep-item:hover{background:#f5f7fa}
+body.ed-papers .pw-rep-t{color:var(--ed-ink);font-family:var(--ed-head);font-size:14.5px}
+body.ed-papers .pw-au{color:var(--ed-body);font-family:var(--ed-head);font-size:13px}
+body.ed-papers .pw-rep-tag{background:rgba(184,151,90,.14);color:var(--ed-gold-ink);border-radius:0}
+body.ed-papers .pw-rep-issue{background:#f5f7fa;color:var(--ed-body);border-radius:0}
+body.ed-papers .is-pending .pw-rep-t{color:#4b5a70}
+body.ed-papers .pw-rep-more{
+  min-height:38px;border:1px solid var(--ed-line);border-radius:0;background:#fff;
+  color:var(--ed-ink);font-family:var(--ed-head);font-size:13px;font-weight:700;
+}
+body.ed-papers .pw-rep-more:hover{border-color:var(--ed-gold);color:var(--ed-gold-ink);background:#fff}
+body.ed-papers .pw-rep-empty{color:var(--ed-body);font-family:var(--ed-head)}
+@media (max-width:720px){
+  body.ed-papers .pw-reprint{padding:16px}
+  body.ed-papers .pw-rep-tab{flex:1 1 auto;justify-content:center}
+}
