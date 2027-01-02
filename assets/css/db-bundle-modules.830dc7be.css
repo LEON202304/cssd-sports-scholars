@@ -1,3 +1,578 @@
+/* === assets/css/db-projects-a.4097907f.css === */
+/* ============================================================================
+   db-projects-a.css · 科研项目查询页（db.html#projects）A 批 · 2026-12-29
+   1) 隐私告知条入流形态（不遮挡、可关闭、关闭即还原）
+   2) hero KPI 分组（项目侧 3 项 / 学者侧 1 项）+ 口径说明
+   3) 「立项查询」计数口径标注
+   4) 来源列死链文案与「来源待核实」标记
+   作用域全部限定在 db.html 既有结构内；不改数据、不改其它页。
+   ============================================================================ */
+
+/* ───────────────── 1 · 隐私告知条：文档流内条带 ─────────────────
+   覆盖 seg-core-05 / seg-focusedfixes-06 / light-auto / home-fix-a 里的
+   position:fixed + !important 组合（那些规则最高特异性为 1,1,1，
+   这里用 html body #consent-banner.consent-inline = 1,2,2 压过）。 */
+html body #consent-banner.consent-inline{
+  position:static !important;
+  left:auto !important;right:auto !important;bottom:auto !important;top:auto !important;
+  width:auto !important;max-width:none !important;
+  margin:0 !important;
+  margin-top:68px !important;      /* 让开 fixed 页头（db 页头高 68px；≤700 为 60px） */
+  transform:none !important;
+  z-index:auto !important;
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:10px 14px !important;
+  padding:9px 20px !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(16,33,63,.10) !important;
+  background:#FFFFFF !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  border-radius:0 !important;
+}
+html body #consent-banner.consent-inline p,
+html body #consent-banner.consent-inline .consent-more{
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  display:-webkit-box !important;
+  -webkit-box-orient:vertical !important;
+  -webkit-line-clamp:1 !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  font-size:.78rem !important;
+  line-height:1.55 !important;
+  color:#5B6575 !important;
+}
+html body #consent-banner.consent-inline p strong{color:#0A1B31 !important}
+html body #consent-banner.consent-inline a.consent-more{
+  color:#83662A !important;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+html body #consent-banner.consent-inline .consent-reject,
+html body #consent-banner.consent-inline .consent-accept{
+  flex:0 0 auto !important;
+  min-height:34px !important;
+  padding:0 14px !important;
+  border-radius:0 !important;
+  font-size:.78rem !important;
+  font-family:inherit !important;
+  cursor:pointer;
+}
+html body #consent-banner.consent-inline .consent-reject{
+  border:1px solid rgba(16,33,63,.28) !important;
+  background:#FFFFFF !important;
+  color:#2C3444 !important;
+}
+html body #consent-banner.consent-inline .consent-accept{
+  border:1px solid #0A1B31 !important;
+  background:#0A1B31 !important;
+  background-image:none !important;
+  color:#FFFFFF !important;
+  font-weight:600 !important;
+}
+html body #consent-banner.consent-inline .consent-close{
+  position:static !important;
+  order:99;
+  flex:0 0 auto !important;
+  width:30px !important;height:30px !important;min-height:30px !important;
+  margin-left:2px !important;
+  padding:0 !important;
+  border:1px solid rgba(16,33,63,.16) !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  color:#5B6575 !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+}
+html body #consent-banner.consent-inline .consent-close:hover{
+  background:#F5F7FA !important;color:#0A1B31 !important;
+}
+
+@media (max-width:760px){
+  html body #consent-banner.consent-inline{
+    margin-top:60px !important;
+    padding:8px 12px !important;
+    gap:8px 10px !important;
+  }
+  /* 移动端：说明文字两行截断（沿用首页方案），避免独占首屏 */
+  html body #consent-banner.consent-inline p{
+    flex:1 1 100% !important;
+    font-size:.74rem !important;
+    line-height:1.5 !important;
+    display:-webkit-box !important;
+    -webkit-box-orient:vertical !important;
+    -webkit-line-clamp:2 !important;
+    overflow:hidden !important;
+    max-height:none !important;
+  }
+  html body #consent-banner.consent-inline .consent-reject,
+  html body #consent-banner.consent-inline .consent-accept{
+    flex:0 0 auto !important;
+    min-height:36px !important;
+    padding:0 12px !important;
+  }
+  html body #consent-banner.consent-inline .consent-close{
+    width:34px !important;height:34px !important;min-height:34px !important;
+    margin-left:auto !important;
+  }
+}
+
+/* 条带展开时，项目视图首个区块不再重复让位给固定页头（原 92px 留白） */
+html.cssd-light body.db-consent-on #vw-projects > .cssd-moe-banner,
+html:is(.theme-editorial,.theme-editorial.cssd-light) body.db-consent-on #vw-projects#vw-projects .cssd-moe-banner{
+  padding-top:16px !important;
+}
+
+/* ───────────────── 2 · hero KPI 分组 + 口径 ───────────────── */
+html.cssd-light body #vw-projects .proj-kpis .proj-kpi--scholar{
+  border-left:2px solid rgba(184,151,90,.55) !important;
+}
+html.cssd-light body #vw-projects .proj-kpis .proj-kpi--scholar::before{
+  content:none;
+  width:1px;
+  background:rgba(255,255,255,.22);
+}
+/* 学者侧降为次级：同区块内不同量纲（需压过 site-editorial 的 #vw-projects#vw-projects 金色 !important） */
+html.cssd-light body #vw-projects .proj-kpis .proj-kpi--scholar b,
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-projects#vw-projects .proj-kpi--scholar b{
+  color:rgba(236,241,248,.62) !important;
+  -webkit-text-fill-color:rgba(236,241,248,.62) !important;
+  font-size:1.55rem !important;
+}
+/* 口径行：hero 为藏青底（需压过 portal.c53466f2 / seg-themeswitch-09 的 !important） */
+html.cssd-light body #vw-projects .proj-kpi-scope{
+  margin:10px 0 0 !important;
+  font-size:.72rem !important;
+  line-height:1.6 !important;
+  color:rgba(236,241,248,.66) !important;
+  -webkit-text-fill-color:rgba(236,241,248,.66) !important;
+  letter-spacing:.01em !important;
+}
+html.cssd-light body #vw-projects .proj-kpi-scope b{
+  color:#F4F8FF !important;
+  -webkit-text-fill-color:#F4F8FF !important;
+  font-family:'DM Mono',monospace !important;
+  font-weight:600 !important;
+}
+
+/* ───────────────── 3 · 「立项查询」计数口径标注 ───────────────── */
+html.cssd-light body #vw-projects .proj-count-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:1px;
+  flex:0 0 auto;
+}
+html.cssd-light body #vw-projects .proj-count-scope{
+  font-size:.66rem;
+  line-height:1.4;
+  color:#5B6575;
+  white-space:nowrap;
+  letter-spacing:.01em;
+}
+
+/* ───────────────── 4 · 来源列：官网文案与待核实标记 ───────────────── */
+html.cssd-light body #vw-projects .proj-panel:has(#projRows) .proj-table th:nth-child(7){
+  width:200px !important;
+}
+html.cssd-light body #vw-projects .proj-table td:nth-child(7),
+html.cssd-light body #vw-projects .proj-table th:nth-child(7){
+  padding-right:14px !important;
+}
+html.cssd-light body #vw-projects .proj-table td .proj-link{
+  white-space:nowrap;
+}
+html.cssd-light body #vw-projects .proj-table td:nth-child(7){
+  white-space:nowrap;
+}
+html.cssd-light body #vw-projects .proj-table td a.proj-src-dead{
+  color:#2C6E9E !important;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-decoration-style:dotted;
+}
+html.cssd-light body #vw-projects .proj-table td .cssd-st--src-verify{
+  margin-left:4px;
+  --cssd-st-h:17px;
+  --cssd-st-fs:10.5px;
+  --cssd-st-pad:0 5px;
+  vertical-align:middle;
+}
+
+/* ───────────────── 5 · 移动端（≤640） ───────────────── */
+@media (max-width:640px){
+  html.cssd-light body #vw-projects .proj-kpis .proj-kpi--scholar{
+    border-left:2px solid rgba(184,151,90,.55) !important;
+  }
+  html.cssd-light body #vw-projects .proj-kpis .proj-kpi--scholar b,
+  html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-projects#vw-projects .proj-kpi--scholar b{
+    font-size:13px !important;
+  }
+  html.cssd-light body #vw-projects .proj-kpi-scope{
+    font-size:.66rem !important;
+    line-height:1.55 !important;
+    margin-top:6px !important;
+  }
+  html.cssd-light body #vw-projects .proj-count-wrap{
+    align-items:flex-start;
+    margin-top:2px;
+  }
+  html.cssd-light body #vw-projects .proj-count-scope{font-size:.62rem}
+  html.cssd-light body #vw-projects .proj-table td .cssd-st--src-verify{
+    --cssd-st-h:16px;--cssd-st-fs:10px;--cssd-st-pad:0 4px;
+    margin-left:3px;
+  }
+}
+
+/* ───────────────── 6 · 手机端：告知条贴底 + 短文案（2026-12-30） ───────────────── */
+html body #consent-banner .consent-short{display:none}
+@media (max-width:600px){
+  html body #consent-banner .consent-full{display:none}
+  html body #consent-banner .consent-short{display:inline}
+  html body #consent-banner.consent-inline.consent-bottom{
+    position:fixed !important;top:auto !important;bottom:0 !important;left:0 !important;right:0 !important;
+    margin:0 !important;z-index:9999 !important;gap:6px 8px !important;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+    border-bottom:0 !important;border-top:1px solid rgba(16,33,63,.14) !important;
+    box-shadow:0 -4px 14px rgba(10,27,49,.12) !important;
+  }
+  html body #consent-banner.consent-inline.consent-bottom p{-webkit-line-clamp:unset !important;display:block !important;overflow:visible !important}
+  html body #consent-banner.consent-inline.consent-bottom a.consent-more{display:inline !important}
+}
+
+/* ───────────────── 7 · 手机端告知条默认展开全文，可收起（2026-12-31） ───────────────── */
+html body #consent-banner .consent-fold{display:none}
+@media (max-width:600px){
+  html body #consent-banner .consent-full{display:inline}
+  html body #consent-banner .consent-short{display:none}
+  html body #consent-banner.consent-collapsed .consent-full{display:none}
+  html body #consent-banner.consent-collapsed .consent-short{display:inline}
+  html body #consent-banner .consent-fold{display:inline-block;background:none;border:0;margin:0 0 0 10px;padding:4px 0;min-height:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;cursor:pointer}
+  html body #consent-banner.consent-inline.consent-bottom{max-height:70vh;overflow-y:auto}
+}
+
+
+/* === assets/css/db-projects-b.97b88ca5.css === */
+/* ============================================================================
+   db-projects-b.css · 科研项目查询页（db.html#projects）B 批展示层收敛 · 2026-12-29
+   1) 顶部信息条收敛：统计报告由按钮改为文字链，窄屏压小标题与按钮、隐藏说明副串。
+   2) 筛选 chips 分组：类别 / 专项 小标题 + 1px 分隔线；≤640 单行横向滚动。
+   3) 图例：#vw-projects .cssd-legend 在 ≤640 默认收起，点击展开 4 条；桌面常开。
+   只作用于 #vw-projects，不触碰其他视图与数据层。
+   ============================================================================ */
+
+/* ───────────── 1 · 顶部双专刊信息条 ───────────── */
+
+/* 唯一的统计报告入口：按钮降级为文字链 */
+html body #vw-projects#vw-projects .cssd-moe-banner .cssd-moe-statlink,
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-projects#vw-projects .cssd-moe-banner .cssd-tb-btn.cssd-moe-statlink {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 2px !important;
+  min-height: 0 !important;
+  margin-left: 8px;
+  color: #d9bd84 !important;
+  -webkit-text-fill-color: #d9bd84 !important;
+  font-family: var(--ed-head, inherit) !important;
+  font-weight: 600 !important;
+  font-size: .88rem !important;
+  letter-spacing: .02em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(217, 189, 132, .55);
+}
+
+html:is(.theme-editorial,.theme-editorial.cssd-light) body #vw-projects#vw-projects .cssd-moe-banner .cssd-tb-btn.cssd-moe-statlink:hover,
+html body #vw-projects#vw-projects .cssd-moe-banner .cssd-moe-statlink:hover {
+  color: #f0dcab !important;
+  -webkit-text-fill-color: #f0dcab !important;
+  text-decoration-color: #f0dcab;
+}
+
+@media (max-width: 900px) {
+  /* 副串让位，只保留一条主信息 */
+  html body #vw-projects .cssd-moe-banner .cssd-moe-banner__sub {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html body #vw-projects .cssd-moe-banner > div:first-child > b {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    display: block;
+  }
+  html body #vw-projects .cssd-moe-banner .cssd-tb-btn {
+    font-size: 10px !important;
+    padding: 5px 7px !important;
+    min-height: 28px !important;
+    white-space: nowrap;
+  }
+  /* 移动端三个入口挤在一行：隐去括号内计数，保留名单名称 */
+  html body #vw-projects .cssd-moe-banner .cssd-nssfc-cnt {
+    display: none !important;
+  }
+  html body #vw-projects .cssd-moe-banner .cssd-moe-statlink {
+    font-size: 10.5px !important;
+    padding: 5px 2px !important;
+    margin-left: 0;
+  }
+  html body #vw-projects .cssd-moe-banner .c-fx {
+    gap: 5px !important;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* ───────────── 2 · 筛选 chips 分组 ───────────── */
+
+/* 桌面：包裹层不参与布局，类别与专项仍在同一行流内 */
+html body #vw-projects .proj-tools .proj-chips {
+  display: contents;
+}
+
+html body #vw-projects .proj-chips .proj-chip-lab {
+  align-self: center;
+  margin: 0 2px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #6b7789;
+}
+
+/* 换行锚：桌面/平板让专项组另起一行（移动端横滚时不生效） */
+html body #vw-projects .proj-chips .proj-chips__brk {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 0;
+  margin: 0;
+}
+
+/* 平板档（641–900）：类别组也另起一行，标签与 chips 不跨行 */
+html body #vw-projects .proj-chips .proj-chips__brk--cat {
+  display: none;
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  html body #vw-projects .proj-chips .proj-chips__brk--cat {
+    display: block;
+  }
+}
+
+/* 专项小标题自带 1px 左框，充当两组之间的分隔线 */
+html body #vw-projects .proj-chips .proj-chip-lab--sp {
+  margin: 0 2px 0 10px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(10, 42, 67, .18);
+}
+
+@media (max-width: 640px) {
+  /* 移动端：chips 自成一行，单行横向滚动 */
+  html body #vw-projects .proj-tools .proj-chips {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    width: 100% !important;
+    grid-column: 1 / -1 !important;
+    gap: 8px;
+    order: 9;
+    padding: 2px 2px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body #vw-projects .proj-chips::-webkit-scrollbar {
+    display: none;
+  }
+  html body #vw-projects .proj-chips .proj-chip,
+  html body #vw-projects .proj-chips .proj-chip-lab {
+    flex: 0 0 auto;
+  }
+  html body #vw-projects .proj-chips .proj-chip-lab {
+    margin: 0;
+  }
+  html body #vw-projects .proj-chips .proj-chip-lab--sp {
+    margin: 0 0 0 4px;
+    padding-left: 8px;
+  }
+  html body #vw-projects .proj-chips .proj-chips__brk {
+    display: none;
+  }
+}
+
+/* ───────────── 3 · 图例折叠 ───────────── */
+
+html body #vw-projects .cssd-legend__toggle {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  html body #vw-projects .cssd-legend__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: #0a2a43;
+    cursor: pointer;
+  }
+  html body #vw-projects .cssd-legend__caret {
+    font-size: 10px;
+    color: #8a94a6;
+  }
+  /* 收起态只留开关，4 条说明默认隐藏 */
+  html body #vw-projects .cssd-legend__t {
+    display: none !important;
+  }
+  html body #vw-projects .cssd-legend:not(.is-open) .cssd-legend__i {
+    display: none !important;
+  }
+  /* 展开态改为竖排，4 条一次读完，不再横向扒拉 */
+  html body #vw-projects .cssd-legend.is-open {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    overflow: visible !important;
+    gap: 7px !important;
+  }
+  html body #vw-projects .cssd-legend.is-open .cssd-legend__i {
+    display: inline-flex !important;
+  }
+}
+
+
+/* === assets/css/db-projects-c.7330ac27.css === */
+/* ============================================================================
+   db-projects-c.css · 科研项目查询页（db.html#projects）C 批修复 · 2026-12-30
+   1) 390 筛选条：类别 / 专项 chips 单行横滚时给出右缘渐隐提示，末枚 chip 留呼吸位，
+      容器可键盘聚焦、左右方向键横滚；不再出现「西部 / 体育学」看不见也摸不到的观感。
+   2) 来源（名单附件）列：长文案不再 overflow:hidden 硬裁——
+      · ≤640 卡片布局：整段换行，全文可读；
+      · ≥641 表格布局：单行省略号收口 + title / aria-label 保留完整文案，行高不变。
+   3) 锚点：目标元素统一 scroll-margin-top = 顶栏实高 + 12px（--cssd-nav-h 由同名 js 实时写入）。
+   4) hero 口径说明：390 下按三级说明处理（更小字号、更松行距、降不透明度）。
+   只作用于 #vw-projects；令牌沿用 藏青 #0a1b31 / 古金 #b8975a / 亮金 #d9bd84 / 浅带 #f5f7fa。
+   ============================================================================ */
+
+/* ───────────── 1 · 390 筛选条：横滚可达性 ───────────── */
+
+@media (max-width: 640px) {
+  html body #vw-projects .proj-tools .proj-chips {
+    /* 末枚 chip 与右缘留白，滚到底时不贴边 */
+    padding-right: 18px !important;
+    scroll-padding-inline: 12px;
+    scroll-behavior: smooth;
+  }
+  /* 还有未露出的内容时，右缘 34px 渐隐，提示可以继续滑 */
+  html body #vw-projects .proj-tools .proj-chips.is-hscroll {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), rgba(0, 0, 0, .1) 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 34px), rgba(0, 0, 0, .1) 100%);
+  }
+  /* 滚到右端后去掉右缘渐隐 */
+  html body #vw-projects .proj-tools .proj-chips.is-hscroll.at-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  /* 键盘可达：聚焦时给一条直角细线描边，不引入圆角 */
+  html body #vw-projects .proj-tools .proj-chips:focus-visible {
+    outline: 1px solid #b8975a;
+    outline-offset: 2px;
+  }
+}
+
+/* ───────────── 2 · 来源（名单附件）列：从硬裁改为可读 ───────────── */
+
+html body #vw-projects #projSourceRows td.proj-annex-cell {
+  white-space: normal !important;
+  overflow: hidden;
+}
+
+html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
+  display: block;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 表格布局（≥641）：单行省略号收口，完整文案走 title / aria-label，行高不动 */
+html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
+  white-space: nowrap !important;
+  text-overflow: ellipsis;
+}
+
+html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp a.proj-link {
+  white-space: nowrap !important;
+}
+
+@media (max-width: 640px) {
+  /* 卡片布局：这一格多数是长文案，标签单独起行、正文左对齐占满整行，读起来像脚注而不缩在右半边 */
+  html body #vw-projects #projSourceRows td.proj-annex-cell {
+    display: block !important;
+    text-align: left;
+  }
+  html body #vw-projects #projSourceRows td.proj-annex-cell::before {
+    display: block;
+    margin-bottom: 3px;
+    color: #6b7c91;
+  }
+  html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp {
+    display: block;
+    text-align: left;
+    white-space: normal !important;
+    line-height: 1.45;
+    text-overflow: clip;
+  }
+  html body #vw-projects #projSourceRows td.proj-annex-cell .proj-annex-clamp a.proj-link {
+    white-space: normal !important;
+  }
+}
+
+/* ───────────── 3 · 锚点对齐顶栏实高 ───────────── */
+
+html body #vw-projects,
+html body #vw-projects [id] {
+  scroll-margin-top: calc(var(--cssd-nav-h, 68px) + 12px);
+}
+
+@media (max-width: 640px) {
+  html body #vw-projects,
+  html body #vw-projects [id] {
+    scroll-margin-top: calc(var(--cssd-nav-h, 60px) + 12px);
+  }
+}
+
+/* ───────────── 4 · hero 口径说明：390 降为三级说明 ───────────── */
+
+@media (max-width: 640px) {
+  html body #vw-projects#vw-projects .proj-kpi-scope {
+    font-size: .64rem !important;
+    line-height: 1.62 !important;
+    margin-top: 10px !important;
+    padding-top: 9px;
+    border-top: 1px solid rgba(184, 151, 90, .22);
+    letter-spacing: .006em;
+    opacity: .8;
+  }
+  html body #vw-projects#vw-projects .proj-kpi-scope b {
+    font-weight: 700;
+  }
+}
+
+
+/* === assets/css/db-confcal.2a3fcc15.css === */
 /* ─────────────────────────────────────────────────────────────
    D 批 · 会议日历 #vw-confcal 编辑风重构（db.html）
    目标：把「窄深带 + 深底大卡 + 仪表盘倒计时 + 卡框」改成本站既有的
@@ -692,3 +1267,4 @@ html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal .cssd-
 html.cssd-light.theme-editorial.theme-editorial body #vw-confcal #confcal [hidden]{
   display:none !important;
 }
+
