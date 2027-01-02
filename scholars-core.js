@@ -1905,7 +1905,7 @@ document.addEventListener('keydown',function(e){
   else if(el.dataset.code!==undefined) mcClickCard(el);
   else if(el.dataset.disc!==undefined) mcJumpDisc(el.dataset.disc);
 });
-window.addEventListener('scroll',()=>document.getElementById('navEl').classList.toggle('sc',scrollY>20));
+window.addEventListener('scroll',()=>{const n=document.getElementById('navEl');if(n)n.classList.toggle('sc',scrollY>20);},{passive:true});
 
 /* ═══════════════ 长江学者 renderYangtze ═══════════════ */
 const CJ={
@@ -3353,14 +3353,19 @@ window.getInstRank=window.getInstRank||function(){return 99999;};
 (function(){
   var bar = document.getElementById('pageProgress');
   if(!bar) return;
+  var docH = 0;
+  function refreshDocH(){ docH = document.documentElement.scrollHeight - window.innerHeight; }
   function updateProgress(){
     var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var docH = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docH > 0 ? Math.round(scrollTop / docH * 100) : 0;
+    if(docH <= 0) refreshDocH();
+    var pct = docH > 0 ? Math.min(100, Math.round(scrollTop / docH * 100)) : 0;
     bar.style.width = pct + '%';
     if(pct > 0 && pct < 100){ bar.style.opacity = '1'; }
     else { bar.style.opacity = '0'; }
   }
+  window.addEventListener('resize', refreshDocH, {passive:true});
+  window.addEventListener('hashchange', function(){ setTimeout(refreshDocH, 120); }, {passive:true});
+  window.addEventListener('load', refreshDocH);
   window.addEventListener('scroll', updateProgress, {passive:true});
 })();
 
