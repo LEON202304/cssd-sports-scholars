@@ -79,7 +79,7 @@ const jsDir = path.join(ROOT, 'assets/js');
 let checkedImgs = 0;
 let brokenImgs = 0;
 for (const f of fs.readdirSync(jsDir)) {
-  if (!/^(hmt-directory-js|v46-\d+-.*overseas.*)\.[0-9a-f]{8}\.js$/.test(f)) continue;
+  if (!/^(hmt-directory-js|db-bundle-overseas|v46-\d+-.*overseas.*)\.[0-9a-f]{8}\.js$/.test(f)) continue;
   const txt = fs.readFileSync(path.join(jsDir, f), 'utf8');
   const refs = new Set(txt.match(/assets\/(?:hmt|overseas)\/[^"'` )]+/g) || []);
   for (const r of refs) {

@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXTRA = ["assets/js/hmt-directory-js.*.js", "assets/js/v46-46-overseas-js.*.js", "assets/js/v46-49-overseas-*.js"]
+EXTRA = ["assets/js/hmt-directory-js.*.js", "assets/js/db-bundle-overseas.*.js"]
 HAN = re.compile(r"[\u3400-\u9fff]")
 # 人名语境下的读音（覆盖默认读音）
 FIX = {"长": "chang", "行": "xing", "重": "chong", "曾": "zeng", "藏": "zang", "乐": "le", "朝": "chao", "晟": "sheng",

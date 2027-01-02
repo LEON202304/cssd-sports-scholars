@@ -1,3 +1,158 @@
+/* === assets/js/v46-50-groupmap-js.a3a5cb79.js === */
+
+(function(){
+  var VERSION='v4.6-87';
+  var STORE='CSSD_GROUP_GENEALOGY_V1';
+  var currentFilter='all';
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function load(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')||[];}catch(e){return [];}}
+  function save(data){localStorage.setItem(STORE,JSON.stringify(data));}
+  function uid(){return 'gm_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
+  function patchVersion(){
+    document.documentElement.classList.add('cssd-v46-50');
+    if(document.body)document.body.classList.add('cssd-v46-50');
+    document.title=document.title.replace(/v4\.6-\d+/g,VERSION).replace(/V4\.6-\d+/g,'V4.6-87');
+    if(!document.body)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode&&n.parentNode.nodeName;
+      if(p==='SCRIPT'||p==='STYLE')return NodeFilter.FILTER_REJECT;
+      return /[vV]4\.6-\d+/.test(n.nodeValue||'')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;
+    }});
+    var nodes=[],node;
+    while((node=walker.nextNode()))nodes.push(node);
+    nodes.forEach(function(n){n.nodeValue=n.nodeValue.replace(/v4\.6-\d+/g,VERSION).replace(/V4\.6-\d+/g,'V4.6-87');});
+  }
+  function addNav(){
+    if(document.getElementById('nb-groupmap'))return;
+    var li=document.createElement('li');
+    li.innerHTML="<button class=\"nb\" id=\"nb-groupmap\" onclick=\"go('groupmap')\">组谱</button>";
+    var scholars=document.getElementById('ndd-scholar');
+    var nm=document.querySelector('.nm');
+    if(scholars&&scholars.parentNode)scholars.parentNode.insertBefore(li,scholars.nextSibling);
+    else if(nm)nm.appendChild(li);
+  }
+  function buildView(){
+    if(document.getElementById('vw-groupmap'))return;
+    var v=document.createElement('div');
+    v.className='vw';
+    v.id='vw-groupmap';
+    v.innerHTML='<section class="gm-page"><div class="gm-wrap">'+
+      '<div class="gm-hero"><div class="gm-kicker">PRIVATE GROUP GENEALOGY</div><h2 class="gm-title cssd-h2v">我的小组组谱</h2>'+
+      '<p class="gm-lead">用于记录自己的学生、成员关系、培养阶段和成长路线。当前版本为本机私有 MVP：数据只保存在本浏览器，不上传服务器；每条记录可设置为公开或隐藏。</p>'+
+      '<div class="gm-privacy"><b>隐私规则：</b><span>隐藏成员不会出现在公开预览和公开导出中；完整备份会包含隐藏成员，请妥善保存。</span></div></div>'+
+      '<div class="gm-grid"><div class="gm-panel"><h3>添加成员</h3>'+
+      '<div class="gm-field"><label>姓名</label><input class="gm-input" id="gmName" aria-label="姓名" placeholder="例如：张三"></div>'+
+      '<div class="gm-row"><div class="gm-field"><label>届别</label><input class="gm-input" id="gmCohort" aria-label="届别" placeholder="2024级"></div><div class="gm-field"><label>身份</label><select class="gm-select" id="gmDegree" aria-label="身份"></select></div></div>'+
+      '<div class="gm-row"><div class="gm-field"><label>状态</label><select class="gm-select" id="gmStatus" aria-label="状态"></select></div><div class="gm-field"><label>可见性</label><select class="gm-select" id="gmVisibility" aria-label="可见性"></select></div></div>'+
+      '<div class="gm-field"><label>研究方向</label><input class="gm-input" id="gmDirection" aria-label="研究方向" placeholder="运动干预与健康促进"></div>'+
+      '<div class="gm-field"><label>成长路线 / 备注</label><textarea class="gm-textarea" id="gmNote" placeholder="例如：2024入组；2025开题；参与省部级项目；论文投稿中"></textarea></div>'+
+      '<div class="gm-actions"><button class="gm-btn primary" id="gmAddBtn">添加到组谱</button><button class="gm-btn" id="gmClearForm">清空表单</button></div>'+
+      '<div class="gm-public-preview"><h4>导出与备份</h4><div class="gm-actions"><button class="gm-btn" id="gmExportPublic">导出公开组谱</button><button class="gm-btn warn" id="gmExportAll">完整备份</button></div></div>'+
+      '</div><div class="gm-panel"><div class="gm-stats"><div class="gm-stat"><b id="gmTotal">0</b><span>全部成员</span></div><div class="gm-stat"><b id="gmPublic">0</b><span>公开</span></div><div class="gm-stat"><b id="gmHidden">0</b><span>隐藏</span></div><div class="gm-stat"><b id="gmCohorts">0</b><span>届别</span></div></div>'+
+      '<div class="gm-tabs"><button class="gm-tab on" data-gmf="all">全部</button><button class="gm-tab" data-gmf="public">公开</button><button class="gm-tab" data-gmf="hidden">隐藏</button></div>'+
+      '<div class="gm-list" id="gmList"></div><div class="gm-public-preview"><h4>公开预览</h4><div id="gmPublicPreview"></div></div></div></div>'+
+      '</div></section>';
+    document.body.appendChild(v);
+  }
+  function clearForm(){
+    ['gmName','gmCohort','gmDirection','gmNote'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    if(window.__cssdLazyOpts)window.__cssdLazyOpts.ensure('gmVisibility');
+    var vis=document.getElementById('gmVisibility');if(vis)vis.value='hidden';
+  }
+  function addMember(){
+    var name=(document.getElementById('gmName')||{}).value||'';
+    name=name.trim();
+    if(!name){alert('请先填写姓名');return;}
+    var data=load();
+    data.unshift({
+      id:uid(),
+      name:name,
+      cohort:((document.getElementById('gmCohort')||{}).value||'').trim(),
+      degree:(document.getElementById('gmDegree')||{}).value||'硕士',
+      status:(document.getElementById('gmStatus')||{}).value||'在读',
+      visibility:(document.getElementById('gmVisibility')||{}).value||'hidden',
+      direction:((document.getElementById('gmDirection')||{}).value||'').trim(),
+      note:((document.getElementById('gmNote')||{}).value||'').trim(),
+      createdAt:new Date().toISOString()
+    });
+    save(data);clearForm();render();
+  }
+  function download(name,obj){
+    var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},200);
+  }
+  function render(){
+    var data=load();
+    var publics=data.filter(function(x){return x.visibility==='public';});
+    var hidden=data.filter(function(x){return x.visibility!=='public';});
+    var cohorts=new Set(data.map(function(x){return x.cohort;}).filter(Boolean));
+    var setText=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+    setText('gmTotal',data.length);setText('gmPublic',publics.length);setText('gmHidden',hidden.length);setText('gmCohorts',cohorts.size);
+    document.querySelectorAll('.gm-tab').forEach(function(t){t.classList.toggle('on',t.dataset.gmf===currentFilter);});
+    var rows=data.filter(function(x){return currentFilter==='all'||(currentFilter==='public'?x.visibility==='public':x.visibility!=='public');});
+    var list=document.getElementById('gmList');
+    if(list){
+      if(!rows.length)list.innerHTML='<div class="gm-empty">还没有对应成员。默认建议先用“隐藏”状态录入，确认可公开后再切换。</div>';
+      else list.innerHTML=rows.map(function(x){
+        var hiddenState=x.visibility!=='public';
+        return '<article class="gm-card"><div><div class="gm-name">'+esc(x.name)+'</div><div class="gm-meta">'+esc([x.cohort,x.degree,x.status].filter(Boolean).join(' · '))+'</div><div class="gm-note">'+esc(x.note||'暂未填写成长路线。')+'</div><div class="gm-badges"><span class="gm-badge '+(hiddenState?'hidden':'')+'">'+(hiddenState?'隐藏':'公开')+'</span><span class="gm-badge">'+esc(x.direction||'方向待填')+'</span></div></div><div class="gm-card-actions"><button class="gm-btn" data-gm-toggle="'+esc(x.id)+'">'+(hiddenState?'设为公开':'设为隐藏')+'</button><button class="gm-btn danger" data-gm-del="'+esc(x.id)+'">删除</button></div></article>';
+      }).join('');
+    }
+    var pp=document.getElementById('gmPublicPreview');
+    if(pp){
+      pp.innerHTML=publics.length?publics.map(function(x){return '<div class="gm-public-item"><b>'+esc(x.name)+'</b> · '+esc([x.cohort,x.degree,x.status,x.direction].filter(Boolean).join(' / '))+'</div>';}).join(''):'<div class="gm-empty">暂无公开成员。隐藏记录不会出现在这里。</div>';
+    }
+  }
+  function bind(){
+    var add=document.getElementById('gmAddBtn');if(add&&!add.__gm){add.addEventListener('click',addMember);add.__gm=true;}
+    var cf=document.getElementById('gmClearForm');if(cf&&!cf.__gm){cf.addEventListener('click',clearForm);cf.__gm=true;}
+    var ep=document.getElementById('gmExportPublic');if(ep&&!ep.__gm){ep.addEventListener('click',function(){var data=load().filter(function(x){return x.visibility==='public';});download('cssd_group_public.json',{exportType:'public',exportedAt:new Date().toISOString(),members:data});});ep.__gm=true;}
+    var ea=document.getElementById('gmExportAll');if(ea&&!ea.__gm){ea.addEventListener('click',function(){download('cssd_group_full_backup.json',{exportType:'full_backup_private',exportedAt:new Date().toISOString(),members:load()});});ea.__gm=true;}
+    document.querySelectorAll('.gm-tab').forEach(function(t){if(!t.__gm){t.addEventListener('click',function(){currentFilter=t.dataset.gmf||'all';render();});t.__gm=true;}});
+    var list=document.getElementById('gmList');
+    if(list&&!list.__gm){
+      list.addEventListener('click',function(e){
+        var t=e.target.closest('[data-gm-toggle],[data-gm-del]');if(!t)return;
+        var data=load(),id=t.getAttribute('data-gm-toggle')||t.getAttribute('data-gm-del');
+        if(t.hasAttribute('data-gm-toggle')){
+          data=data.map(function(x){if(x.id===id)x.visibility=x.visibility==='public'?'hidden':'public';return x;});
+          save(data);render();
+        }else if(confirm('确认删除这条组谱记录？')){
+          save(data.filter(function(x){return x.id!==id;}));render();
+        }
+      });
+      list.__gm=true;
+    }
+  }
+  function patchGo(){
+    if(window.__cssdV50GoPatched||typeof window.go!=='function')return;
+    var oldGo=window.go;
+    window.go=function(name,opts){
+      var ret=oldGo.apply(this,arguments);
+      setTimeout(function(){document.querySelectorAll('.nb').forEach(function(b){b.classList.toggle('on',b.id==='nb-'+name);});},30);
+      return ret;
+    };
+    window.__cssdV50GoPatched=true;
+  }
+  function install(){
+    patchVersion();buildView();addNav();bind();render();patchGo();
+    if(window.__cssdLazyOpts){
+      window.__cssdLazyOpts.watch('gmDegree',function(){var el=document.getElementById('gmDegree');if(el)el.innerHTML=['硕士','博士','本科生','访问学生','合作成员'].map(function(v){return '<option>'+v+'</option>';}).join('');});
+      window.__cssdLazyOpts.watch('gmStatus',function(){var el=document.getElementById('gmStatus');if(el)el.innerHTML=['在读','已毕业','联合培养','合作中'].map(function(v){return '<option>'+v+'</option>';}).join('');});
+      window.__cssdLazyOpts.watch('gmVisibility',function(){var el=document.getElementById('gmVisibility');if(el)el.innerHTML='<option value="hidden">隐藏</option><option value="public">公开</option>';});
+    }
+    if(location.hash==='#groupmap'||location.search.indexOf('view=groupmap')>-1)setTimeout(function(){if(window.go)window.go('groupmap');},80);
+  }
+  ready(function(){
+    /* v4.6-53: 移除原11个setTimeout + 76秒setInterval，仅执行一次 */
+    install();
+  });
+})();
+;
+
+/* === assets/js/v46-51-aitools-js.529ac12f.js === */
 
 (function(){
   var CATS=[
@@ -488,3 +643,137 @@
   function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
   ready(build);
 })();
+;
+
+/* === assets/js/v46-52-datafill.6cd2ba4f.js === */
+
+(function(){
+  var FILL={"6451":{"institution":"河北师范大学","s":"河北师大","dept":"体育学院"},"6461":{"institution":"中国地质大学（武汉）","s":"地大(武汉)","dept":"体育学院"},"6465":{"institution":"常州大学","s":"常州大学","dept":"体育学院"},"6466":{"institution":"天津体育学院","s":"天体院","dept":"体育文化研究中心"},"6469":{"institution":"安徽师范大学","s":"安师大","dept":"体育学院"},"6473":{"institution":"南京师范大学","s":"南师大","dept":"体育科学学院"},"6475":{"institution":"浙江师范大学","s":"浙师大","dept":"体育与健康科学学院"},"6476":{"institution":"河海大学","s":"河海大学","dept":"体育系"},"6477":{"institution":"首都师范大学","s":"首师大","dept":"体育教学研究部","title":"副教授"},"6479":{"institution":"清华大学","s":"清华","dept":"体育部"},"6481":{"institution":"南京体育学院","s":"南体院","dept":"体育产业与休闲学院"},"6484":{"institution":"东北财经大学","s":"东北财大","dept":"体育教学部"},"6485":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6486":{"institution":"河南大学","s":"河南大学","dept":"体育与健康研究所"},"6487":{"institution":"华南师范大学","s":"华南师大","dept":"体育科学学院"},"6493":{"institution":"上海体育大学","s":"上体大","dept":"竞技运动学院","title":"副研究员"},"6502":{"institution":"上海体育大学","s":"上体大","dept":"竞技运动学院"},"6503":{"institution":"南京师范大学","s":"南师大","dept":"体育科学学院"},"6504":{"institution":"菏泽学院","s":"菏泽学院","dept":"体育与健康学院"},"6505":{"institution":"上海体育大学","s":"上体大","dept":"竞技运动学院"},"6506":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6508":{"institution":"中国政法大学","s":"中国政法大学","dept":"法学院","title":"副教授"},"6511":{"institution":"天津体育学院","s":"天体院","dept":"运动训练学院"},"6512":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6515":{"institution":"南京师范大学","s":"南师大","dept":"体育科学学院"},"6516":{"institution":"广西师范大学","s":"广西师大","dept":"体育与健康学院"},"6517":{"institution":"华东师范大学","s":"华东师大","dept":"体育与健康学院"},"6520":{"institution":"中国矿业大学（北京）","s":"矿大(北京)","dept":"体育教研部","title":"教授"},"6523":{"institution":"武汉体育学院","s":"武体院","dept":"经济与管理学院"},"6524":{"institution":"天津体育学院","s":"天体院","dept":"武术与民族传统学院"},"6525":{"institution":"广州大学","s":"广州大学","dept":"体育学院","title":"讲师"},"6526":{"institution":"河南师范大学","s":"河南师大","dept":"体育学院"},"6529":{"institution":"华东师范大学","s":"华东师大","dept":"体育与健康学院"},"6530":{"institution":"湖南工业大学","s":"湖南工大","dept":"体育学院"},"6531":{"institution":"武汉体育学院","s":"武体院","dept":"体育大数据研究中心"},"6532":{"institution":"上海体育大学","s":"上体大","dept":"经济管理学院"},"6533":{"institution":"湖南工业大学","s":"湖南工大","dept":"体育学院"},"6537":{"institution":"上海体育大学","s":"上体大","dept":"中国乒乓球学院"},"6538":{"institution":"绵阳师范学院","s":"绵阳师院","dept":"体育与健康教育学院"},"6539":{"institution":"哈尔滨体育学院","s":"哈体院","dept":"学术理论研究部","title":"教授"},"6542":{"institution":"武汉体育学院","s":"武体院","dept":"体育大数据研究中心"},"6548":{"institution":"华中师范大学","s":"华中师大","dept":"体育学院"},"6549":{"institution":"南京体育学院","s":"南体院","dept":"体育产业与休闲学院"},"6550":{"institution":"北京大学","s":"北大","dept":"马克思主义学院"},"6557":{"institution":"鲁东大学","s":"鲁东大学","dept":"体育学院"},"6558":{"institution":"天津体育学院","s":"天体院","dept":"体育经济与管理学院","title":"讲师"},"6559":{"institution":"南京师范大学","s":"南师大","dept":"新闻与传播学院"},"6560":{"institution":"浙江师范大学","s":"浙师大","dept":"体育与健康科学学院"},"6562":{"institution":"苏州大学","s":"苏州大学","dept":"体育学院"},"6566":{"institution":"广西师范大学","s":"广西师大","dept":"体育与健康学院"},"6569":{"institution":"河南师范大学","s":"河南师大","dept":"体育学院","title":"副教授"},"6571":{"institution":"山东大学","s":"山东大学","dept":"体育学院"},"6574":{"institution":"中国海洋大学","s":"中国海大","dept":"体育系"},"6577":{"institution":"上海体育大学","s":"上体大","dept":"经济管理学院"},"6578":{"institution":"广西师范大学","s":"广西师大","dept":"体育与健康学院"},"6579":{"institution":"中北大学","s":"中北大学","dept":"体育学院"},"6580":{"institution":"南京体育学院","s":"南体院","dept":"期刊社","title":"副研究员"},"6583":{"institution":"云南师范大学","s":"云南师大","dept":"教育学部"},"6588":{"institution":"扬州大学","s":"扬州大学","dept":"体育学院"},"6589":{"institution":"曲阜师范大学","s":"曲阜师大","dept":"体育科学学院"},"6590":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6592":{"institution":"北京体育大学","s":"北体大","dept":"运动人体科学学院"},"6595":{"institution":"南京理工大学","s":"南京理工","dept":"体育部"},"6596":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6597":{"institution":"云南经济管理学院","s":"云南经管","dept":"教育学院"},"6598":{"institution":"浙江外国语学院","s":"浙江外国语","dept":"体育教研部"},"6599":{"institution":"南京体育学院","s":"南体院","dept":"体育教育与人文学院","title":"副教授"},"6601":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院","title":"副教授"},"6602":{"institution":"清华大学","s":"清华","dept":"社会科学学院"},"6607":{"institution":"中国石油大学（华东）","s":"中国石油大学","dept":"体育教学部","title":"副教授"},"6610":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6611":{"institution":"浙江师范大学","s":"浙师大","dept":"体育与健康科学学院"},"6612":{"institution":"浙江音乐学院","s":"浙江音乐学院","dept":"人文社科部"},"6614":{"institution":"中国矿业大学（北京）","s":"矿大(北京)","dept":"体育教研部"},"6615":{"institution":"重庆大学","s":"重庆大学","dept":"体育学院","title":"副教授"},"6616":{"institution":"渤海大学","s":"渤海大学","dept":"体育学院"},"6617":{"institution":"华南师范大学","s":"华南师大","dept":"体育科学学院","title":"副教授"},"6620":{"institution":"上海对外经贸大学","s":"上海对外经贸","dept":"体育健康学院"},"6621":{"institution":"武汉体育学院","s":"武体院","dept":"运动训练学院"},"6622":{"institution":"国家体育总局体育科学研究所","s":"国家体科所","dept":"竞技体育研究中心"},"6623":{"institution":"武汉体育学院","s":"武体院","dept":"中华体育精神研究院"},"6624":{"institution":"山东大学","s":"山东大学","dept":"体育学院"},"6625":{"institution":"陕西警察学院","s":"陕西警院","dept":"警体部","title":"副教授"},"6632":{"institution":"福建师范大学","s":"福建师大","dept":"体育科学学院"},"6633":{"institution":"河海大学","s":"河海大学","dept":"体育系"},"6637":{"institution":"上海体育大学","s":"上体大","dept":"经济管理学院"},"6645":{"institution":"北京体育大学","s":"北体大"},"6646":{"institution":"上海体育大学","s":"上体大","dept":"经济管理学院"},"6647":{"institution":"山东大学","s":"山东大学","dept":"体育学院"},"6648":{"institution":"中国人民大学","s":"人大","dept":"社会与人口学院"},"6649":{"institution":"华南师范大学","s":"华南师大","dept":"体育科学学院","title":"研究员"},"6653":{"institution":"南京体育学院","s":"南体院","dept":"体育教育与人文学院","title":"副教授"},"6655":{"institution":"清华大学","s":"清华","dept":"体育部","title":"助理研究员"}};
+  function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn,{once:true});else fn();}
+  function apply(){
+    if(typeof S==="undefined")return;
+    for(var i=0;i<S.length;i++){var o=S[i],f=FILL[o.id];if(!f)continue;for(var k in f){if(f.hasOwnProperty(k)&&(o[k]===undefined||o[k]===""))o[k]=f[k];}}
+    document.documentElement.classList.add("cssd-v46-52");
+  }
+  ready(apply);
+})();
+;
+
+/* === assets/js/v46-53-optimization-js.69989d58.js === */
+
+(function(){
+  'use strict';
+  var V='v4.6-55';
+
+  /* ── 版本号锁定：一次性设置 + MutationObserver 防止旧补丁覆盖 ── */
+  function setVersion(){
+    /* 设置标题 */
+    if(document.title){
+      document.title=document.title.replace(/v4\.6-\d+/g,V).replace(/V4\.6-\d+/g,'V4.6-87');
+    }
+    /* 设置所有版本标识元素 */
+    var sels='.bsb,#brandStats,.hs,.ftn,.pv-date,.cnki-dir-update span,.ftn';
+    document.querySelectorAll(sels).forEach(function(el){
+      if(!el||!el.textContent)return;
+      var nv=el.textContent.replace(/v4\.6-\d+/g,V).replace(/V4\.6-\d+/g,'V4.6-87');
+      if(nv!==el.textContent)el.textContent=nv;
+    });
+    /* 设置 body class */
+    document.documentElement.classList.add('cssd-v46-53');
+    if(document.body)document.body.classList.add('cssd-v46-53');
+  }
+
+  /* ── 移除 cssd-v46-44 类（该类触发 animation:none!important 禁用动画） ── */
+  function removeAnimKillClass(){
+    if(document.documentElement.classList.contains('cssd-v46-44')){
+      document.documentElement.classList.remove('cssd-v46-44');
+    }
+    if(document.body&&document.body.classList.contains('cssd-v46-44')){
+      document.body.classList.remove('cssd-v46-44');
+    }
+  }
+
+  /* ── 用 MutationObserver 监控 class 变化，即时移除 cssd-v46-44 ── */
+  function setupClassGuard(){
+    if(!window.MutationObserver)return;
+    var bodyObs=new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if(m.attributeName==='class'&&m.target===document.body){
+          if(document.body.classList.contains('cssd-v46-44')){
+            document.body.classList.remove('cssd-v46-44');
+          }
+        }
+        if(m.attributeName==='class'&&m.target===document.documentElement){
+          if(document.documentElement.classList.contains('cssd-v46-44')){
+            document.documentElement.classList.remove('cssd-v46-44');
+          }
+        }
+      });
+    });
+    bodyObs.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    if(document.body){
+      bodyObs.observe(document.body,{attributes:true,attributeFilter:['class']});
+    }else{
+      /* body 尚未就绪，等 DOMContentLoaded */
+      document.addEventListener('DOMContentLoaded',function(){
+        bodyObs.observe(document.body,{attributes:true,attributeFilter:['class']});
+      },{once:true});
+    }
+  }
+
+  /* ── 滚动节流：优化 nav 和 ctlb 的 scroll 事件 ── */
+  var _scrollTicking=false;
+  function setupScrollOpt(){
+    var nav=document.getElementById('navEl');
+    var ctlb=document.querySelector('.ctlb');
+    function onScroll(){
+      if(_scrollTicking)return;
+      _scrollTicking=true;
+      requestAnimationFrame(function(){
+        var y=window.scrollY||window.pageYOffset;
+        if(nav){
+          if(y>20)nav.classList.add('sc');
+          else nav.classList.remove('sc');
+        }
+        if(ctlb){
+          if(y>60)ctlb.classList.add('shadowed');
+          else ctlb.classList.remove('shadowed');
+        }
+        /* 页面进度条 */
+        var prog=document.getElementById('pageProgress');
+        if(prog){
+          var h=document.documentElement.scrollHeight-window.innerHeight;
+          if(h>0){
+            var pct=Math.min(100,(y/h*100));
+            prog.style.width=pct+'%';
+            prog.style.opacity=y>100?'1':'0';
+          }
+        }
+        /* 回到顶部按钮 */
+        var btt=document.getElementById('backToTop');
+        if(btt){
+          btt.style.display=y>400?'flex':'none';
+        }
+        _scrollTicking=false;
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+  }
+
+  /* ── 初始化 ── */
+  function init(){
+    removeAnimKillClass();
+    setVersion();
+    setupClassGuard();
+    setupScrollOpt();
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',init,{once:true});
+  }else{
+    init();
+  }
+  /* 延迟再执行一次，确保覆盖所有 DOM 就绪后的补丁 */
+  setTimeout(init,200);
+})();
+;
