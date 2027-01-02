@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {store,createProject,validate} from '../ai/core/project-store.mjs';import {scholar,institution,publication,audit} from '../adapters/academic.mjs';
+test('project persistence and validation',()=>{const m=new Map(),s=store({getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)});const p=createProject(' test ','question','id');s.save([p]);assert.deepEqual(s.load(),[p]);assert.throws(()=>validate([p,p]));assert.throws(()=>createProject(' ','','x'));assert.throws(()=>validate([{...p,status:'invalid'}]))});
+test('adapters preserve missing values',()=>{assert.equal(scholar({id:1,n:'A'}).profile_url,null);assert.equal(institution({n:'U'}).rank_year,2025);assert.equal(publication(['T','',0,'2026-09','x'],['J']).authors,null)});
+test('audit detects observed error patterns',()=>{const r=audit([{id:1,n:'A',fundedProjects:[{year:'姓名',approvedDate:'姓名'}]},{id:1,n:'B'}],[['T','',0,'2026-09','x']],['J']);assert.equal(r.issues.length,4)});
+
+import {summarize,filterProjects} from '../ai/core/project-view.mjs';
+test('workspace summary and combined filters preserve records',()=>{const rows=[createProject('Ａ','运动','1'),{...createProject('B','健康','2'),status:'active',notes:'证据'}];assert.deepEqual(summarize(rows),{total:2,planned:1,active:1,done:0});assert.deepEqual(filterProjects(rows,'a','planned'),[rows[0]]);assert.deepEqual(filterProjects(rows,'证据','active'),[rows[1]]);assert.equal(filterProjects(rows,'证据','done').length,0);assert.equal(rows.length,2)});
+
+import {searchScholars,scholarCSV} from '../ai/core/scholar-search.mjs';
+test('scholar filters, pagination and safe CSV',()=>{const rows=[{n:'TEST A',institution:'U',r:'运动健康'},{n:'TEST B',institution:'V',r:'运动健康'}];assert.equal(searchScholars(rows,{q:'运动 健康',institution:'U'}).total,1);assert.equal(searchScholars(rows,{limit:1}).next,1);assert.throws(()=>searchScholars(rows,{limit:0}));assert.ok(scholarCSV([{n:'=1+1'}]).includes(`"'=1+1"`));assert.equal(rows.length,2)});
+
+import {readFileSync} from 'node:fs';import {parseGrants,filterGrants,counts,grantsCSV} from '../ai/core/grants.mjs';
+test('grant source parsing and filtered totals',()=>{const a=parseGrants(readFileSync(new URL('../nssf2026.html',import.meta.url),'utf8'),'国家社科基金');const b=parseGrants(readFileSync(new URL('../nse2026.html',import.meta.url),'utf8'),'全国教育科学规划');assert.ok(a.length>0&&b.length>0);assert.equal(filterGrants([...a,...b],{source:'全国教育科学规划'}).length,b.length);assert.equal(counts(a,'cat').reduce((s,x)=>s+x[1],0),a.length);assert.throws(()=>parseGrants('','x'));assert.ok(grantsCSV(b).includes('公示序号'))});

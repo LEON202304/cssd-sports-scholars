@@ -1,0 +1,33 @@
+name: SportMind regression
+on:
+  push:
+    branches: ['feature/sportmind-ai-v2']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 lxml
+      - run: node --test tests/sportmind.test.mjs
+      - run: node scripts/audit-data.mjs > data-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sportmind-data-audit
+          path: data-audit.json
+      - run: node scripts/cache-bust.mjs --check
+      - run: node scripts/check-academic-feed.cjs
+      - run: node scripts/check-calendar-export.cjs
+      - run: node scripts/check-thinktanks.cjs
+      - run: python -m unittest discover -s tests
