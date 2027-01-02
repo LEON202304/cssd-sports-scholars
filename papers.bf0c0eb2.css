@@ -225,3 +225,57 @@ html.cssd-light body.pw-standalone .sp-brandmark{
   .pw-a{flex:1 1 auto;justify-content:center}
   .pw-hint{font-size:13px;padding-bottom:8px}
 }
+
+/* ---------- 8. 复印转载专栏 ---------- */
+.pw-reprint{
+  background:#fff;border:1px solid #E3E8EF;border-radius:16px;
+  margin:16px 0 0;padding:20px;
+  box-shadow:0 10px 28px rgba(10,42,67,.07);
+}
+.pw-reprint-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:12px}
+.pw-reprint-eyebrow{font-size:12px;letter-spacing:.08em;font-weight:700;color:#1E8A6D}
+.pw-reprint-copy h2{margin:6px 0 6px;font-size:18px;line-height:1.4;color:#0A2A43}
+.pw-reprint-copy p{margin:0;font-size:13.5px;line-height:1.7;color:#4B5C74;max-width:60em}
+.pw-rep-tabs{flex-shrink:0;display:flex;gap:6px;background:#F1F5F9;border-radius:999px;padding:3px}
+.pw-rep-tab{
+  border:0;background:transparent;border-radius:999px;padding:6px 13px;min-height:32px;
+  font:inherit;font-size:12.5px;font-weight:600;color:#4B5C74;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.pw-rep-tab:hover{color:#125B4A}
+.pw-rep-tab.is-on{background:#fff;color:#125B4A;box-shadow:0 1px 3px rgba(10,42,67,.12)}
+.pw-rep-tab:focus-visible{outline:2.5px solid #1E8A6D;outline-offset:1px}
+.pw-reprint-list{list-style:none;margin:0;padding:0}
+.pw-rep-item{
+  display:block;width:100%;text-align:left;padding:11px 4px;
+  border:0;border-top:1px solid #EDF2F7;background:#fff;
+  cursor:pointer;font:inherit;color:#0A2A43;
+}
+.pw-reprint-list li:last-child .pw-rep-item{border-top:0}
+button.pw-rep-item:hover{background:#F1F8F6}
+.pw-rep-item:focus-visible{outline:2.5px solid #1E8A6D;outline-offset:-2px}
+.pw-rep-t{font-size:14.5px;line-height:1.7;word-break:break-word}
+.pw-au{display:inline-block;margin-left:9px;font-size:13px;color:#4B5C74;white-space:nowrap}
+.pw-rep-meta{display:inline-flex;gap:6px;align-items:center;margin-left:10px;vertical-align:1px}
+.pw-rep-tag{font-size:12px;color:#125B4A;background:#E4F3EF;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pw-rep-issue{font-size:12px;color:#6E7F97;background:#F1F5F9;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.is-pending .pw-rep-item{cursor:default}
+.is-pending .pw-rep-t{color:#3E5468}
+.pw-reprint-foot{display:flex;justify-content:center;margin-top:10px}
+.pw-rep-more{
+  min-height:38px;padding:0 20px;border:1px solid #DCE3EB;background:#fff;
+  border-radius:999px;color:#22374F;font-size:13px;font-weight:600;cursor:pointer;
+}
+.pw-rep-more:hover{border-color:rgba(30,138,109,.45);color:#0F5B4F;background:#F5FAF8}
+.pw-rep-more:focus-visible{outline:2.5px solid #1E8A6D;outline-offset:2px}
+.pw-rep-empty{padding:18px;text-align:center;color:#4B5C74;font-size:13.5px}
+
+@media (max-width:720px){
+  .pw-reprint{padding:16px;scroll-margin-top:88px}
+  .pw-reprint-head{flex-direction:column;gap:10px}
+  .pw-rep-tabs{align-self:flex-start}
+  .pw-rep-item{padding:10px 2px}
+  .pw-rep-meta{display:flex;margin-left:0;margin-top:7px;flex-wrap:wrap}
+  .pw-reprint-foot{margin-top:12px}
+  .pw-rep-more{width:100%}
+}

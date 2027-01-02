@@ -10,6 +10,10 @@
   var pageInfo = document.getElementById('pwPageInfo');
   var drawer = document.getElementById('pwDrawer');
   var mask = document.getElementById('pwMask');
+  var repList = document.getElementById('pwReprintList');
+  var repMore = document.getElementById('pwReprintMore');
+  var repTabs = document.getElementById('pwReprintTabs');
+  var REPRINT = [], repShown = 8, repFilter = 'all';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -18,6 +22,7 @@
   }
   var OLD_REHAB = '运动医学与康复'; // 分类旧称：旧链接、旧词搜索仍可用
   function param(k) { return new URLSearchParams(location.search).get(k) || ''; }
+  function norm(s) { return String(s == null ? '' : s).replace(/[\s，。？?！!：:、“”"‘’（）()·—\-_《》〈〉]/g, ''); }
 
   function syncUrl() {
     var p = new URLSearchParams();
@@ -111,6 +116,55 @@
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+
+  function renderReprint() {
+    if (!REPRINT.length) { repList.innerHTML = '<li class="pw-rep-empty">题录归集更新中。</li>'; repMore.hidden = true; return; }
+    var matchedN = REPRINT.filter(function (r) { return r.idx >= 0; }).length;
+    repTabs.querySelector('[data-f="all"]').textContent = '全部 ' + REPRINT.length.toLocaleString('zh-CN');
+    repTabs.querySelector('[data-f="inlib"]').textContent = '库内可查 ' + matchedN.toLocaleString('zh-CN');
+    var pool = repFilter === 'inlib' ? REPRINT.filter(function (r) { return r.idx >= 0; }) : REPRINT;
+    var open = repMore.dataset.open === '1';
+    var shown = open ? pool.length : repShown;
+    var html = '';
+    for (var k = 0; k < Math.min(shown, pool.length); k++) {
+      var r = pool[k];
+      var badge = r.year + ' 年第 ' + Number(r.issue) + ' 期';
+      if (r.idx >= 0) {
+        html += '<li><button class="pw-rep-item" type="button" data-i="' + r.idx + '">' +
+          '<span class="pw-rep-t">' + esc(r.title) + (r.author ? '<span class="pw-au">' + esc(r.author) + '</span>' : '') + '</span>' +
+          '<span class="pw-rep-meta"><span class="pw-rep-tag">库内条目</span><span class="pw-rep-issue">' + esc(badge) + '</span></span></button></li>';
+      } else {
+        html += '<li class="is-pending"><div class="pw-rep-item">' +
+          '<span class="pw-rep-t">' + esc(r.title) + (r.author ? '<span class="pw-au">' + esc(r.author) + '</span>' : '') + '</span>' +
+          '<span class="pw-rep-meta"><span class="pw-rep-issue">' + esc(badge) + '</span></span></div></li>';
+      }
+    }
+    repList.innerHTML = html;
+    repMore.hidden = pool.length <= repShown;
+    repMore.textContent = open ? '收起' : '展开全部 ' + pool.length.toLocaleString('zh-CN') + ' 条';
+  }
+
+  repList.addEventListener('click', function (e) {
+    var b = e.target.closest('.pw-rep-item[data-i]');
+    if (!b) return;
+    openDrawer(Number(b.dataset.i), b);
+  });
+  repTabs.addEventListener('click', function (e) {
+    var t = e.target.closest('.pw-rep-tab');
+    if (!t || t.dataset.f === repFilter) return;
+    repFilter = t.dataset.f;
+    Array.prototype.forEach.call(repTabs.querySelectorAll('.pw-rep-tab'), function (x) {
+      var on = x.dataset.f === repFilter;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    repMore.dataset.open = '0';
+    renderReprint();
+  });
+  repMore.addEventListener('click', function () {
+    repMore.dataset.open = repMore.dataset.open === '1' ? '0' : '1';
+    renderReprint();
+  });
 
   function copy(text, btn) {
     var done = function () {
@@ -211,6 +265,18 @@
       page = Number(param('p')) || 1;
       apply();
       document.body.dataset.papersReady = '1';
+      fetch('assets/papers/reprinted.json?v=20270102', { cache: 'force-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          var byKey = {};
+          DATA.forEach(function (r, i) { byKey[norm(r[1]) + '|' + norm(r[0])] = i; });
+          REPRINT = (d.rows || []).map(function (r) {
+            var key = norm(r.author) + '|' + norm(r.title);
+            return { title: r.title, author: r.author, year: r.year, issue: r.issue, idx: byKey[key] != null ? byKey[key] : -1 };
+          });
+          renderReprint();
+        })
+        .catch(function () { repList.innerHTML = ''; repMore.hidden = true; });
     })
     .catch(function (err) {
       list.innerHTML = '<li class="pw-empty">索引载入失败（' + esc(err.message) + '）。请刷新重试，或直接访问 ima 知识库。</li>';
