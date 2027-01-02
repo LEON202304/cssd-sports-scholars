@@ -53,16 +53,17 @@
 </head>
 <body class="ed-page ed-list">
 <script src="assets/js/site-header.js?v=2b8918b9"></script>
+<a class="sp-skip" href="#main">跳到立项列表</a>
 <header role="none">
   <h1>2026年全国教育科学规划项目「体育相关」立项一览</h1>
   <div class="sub">数据来源：2026年全国教育科学规划项目拟立项名单（公示）&nbsp;·&nbsp; 从全部 483 项中筛出课题含体育、运动、体质、动作发展等方向的立项 13 项</div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
   <div class="cards" id="cards"></div>
   <div class="bar">
     <select id="cat" aria-label="项目类别"><option value="">全部项目类别</option></select>
     <input type="text" id="q" aria-label="搜索课题、负责人或单位" placeholder="搜索 课题 / 负责人 / 单位…">
-    <button class="btn" id="exp">导出 CSV</button>
+    <button type="button" class="btn" id="exp">导出 CSV</button>
     <span class="cnt" id="cnt"></span>
   </div>
   <div class="tbl-x-hint" aria-hidden="true">← 左右滑动查看全部列 →</div>
