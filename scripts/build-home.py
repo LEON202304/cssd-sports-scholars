@@ -87,7 +87,7 @@ news = [
     {"tag": "研究成果", "sub": paper["journal"], "title": TITLES.get(paper["link"]) or zh.get(paper["link"]) or paper["title"], "link": paper["link"], "date": paper.get("date", "")},
     {"tag": school["source"], "title": TITLES.get(school["link"]) or re.sub(r"^[\s▸►▶•◆■●]+|\s+(?:本网讯|本报讯).*$", "", school["title"]), "link": school["link"], "date": school.get("date", "")},
 ]
-news_date = cur[0]["date"]
+news_date = max(n["date"] for n in news)  # 栏目日期取栏内最新一条，不只看第一条
 
 # ── 智库观点（首页底部「体育学人智库」栏） ──
 views = load("data/thinktank-views.json")["items"][:3]
