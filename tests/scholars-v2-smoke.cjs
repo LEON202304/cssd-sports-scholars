@@ -1,0 +1,57 @@
+/* Run: node tests/scholars-v2-smoke.cjs http://127.0.0.1:8819 */
+const { chromium } = require('playwright');
+const assert=require('node:assert/strict');
+const base=(process.argv[2]||'http://127.0.0.1:8819').replace(/\/$/,'');
+const screenshotDir=process.env.CSSD_V2_SCREENSHOTS;
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+ const viewports=[[1487,1058],[768,1024],[390,844],[320,780]];
+ const results=[];
+ for(const [width,height] of viewports){
+ const page=await browser.newPage({viewport:{width,height}});
+ const errors=[],failed=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.status()+' '+r.url());});
+ await page.goto(base+'/scholars-v2.html',{waitUntil:'networkidle'});
+ assert.equal(await page.title(),'学者库 · 体育学人');
+ await page.waitForFunction(()=>document.querySelector('#result-list')?.getAttribute('aria-busy')==='false');
+ const expected=await page.evaluate(()=>({count:window.CSSD_SCHOLAR_INDEX.length,psych:window.CSSD_SCHOLAR_INDEX.filter(r=>r.disc==='psych').length,psychSports:window.CSSD_SCHOLAR_INDEX.filter(r=>r.disc==='psych'&&r.cat==='sports').length,page2:String(window.CSSD_SCHOLAR_INDEX[10].id)}));
+ assert.equal(await page.locator('#result-number').innerText(),new Intl.NumberFormat('zh-CN').format(expected.count));
+ assert.equal(await page.locator('.scholar-row').count(),10);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true,'initial overflow '+width);
+ if(screenshotDir&&(width===1487||width===390))await page.screenshot({path:screenshotDir+'/initial-'+width+'.png',fullPage:false});
+ await page.locator('#query').fill('董良山');
+ await page.locator('#search-form button').click();
+ await page.getByText('董良山',{exact:true}).waitFor();
+ const hits=await page.locator('.scholar-row').count();assert(hits>=1);
+ assert.match(page.url(),/q=/);
+ if(screenshotDir&&width===1487)await page.screenshot({path:screenshotDir+'/search.png',fullPage:false});
+ await page.locator('#reset').click();
+ await page.locator('#discipline').selectOption('psych');
+ const n=Number((await page.locator('#result-number').innerText()).replace(/,/g,''));assert.equal(n,expected.psych);
+ await page.locator('#category').selectOption('sports');
+ const combo=Number((await page.locator('#result-number').innerText()).replace(/,/g,''));assert.equal(combo,expected.psychSports);
+ await page.locator('#reset').click();
+ await page.locator('#card-view').click();
+ assert.equal(await page.locator('#result-list').getAttribute('class'),'result-list cards');
+ await page.locator('#list-view').click();
+ await page.getByRole('button',{name:'查看刘宇档案'}).click();
+ await page.locator('#profile-body .profile-notice').getByText('资料来自仓库已有学者分片，未登记字段不推定。',{exact:true}).waitFor({timeout:10000});
+ assert.equal(await page.locator('#profile-name').innerText(),'刘宇');
+ assert.equal(await page.locator('#profile-body').getByText('研究方向',{exact:true}).count(),1);
+ if(screenshotDir&&width===1487)await page.screenshot({path:screenshotDir+'/profile.png',fullPage:false});
+ await page.keyboard.press('Escape');assert.equal(await page.locator('#profile').evaluate(e=>e.open),false);
+ await page.getByRole('button',{name:'第 2 页',exact:true}).click();
+ assert.equal(await page.locator('.scholar-row').first().getAttribute('data-id'),expected.page2);
+ await page.locator('#query').fill('无此人000000000000000');
+ await page.locator('#search-form button').click();
+ assert.equal(await page.locator('#result-number').innerText(),'0');
+ await page.getByText('没有找到匹配的学者',{exact:true}).waitFor();
+ await page.locator('#reset').click();
+ assert.equal(await page.locator('#result-number').innerText(),new Intl.NumberFormat('zh-CN').format(expected.count));
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true,'final overflow '+width);
+ assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+ results.push({width,height,searchHits:hits,psych:n,combined:combo,profile:'pass',pagination:'pass',empty:'pass',overflow:0,pageErrors:errors.length,httpErrors:failed.length});
+ await page.close();
+ }
+ await browser.close();console.log(JSON.stringify(results,null,2));
+})().catch(e=>{console.error(e);process.exit(1);});
