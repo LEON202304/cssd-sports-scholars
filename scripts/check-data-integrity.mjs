@@ -12,6 +12,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -106,7 +107,9 @@ if (nopssFiles.length !== 1) {
   fail(`期望 1 个 nopss-projects.<hash>.js，实际找到 ${nopssFiles.length} 个`);
 } else {
   const ntxt = fs.readFileSync(path.join(jsDir, nopssFiles[0]), 'utf8');
-  const narr = JSON.parse(ntxt.slice(ntxt.indexOf('=') + 1).trim().replace(/;$/, ''));
+  const ctx = {};
+  vm.runInNewContext(ntxt, ctx);
+  const narr = ctx.NOPSS_SPORTS_PROJECTS;
   if (!Array.isArray(narr) || narr.length < 3000) fail(`nopss-projects 数量异常: ${narr?.length}`);
 }
 

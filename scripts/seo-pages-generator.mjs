@@ -115,8 +115,9 @@ const scored = all
     a.id - b.id
   );
 
-const TOP_N = 100;
-const topScholars = scored.slice(0, TOP_N);
+const TOP_SCHOLARS = 200;
+const TOP_INSTS = 180;
+const topScholars = scored.slice(0, TOP_SCHOLARS);
 const scholarIds = new Set(topScholars.map((r) => r.id));
 
 // 机构分组（机构名非空）
@@ -129,7 +130,7 @@ for (const r of all) {
 const topInsts = [...instMap.entries()]
   .map(([name, list]) => ({ name, list: list.sort((a, b) => score(b) - score(a)) }))
   .sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name, 'zh-CN'))
-  .slice(0, TOP_N);
+  .slice(0, TOP_INSTS);
 
 // ---------- 3. slug 与链接 ----------
 function slugify(name) {
