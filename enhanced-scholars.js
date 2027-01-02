@@ -950,7 +950,7 @@
         if (found.hats.indexOf('2026教育部社科') < 0) found.hats.push('2026教育部社科');
       } else {
         maxId++;
-        var ns = { id: maxId, n: name, e: name, institution: unit, s: unit, dept: '体育学院', title: pType.indexOf('青年') >= 0 ? '青年学者' : '教授/副教授', disc: dC, dL: dL, hats: ['2026教育部社科'], hon: ['2026教育部人文社科立项'], r: title, i: name ? name[0] : '学', c: '#2563eb', projectCount: 1, fundedProjects: [sProj] };
+        var ns = { id: maxId, n: name, e: '', institution: unit, s: unit, dept: '体育学院', title: pType.indexOf('青年') >= 0 ? '青年学者' : '教授/副教授', disc: dC, dL: dL, hats: ['2026教育部社科'], hon: ['2026教育部人文社科立项'], r: title, i: name ? name[0] : '学', c: '#1E3550', projectCount: 1, fundedProjects: [sProj] };
         scholars.push(ns); scholarMap.set(name + '_' + unit, ns);
       }
       /* 教育部人文社科立项单独存放，不并入国家社科基金列表（NOPSS_SPORTS_PROJECTS），避免年份筛选与类别统计混入 */

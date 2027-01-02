@@ -4,7 +4,7 @@
 /* HMT_PENDING: 附录「网络检索补充」未核验、不入库。澳门理工健康科学及体育学院、澳门大学教育学院官网名录已入学者库（v4.6-122）；澳门城大/科大/圣若瑟无独立体育院系，不收。理大多姓名与「等」单元格已跳过，不作已核实师资。 */
 /* === 数据规范化（v4.6-41）：把"官网导入"等采集来源标记从 hats 中剥离，
    避免被当作长江/万人/杰青等人才称号参与统计与展示；来源信息仍保留在 hon 中 === */
-(function(){try{var IRE=/官网导入|官网采集/;S.forEach(function(s){if(Array.isArray(s.hats)){var imp=false;s.hats=s.hats.filter(function(h){if(IRE.test(String(h))){imp=true;return false;}return true;});if(imp)s.imp=true;}});}catch(e){}})();
+(function(){try{var IRE=/官网导入|官网采集|官网师资名录导入|官网教师名录导入|官网导师库|学院官网师资页/;S.forEach(function(s){if(Array.isArray(s.hats)){var imp=false;s.hats=s.hats.filter(function(h){if(IRE.test(String(h))){imp=true;return false;}return true;});if(imp)s.imp=true;}});}catch(e){}})();
 const DC={psych:'td-psych',sci:'td-sci',hu:'td-hu',train:'td-train',trad:'td-trad',mgmt:'td-mgmt',rehab:'td-rehab',pe:'td-pe',eng:'td-eng',outdoor:'td-outdoor',pet:'td-pe',law:'td-hu'};
 const RL={dean:'院长/系主任',vdean:'副院长/副系主任',lead:'学科带头人',former:'前任院长/校长',vp:'副校长以上',govt:'政府研究机构',teacher:'教师/项目负责人',scholar:'学者'};
 const RC={dean:'rb-dean',vdean:'rb-vdean',lead:'rb-lead',former:'rb-former',vp:'rb-vp',govt:'rb-govt',teacher:'rb-lead'};

@@ -15,18 +15,19 @@
     "nopss_new_scholar": 2420,
     "nopss_matched_scholar": 636
   },
+  "counts_note": "6,271 = 静态分片学者 6,174（scholars-chunk-*.js / scholars-meta.json） + 运行时补充 97（enhanced-scholars.js 注入的 2026 教育部人文社科立项负责人；其余 11 人已匹配现有学者）",
   "kpi_text": "6,271 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
   "legacy_monolith": {
     "files": [
       {
-        "file": "sports-scholars-data.b315b05d.js",
-        "bytes": 7836265
+        "file": "sports-scholars-data.e668b79e.js",
+        "bytes": 7663935
       }
     ],
     "runtime_references": 0,
     "checked_by": "scripts/check-legacy-refs.mjs（已串入 scripts/preflight.mjs 与 CI render-gate）",
     "policy": "保留在仓库仅作回滚备份；零引用为硬约束，出现引用即门禁失败",
-    "checked_at": "2026-12-25T08:27:26+08:00"
+    "checked_at": "2027-01-02T12:48:00+08:00"
   },
   "byDisc": {
     "sci": 644,
