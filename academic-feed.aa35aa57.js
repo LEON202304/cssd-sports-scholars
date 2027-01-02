@@ -4,7 +4,7 @@
  var LABEL={all:'全部',research:'研究成果',policy:'项目与政策',community:'学界资讯',conference:'会议征稿'};
  var SOURCES=[{file:'curated-dynamics.json',kind:'curated'},{file:'news-snapshot.json',kind:'papers'},{file:'xuejie-snapshot.json',kind:'circle'},{file:'daily-dynamics.json',kind:'daily'}];
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
- function cleanTitle(s){return String(s||'').replace(/\s*(?:本网讯|本报讯)[\s\S]*$/,'').replace(/\s*时间[：:][\s\S]*?(?=\s*地点[：:]|$)/g,'').replace(/\s*地点[：:][\s\S]*$/,'').replace(/\s+/g,' ').trim();}
+ function cleanTitle(s){return String(s||'').replace(/^[\s▸►▶•◆■●]+/,'').replace(/\s*(?:本网讯|本报讯)[\s\S]*$/,'').replace(/\s*时间[：:][\s\S]*?(?=\s*地点[：:]|$)/g,'').replace(/\s*地点[：:][\s\S]*$/,'').replace(/\s+/g,' ').trim();}
  function safeURL(s){try{var u=new URL(s);return /^https?:$/.test(u.protocol)?u.href:'';}catch(e){return '';}}
  function safeCover(s){var v=String(s||'').trim();return /^assets\/curated\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp)$/.test(v)?v:'';}
  function cleanSummary(s){return String(s||'').replace(/\r\n/g,'\n').split(/\n{2,}/).map(function(p){return p.replace(/[ \t]*\n[ \t]*/g,' ').replace(/[ \t]+/g,' ').trim();}).filter(Boolean).join('\n\n');}

@@ -134,8 +134,16 @@ def soup_of(r: requests.Response) -> BeautifulSoup:
     return BeautifulSoup(r.text, "lxml")
 
 
+def strip_title_junk(t: str | None) -> str:
+    """去掉列表页自带的项目符号（▸ 等）和粘进标题的“本网讯……”正文。"""
+    t = re.sub(r"^[\s▸►▶•◆■●]+", "", t or "")
+    head = re.sub(r"\s+(?:本网讯|本报讯).*$", "", t, flags=re.S).strip()
+    return head if len(head) >= 6 else t
+
+
 def tidy_title_display(t: str, limit: int = 60) -> str:
     """列表页偶尔把正文一起塞进 a 标签，按自然断点截到 60 字内。"""
+    t = strip_title_junk(t)
     if len(t) <= limit:
         return t
     cut = t[:limit]

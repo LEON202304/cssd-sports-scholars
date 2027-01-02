@@ -85,7 +85,7 @@ quote = lambda t: t.replace("「", "“").replace("」", "”")
 news = [
     {"tag": cur[0].get("org", ""), "title": quote(cur[0]["title"]), "link": cur[0].get("link", ""), "date": cur[0]["date"]},
     {"tag": "研究成果", "sub": paper["journal"], "title": TITLES.get(paper["link"]) or zh.get(paper["link"]) or paper["title"], "link": paper["link"], "date": paper.get("date", "")},
-    {"tag": school["source"], "title": TITLES.get(school["link"]) or school["title"], "link": school["link"], "date": school.get("date", "")},
+    {"tag": school["source"], "title": TITLES.get(school["link"]) or re.sub(r"^[\s▸►▶•◆■●]+|\s+(?:本网讯|本报讯).*$", "", school["title"]), "link": school["link"], "date": school.get("date", "")},
 ]
 news_date = cur[0]["date"]
 
