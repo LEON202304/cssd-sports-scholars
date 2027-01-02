@@ -403,7 +403,7 @@ def tpl():
       <div class="fc-t">中国体育学人数据库</div>
       <p>体育学人 · 中国体育学术资源数据库：收录学者档案、院校机构、期刊、科研项目与学术动态。数据来自高校、医院、科研机构官网及主管部门、期刊等公开信息，仅供学术参考。</p>
     </div>
-    <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="84" height="84" decoding="async" onerror="this.remove()">
+    <div class="qr"><img src="assets/wechat/wx-follow-qr.png" alt="公众号“体育学人前沿”二维码" width="84" height="84" loading="lazy" decoding="async" onerror="this.remove()">
       <p><b>体育学人前沿</b>微信扫码关注，接收最新论文、学界动态与院校资讯</p></div>
     <nav class="fc-nav" aria-label="站内索引">
       <a href="db.html#scholars">学者目录</a><a href="db.html#institutions">院校机构</a><a href="db.html#journals">期刊数据库</a>
