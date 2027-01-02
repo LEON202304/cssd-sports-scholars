@@ -20,7 +20,7 @@ const fixture = [{kind: 'papers', data: {items: [
   {title: '测试无日期体育科研论文', link: 'https://example.org/undated'}
 ]}}, {kind: 'daily', data: {items: [
   {title: '同一链接重复来源标题', link: 'http://example.org/a', date: '2026-10-20'},
-  {title: '体育科研项目申报通知 本网讯 正文误入标题', link: 'https://example.org/p', date: '2026-10-21'},
+  {title: '▸ 体育科研项目申报通知 本网讯 正文误入标题', link: 'https://example.org/p', date: '2026-10-21'},
   {title: '体育学术会议征文通知 时间：-20日 地点：北京', link: 'https://example.org/c', date: '2026-10-22'},
   {title: '关于公示某教师赴香港参加会议相关情况的通知', link: 'https://example.org/trip', date: '2026-10-23'}
 ]}}];
@@ -31,7 +31,7 @@ assert.equal(feed.filter(rows, {cat: 'conference', from: '2026-10-22', to: '2026
 assert.equal(feed.filter(rows, {cat: 'all', q: '不存在'}).length, 0);
 assert.equal(feed.filter(rows, {cat: 'all', from: '2026-10-01'}).length, 4, 'Date filter excludes undated records');
 assert.equal(rows.find(r => r.url.endsWith('/trip')).category, 'community', 'Travel notices are not calls for papers');
-assert(rows.every(r => !/本网讯|时间：-/.test(r.title)));
+assert(rows.every(r => !/^▸|本网讯|时间：-/.test(r.title)));
 const autoSources = [['news-snapshot.json','papers'],['xuejie-snapshot.json','circle'],['daily-dynamics.json','daily']].map(([file,kind])=>({kind,data:JSON.parse(fs.readFileSync(path.join(root,file),'utf8'))}));
 const curated = {kind:'curated', data:JSON.parse(fs.readFileSync(path.join(root,'curated-dynamics.json'),'utf8'))};
 const actual = feed.normalize([curated].concat(autoSources));
