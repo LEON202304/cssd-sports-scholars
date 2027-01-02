@@ -28,6 +28,8 @@ const byId = new Map();
 let total = 0;
 let badHats = 0;
 let badHon = 0;
+let badE = 0;
+let badR = 0;
 
 for (const [key, meta] of Object.entries(manifest.chunks || {})) {
   const filePath = path.join(ROOT, meta.file);
@@ -50,12 +52,16 @@ for (const [key, meta] of Object.entries(manifest.chunks || {})) {
     byId.set(String(s.id), s);
     if (Array.isArray(s.hats) && s.hats.some((h) => IRE.test(String(h)))) badHats++;
     if (Array.isArray(s.hon) && s.hon.some((h) => HON_NOISE.test(String(h).trim()))) badHon++;
+    if (s.e && /[\u3400-\u9fff]/.test(String(s.e))) badE++;
+    if (s.r && /[\w.+-]+@[\w-]+\.[\w.-]+/.test(String(s.r))) badR++;
   }
 }
 
 if (total !== manifest.total) fail(`manifest.total=${manifest.total} 与分片合计 ${total} 不一致`);
 if (badHats > 0) fail(`检测到 ${badHats} 位学者 hats 含采集来源污染`);
 if (badHon > 0) fail(`检测到 ${badHon} 位学者 hon 含地址/DOI/孤立数字噪音`);
+if (badE > 0) fail(`检测到 ${badE} 位学者英文名 e 含中文字符`);
+if (badR > 0) fail(`检测到 ${badR} 位学者研究方向 r 含邮箱`);
 
 // 2. Validate scholars-index.js sync
 const idxRaw = fs.readFileSync(path.join(ROOT, 'scholars-index.js'), 'utf8');

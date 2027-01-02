@@ -15,7 +15,7 @@
     "nopss_new_scholar": 2420,
     "nopss_matched_scholar": 636
   },
-  "counts_note": "6,271 = 静态分片学者 6,174（scholars-chunk-*.js / scholars-meta.json） + 运行时补充 97（enhanced-scholars.js 注入的 2026 教育部人文社科立项负责人；其余 11 人已匹配现有学者）",
+  "counts_note": "6,271 = 静态分片学者 6,174（scholars-chunk-*.js / scholars-meta.json） + 运行时补充 97（enhanced-scholars.js 注入的 2026 教育部人文社科立项负责人，已归入 hu/sci/pet/trad）",
   "kpi_text": "6,271 收录学者 595 覆盖机构 241 收录期刊 3,164 项目记录",
   "legacy_monolith": {
     "files": [
@@ -30,20 +30,18 @@
     "checked_at": "2027-01-02T12:48:00+08:00"
   },
   "byDisc": {
-    "sci": 644,
+    "sci": 681,
     "psych": 111,
     "rehab": 422,
-    "pe": 1496,
+    "pet": 470,
     "mgmt": 941,
     "trad": 474,
     "train": 434,
-    "hu": 758,
+    "pe": 1496,
+    "hu": 794,
+    "law": 45,
     "eng": 36,
     "outdoor": 40,
-    "": 327,
-    "soc": 36,
-    "hum-sci": 37,
-    "pet": 470,
-    "law": 45
+    "": 327
   }
 }

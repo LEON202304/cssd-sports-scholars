@@ -47,7 +47,7 @@ for (const [code, list] of Object.entries(moved)) {
 
 for (const key of dirty) {
   const c = manifest.chunks[key], buf = fs.readFileSync(at(c.file));
-  manifest.chunks[key] = { file: c.file, count: read(c.file).list.length, size: buf.length, hash: crypto.createHash('md5').update(buf).digest('hex').slice(0, 8), parent: c.parent };
+  manifest.chunks[key] = { file: c.file, count: read(c.file).list.length, size: buf.length, hash: crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8), parent: c.parent };
 }
 fs.writeFileSync(at('scholars-manifest.json'), JSON.stringify(manifest, null, 2));
 
