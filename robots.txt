@@ -8,6 +8,10 @@ Allow: /
 Disallow: /_verify/
 Disallow: /_boot_test/
 Disallow: /_backup_*/
+Disallow: /docs/
+Disallow: /review-shots/
+Disallow: /scripts/
+Disallow: /tests/
 Disallow: /*.json$
 
 # 站点地图（index 形式：sitemap-index.xml 拆分为 core / scholars / institutions 三个子表）

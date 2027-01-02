@@ -33,7 +33,7 @@
     tool('en','EN',function(){var b=document.querySelector('header.sp-header .sp-en');if(b)b.click();});
     claim.style.marginLeft='0';
     window.addEventListener('load',function(){if(document.documentElement.classList.contains('cssd-dark')&&window.cssdToggleTheme)window.cssdToggleTheme();});
-    setInterval(mark,800);
+    window.addEventListener('popstate',mark);
   }
   root.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a');
@@ -106,15 +106,20 @@
   }
   function all() { sheets(); inline(document.body); }
   document.addEventListener('load', function (e) { if (e.target.tagName === 'LINK') sheets(); }, true);
+  var _moBusy=false,_moCssTm=null;
   new MutationObserver(function (list) {
+    if (_moBusy) return;
+    _moBusy=true;
     var css = false;
-    list.forEach(function (m) {
-      if (m.type === 'attributes') { if (m.target.hasAttribute('style')) style(m.target.style); return; }
-      m.addedNodes.forEach(function (n) {
-        if (n.nodeName === 'STYLE' || n.nodeName === 'LINK') css = true; else inline(n);
+    try {
+      list.forEach(function (m) {
+        if (m.type === 'attributes') { if (m.target.hasAttribute('style')) style(m.target.style); return; }
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeName === 'STYLE' || n.nodeName === 'LINK') css = true; else inline(n);
+        });
       });
-    });
-    if (css) sheets();
+    } finally { _moBusy=false; }
+    if (css && !_moCssTm) _moCssTm=setTimeout(function(){ _moCssTm=null; sheets(); }, 80);
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style'] });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
   window.addEventListener('load', all);

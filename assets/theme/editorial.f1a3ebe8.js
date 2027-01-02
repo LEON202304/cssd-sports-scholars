@@ -374,7 +374,8 @@
   function boot2() {
     run();
     [300, 1200, 3000, 6000].forEach(function (t) { setTimeout(run, t); });
-    try { new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    var _moTm = null;
+    try { new MutationObserver(function () { if (_moTm) return; _moTm = setTimeout(function () { _moTm = null; run(); }, 100); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot2); else boot2();
 })();

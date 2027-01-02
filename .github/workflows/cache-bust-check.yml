@@ -46,3 +46,12 @@ jobs:
 
       - name: Verify scholar data integrity and portrait links
         run: node scripts/check-data-integrity.mjs
+
+      - name: Run academic feed regression check
+        run: node scripts/check-academic-feed.cjs
+
+      - name: Run thinktanks regression check
+        run: node scripts/check-thinktanks.cjs
+
+      - name: Run calendar export regression check
+        run: node scripts/check-calendar-export.cjs

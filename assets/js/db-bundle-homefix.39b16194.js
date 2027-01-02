@@ -1,5 +1,5 @@
 /* === assets/js/inline-02.1101f401.js === */
-new MutationObserver(function(){document.querySelectorAll('#projRows .proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim()})}).observe(document.getElementById('projRows'),{childList:true,subtree:true});
+(function(){var el=document.getElementById('projRows');if(!el||!window.MutationObserver)return;var t=null;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;el.querySelectorAll('.proj-title-cell').forEach(function(e){if(!e.title)e.title=e.textContent.trim();});},100);}).observe(el,{childList:true,subtree:true});})();
 ;
 
 /* === assets/js/home-fix-a.812b9da4.js === */

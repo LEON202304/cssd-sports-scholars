@@ -789,7 +789,7 @@
     function syncCountdownTimer(ev) {
       var ph = confPhase(ev);
       if (ph === 'ended' || ph === 'live') { clearInterval(_calCountdownTimer); _calCountdownTimer = null; return; }
-      if (!_calCountdownTimer) _calCountdownTimer = setInterval(updateCountdownDigits, 1000);
+      if (!_calCountdownTimer) _calCountdownTimer = setInterval(function() { if (!document.hidden) updateCountdownDigits(); }, 1000);
     }
 
     bar.querySelectorAll('.cssd-cal-tab').forEach(function(btn) {

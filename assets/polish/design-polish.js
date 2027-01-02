@@ -370,7 +370,11 @@
     applyHeroCompact();
     patchNavigate();
     window.addEventListener('resize', applyHeroCompact);
-    var mo = new MutationObserver(function () { groupQuick(); mountFilterBar(); mountKbd(); mountPlaceholders(); applyHeroCompact(); });
+    var _dpTm = null;
+    var mo = new MutationObserver(function () {
+      if (_dpTm) return;
+      _dpTm = setTimeout(function () { _dpTm = null; groupQuick(); mountFilterBar(); mountKbd(); mountPlaceholders(); applyHeroCompact(); }, 80);
+    });
     var portal = document.getElementById('sportsPortal') || document.body;
     mo.observe(portal, { childList: true, subtree: true });
     setTimeout(function () { groupQuick(); mountFilterBar(); mountKbd(); mountPlaceholders(); applyHeroCompact(); }, 800);

@@ -27,7 +27,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://hm.baidu.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: https://cloudflareinsights.com https://hm.baidu.com; media-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://hm.baidu.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: https://cloudflareinsights.com https://hm.baidu.com; media-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
@@ -398,6 +398,236 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "_rule": "404 页面 HTML：短缓存",
+      "source": "/404.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "_rule": "PWA 清单与爬虫文件：短缓存",
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "robots.txt：短缓存",
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "站点地图 XML：短缓存",
+      "source": "/sitemap*.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "统计快照 JSON：短缓存",
+      "source": "/data/stats.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "_rule": "学者分片元信息 JSON：短缓存",
+      "source": "/scholars-meta.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=3600"
+        }
+      ]
+    },
+    {
+      "_rule": "带 ?v= 版本号的根路径学者与核心脚本：长缓存",
+      "source": "/scholars-index.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "核心视图脚本（?v= 版本化）：长缓存",
+      "source": "/scholars-core.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "增强脚本（?v= 版本化）：长缓存",
+      "source": "/enhanced-scholars.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "分片加载器（?v= 版本化）：长缓存",
+      "source": "/scholars-chunk-loader.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "学者分片数据脚本：中等缓存 + SWR",
+      "source": "/scholars-chunk-*.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "论文库脚本（?v= 版本化）：长缓存",
+      "source": "/papers.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "筛选选项脚本（?v= 版本化）：长缓存",
+      "source": "/filter-options-lazy.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "推荐卡片脚本（?v= 版本化）：长缓存",
+      "source": "/home-rec-cards.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "学者卡片脚本（?v= 版本化）：长缓存",
+      "source": "/scholar-card.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "学者差异工具脚本（?v= 版本化）：长缓存",
+      "source": "/scholar-key-diff.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "论文库主数据（1.85MB，?v= 版本化）：长缓存",
+      "source": "/assets/papers/papers.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "论文库元信息 JSON：短缓存",
+      "source": "/assets/papers/papers-meta.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "人大复印报刊转载题录 JSON：短缓存",
+      "source": "/assets/papers/reprinted.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "智库建言数据（?v= 版本化）：长缓存",
+      "source": "/assets/data/thinktank-advice.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "_rule": "人物志封面 WebP：一周缓存",
+      "source": "/assets/wechat/*.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "公众号二维码静态图：一周缓存",
+      "source": "/assets/wechat/wx-follow-qr.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "_rule": "站点徽标静态资源：一年缓存",
+      "source": "/assets/logo/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }
