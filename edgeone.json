@@ -133,7 +133,7 @@
     },
     {
       "_rule": "带内容哈希的门户核心样式：一年长缓存（避免通配误伤 portal.polish.css）",
-      "source": "/portal.c53466f2.css",
+      "source": "/portal.8f5ce047.css",
       "headers": [
         {
           "key": "Cache-Control",
