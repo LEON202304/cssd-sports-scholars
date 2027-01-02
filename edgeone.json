@@ -492,22 +492,22 @@
       ]
     },
     {
-      "_rule": "分片加载器（?v= 版本化）：长缓存",
-      "source": "/scholars-chunk-loader.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
       "_rule": "学者分片数据脚本：中等缓存 + SWR",
       "source": "/scholars-chunk-*.js",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "_rule": "分片加载器（?v= 版本化）：长缓存",
+      "source": "/scholars-chunk-loader.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },

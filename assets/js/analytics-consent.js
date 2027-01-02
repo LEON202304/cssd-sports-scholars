@@ -3,7 +3,7 @@
  * 1. 仅当用户在隐私横幅点击“我已了解，继续”（localStorage.cssd_consent === 'accepted'）后才加载统计脚本；
  *    选择“仅浏览”不加载任何统计脚本。
  * 2. 下列站点 ID 为占位符，未替换前本文件直接跳过，不向外发送任何请求。
- * 3. Cloudflare Web Analytics（无 cookie 匿名）沿用 assets/js/cf-web-analytics.777f1a8b.js，本文件不重复注入。
+ * 3. Cloudflare Web Analytics 由页面 beacon 脚本独立加载，本文件不重复注入。
  * 上线步骤见 evidence 统计功能设计文档。
  */
 (function () {
